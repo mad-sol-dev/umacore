@@ -8,7 +8,7 @@ A magnetic core memory module from the control of an old NC milling machine. The
 
 The aim is to understand the module well enough to bring it back to life, maybe read out what is still stored in it, and eventually make it visibly do something. One idea is to use it as the frame buffer of an LED matrix: draw a picture, pull the plug, and the picture is still there days later. If that ever gets built, it should be with period-appropriate logic rather than a modern microcontroller.
 
-Right now the work is reverse engineering the driver board. Help is welcome, especially with identifying parts, the connector pinout, and anything known about Fabri-Tek modules for Vickers UMAC controls.
+Right now the work is reverse engineering the driver board. Help is welcome, especially with identifying parts (among them the spring contacts between the two boards), the connector pinout, and anything known about Fabri-Tek modules for Vickers UMAC controls.
 
 ## The module
 

@@ -50,24 +50,19 @@ No sense amplifiers and no inhibit drivers on this board; both are on the core b
 
 The three unidentified ICs sit in the bottom row next to the 74H00/7404 group, so plain TTL gates are likely. "73" is probably the date code (1973), but could also be what is left of a type number. Next step: check whether pin 14/7 go to the same supply tracks as on the neighbours, then work out inputs and outputs.
 
-## Connections and mechanical stack
+## Connections to the core board
 
-The driver board has no edge connector of its own. The connection to the backplane is the card-edge connector of the core board.
+The driver board is plugged onto stiff pins of the core board (roughly 1 × 2 mm in cross-section, hammer-head shaped, staked into the core board; estimated, not measured yet). The mating spring contacts are soldered one by one into slots milled into the FR4, presumably plated through, without a housing or frame. Two rows, along the top and bottom edge in the photos above. Both boards are screwed together as one stack, with spacers between them. In KiCad the contacts are placed as single pads.
 
-The two boards are connected by stiff pins on the core board and spring contacts on the driver board:
+### Open: spring contacts
 
-- **Core board:** solid pins, roughly 1 × 2 mm in cross-section (estimated, not measured yet), with a hammer-head shape, staked into the board.
-- **Driver board:** slots milled into the FR4, presumably plated through, with the spring contacts soldered in one by one. There is no plastic housing or frame; each contact sits directly in the board. Two rows, along the top and bottom edge in the photos above.
-
-Mechanically the driver board rides piggy-back on the core board. Both are screwed together as one stack, with spacers between them.
-
-In KiCad the spring contacts are placed as single pads; the contact type is not identified yet. A replica needs suitable spring contacts (to be sourced) and the same board outline, slot positions and mounting holes, otherwise the stack does not go back together.
+The type of the spring contacts is not identified. This has to be settled before a replica PCB can be ordered, because slot size, pad layout and the fit on the pins depend on it. Possible routes: identify the original part and find it or an equivalent, or find a current contact that fits the pins and the slots. Taking the contacts out of the original board would work, but means desoldering on the original (see [Desoldering](#desoldering)).
 
 ## Replica
 
 Undecided whether the driver board should be replicated, but the layout work is done so that both stay possible: a clean KiCad layout, with the bodge wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
 
-If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The board has no edge fingers; the critical mechanical parts are the spring contacts and the milled slots for them (see [Connections and mechanical stack](#connections-and-mechanical-stack)).
+If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Open: spring contacts](#open-spring-contacts)).
 
 The original board stays as it is. Whether the original ICs move to the replica or the replica gets old-stock parts is open.
 

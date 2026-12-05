@@ -38,7 +38,7 @@ Besides the core plane and the diode matrices the core board carries its own ele
 
 ## Connections
 
-The core board carries the card-edge connector to the backplane. The driver board is connected through stiff, hammer-head shaped pins staked into the core board, which go into spring contacts on the driver board. Details: [driver board, connections and mechanical stack](driver_board.md#connections-and-mechanical-stack).
+The core board carries the card-edge connector to the backplane. The driver board is connected through stiff, hammer-head shaped pins staked into the core board, which go into spring contacts on the driver board. Details: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
 
 ## Condition
 
