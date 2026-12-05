@@ -19,7 +19,7 @@ Right now the work is reverse engineering the driver board. Help is welcome, esp
 | Logic ICs | 74H series (e.g. SN74H74N), date codes 1973 |
 | On-module electronics | diode matrices, driver transistors, TTL logic, 8-pin ICs near the connector |
 
-The module is a sandwich of two boards: the core board (core plane, diode matrices and further electronics) and the driver board, which is the one documented so far. Details per board are on separate pages, see [Documentation](#documentation).
+The module is a sandwich of two boards: the core board (core plane, diode matrices and further electronics) and the driver board, which is the one documented so far. The driver board sits piggy-back on the core board, both screwed together as one stack; the core board carries the card-edge connector to the backplane. Details per board are on separate pages, see [Documentation](#documentation).
 
 ## Unverified
 

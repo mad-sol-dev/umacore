@@ -50,15 +50,24 @@ No sense amplifiers and no inhibit drivers on this board; both are on the core b
 
 The three unidentified ICs sit in the bottom row next to the 74H00/7404 group, so plain TTL gates are likely. "73" is probably the date code (1973), but could also be what is left of a type number. Next step: check whether pin 14/7 go to the same supply tracks as on the neighbours, then work out inputs and outputs.
 
-## Connections to the core board and the backplane
+## Connections and mechanical stack
 
-The driver board has gold edge fingers to the backplane and two rows of solder-in spring contacts (female) that take the core board. The contacts are placed in KiCad as single pads, but their type is not identified yet. A replica would need the same contacts and the same board outline and cut-outs, otherwise the sandwich does not fit back together.
+The driver board has no edge connector of its own. The connection to the backplane is the card-edge connector of the core board.
+
+The two boards are connected by stiff pins on the core board and spring contacts on the driver board:
+
+- **Core board:** solid pins, roughly 1 × 2 mm in cross-section (estimated, not measured yet), with a hammer-head shape, staked into the board.
+- **Driver board:** slots milled into the FR4, presumably plated through, with the spring contacts soldered in one by one. There is no plastic housing or frame; each contact sits directly in the board. Two rows, along the top and bottom edge in the photos above.
+
+Mechanically the driver board rides piggy-back on the core board. Both are screwed together as one stack, with spacers between them.
+
+In KiCad the spring contacts are placed as single pads; the contact type is not identified yet. A replica needs suitable spring contacts (to be sourced) and the same board outline, slot positions and mounting holes, otherwise the stack does not go back together.
 
 ## Replica
 
 Undecided whether the driver board should be replicated, but the layout work is done so that both stay possible: a clean KiCad layout, with the bodge wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
 
-If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The edge fingers need hard gold and a bevelled edge.
+If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The board has no edge fingers; the critical mechanical parts are the spring contacts and the milled slots for them (see [Connections and mechanical stack](#connections-and-mechanical-stack)).
 
 The original board stays as it is. Whether the original ICs move to the replica or the replica gets old-stock parts is open.
 

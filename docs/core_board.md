@@ -36,6 +36,10 @@ Besides the core plane and the diode matrices the core board carries its own ele
 | — | 2N1132 | PNP transistor, round metal can | not known yet |
 | Q3 | Motorola, "339" (rest of the marking not read), "4919"; plastic package smaller than TO-220, screwed down | power transistor | not known yet |
 
+## Connections
+
+The core board carries the card-edge connector to the backplane. The driver board is connected through stiff, hammer-head shaped pins staked into the core board, which go into spring contacts on the driver board. Details: [driver board, connections and mechanical stack](driver_board.md#connections-and-mechanical-stack).
+
 ## Condition
 
 Much better than the driver board, but several diodes in the diode matrices are visibly chipped and have to be replaced.
