@@ -4,6 +4,18 @@
 
 Written by Claude from the maintainer's photos, notes and part readings. Who did what: see [How this came about](../README.md#how-this-came-about).
 
+## Views
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="../photos/driver_board_top_dirty.jpg"><img src="../photos/thumbs/driver_board_top_dirty.jpg" width="260"></a><br><sub>Component side, dusty</sub></td>
+<td align="center" valign="top"><a href="../photos/IMG_20261203_222419.jpg"><img src="../photos/thumbs/IMG_20261203_222419.jpg" width="260"></a><br><sub>Component side, reflected light, reference designators readable</sub></td>
+<td align="center" valign="top"><a href="../scans/driver_board_bottom.png"><img src="../scans/driver_board_bottom_small.jpg" width="260"></a><br><sub>Solder side, flatbed scan (full resolution PNG, 40 MB). Two blue bodge wires.</sub></td>
+</tr>
+</table>
+
+Click an image for the full-size version.
+
 ## Part numbers
 
 | Item | Value |
