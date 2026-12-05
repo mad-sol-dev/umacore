@@ -8,8 +8,8 @@ Written by Claude from the maintainer's photos, notes and part readings. Who did
 
 <table>
 <tr>
-<td align="center" valign="top"><a href="../photos/driver_board_top_dirty.jpg"><img src="../photos/thumbs/driver_board_top_dirty.jpg" width="260"></a><br><sub>Component side, dusty</sub></td>
-<td align="center" valign="top"><a href="../photos/IMG_20261203_222419.jpg"><img src="../photos/thumbs/IMG_20261203_222419.jpg" width="260"></a><br><sub>Component side, reflected light, reference designators readable</sub></td>
+<td align="center" valign="top"><a href="../photos/driver_board_top_dirty.jpg"><img src="../photos/thumbs/driver_board_top_dirty.jpg" width="260"></a><br><sub>Component side, as found</sub></td>
+<td align="center" valign="top"><a href="../photos/driver_board_top_cleaned.jpg"><img src="../photos/thumbs/driver_board_top_cleaned.jpg" width="260"></a><br><sub>Component side after cleaning (compressed air, then isopropanol and a brush)</sub></td>
 <td align="center" valign="top"><a href="../scans/driver_board_bottom.png"><img src="../scans/driver_board_bottom_small.jpg" width="260"></a><br><sub>Solder side, flatbed scan (full resolution PNG, 40 MB). Two blue bodge wires.</sub></td>
 </tr>
 </table>
@@ -25,7 +25,7 @@ Click an image for the full-size version.
 
 ## Condition
 
-The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better.
+The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
 
 ## Parts
 

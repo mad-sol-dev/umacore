@@ -15,7 +15,7 @@ Overview shots and close-ups of part numbers and markings.
 </tr>
 <tr>
 <td align="center"><a href="driver_board_top_dirty.jpg"><img src="thumbs/driver_board_top_dirty.jpg" width="200"></a><br><sub>driver_board_top_dirty.jpg</sub></td>
-<td align="center"><a href="IMG_20261203_222419.jpg"><img src="thumbs/IMG_20261203_222419.jpg" width="200"></a><br><sub>IMG_20261203_222419.jpg</sub></td>
+<td align="center"><a href="driver_board_top_cleaned.jpg"><img src="thumbs/driver_board_top_cleaned.jpg" width="200"></a><br><sub>driver_board_top_cleaned.jpg</sub></td>
 <td align="center"><a href="driver_board_part_number.png"><img src="thumbs/driver_board_part_number.jpg" width="200"></a><br><sub>driver_board_part_number.png</sub></td>
 <td align="center"><a href="256-0230-00REV.jpg"><img src="thumbs/256-0230-00REV.jpg" width="200"></a><br><sub>256-0230-00REV.jpg</sub></td>
 </tr>
