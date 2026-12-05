@@ -1,0 +1,39 @@
+# Parts availability
+
+[← Overview](../README.md)
+
+Written by Claude from the maintainer's photos, notes and part readings. Who did what: see [How this came about](../README.md#how-this-came-about).
+
+Parts of the [driver board](driver_board.md) and the [core board](core_board.md).
+
+As of December 2026, checked at Mouser by Claude. Old stock from other sources not included.
+
+| Part | Original still made? | Replacement in stock |
+|---|---|---|
+| SN75325N | no, not listed | old stock only |
+| SN74H50N | no, not listed | no direct replacement; old stock |
+| SN75453BP | yes, in stock | |
+| SN7404N | yes, in stock | |
+| 1N4150 | yes, plenty | |
+| SN74H04N | no | SN74S04N |
+| 74H00 | no | SN74S00N, or SN7400N |
+| SN7442AN | listed, not orderable | SN74LS42N |
+| SN7437N | no | SN74LS37N listed but without stock in DIP; the SMD version is available |
+| 7475 | no | SN74LS75N |
+| SN74122N | no | SN74LS122N |
+| **Core board** | | |
+| SN7524N | no, not listed | old stock only |
+| SN74H01N | no | none found; 74LS01 not listed either, and the 7401 has a different pinout from the 7403 |
+| SN74H74N | no | SN74S74N |
+| SN74H10N | no | SN74S10N |
+| SN74121N | yes, in stock | |
+| 2N1132 | not listed | to be checked |
+
+Notes on the replacements, in case they are used:
+
+- The 74H series was the fast, power-hungry TTL of the time. 74S comes closest; 74LS is slower and drives less, so 74S is the better choice in the timing path.
+- The 74LS37 drives considerably less than the 7437 buffer. Where it drives many inputs or the 75325, an old-stock 7437 is the safer choice.
+- With a 74LS122 the pulse width can differ for the same RC values. Since the monoflop probably sets the memory timing, measure it after swapping.
+- For the 74H50 a 74S51/74LS51 might do if the expander pins are unused; pinout to be checked against the datasheet.
+
+The critical parts are the 14 core drivers and the 74H50 on the driver board, and the five SN7524 sense amplifiers and the 74H01 on the core board. If the SN75325 ever runs out, a fallback would be a small adapter board in DIP-16 format with discrete transistors. That needs the drive currents and edges of the original measured first. Let's come back to this if it gets that far.

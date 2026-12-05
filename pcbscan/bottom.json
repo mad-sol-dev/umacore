@@ -1,0 +1,54 @@
+{
+  "scan": "../scans/driver_board_bottom.png",
+  "board": "../kicad/driver_board.kicad_pcb",
+  "lage": "B.Cu",
+  "transformation": null,
+  "erkennung": {
+    "schwelle": 22.0,
+    "gruen_gewicht": 1.5,
+    "hintergrund_mm": 10.7,
+    "invertiert": false,
+    "blau_schwelle": 30.0,
+    "blau_min_mm2": 0.7,
+    "oeffnen_mm": 0.06,
+    "schliessen_mm": 0.19,
+    "loecher_mm2": 1.1,
+    "min_flaeche_mm2": 0.27,
+    "rand_mm": 0.3,
+    "pad_suche": true,
+    "pad_treffer": 0.74,
+    "pad_treffer_dunkel": 0.55
+  },
+  "tracks": {
+    "glaettung_mm": 0.053,
+    "pad_abstand_mm": 0.085,
+    "fang_mm": 0.3,
+    "sporn_min_mm": 0.85,
+    "stummel_mm": 3.4,
+    "insel_mm": 8.5,
+    "toleranz_mm": 0.056,
+    "toleranz_rel": 0.12,
+    "breiten": [
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ]
+  },
+  "masken": {
+    "ausschluss": "bottom_exclude.png",
+    "anschluss": "bottom_connect.png"
+  },
+  "ausgabe": "",
+  "netze": true,
+  "gruppe": ""
+}

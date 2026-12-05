@@ -1,0 +1,62 @@
+# Core board
+
+[← Overview](../README.md)
+
+Written by Claude from the maintainer's photos, notes and part readings. Who did what: see [How this came about](../README.md#how-this-came-about).
+
+<img src="../photos/module_overview.jpg" width="700" alt="Core plane with the shield removed">
+
+*Core plane with the shield removed, diode matrices left and right.*
+
+## Part numbers
+
+| Item | Value |
+|---|---|
+| Top copper | 256-0230-00 REV (letter handwritten, possibly "W"), 184-0109-01 REV B (`photos/256-0230-00REV.jpg`) |
+| Bottom copper | 184-0109-00 REV (B, D or 0, not clearly legible), 050-0320-00 REV 00F |
+| Printed | 256-0230-00 REV 001 |
+
+## Parts
+
+Besides the core plane and the diode matrices the core board carries its own electronics. Not in KiCad yet; the markings below were read off the parts by the maintainer, the assumed functions are Claude's reading. Resistors and capacitors are not listed yet.
+
+| Ref | Marking | Part | Assumed function |
+|---|---|---|---|
+| IC6, IC8, IC9, IC11, IC12 | SN7524N | 5 × dual sense amplifier | reading the cores |
+| IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | probably the inhibit drivers |
+| IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | probably the data register |
+| IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | logic |
+| IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | logic |
+| IC4 | SN7404N | hex inverter | logic |
+| IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | logic |
+| IC5 | SN74121N (as far as legible) | monoflop | timing, perhaps the sense strobe |
+| IC1 | 9H00, rest of the marking not clear | 74H00, quad NAND | logic |
+| IC15 | not found yet | | |
+| IC31 | "LM30?" plus "33…4", partly hidden behind a capacitor; 8-pin round metal can | LM30x, last digit not read | not known yet |
+| — | 2N1132 | PNP transistor, round metal can | not known yet |
+| Q3 | Motorola, "339" (rest of the marking not read), "4919"; plastic package smaller than TO-220, screwed down | power transistor | not known yet |
+
+## Condition
+
+Much better than the driver board, but several diodes in the diode matrices are visibly chipped and have to be replaced.
+
+## Temperature compensation (assumed, not traced)
+
+This section is Claude's reasoning from how such memories usually work. None of it is traced on this module yet.
+
+The switching threshold of ferrite cores drops as they warm up. In a coincident-current memory the selected core gets the full current and has to switch, while every other core on the same X or Y line gets half the current and must not. If the stack warms up and the current stays the same, half-selected cores start to switch and data is lost; if it is cold, the full current may not be enough. So the drive current is usually reduced as the temperature rises.
+
+The SN75325 on the driver board only switch; the current follows from the drive voltage and the line resistors (probably the "CAL-R" ones). To track the temperature, the drive voltage has to be regulated. The parts on the core board fit this:
+
+- RT1, a can-shaped part with leads at the edge of the core plane, presumably an NTC (not measured).
+- IC31 (LM30x), regulator or op-amp providing the set point.
+- Q3, screwed down, as the pass transistor carrying the drive current.
+- The 2N1132 possibly as a driver stage between IC31 and Q3.
+
+This is the usual pattern for such memories, not something traced on this module. Checks that need no desoldering: measure RT1 at room temperature and while gently warming it; later, in operation, watch the drive voltage while warming RT1.
+
+## Notes on the part list
+
+Two things fit the unverified organisation of 20 bits: ten dual drivers in 8-pin packages give 20 channels, which would be one inhibit driver per bit. The five SN7524 only give 10 channels, though, which does not match 20 bits directly. Whether the sense lines are shared, the organisation is different, or a part is misread, is open.
+
+Parts availability for this board: see [parts availability](parts_availability.md).

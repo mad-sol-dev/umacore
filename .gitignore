@@ -1,0 +1,11 @@
+# local only (not in repo): reference PDFs (linked in README), raw video, files pending deletion
+_local/
+_to_delete/
+
+# KiCad local state and backups
+*.lck
+*-backups/
+*.kicad_prl
+fp-info-cache
+\#auto_saved_files\#
+_autosave-*
