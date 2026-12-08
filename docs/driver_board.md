@@ -16,6 +16,12 @@ Written by Claude from the maintainer's photos, notes and part readings. Who did
 
 Click an image for the full-size version.
 
+### KiCad layout, work in progress
+
+<a href="../photos/driver_board_kicad_in_progress.png"><img src="../photos/thumbs/driver_board_kicad_in_progress.jpg" width="520" alt="KiCad layout of the driver board, December 2026"></a>
+
+*State of 8 December 2026: solder side vectorised from the scan (blue), front copper (red), board outline, mounting holes H1–H4 and the 73 board-to-board contacts placed from caliper measurements. The scan is underlaid as a reference image.*
+
 ## Part numbers
 
 | Item | Value |
@@ -52,17 +58,95 @@ The three unidentified ICs sit in the bottom row next to the 74H00/7404 group, s
 
 ## Connections to the core board
 
-The driver board is plugged onto stiff pins of the core board (roughly 1 × 2 mm in cross-section, hammer-head shaped, staked into the core board; estimated, not measured yet). The mating spring contacts are soldered one by one into slots milled into the FR4, presumably plated through, without a housing or frame. Two rows, along the top and bottom edge in the photos above. Both boards are screwed together as one stack, with spacers between them. In KiCad the contacts are placed as single pads.
+The driver board is plugged onto stiff, hammer-head shaped pins staked into the core board. The mating spring contacts are soldered one by one into slots milled into the FR4, presumably plated through, without a housing or frame. Two rows, along the top and bottom edge in the photos above, along the left and right edge in KiCad. Both boards are screwed together as one stack, with standoffs (4 mm diameter) between them.
 
-### Open: spring contacts
+### Spring contacts
 
-The type of the spring contacts is not identified. This has to be settled before a replica PCB can be ordered, because slot size, pad layout and the fit on the pins depend on it. Possible routes: identify the original part and find it or an equivalent, or find a current contact that fits the pins and the slots. Taking the contacts out of the original board would work, but means desoldering on the original (see [Desoldering](#desoldering)).
+The maintainer identified the contacts as **AMP MODU I female contact, vertical, TE 963846-1** (TE customer drawing 963846, rev. C, 2024; the outer dimensions match the parts on the board). The drawing gives a body of max. 2.4 × 3.2 mm and a minimum pitch of 3.18 mm between contacts.
+
+The pins on the core board measure about 0.84 × 1.65 mm (maintainer, caliper, tinned). That fits the AMPMODU MOD I posts of 0.79 × 1.57 mm.
+
+Availability (December 2026, checked by the maintainer): the 963846-1 is still listed, but only in bulk, minimum order 24 000 pieces at about 0.21 € each. Broker listings exist (integrated-circuit.com, ariat-tech.de), stock not confirmed. Taking the contacts out of the original board would work too, but means desoldering on the original (see [Desoldering](#desoldering)).
+
+### Candidate replacement: TE 87003-2
+
+**TE 87003-2** (Receptacle, MOD I, standard pressure, type B; TE customer drawing 87003, rev. J, 2000) is available at Mouser (571-87003-2, December 2026: about 12 500 in stock, from 1 piece, about 0.35 € each at 100).
+
+Compared with the 963846 (all values from the two TE drawings):
+
+| | 963846 (original) | 87003 |
+|---|---|---|
+| Pin entry | from below, through the board | from the top |
+| Body length | 7.6 mm | 7.62 mm |
+| Contact section | 1.6 mm | 1.60 mm |
+| Body cross-section | max. 3.2 × 2.4 mm | max. 3.18 × 2.36 mm |
+| Solder tails | 3.1 mm long, 1.6 mm wide, curled under the board | 2.84 mm long, max. 1.02 mm wide, straight |
+| Board layout per TE | rectangular cut-outs 1.65 × 3.3 mm, pitch ≥ 3.18 mm, web ≥ 0.5 mm | round holes Ø 3.18 mm, pitch ≥ 3.81 mm |
+
+**Entry direction.** The two boards sit back to back: the solder sides face each other, the core board pins go through the driver board into contacts on its component side. A replica can mount the 87003 the other way round, on the solder side with the opening towards the core board. The board spacing then follows from the contact height; since the driver board is rebuilt anyway, standoffs or screws can be chosen to suit.
+
+**Board cut-out.** The round Ø 3.18 mm holes at 3.81 mm pitch TE recommends do not fit the 3.175 mm pitch. Plated rectangular slots like on the original board and in the 963846 drawing do. The maintainer's estimate from the 87003 drawing: narrow the slot to about 1 mm, so that the 1.02 mm tails centre the contact and the opposite side rests on the board. The tails are then bent over and soldered all round, with a pad on all layers. Not as firm as the curled tails of the original, but the stack will be plugged together fewer than ten times.
+
+Not checked yet: whether the 87003 grips the core board pins (0.84 × 1.65 mm) and how it sits in a 1 mm slot. A few samples are to be ordered and tried on the test plate.
+
+### Other candidates
+
+At most two boards will be built, and how many depends on how many of the old ICs can be found. That rules out anything sold only by the thousand.
+
+- RS: MOD I PCB receptacle 86448-1, only as a reel of 5000 (about 1 940 €); not an option for two boards.
+- Broker listings of the 963846-1 (see above): unlikely to have real stock.
+- Zierick 1193, bottom-entry box receptacle; no shop found so far, only a German distribution partner.
+
+### Contact and hole geometry
+
+Measured by the maintainer with a caliper, all values outside edge to outside edge, on the core board unless noted. Centre values are Claude's, derived by subtracting the pin width (0.84 mm along the row, 1.67 mm across).
+
+| Item | Measured | Centre to centre |
+|---|---|---|
+| Pitch within a block | 73.86 mm over 24 pins (A36–A59), 42.18 mm over 14 pins (A60–A73) | 3.175 mm (1/8 in) |
+| Left row A1–A35 | 134.25 mm | 133.41 mm |
+| Right row A36–A73 | 134.20 mm | 133.36 mm |
+| Across the rows | 146.48 (A1–A36), 146.50 (A35–A73), up to 146.76 further in | about 144.8 mm |
+| Board outline, core board | 152.68 × 152.45 mm | |
+| Board outline, driver board | 152.30 × 152.46 mm | |
+
+Block structure: left row 35 contacts in blocks of 5, 2, 3, 6, 3, 3, 5, 8 (from A1); right row 38 contacts in blocks of 24 and 14 (from A36). The block positions in the left row come from measurements on the driver board's sockets, not on the core board pins, and are less certain.
+
+Mounting holes of the core board, named after the nearest contact. Measured: hole diameter and the web between hole and board edge; the centre is web plus radius.
+
+| Hole | Ø | Centre to side edge | Centre to top/bottom edge |
+|---|---|---|---|
+| A1 (top left) | 2.55 mm | 5.08 mm | 5.25 mm |
+| A36 (top right) | 2.66 mm | 5.54 mm | 5.25 mm |
+| A35 (bottom left) | 2.75 mm | 4.90 mm | 5.42 mm |
+| A73 (bottom right) | 2.75 mm | 5.38 mm | 5.23 mm |
+
+Hole spacing, centre to centre. Driver board: standoffs measured outside to outside, minus 4 mm.
+
+| Side | Core board holes | Driver board standoffs |
+|---|---|---|
+| Top, A1–A36 | 142.07 mm | 141.88 mm |
+| Right, A36–A73 | 141.97 mm | 142.00 mm |
+| Bottom, A35–A73 | 142.41 mm | 142.33 mm |
+| Left, A1–A35 | 141.79 mm | 142.42 mm |
+
+Both agree within 0.2 mm on three sides and differ by 0.6 mm on the left. Presumably the play of the screws in the holes takes that up; not checked.
+
+The socket opening is about 2.53 mm wide against a pin width of 1.67 mm (maintainer's measurement), which leaves roughly ±0.4 mm play per side.
+
+### Placement in KiCad
+
+The contacts were first placed from the scan. The caliper measurements showed that the scanned layout is stretched by about 1.2 % along the rows (pitch about 3.2 mm instead of 3.175 mm), which adds up to roughly 1.6 mm over a row.
+
+The contacts are now placed from the measurements above. Board outline and mounting holes were moved as one block so that the contacts had to move as little as possible (0.66 mm on average, 1.26 mm at most). The tracks to the contacts are being adjusted.
+
+Before a replica is ordered, the contact pattern is checked on a printed or milled test plate pushed onto the core board pins. In KiCad the contacts are still placeholder footprints (single pads) and will be replaced once the contact type is settled.
 
 ## Replica
 
 Undecided whether the driver board should be replicated, but the layout work is done so that both stay possible: a clean KiCad layout, with the bodge wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
 
-If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Open: spring contacts](#open-spring-contacts)).
+If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Spring contacts](#spring-contacts)).
 
 The original board stays as it is. Whether the original ICs move to the replica or the replica gets old-stock parts is open.
 

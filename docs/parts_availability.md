@@ -28,6 +28,8 @@ As of December 2026, checked at Mouser by Claude. Old stock from other sources n
 | SN74H10N | no | SN74S10N |
 | SN74121N | yes, in stock | |
 | 2N1132 | not listed | to be checked |
+| **Board-to-board** | | |
+| AMP MODU I female contact, TE 963846-1 (driver board, 73 pcs.) | listed, bulk only: minimum order 24 000 pcs. (checked by the maintainer) | TE 87003-2 at Mouser, from 1 pc.; top entry and different hole layout, mounted reversed in plated slots, fit not checked. See [driver board, candidate replacement](driver_board.md#candidate-replacement-te-87003-2) |
 
 Notes on the replacements, in case they are used:
 

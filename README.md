@@ -8,7 +8,7 @@ A magnetic core memory module from the control of an old NC milling machine. The
 
 The aim is to understand the module well enough to bring it back to life, maybe read out what is still stored in it, and eventually make it visibly do something. One idea is to use it as the frame buffer of an LED matrix: draw a picture, pull the plug, and the picture is still there days later. If that ever gets built, it should be with period-appropriate logic rather than a modern microcontroller.
 
-Right now the work is reverse engineering the driver board. Help is welcome, especially with identifying parts (among them the spring contacts between the two boards), the connector pinout, and anything known about Fabri-Tek modules for Vickers UMAC controls.
+Right now the work is reverse engineering the driver board. Help is welcome, especially with identifying parts, a source for the AMP MODU I board-to-board contacts in small quantities, the connector pinout, and anything known about Fabri-Tek modules for Vickers UMAC controls.
 
 ## The module
 
@@ -30,6 +30,8 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 ## Status
 
 - Driver board, bottom side: scanned, tracks vectorised into KiCad (`kicad/driver_board.kicad_pcb`), nets being assigned.
+- Driver board, mechanics: board-to-board contacts identified (AMP MODU I, TE 963846-1). Board outline, mounting holes and the 73 contacts placed in KiCad from caliper measurements on both boards; the scan turned out to be stretched by about 1.2 %. A test plate against the core board pins is next. See [driver board, connections](docs/driver_board.md#connections-to-the-core-board).
+- Driver board, KiCad housekeeping: four references are used twice (C6, C8, C23, R24), two are placeholders (`R33*`, `Cxx`), most component values are still missing. A4–A6 end at vias that are not connected on the other side yet.
 - Driver board, top side: backlit photos stitched into one image (`stitched/`). The `_max_under_ics` variant takes the brightest pixel across all oblique views, so pads under parts become visible. Preliminary: the result is somewhat blurry and may be redone.
 - Connector pinout, supply voltages, timing: not known yet. Also open: whether the read-restore cycle (core reads are destructive) runs on the module itself or was controlled from outside.
 - Core board: semiconductors listed (see [core board](docs/core_board.md)), not scanned or traced yet. Chipped diodes to be replaced. On hold until the driver board is done.
@@ -72,6 +74,8 @@ This section is written by Claude (Anthropic's AI assistant), who did a good par
 The maintainer brought the module and the label data. I traced the Fabri-Tek part number scheme and the Vickers UMAC connection by web search, and later found the UMACORE listing in the 1970 magazine the maintainer had downloaded. The circuit assumptions above are mine, based on how such memories were usually built; the maintainer's photos fit them, but nothing is traced yet. The stitching of the backlit photos was done by me in Python/OpenCV, and the tool that turns the board scans into KiCad tracks (settings in `pcbscan/`) was written with me as well. The photos, scans and the net assignment in KiCad are the maintainer's work.
 
 The part list of the driver board comes from the markings the maintainer entered in KiCad; the assumed functions and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side.
+
+The board-to-board contacts were identified by the maintainer from the TE drawing; all dimensions of contacts, pins, holes and both boards are the maintainer's caliper measurements. I turned them into centre positions, noticed the stretch of the scan, drew a DXF of the core board pin pattern for checking in CAD, and placed contacts, holes and outline in KiCad. Along the way I split a net in KiCad that had accidentally merged six separate copper groups (the tracks of A1 and A4–A7 plus one loose piece) into one.
 
 ## License
 
