@@ -1,0 +1,29 @@
+# block;title;x0;y0;x1;y1;refs - mm on the sheet. A title draws a frame; refs fill the area top to bottom,
+# then further columns. Parts not listed go to the last area.
+block;title;x0;y0;x1;y1;refs
+contacts_left;Board contacts A1-A35;10;15;72;250;A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
+latches;Address latches;77;15;177;250;IC19 IC20 IC21
+decoders;Address decoders;182;15;282;250;IC13 IC14 IC15 IC16
+drive_1;Drive switches, decoders IC13/IC14;287;15;585;177.48;
+drive_1_a;;289;27.7;369;172.48;IC1 IC2 IC3
+drive_1_b;;369;27.7;449;172.48;IC7 IC8 IC9
+drive_1_r0;;449;27.7;511;75.96;R1 R7 R16
+drive_1_d0;;511;27.7;583;75.96;
+drive_1_r1;;449;75.96;511;124.22;R2 R8 R14
+drive_1_d1;;511;75.96;583;124.22;CR1 CR2 CR3 CR4
+drive_1_r2;;449;124.22;511;172.48;R3 R9 R15
+drive_1_d2;;511;124.22;583;172.48;CR5 CR6 CR7 CR8
+drive_2;Drive switches, decoders IC15/IC16;590;15;888;177.48;
+drive_2_a;;592;27.7;672;172.48;IC4 IC5 IC6
+drive_2_b;;672;27.7;752;172.48;IC10 IC11 IC12
+drive_2_r0;;752;27.7;814;75.96;R4 R10 R17 R18
+drive_2_d0;;814;27.7;886;75.96;CR9 CR10 CR11 CR12
+drive_2_r1;;752;75.96;814;124.22;R5 R11 R20
+drive_2_d1;;814;75.96;886;124.22;CR13 CR14 CR15 CR16
+drive_2_r2;;752;124.22;814;172.48;R6 R12 R19 R21
+drive_2_d2;;814;124.22;886;172.48;
+contacts_right;Board contacts A36-A73;893;15;955;250;A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46 A47 A48 A49 A50 A51 A52 A53 A54 A55 A56 A57 A58 A59 A60 A61 A62 A63 A64 A65 A66 A67 A68 A69 A70 A71 A72 A73
+monoflops;Timing: monoflops;10;260;282;600;IC34 R28 C23 R31 IC31 R24 C21 IC18 R33* C16 IC36 R29 R30
+delay;Timing: inverter delay lines;287;260;520;600;IC23 IC24 IC17 IC25 IC26
+control;Control logic;525;260;900;600;IC27 IC28 IC29 IC30 IC32 IC33 IC35 IC22 TR1 CR17 CR18 CR19 R23 R25 R26 R27 C22 C25
+supply;Supply, decoupling, not yet assigned;905;260;1080;600;C2 C4 C5 C13 C14 C15 C17 C18 C19 C20 C26 C27 R13
