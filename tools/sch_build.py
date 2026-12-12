@@ -230,6 +230,7 @@ def main():
             Y = snap(cy + by1 + (3.81 if not sym_name.startswith("CONTACT") else 0))
             inst = make_instance(sch, lib_id, lsym, ref, 1, X, Y, value, meta.get(ref, ("", ""))[1])
             if sym_name.startswith("CONTACT"):
+                find(inst, "in_bom")[1] = "no"
                 for p in findall(inst, "property"):
                     if unq(p[1]) == "Value":
                         p.insert(4, ["hide", "yes"])
@@ -248,7 +249,7 @@ def main():
                 dy = 0 if d else (1 if p["angle"] == 90 else -1)
                 end = (px + STUB * d, py + STUB * dy)
                 items.append(make_wire((px, py), end))
-                items.append(make_label(net, end, (d, dy)))
+                items.append(make_label(net, end, (d, dy), "global_label"))
             cy += h
             col_w = max(col_w, w)
 
@@ -277,7 +278,7 @@ def main():
         f.write(dump(root) + "\n")
 
     placed = sum(1 for it in items if it[0] == "symbol")
-    labels = sum(1 for it in items if it[0] == "label")
+    labels = sum(1 for it in items if it[0] in ("label", "global_label"))
     print(f"{args.out}: {placed} parts, {labels} labels, paper {paper}")
     if dups:
         print("not placed (duplicate reference on board): " + ", ".join(sorted(dups, key=natural_key)))

@@ -55,7 +55,7 @@ TYPES = {
               [(3, "A", I), (14, "B", I), (4, "S1", I), None, (6, "C", I), (11, "D", I), (5, "S2", I), None,
                (13, "R", PS), (12, "Rint", PS), None, (9, "VCC1", PW), (16, "VCC2", PW), (8, "GND", PW)],
               [(1, "SRC", PS), (2, "W", PS), (15, "X", PS), None, (7, "Y", OC), (10, "Z", OC)]),
-    "75453": ("Dual peripheral NOR driver", "Package_DIP:DIP-8_W7.62mm",
+    "75453": ("Dual peripheral positive-OR driver (TI 1981 Interface Circuits Data Book)", "Package_DIP:DIP-8_W7.62mm",
               [(1, "1A", I), (2, "1B", I), (6, "2A", I), (7, "2B", I), None, (8, "VCC", PW), (4, "GND", PW)],
               [(3, "1Y", OC), None, (5, "2Y", OC)]),
 }

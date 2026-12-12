@@ -11,9 +11,9 @@ for inst in sch.instances():
     x0, y0, x1, y1 = lib_bbox(ls, unit, st)
     boxes.append((sch.ref_of(inst), X + x0, Y - y1, X + x1, Y - y0))
 for c in sch.root:
-    if isinstance(c, list) and c and c[0] == "label":
+    if isinstance(c, list) and c and c[0] in ("label", "global_label"):
         at = find(c, "at"); x, y, a = float(at[1]), float(at[2]), at[3]
-        w = len(unq(c[1])) * CW
+        w = len(unq(c[1])) * CW + (2.5 if c[0] == "global_label" else 0)
         bx = (x, y - TH, x + w, y) if a == "0" else (x - w, y - TH, x, y)
         boxes.append(("label " + unq(c[1]), *bx))
 hits = []

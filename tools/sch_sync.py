@@ -350,12 +350,21 @@ def make_wire(a, b):
             ["stroke", ["width", "0"], ["type", "default"]], ["uuid", new_uuid()]]
 
 
-def make_label(text, p, direction):
+def make_label(text, p, direction, kind="label"):
+    """Local label, or with kind='global_label' a global one (net name without sheet prefix)."""
     dx, dy = direction
     if abs(dx) >= abs(dy):
         angle, just = ("0", "left") if dx > 0 else ("180", "right")
     else:
         angle, just = ("90", "left") if dy < 0 else ("270", "right")
+    if kind == "global_label":
+        return ["global_label", q(text), ["shape", "passive"], ["at", num(p[0]), num(p[1]), angle],
+                ["fields_autoplaced", "yes"],
+                ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", just]],
+                ["uuid", new_uuid()],
+                ["property", q("Intersheetrefs"), q("${INTERSHEET_REFS}"), ["at", num(p[0]), num(p[1]), "0"],
+                 ["hide", "yes"], ["show_name", "no"], ["do_not_autoplace", "no"],
+                 ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", just]]]]
     return ["label", q(text), ["at", num(p[0]), num(p[1]), angle],
             ["effects", ["font", ["size", "1.27", "1.27"]], ["justify", just, "bottom"]],
             ["uuid", new_uuid()]]

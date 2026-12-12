@@ -57,15 +57,26 @@ Supply of the drivers: VCC1 (pin 9) on +5 V, VCC2 (pin 16) on the drive supply (
 - **Chain**: IC31 starts delay line 1; its end (IC24 pin 8) goes to A7, triggers IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is triggered from a tap combination in IC29 and starts delay line 3.
 - **IC22 (75453)** drives transistor TR1 with both outputs in parallel; TR1 reaches A32 through CR18.
 
-## Supply nets
+## Net names
 
-Found from the supply pins; on the board still split into several nets until the tracing is complete:
+The board nets are named after the structure above where it follows from copper and data sheets alone; the old names are kept in `kicad/net_names.csv`. Names that depend on an assumed function (LATCH_EN, CYCLE, DELAY…) are only used in the prediction.
 
-| Function | Board nets (current names) | Connector |
+| Name | Meaning | Connector |
 |---|---|---|
-| GND | `Net-(IC25-Pad7)`, `Net-(CR19-Pad2)` | A2, A3, A34 |
-| +5 V | `Net-(A29-Pad1)`, `Net-(C20-Pad2)`, `Net-(IC1-Pad9)`, `Net-(IC36-Pad14)` | A29, A35 |
-| VCC2 (driver supply) | `Net-(A73-Pad1)` | A73 |
+| GND | ground pins of all ICs | A2, A3, A34 |
+| +5V | VCC of the TTL parts, VCC1 of the SN75325 | A29, A35 |
+| VCC2 | driver supply, pin 16 of all SN75325 | A73 |
+| ADR1_G0, G1 / ADR1_L0…L2 | latched address bits, set 1 (decoders IC13 / IC14) | |
+| ADR2_L0…L2 / ADR2_G0, G1 | latched address bits, set 2 (decoders IC15 / IC16) | |
+| ADR…_IN | the same bits before the latches | A13–A22 |
+| SEL1_G…_N, SEL1_L…_N, SEL2_… | decoder outputs (active low) to the driver select inputs | |
+| LINE1_0…7, LINE2_0…7 | line switch outputs; `_SRC` is the source side before the diode | A51…A44, A59…A52 |
+| GRP1_…, GRP2_…_SRC / _SNK | group switch outputs, source and sink end on neighbouring contacts | A36–A43, A60–A67 |
+| S1_…, S2_…, SRCCOL_… | strobes and source collectors of a driver pair | |
+
+The supply nets consist of several copper pieces on the board until the component side is traced; KiCad shows the missing links as ratsnest lines.
+
+The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59 down to A52, and every group uses two neighbouring contacts (set 2: group 3 on A60/A61 up to group 0 on A66/A67; set 1: group 3 on A36/A37, 1 on A38/A39, 0 on A40/A41, 2 presumably on A42/A43).
 
 ## Connector summary
 
@@ -82,25 +93,37 @@ Found from the supply pins; on the board still split into several nets until the
 
 ## Open points in the tracing
 
-Found while working out the structure; each is either a missing track or a net name to check.
+Found by checking the traced netlist against the circuit (state of 12 December 2026). Coordinates are board coordinates in KiCad.
 
-- IC1 pin 13 and R1 pin 2 are on the +5 V net. All other drivers have node R on its own resistor to VCC2, so this is probably a wrong net assignment.
-- IC13 pin 1 (decoder output 0) is on the ground net. A TTL output is not tied to ground; probably a wrong net assignment.
-- IC1 pin 2 (W) and IC7 pin 7 (Y) go nowhere, A42 and A43 are open: presumably these belong together (group switch outputs 7 and 8).
-- IC4 pin 10 / CR10 do not reach A54.
-- IC12 pin 11 (D) is open; expected on IC16 output 3 together with IC6 pin 14.
-- Strobes: S1 and S2 are only partly connected (e.g. S2 of IC1/IC7, S1 of IC3/IC9 open).
-- IC28 has no ground yet; IC28 pin 1, IC27 pins 4/5, IC29 pins 3/10 are open.
-- IC35 pins 8 and 10 (two outputs) are paralleled, but input pin 11 is open; expected on pin 9.
-- IC31 inputs A1/A2 and IC36 A2 are open.
-- R14, R15, R17, R18, R21: second end not traced.
-- Board values: IC13 is entered as SN75325N (is SN7442AN), IC19 as SN75325N (is SN7475N).
+Probable errors in the traced copper:
+
+- **IC13 pin 1 on GND.** The solder side links decoder output 0 to IC1 pin 6 and IC7 pin 3 (select of group 0, SEL1_G0_N). A 1.0 mm front track from (74.77, 14.22) to pin 1 ties this net to IC13 pin 8, i.e. to ground, which would select group 0 permanently.
+- **R1 pin 2 on +5V.** The solder side links R1 pin 2 to IC1 pin 13 (node R), as on the other eleven drivers. The 1.2 mm front +5V track ends on R1 pin 2 (segment (132.1, 7.1) → (134.78, 8.90)).
+- **Opposite outputs on one net.** IC25 pin 10 and IC33 pin 10 are both inverter outputs on one net, and by the inverter chain they carry opposite levels. One of the two connections is presumably wrong.
+- **IC35 pins 8 and 10** (two outputs) are paralleled while input pin 11 is open; open it is high, so output 10 is low and works against output 8. Expected: pin 11 on pin 9.
+
+Missing connections (component side not yet traced):
+
+- Strobes: each driver pair has one strobe net between its two chips without a driver (S1 of IC2/IC8, IC5/IC11, IC6/IC12; S2 of IC3/IC9, IC4/IC10, IC6/IC12), the other strobe is open. Only S1 of IC1/IC7 is driven (IC32 pin 4).
+- IC1 pin 2 and IC7 pin 7 (group 2 of set 1) go nowhere; A42 and A43 are open.
+- IC4 pin 10 / CR10 (LINE2_5) do not reach A54.
+- IC12 pin 11 (D) is open; expected on SEL2_G3_N together with IC6 pin 14.
+- IC22 (SN75453B, positive-OR driver, TI Interface Circuits Data Book 1981) inputs 1B/2A are tied together without a driver; open they keep both outputs off, so TR1 would never be driven.
+- IC31 (74121): A1/A2 open. A 74121 triggers on B only while an A input is low, so they are expected on ground.
+- IC28 has no ground pin connection; IC28 pins 1 and 4 are open.
+- IC33 pin 2 drives only R25/R26/C25; IC34 pin 6, IC28 pin 11, IC35 pin 12 drive nothing.
+- R14, R15, R17, R18, R21: second end not traced; IC9 pin 1 (source collector) alone.
+
+Board entries:
+
+- Values: IC13 is entered as SN75325N (marking SN7442AN), IC19 as SN75325N (marking SN7475N).
+- C6, C8, C23 and R24 are used twice; `Cxx` is not annotated.
 
 ## Schematics
 
 Both schematics are generated from the board by `tools/build_schematics.sh` and are rebuilt from scratch on every run, so they are not edited by hand.
 
 - `kicad/driver_board.kicad_sch`, **as traced**: every pin carries a label with the net name from the board, nothing added or corrected. The KiCad netlist of this sheet matches the board net for net.
-- `kicad/prediction/driver_board_predicted.kicad_pro`, **prediction**: the same sheet with `kicad/prediction.csv` applied on top: supply nets merged and named, control nets named after their assumed function, the probable tracing errors above corrected, IC18/IC31/IC36 drawn as 74121. Each line of that file is one assumption and is listed on the sheet.
+- `kicad/prediction/driver_board_predicted.kicad_pro`, **prediction**: the same sheet with `kicad/prediction.csv` applied on top: control nets named after their assumed function, the probable errors and some of the missing connections above filled in, IC18/IC31/IC36 drawn as 74121. Each line of that file is one assumption and is listed on the sheet.
 
 Inputs: `kicad/parts.csv` (symbol and marking per IC), `kicad/layout.csv` (blocks on the sheet), symbols from `kicad/umacore.kicad_sym` (written by `tools/make_symbols.py`, all pins visible). Parts whose reference appears twice on the board (C6, C8, C23, R24) are left out until the board is fixed.

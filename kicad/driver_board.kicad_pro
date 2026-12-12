@@ -692,7 +692,7 @@
         "uuid": "a0bfe603-9796-4fe8-beff-bd97435106ff"
       }
     ],
-    "used_designators": "U1,U14-16",
+    "used_designators": "#PWR1-2,U1,U14-16",
     "variants": []
   },
   "sheets": [

@@ -2703,7 +2703,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual peripheral NOR driver"
+		(property "Description" "Dual peripheral positive-OR driver (TI 1981 Interface Circuits Data Book)"
 			(at 0 0 0)
 			(hide yes)
 			(effects

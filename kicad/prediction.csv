@@ -1,36 +1,34 @@
 # Prediction overlay for the driver board schematic, applied on top of the traced board.
 # Written by Claude from the circuit analysis in docs/driver_board_circuit.md; every line is an assumption.
 # Delete a line to drop that assumption. Format: see tools/sch_build.py.
+# Supply, address, select and drive-line names are already in the board (kicad/net_names.csv).
 #
-# supply nets, from the supply pins of all ICs
-rename;Net-(IC25-Pad7);GND;ground, fragment 1
-rename;Net-(CR19-Pad2);GND;ground, fragment 2
-rename;Net-(A29-Pad1);+5V;logic supply, fragment 1
-rename;Net-(C20-Pad2);+5V;logic supply, fragment 2
-rename;Net-(IC1-Pad9);+5V;logic supply, fragment 3 (VCC1 of IC1-IC6)
-rename;Net-(IC36-Pad14);+5V;logic supply, fragment 4
-rename;Net-(A73-Pad1);VCC2;driver supply, pin 16 of all SN75325
 # control nets, named after their assumed function
 rename;@IC28.3;LATCH_EN;enable of all three 7475
 rename;@IC34.8;CYCLE;Q of the 74122 cycle monoflop
 rename;@IC31.6;DELAY1_START;Q of IC31, input of inverter chain IC23-IC24
 rename;@IC24.8;DELAY1_END;end of inverter chain IC23-IC24
-rename;@IC32.4;STROBE_S1_IC1_IC7;source strobe of the group switches IC1/IC7
 rename;@IC18.6;DELAY2_START;Q of IC18, input of inverter chain IC17
 rename;@IC36.6;DELAY3_START;Q of IC36, input of inverter chain IC25-IC26
+rename;@IC12.10;GRP2_3_SNK;group 3 sink of IC6/IC12, by symmetry with the other group outputs
 # corrections of probable tracing errors
-pin;IC1.13;Net-(R1-Pad2);node R on its own resistor to VCC2, like IC2-IC12
+pin;IC13.1;SEL1_G0_N;F.Cu track from (74.77, 14.22) ties decoder output 0 to GND; bottom copper links it to IC1.6 and IC7.3
+pin;IC1.6;SEL1_G0_N;see IC13.1
+pin;IC7.3;SEL1_G0_N;see IC13.1
+pin;IC1.13;Net-(R1-Pad2);F.Cu +5V track ends on R1 pin 2; node R on its own resistor to VCC2 like IC2-IC12
 pin;R1.2;Net-(R1-Pad2);see IC1.13
-pin;IC13.1;;decoder output 0 is not tied to ground
 pin;IC12.11;@IC6.14;IC16 output 3 to both chips of the pair, like the other outputs
-pin;A54.1;@IC4.10;line switch output Z of IC4 to its contact, like the neighbours
+pin;A54.1;@IC4.10;LINE2_5 to its contact, the contacts of LINE2_0..7 run A59..A52
 pin;IC35.11;@IC35.9;input of the second paralleled inverter, outputs 8 and 10 are tied
 pin;IC28.7;GND;IC28 has no ground yet
+pin;IC31.3;GND;74121 triggers on B only while an A input is low
+pin;IC31.4;GND;see IC31.3
 # part types
 symbol;IC18;74121;74121 (predicted);unmarked, wiring matches a 74121 monoflop
 symbol;IC31;74121;74121 (predicted);unmarked, wiring matches a 74121 monoflop
 symbol;IC36;74121;74121 (predicted);unmarked, wiring matches a 74121 monoflop
 # known gaps that are not filled in
-note;IC1 W (pin 2) and IC7 Y (pin 7) presumably go to A42/A43, which one is open
-note;strobes S1/S2 of the SN75325 pairs are only partly traced
-note;R14, R15, R17, R18, R21: second end presumably on the source collectors of the remaining pairs
+note;IC1 W (pin 2) and IC7 Y (pin 7) are group 2 of set 1 (GRP1_2_SRC/SNK), presumably on A42/A43
+note;strobes: each pair has one strobe net between its two chips without a driver, the other strobe open
+note;IC22 (positive-OR) inputs 1B/2A are tied but undriven; open they block both outputs
+note;IC25 pin 10 and IC33 pin 10 (two inverter outputs of opposite polarity) are on one net

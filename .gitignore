@@ -9,3 +9,6 @@ _to_delete/
 fp-info-cache
 \#auto_saved_files\#
 _autosave-*
+
+# Python
+__pycache__/
