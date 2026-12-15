@@ -32,7 +32,7 @@ Running notes on what the board does and why, kept while the tracing is checked 
 | 1 | IC25A (1 → 2) | |
 | 2 | IC25F (13 → 12) | |
 | 3 | IC25B (3 → 4) | |
-| 4 | IC25E (11 → 10) | bodge wire, see below |
+| 4 | IC25E (11 → 10) | factory wire, see below |
 | 5 | IC25C (5 → 6) | |
 | 6 | IC25D (9 → 8) | |
 | 7 | IC26A (1 → 2) | IC27 pin 1: IC27A with IC36 Q̄ → IC28C → A12 |
@@ -49,7 +49,7 @@ Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS02
 
 *Assumed:* A9/A10 select whether IC36 follows the cycle start (A25/IC30) or the end of delay line 1, perhaps read and write cycles.
 
-## The bodge at IC26/IC33
+## The factory wire at IC26/IC33
 
 *Measured:* the track from IC26 pin 10 to IC33 pin 9 is cut next to IC26. A blue wire on the solder side runs from IC25 pin 10 to IC33 pin 10, fixed with dots of adhesive like the rest of the factory work; the maintainer takes it for a change made by the manufacturer. IC33 pins 9 and 10 are joined by a printed track; IC32 has the same link between pins 9 and 10, so it is part of the layout.
 
@@ -73,9 +73,9 @@ Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS02
 |---|---|
 | A: node follows IC33E (IC33E wins in both states) | on for the whole IC36 pulse, 3 stages late |
 | B/C, low wins (wired AND) | on all the time except shortly after the pulse; continuous drive current, does not fit a working board |
-| B/C, high wins (wired OR) | short pulse at the start: about 9 stages in the factory layout, about 3 stages with the bodge |
+| B/C, high wins (wired OR) | short pulse at the start: about 9 stages in the factory layout, about 3 stages with the wire |
 
-The high-wins reading fits the maintainer's reading that the bodge moved the timing earlier, from about 90 ns to about 30 ns. TTL usually lets the low output win, which argues against it. IC33 is a 74H04, the delay line is 7404; if the 74H04 output dominates in both states, the node simply follows IC33E and the result looks like A.
+The high-wins reading fits the maintainer's reading that the wire moved the timing earlier, from about 90 ns to about 30 ns. TTL usually lets the low output win, which argues against it. IC33 is a 74H04, the delay line is 7404; if the 74H04 output dominates in both states, the node simply follows IC33E and the result looks like A.
 
 *Assumed:* the polarity points the same way. From IC33 pin 9 to the strobe there are two more inversions (IC33D, IC28D). Only an odd stage on the node gives a strobe that is on during the IC36 pulse: IC33E (stage 1) does, IC25 pin 10 (stage 4) and IC26 pin 10 (stage 10) would switch the strobe on outside the pulse. A strobe of 30–90 ns would also be short against the IC31 pulse that drives the other current direction (next section). Both speak for a node that in effect follows IC33E, which needs the high level of IC33E to win against the 7404 low while IC36 is idle.
 

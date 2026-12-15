@@ -23,24 +23,28 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 
 ## Unverified
 
-- **Organisation:** 20 bit planes, 32 × 16 cores each → 512 words × 20 bit = 10 240 bit. Counted on photos, not confirmed.
+- **Organisation:** 20 bit planes, 32 × 16 cores each → 512 words × 20 bit = 10 240 bit. Counted on photos, not confirmed. The driver board decodes 10 address bits into 32 × 32 drive lines, which would be 1024 words; which of the two is right is open.
 - **Target control:** *Computers and Automation*, Sept. 1970, p. 52, lists "UMACORE Memory" by Vickers UMAC Division of Sperry Rand as a planar core memory for N/C systems, for use with UMAC 6 controls. Whether this module belongs to a UMAC 6 or a later control is open.
 - **Circuit:** assumed to be a typical early-70s coincident-current design: two diodes per X/Y line, current-regulated drivers (calibration resistors marked "CAL-R"), RT1 as thermistor for temperature compensation, one inhibit driver and one sense amplifier per bit. This is what such modules usually look like, not something traced yet.
 
 ## Status
 
-- Driver board, bottom side: scanned, tracks vectorised into KiCad (`kicad/driver_board.kicad_pcb`), nets being assigned.
+- Driver board: both sides traced in KiCad (`kicad/driver_board.kicad_pcb`), all parts identified, schematic in `kicad/driver_board.kicad_sch`. Circuit structure, a timing analysis and an interactive model of one cycle are in the [documentation](docs/README.md). Most resistor and capacitor values are still to be measured; open points of the tracing are listed on the [circuit page](docs/driver_board_circuit.md#open-points-in-the-tracing).
 - Driver board, mechanics: board-to-board contacts identified (AMP MODU I, TE 963846-1). Board outline, mounting holes and the 73 contacts placed in KiCad from caliper measurements on both boards; the scan turned out to be stretched by about 1.2 %. A test plate against the core board pins is next. See [driver board, connections](docs/driver_board.md#connections-to-the-core-board).
-- Driver board, KiCad housekeeping: four references are used twice (C6, C8, C23, R24), two are placeholders (`R33*`, `Cxx`), most component values are still missing. A4–A6 end at vias that are not connected on the other side yet.
-- Driver board, top side: backlit photos stitched into one image (`stitched/`). The `_max_under_ics` variant takes the brightest pixel across all oblique views, so pads under parts become visible. Preliminary: the result is somewhat blurry and may be redone.
-- Connector pinout, supply voltages, timing: not known yet. Also open: whether the read-restore cycle (core reads are destructive) runs on the module itself or was controlled from outside.
-- Core board: semiconductors listed (see [core board](docs/core_board.md)), not scanned or traced yet. Chipped diodes to be replaced. On hold until the driver board is done.
+- Driver board, top side: backlit photos stitched into one image (`stitched/`). The `_max_under_ics` variant takes the brightest pixel across all oblique views, so pads under parts become visible.
+- Connector: the driver board side of the 73 contacts is known: +5 V on A29, the driver supply VCC2 on A73, a separate supply for the timing parts (VCC_TIM) fed through R13 from A31/A68 and present on A35/A69, address on A13–A22, drive lines on A36–A67. Supply voltages and the card-edge pinout of the core board are not known yet. From the traced logic the driver board seems to run the whole read-restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)).
+- Core board: semiconductors listed (see [core board](docs/core_board.md)), not scanned or traced yet. Chipped diodes to be replaced. Sense amplifiers, data register and inhibit drivers are expected there.
 
 ## Documentation
 
+Start at the [documentation index](docs/README.md). The pages:
+
 - [Driver board](docs/driver_board.md): part numbers, condition, part list, connections, replica plan
+- [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, net names, connector, open points
+- [Driver board, findings and hypotheses](docs/driver_board_findings.md): how the timing works, simulation, open questions; with an [interactive model of one cycle](docs/driver_board_model.html)
 - [Core board](docs/core_board.md): part numbers, part list, condition, temperature compensation
 - [Parts availability](docs/parts_availability.md): which parts are still made, replacements
+- [Parts sourcing](docs/parts_sourcing.md): old stock bought, search for SN75325 alternatives
 
 ## Repository layout
 
@@ -50,8 +54,10 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 | `scans/` | flatbed scans of the driver board |
 | `stitched/` | stitched backlit images of the driver board top side |
 | `pcbscan/` | settings and masks for the scan-to-tracks conversion |
-| `kicad/` | KiCad project of the driver board |
-| `docs/` | detail pages per board, parts availability |
+| `kicad/` | KiCad project of the driver board; gate-level schematic in `kicad/readable/`, prediction in `kicad/prediction/` |
+| `tools/` | scripts: netlist and checks from the board, schematic generation, timing sketches |
+| `sim/` | LTspice models |
+| `docs/` | documentation, see `docs/README.md` |
 
 ## References
 
@@ -74,6 +80,8 @@ This section is written by Claude (Anthropic's AI assistant), who did a good par
 The maintainer brought the module and the label data. I traced the Fabri-Tek part number scheme and the Vickers UMAC connection by web search, and later found the UMACORE listing in the 1970 magazine the maintainer had downloaded. The circuit assumptions above are mine, based on how such memories were usually built; the maintainer's photos fit them, but nothing is traced yet. The stitching of the backlit photos was done by me in Python/OpenCV, and the tool that turns the board scans into KiCad tracks (settings in `pcbscan/`) was written with me as well. The photos, scans and the net assignment in KiCad are the maintainer's work.
 
 The part list of the driver board comes from the markings the maintainer entered in KiCad; the assumed functions and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side.
+
+For the circuit I wrote the tools that turn the traced board into netlists and schematics, checked the traced copper for errors, and worked out the timing from the netlist: delay lines, strobes, the cycle hypothesis, a transistor-level LTspice model of the IC33 node and the interactive model page. The tracing of both sides, the checks on the board itself (measurements, the factory wire at IC26/IC33) and the hand-edited schematic are the maintainer's work.
 
 The board-to-board contacts were identified by the maintainer from the TE drawing; all dimensions of contacts, pins, holes and both boards are the maintainer's caliper measurements. I turned them into centre positions, noticed the stretch of the scan, drew a DXF of the core board pin pattern for checking in CAD, and placed contacts, holes and outline in KiCad. Along the way I split a net in KiCad that had accidentally merged six separate copper groups (the tracks of A1 and A4–A7 plus one loose piece) into one.
 

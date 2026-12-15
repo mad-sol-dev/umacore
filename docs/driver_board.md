@@ -4,13 +4,15 @@
 
 Written by Claude from the maintainer's photos, notes and part readings. Who did what: see [How this came about](../README.md#how-this-came-about).
 
+How the board works: [circuit structure](driver_board_circuit.md), [findings and hypotheses](driver_board_findings.md), [interactive model of one cycle](driver_board_model.html).
+
 ## Views
 
 <table>
 <tr>
 <td align="center" valign="top"><a href="../photos/driver_board_top_dirty.jpg"><img src="../photos/thumbs/driver_board_top_dirty.jpg" width="260"></a><br><sub>Component side, as found</sub></td>
 <td align="center" valign="top"><a href="../photos/driver_board_top_cleaned.jpg"><img src="../photos/thumbs/driver_board_top_cleaned.jpg" width="260"></a><br><sub>Component side after cleaning (compressed air, then isopropanol and a brush)</sub></td>
-<td align="center" valign="top"><a href="../scans/driver_board_bottom.png"><img src="../scans/driver_board_bottom_small.jpg" width="260"></a><br><sub>Solder side, flatbed scan (full resolution PNG, 40 MB). Two blue bodge wires.</sub></td>
+<td align="center" valign="top"><a href="../scans/driver_board_bottom.png"><img src="../scans/driver_board_bottom_small.jpg" width="260"></a><br><sub>Solder side, flatbed scan (full resolution PNG, 40 MB). Two blue wires, glued down like the rest of the factory work; one joins IC25 pin 10 and IC33 pin 10.</sub></td>
 </tr>
 </table>
 
@@ -35,27 +37,28 @@ The solder side is in good shape. The component side lay dusty and partly damp: 
 
 ## Parts
 
-Markings as read on the parts by the maintainer and entered in the KiCad project (`kicad/driver_board.kicad_pcb`). The assumed functions are Claude's reading of the part types, not traced in the circuit yet.
+Markings as read on the parts by the maintainer and entered in the KiCad project (`kicad/driver_board.kicad_pcb`). Functions from the traced circuit, see [circuit structure](driver_board_circuit.md); *assumed* marks a reading that is not confirmed.
 
-| Ref | Marking | Part | Assumed function |
+| Ref | Marking | Part | Function |
 |---|---|---|---|
-| IC1–IC12 | SN75325N | 12 × memory core driver | X/Y line drivers (current source/sink) |
-| IC13–IC16 | SN7442AN | BCD-to-decimal decoder | address decoding, selects the drivers |
-| IC19 | SN7475N | 7475, 4-bit latch | probably address latches |
-| IC20, IC21 | SW7475-J | 7475, 4-bit latch | probably address latches |
-| IC22 | SN75453BP | dual peripheral driver | not known yet |
-| IC34 | SN74122N | retriggerable monoflop | timing of the read/write pulses |
-| IC17, IC23–IC26 | Sprague US7404A, U97404A | 7404, hex inverter | logic |
-| IC32, IC33, IC35 | SN74H04N | 74H04, hex inverter | logic |
-| IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | logic |
-| IC28 | SN7437N | quad NAND buffer | logic, higher output drive |
-| IC29 | SN74H50N | expandable AND-OR-invert | logic |
-| IC18, IC31, IC36 | none legible | 14-pin, grey plastic, only "73" visible | **unidentified** |
-| D1–D16 | 1N4150 | switching diode | |
+| IC1–IC12 | SN75325N | 12 × memory core driver | group and line switches for the drive lines |
+| IC13–IC16 | SN7442AN | BCD-to-decimal decoder | address decoders, select the drivers |
+| IC19 | SN7475N | 7475, 4-bit latch | address latch |
+| IC20, IC21 | SW7475-J | 7475, 4-bit latch | address latches |
+| IC34 | SN74122N | retriggerable monoflop | cycle monoflop: holds the address, blocks the strobes |
+| IC18, IC31, IC36 | not legible, grey plastic, only "73" visible | 74121 monoflop, identified by its wiring | *assumed:* IC31 read pulse, IC36 write pulse, IC18 window on A71/A72 |
+| IC17, IC23–IC26 | Sprague US7404A, U97404A | 7404, hex inverter | inverter delay lines |
+| IC32, IC33, IC35 | SN74H04N | 74H04, hex inverter | logic around the delay lines and the control inputs |
+| IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | trigger and tap logic |
+| IC28 | SN7437N | quad NAND buffer | driver strobes, latch enable |
+| IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |
+| IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32); purpose not known |
+| CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
+| CR17 | not read | diode | VCC_TIM to GND, *assumed* Zener |
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
-The three unidentified ICs sit in the bottom row next to the 74H00/7404 group, so plain TTL gates are likely. "73" is probably the date code (1973), but could also be what is left of a type number. Next step: check whether pin 14/7 go to the same supply tracks as on the neighbours, then work out inputs and outputs.
+IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. The timing values are still to be measured; see [findings](driver_board_findings.md).
 
 ## Connections to the core board
 
@@ -145,7 +148,7 @@ Before a replica is ordered, the contact pattern is checked on a printed or mill
 
 ## Replica
 
-Undecided whether the driver board should be replicated, but the layout work is done so that both stay possible: a clean KiCad layout, with the bodge wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
+Undecided whether the driver board should be replicated, but the layout work is done so that both stay possible: a clean KiCad layout, with the wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
 
 If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Spring contacts](#spring-contacts)).
 

@@ -21,12 +21,12 @@ As of December 2026, checked at Mouser by Claude. Old stock bought so far: see [
 | SN7437N | no | SN74LS37N listed but without stock in DIP; the SMD version is available |
 | 7475 | no | SN74LS75N |
 | SN74122N | no | SN74LS122N |
+| SN74121N (IC18, IC31, IC36; also IC5 on the core board) | yes, in stock | |
 | **Core board** | | |
 | SN7524N | no, not listed | old stock only |
 | SN74H01N | no | none found; 74LS01 not listed either, and the 7401 has a different pinout from the 7403 |
 | SN74H74N | no | SN74S74N |
 | SN74H10N | no | SN74S10N |
-| SN74121N | yes, in stock | |
 | 2N1132 | not listed | to be checked |
 | **Board-to-board** | | |
 | AMP MODU I female contact, TE 963846-1 (driver board, 73 pcs.) | listed, bulk only: minimum order 24 000 pcs. (checked by the maintainer) | TE 87003-2 at Mouser, from 1 pc.; top entry and different hole layout, mounted reversed in plated slots, fit not checked. See [driver board, candidate replacement](driver_board.md#candidate-replacement-te-87003-2) |
@@ -35,7 +35,7 @@ Notes on the replacements, in case they are used:
 
 - The 74H series was the fast, power-hungry TTL of the time. 74S comes closest; 74LS is slower and drives less, so 74S is the better choice in the timing path.
 - The 74LS37 drives considerably less than the 7437 buffer. Where it drives many inputs or the 75325, an old-stock 7437 is the safer choice.
-- With a 74LS122 the pulse width can differ for the same RC values. Since the monoflop probably sets the memory timing, measure it after swapping.
+- With a 74LS122 the pulse width can differ for the same RC values. The 74122 is the cycle monoflop that holds the address, so measure its pulse after swapping.
 - For the 74H50 a 74S51/74LS51 might do if the expander pins are unused; pinout to be checked against the datasheet.
 
 The critical parts are the 12 core drivers and the 74H50 on the driver board, and the five SN7524 sense amplifiers and the 74H01 on the core board. If the SN75325 ever runs out, a fallback would be a small adapter board in DIP-16 format with discrete transistors. That needs the drive currents and edges of the original measured first. Let's come back to this if it gets that far.

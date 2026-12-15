@@ -2,7 +2,7 @@
 
 [← Driver board](driver_board.md)
 
-Written by Claude from the traced KiCad board (`kicad/driver_board.kicad_pcb`, state of 12 December 2026) and the part markings read by the maintainer. The tracing of the component side is not finished; open points are listed at the end. Statements marked *assumed* are Claude's reading of the circuit, not confirmed.
+Written by Claude from the traced KiCad board (`kicad/driver_board.kicad_pcb`, state of 15 December 2026) and the part markings read by the maintainer. Both sides are traced; open points are listed at the end. Statements marked *assumed* are Claude's reading of the circuit, not confirmed. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
 
 Pin functions: SN75325 from the TI Memory Interface Data Book 1977, p. 198. TTL parts from the standard TI pinouts; every IC's supply pins land on the supply nets listed below, which confirms the pin assignments.
 
@@ -20,7 +20,7 @@ flowchart LR
   CYC["A24, A25<br>cycle start"] --> M34["IC34 74122<br>cycle monoflop"]
   M34 -->|latch enable via IC28| LAT
   M34 --> TIM["IC31, IC18, IC36 74121<br>+ inverter delay lines"]
-  TIM -->|strobes| G1
+  TIM -.->|strobes A, B| G1 & L1 & L2 & G2
 ```
 
 ## Address path
@@ -31,7 +31,7 @@ The latched bits feed four 7442 decoders, with the unused high inputs tied to gr
 
 | Decoder | Inputs | Outputs used | Drives |
 |---|---|---|---|
-| IC13 | IC19 1Q, 2Q (2 bit) | 1–3 (0 see open points) | IC1 + IC7 |
+| IC13 | IC19 1Q, 2Q (2 bit) | 0–3 | IC1 + IC7 |
 | IC14 | IC20 3Q, 2Q, 1Q (3 bit) | 0–7 | IC3 + IC9 (0–3), IC2 + IC8 (4–7) |
 | IC15 | IC21 2Q, 1Q, IC20 4Q (3 bit) | 0–7 | IC5 + IC11 (0–3), IC4 + IC10 (4–7) |
 | IC16 | IC21 4Q, 3Q (2 bit) | 0–3 | IC6 + IC12 |
@@ -45,17 +45,30 @@ The twelve SN75325 work in pairs. Each decoder output goes to a source-select in
 - **Line switches** (IC2/IC8, IC3/IC9, IC4/IC10, IC5/IC11): each output pin pair drives one connector line, the sink output directly, the source output through a diode (CR1–CR16). 16 lines on A44–A59.
 - **Group switches** (IC1/IC7, IC6/IC12): outputs go straight to the connector, A36–A43 and A60–A67. No diodes on this board; *assumed:* the diode matrix of the plane is on the core board.
 
-Supply of the drivers: VCC1 (pin 9) on +5 V, VCC2 (pin 16) on the drive supply (A73). Node R (pin 13) of every driver goes through its own resistor R1–R12 to VCC2, and Rint (pin 12) is left open everywhere. Per the data sheet this is the external base-drive setting for source currents above 375 mA. The source collectors (pin 1) of a pair are tied together and fed from VCC2 through one resistor (R16: IC1/IC7, R19: IC6/IC12, R20: IC5/IC11; R14, R15, R17, R18, R21 are on VCC2 with their other end not yet traced, presumably the remaining pairs).
+Supply of the drivers: VCC1 (pin 9) on +5 V, VCC2 (pin 16) on the drive supply (A73). Node R (pin 13) of every driver goes through its own resistor R1–R12 to VCC2, and Rint (pin 12) is left open everywhere. Per the data sheet this is the external base-drive setting for source currents above 375 mA. The source collectors (pin 1) are tied together per switch group and fed from VCC2 through two resistors in parallel: a large RCL resistor (7–8 mm diameter, marked 33.2 Ω) and a small one next to it. The small ones differ from group to group. *Assumed:* they were selected at test to trim the drive current of each group.
+
+Measured in circuit by the maintainer, board unpowered, multimeter minimum function; 0.21 Ω for the test leads subtracted. The small resistor is calculated on the assumption that every large one is exactly 33.2 Ω; 1 % off there moves the result by 5–10 %.
+
+| Pair | Drivers | Measured | Without leads | Small resistor, calculated | Colour bands |
+|---|---|---|---|---|---|
+| R14/R15 | IC2/IC8, IC3/IC9 | 24.061 Ω | 23.85 Ω | 85 Ω | grey-red-black, 82 Ω |
+| R16/R17 | IC1/IC7 | 27.285 Ω | 27.08 Ω | 147 Ω | hard to read, *assumed* 150 Ω |
+| R18/R19 | IC6/IC12 | 28.916 Ω | 28.71 Ω | 212 Ω | red-red-brown, 220 Ω |
+| R20/R21 | IC4/IC10, IC5/IC11 | 26.906 Ω | 26.70 Ω | 136 Ω | hard to read, *assumed* 130 Ω |
+
+The groups end up about 20 % apart (23.9 to 28.7 Ω). A replica should keep the values per group.
 
 ## Timing
 
-*Assumed reading, to be checked once the component side is complete.* Findings, measurements and hypotheses on the timing are collected in [Findings and hypotheses](driver_board_findings.md).
+How these parts work together in a cycle, with timing sketches and the open questions, is in [Findings and hypotheses](driver_board_findings.md).
 
-- **IC34 (74122)**: cycle monoflop. Triggered from the connector (A25 on A1, A24 on B2 with pull-down R31) or from IC30 pin 3. Its Q output closes the address latches (via IC28 pin 3) and drives A1/A23 through two paralleled inverters of IC35. Clear comes from IC35 pin 6, an edge pulse formed by C22/R27/CR19 from IC29 pin 8.
-- **IC18, IC31, IC36**: the three unmarked 14-pin parts. Their wiring matches a **74121** monoflop: timing capacitor between pins 10 and 11, timing resistor on pin 11, input on 5 (B) and 3/4 (A1/A2), outputs on 6 (Q) and 1 (Q̄), supply on 14/7.
-- **Inverter delay lines**: IC23 → IC24 (12 inverters in series, triggered by IC31 Q), IC17 (6 inverters, triggered by IC18 Q, output to A71), IC25 → IC26 (triggered by IC36 Q). Taps go to IC27 (74H00), IC29 (74H50) and IC32 (74H04).
-- **Chain**: IC31 starts delay line 1; its end (IC24 pin 8) goes to A7, triggers IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is triggered from a tap combination in IC29 and starts delay line 3.
-- **IC22 (75453)** drives transistor TR1 with both outputs in parallel; TR1 reaches A32 through CR18.
+- **IC34 (74122)**: cycle monoflop. B1 comes from A4 through two inverters of IC35 (the same net goes out on A1), B2 from A24 with pull-down R31, A1/A2 from IC30 (A5 or A6, each together with IC34 Q; these nets also go out on A25 and A26). Its Q closes the address latches through IC28A, blocks both strobes while it is high (through IC33F and IC28) and goes out on A23 through IC35. Q̄ (pin 6) is not used. Clear comes from IC35 pin 6, an edge pulse formed by C22/R27/CR19 from IC29 pin 8.
+- **IC18, IC31, IC36 (74121)**: the markings are not legible; the wiring fits a 74121 pin for pin: timing capacitor between pins 10 and 11, timing resistor on pin 11, Rint (pin 9) open, inputs on 3/4 (A1/A2) and 5 (B), outputs on 6 (Q) and 1 (Q̄), supply on 14/7. *Assumed:* IC31 times the read current, IC36 the write current, IC18 a window on A71/A72 for the core board.
+- **Inverter delay lines**: IC23 → IC24 (12 inverters, started by IC31 Q), IC17 (6 inverters, started by IC18 Q, output to A71), IC25 → IC26 (12 inverters, started by IC36 Q). A factory wire joins IC25 pin 10 to IC33 pin 10; the track from IC26 pin 10 to IC33 pin 9 is cut. Taps go to IC27 (74H00), IC29 (74H50), IC32 and IC33 (74H04).
+- **Chain**: IC31 starts delay line 1; stage 12 (IC24 pin 8) goes to A7, starts IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is started by IC29 2Y: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q.
+- **Strobes**: IC28 pin 6 (from IC31 Q) is the sink strobe of all line switches and the source strobe of IC6/IC12; IC28 pin 11 (from IC36 through IC33) is the source strobe of all line switches and the sink strobe of all group switches. Both are active low.
+- **IC22 (75453)** drives TR1, entered as a 4-pin pulse transformer, with both outputs in parallel, from strobe B and A4 (inverted by IC35); TR1 reaches A32 through CR18.
+- **VCC_TIM**: IC28, IC31, IC33, IC36 and the timing resistors R22, R28, R29 run on a rail of their own, fed from A31/A68 through R13 (82 Ω), with CR17 to GND and C3, C4, C27; it also reaches A35 and A69. *Assumed:* a Zener shunt regulator.
 
 ## Net names
 
@@ -64,7 +77,8 @@ The board nets are named after the structure above where it follows from copper 
 | Name | Meaning | Connector |
 |---|---|---|
 | GND | ground pins of all ICs | A2, A3, A34 |
-| +5V | VCC of the TTL parts, VCC1 of the SN75325 | A29, A35 |
+| +5V | VCC of the TTL parts, VCC1 of the SN75325 | A29 |
+| VCC_TIM | supply of the timing parts, through R13 from A31/A68 (named in the schematic; the board net is still `Net-(A69-Pad1)`) | A35, A69 |
 | VCC2 | driver supply, pin 16 of all SN75325 | A73 |
 | ADR1_G0, G1 / ADR1_L0…L2 | latched address bits, set 1 (decoders IC13 / IC14) | |
 | ADR2_L0…L2 / ADR2_G0, G1 | latched address bits, set 2 (decoders IC15 / IC16) | |
@@ -74,7 +88,7 @@ The board nets are named after the structure above where it follows from copper 
 | GRP1_…, GRP2_…_SRC / _SNK | group switch outputs, source and sink end on neighbouring contacts | A36–A43, A60–A67 |
 | S1_…, S2_…, SRCCOL_… | strobes and source collectors of a driver pair | |
 
-The supply nets consist of several copper pieces on the board until the component side is traced; KiCad shows the missing links as ratsnest lines.
+VCC2 still consists of several copper pieces on the board, see the open points.
 
 The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59 down to A52, and every group uses two neighbouring contacts (set 2: group 3 on A60/A61 up to group 0 on A66/A67; set 1: group 3 on A36/A37, 1 on A38/A39, 0 on A40/A41, 2 presumably on A42/A43).
 
@@ -82,39 +96,31 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 
 | Contacts | Function |
 |---|---|
+| A2, A3, A34 | GND |
+| A29 | +5V |
+| A73 | VCC2, driver supply |
+| A31, A68 | feed of VCC_TIM through R13 |
+| A35, A69 | VCC_TIM |
 | A13–A22 | address in |
-| A24, A25 | cycle start (IC34 trigger) |
+| A24 | cycle start (IC34 B2) |
 | A4, A5, A6, A9, A10, A70 | control inputs (IC35, IC32, IC27, IC18) |
-| A1, A23, A7, A12, A26, A27, A71, A72 | control/timing outputs |
-| A32 | output of TR1 via CR18 |
-| A31 – A68 | connected to each other on this board |
+| A1, A23, A25, A26, A7, A12, A27, A71, A72 | control and timing outputs |
+| A32 | TR1 through CR18 |
 | A36–A43, A60–A67 | group switch outputs |
 | A44–A59 | line switch outputs |
 
 ## Open points in the tracing
 
-Found by checking the traced netlist against the circuit (state of 13 December 2026). Each point is marked with its number on the prediction board (`kicad/prediction/driver_board_predicted.kicad_pcb`, layer User.Comments); the list is `kicad/checks.csv`.
+State of 15 December 2026, from the board check (`tools/board_nets.py`) and a comparison of board and schematic netlists.
 
-Probable errors in the traced copper:
+1. A23 and IC33 pin 1: the schematic has them on each other's net (`Scan-offen-013`, `Net-(A23-Pad1)`); the board has IC33 pin 1 with A1, IC34 pin 3 and IC35 pin 10.
+2. VCC2: R3, R4, R6, R8, R14–R21, C8, C11 and C17 carry the name but have no copper to the rest of VCC2. GND the same for C17 pin 1.
+3. IC34 pin 6 (Q̄) drives nothing; a track end of the latch-enable net stops 1.2 mm from it.
+4. IC33 pin 2 only drives R25, R26 and C25.
+5. Values: IC13 and IC19 are entered as SN75325N (marking SN7442AN and SN7475N); IC18, IC31 and IC36 have no value; `R33*` is a placeholder; most resistor and capacitor values are still to be measured.
+6. VCC_TIM is named in the schematic only; the board takes the name with the next update from the schematic.
 
-1. IC35 pins 8 and 10 (two outputs) are paralleled while input pin 11 is open; open it is high, so output 10 is low and works against output 8. Expected: pin 11 on pin 9.
-2. IC25 pin 10 and IC33 pin 10 are both inverter outputs on one net and carry opposite levels; two track ends near IC26 pin 10 stop just short of each other.
-
-Missing connections (component side not yet traced):
-
-3. IC31 (74121): A1/A2 open. A 74121 triggers on B only while an A input is low, so they are expected on ground.
-4. IC28 ground pin not connected.
-5. IC28 pins 1 and 4 open, although both gates are used.
-6. IC12 pin 11 (D) open; expected on SEL2_G3_N together with IC6 pin 14.
-7. LINE2_5 (IC4 pin 10, CR10) does not reach A54.
-8. IC1 pin 2 and IC7 pin 7 (group 2 of set 1) go nowhere; A42 and A43 are open.
-9.–14. Strobes: each driver pair has one strobe net between its two chips without a driver, the other strobe is open. Only S1 of IC1/IC7 is driven (IC32 pin 4).
-15. Source collectors: IC9 pin 1 alone; R14, R15, R17, R18, R21 with their second end open.
-16. Outputs driving nothing: IC34 pin 6, IC28 pin 11, IC35 pin 12; IC33 pin 2 only drives R25/R26/C25. A latch-enable track ends near a track of IC34 pin 6.
-17. Track ends 0.1–0.3 mm short of A37–A41.
-18. Duplicate references C6, C8, C23, R24; `Cxx` not annotated; values of IC13 (SN7442AN) and IC19 (SN7475N) entered as SN75325N.
-
-Corrected by the maintainer on 12 December 2026: decoder output 0 of IC13 (SEL1_G0_N) and node R of IC1 had been joined to GND and +5V by front tracks; IC22 inputs 1B/2A are now driven by IC35 pin 4.
+The numbered marks on the prediction board (`kicad/prediction/driver_board_predicted.kicad_pcb`, layer User.Comments, list in `kicad/checks.csv`) are from the check of 13 December 2026.
 
 ## Schematics
 
@@ -122,6 +128,6 @@ Generated from the board by `tools/build_schematics.sh`:
 
 - `kicad/readable/driver_board_readable.kicad_pro`, **as traced, gate level**: KiCad 74xx symbols, one symbol per gate, supply units in their own block. Chains of gates (the inverter delay lines) are found automatically and drawn as wired rows. Same netlist and net names as the board (checked with the KiCad netlist export).
 - `kicad/prediction/driver_board_predicted.kicad_pro`, **prediction**: the gate-level sheet and a copy of the board with `kicad/prediction.csv` applied: control nets named after their assumed function, missing connections filled in (shown on the board copy as ratsnest lines), IC18/IC31/IC36 as 74121, and the check points of `kicad/checks.csv` marked. Each line of the overlay is one assumption and is listed on the sheet.
-- `kicad/driver_board.kicad_sch`: the project's own schematic. It started as a generated label-only sheet and is now edited by hand; the build script leaves it alone once it differs from the generated file.
+- `kicad/driver_board.kicad_sch`: the project's own schematic. It started as a generated label-only sheet and is now edited by hand: 74121 symbols for IC18, IC31 and IC36, power symbols for all supplies. The build script leaves it alone once it differs from the generated file.
 
-Inputs: `kicad/parts_readable.csv` (symbol and marking per IC), `kicad/blocks_readable.csv` (blocks on the sheet), symbols from the KiCad 74xx library and `kicad/umacore.kicad_sym` (SN75325, SN75453, 7450, passives, contacts; written by `tools/make_symbols.py`). Parts whose reference appears twice on the board (C6, C8, C23, R24) are left out until the board is fixed.
+Inputs: `kicad/parts_readable.csv` (symbol and marking per IC), `kicad/blocks_readable.csv` (blocks on the sheet), symbols from the KiCad 74xx library and `kicad/umacore.kicad_sym` (SN75325, SN75453, 7450, passives, contacts; written by `tools/make_symbols.py`).
