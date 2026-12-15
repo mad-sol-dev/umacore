@@ -39,8 +39,9 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
-| IC1–IC13, IC19 | SN75325N | 14 × memory core driver | X/Y line drivers (current source/sink) |
-| IC14–IC16 | SN7442AN | BCD-to-decimal decoder | address decoding, selects the drivers |
+| IC1–IC12 | SN75325N | 12 × memory core driver | X/Y line drivers (current source/sink) |
+| IC13–IC16 | SN7442AN | BCD-to-decimal decoder | address decoding, selects the drivers |
+| IC19 | SN7475N | 7475, 4-bit latch | probably address latches |
 | IC20, IC21 | SW7475-J | 7475, 4-bit latch | probably address latches |
 | IC22 | SN75453BP | dual peripheral driver | not known yet |
 | IC34 | SN74122N | retriggerable monoflop | timing of the read/write pulses |

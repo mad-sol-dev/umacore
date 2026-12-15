@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver board function model</title>
+<meta name="claude:search" content="Interactive function model of the driver board of an old core memory. Play one memory cycle or drag the time marker, choose address, cycle type and pulse widths, and watch in the block diagram which monoflops, delay lines and drivers are active and how the read and write currents run through the core plane. Plain instrument look with a time scale, similar to a logic analyser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);--acc:#ff4f00;--wr:light-dark(#1b5fd1,#5d9bff);--bad:#d11a2a;--off:light-dark(#d6d8dc,#2a2d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:600;margin:0 0 14px}
+p{max-width:70ch;margin:0 0 12px}
+.tag{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.t-ab{color:var(--ink)}.t-ge{color:var(--acc)}.t-ve{color:var(--wr);border-style:dashed}.t-al{color:var(--mut)}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:8px}
+.lede{color:var(--mut);font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mut);margin-top:6px}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Driver board, one memory cycle</h1>
+<p class="lede">With ten address bits the board selects one of 1024 cores and sends two currents in turn through the two wires that cross in that core: first the read current, then the write current in the opposite direction. Drag the time marker or press play.</p>
+<div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ve">assumed</span> a reading, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
+</div></header>
+
+<style>
+.stage{padding-top:6px}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:baseline;margin-bottom:10px}
+.tnum{font:500 clamp(34px,5vw,56px)/1 'Geist Mono',ui-monospace,monospace;color:var(--acc);white-space:nowrap}
+.tnum small{font-size:.45em;color:var(--mut)}
+#phase{font-size:16px;line-height:1.45}
+#phase div{margin:1px 0}
+#phase b{font-weight:600}
+.diag{overflow-x:auto;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+#bd{display:block;width:100%;min-width:760px;height:auto}
+#bd text{font-family:Geist,system-ui,sans-serif;fill:var(--ink)}
+#bd .sm{font-size:11px;fill:var(--mut)}
+#bd .md{font-size:13px}
+#bd .lg{font-size:14px;font-weight:600}
+#bd .box{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+#bd .blk{cursor:pointer}
+#bd .blk:hover .box{stroke:var(--ink)}
+#bd .on .box{stroke:var(--acc);stroke-width:2.4}
+#bd .wonly .box{stroke:var(--wr);stroke-width:2.4}
+#bd .dash{fill:none;stroke:var(--mut);stroke-dasharray:5 4}
+#bd .ln{fill:none;stroke:var(--line);stroke-width:1.6}
+#bd .cell{fill:var(--off)}
+#bd .cell.hot{fill:var(--acc)}
+#bd .cell.hotw{fill:var(--wr)}
+#bd .core{fill:none;stroke:var(--line);stroke-width:1}
+#bd .chip{fill:var(--off)}
+#bd .chip.ra{fill:var(--acc)}
+#bd .chip.wa{fill:var(--wr)}
+#bd .chip.bad{fill:var(--bad)}
+#bd .chipt{font-size:11px;fill:var(--ink)}
+</style>
+<section class="band stage"><div class="wrap">
+<div class="readout"><div class="tnum" id="tnum">0 <small>ns</small></div><div id="phase"></div></div>
+<div class="diag"><svg id="bd" viewBox="0 0 1000 480" role="img" aria-label="Block diagram of the driver board"></svg></div>
+</div></section>
+
+<style>
+.scale{padding-top:0}
+.scalebox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px 6px;touch-action:none}
+#td{display:block;width:100%;height:auto;cursor:ew-resize;user-select:none}
+#td text{font-family:Geist,system-ui,sans-serif;font-size:12px;fill:var(--ink)}
+#td .ax{font-size:11px;fill:var(--mut)}
+.transport{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#tslide{flex:1 1 220px;accent-color:var(--acc);height:44px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+<section class="band scale"><div class="wrap">
+<div class="scalebox"><svg id="td" aria-label="Timing diagram of the cycle"></svg></div>
+<div class="transport">
+<button class="btn" id="play" type="button">Play</button>
+<button class="btn ghost" id="back" type="button" aria-label="Step back">−10 ns</button>
+<button class="btn ghost" id="fwd" type="button" aria-label="Step forward">+10 ns</button>
+<input type="range" id="tslide" min="-40" max="900" step="1" value="200" aria-label="Time marker">
+<select id="speed" aria-label="Playback speed" class="btn ghost"><option value="60">slow</option><option value="150" selected>medium</option><option value="400">fast</option></select>
+</div>
+<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current orange and up, write current blue and down. Model by Claude from the traced board, not a measurement.</p>
+</div></section>
+
+<style>
+.ctrl{padding-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{font-size:15px;font-weight:600;margin:0 0 8px}
+.card label{display:block;font-size:14px;color:var(--mut);margin:8px 0 2px}
+.card select{width:100%;min-height:44px;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
+.card input[type=range]{width:100%;accent-color:var(--acc);height:36px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:14px}
+.row output{font-family:'Geist Mono',ui-monospace,monospace;color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;flex:1 1 auto;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sub{font-size:13px;color:var(--mut);margin:4px 0 0}
+</style>
+<section class="band ctrl"><div class="wrap grid">
+<div class="card">
+<h3>Cycle type <span class="tag t-ve">assumed</span></h3>
+<div class="seg" id="mode">
+<button type="button" data-v="rr" aria-pressed="true">Read + write back</button>
+<button type="button" data-v="ro" aria-pressed="false">Read only</button>
+<button type="button" data-v="wo" aria-pressed="false">Write only</button>
+</div>
+<p class="sub" id="modetxt"></p>
+</div>
+<div class="card">
+<h3>Address</h3>
+<div class="row"><span>Set 1 (wire X)</span><output id="xo"></output></div>
+<input type="range" id="xa" min="0" max="31" value="13" aria-label="Address set 1">
+<div class="row"><span>Set 2 (wire Y)</span><output id="yo"></output></div>
+<input type="range" id="ya" min="0" max="31" value="22" aria-label="Address set 2">
+<p class="sub">Or click a core in the plane.</p>
+</div>
+<div class="card">
+<h3>Bit in the core</h3>
+<div class="seg" id="bit"><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="0" aria-pressed="false">0</button></div>
+<p class="sub" id="bittxt"></p>
+<label for="a70">IC18 enabled (A70)</label>
+<select id="a70"><option value="1">yes</option><option value="0">no</option></select>
+</div>
+<div class="card">
+<h3>Node IC33 pin 9/10 <span class="tag t-ve">open</span></h3>
+<select id="node" aria-label="Reading of the IC33 node">
+<option value="e">follows IC33E (the 74H04 wins at idle)</option>
+<option value="hb">with the wire, high wins</option>
+<option value="hf">original layout, high wins</option>
+<option value="lb">with the wire, low wins</option>
+<option value="lf">original layout, low wins</option>
+</select>
+<p class="sub" id="nodetxt"></p>
+</div>
+<div class="card">
+<h3>Pulse widths and delay</h3>
+<div class="row"><span>IC34 cycle <span class="tag t-ve">C23 unknown</span></span><output id="o34"></output></div>
+<input type="range" id="w34" min="20" max="800" step="10" value="100" aria-label="Pulse width IC34">
+<div class="row"><span>IC31 read <span class="tag t-ve">estimated</span></span><output id="o31"></output></div>
+<input type="range" id="w31" min="100" max="700" step="10" value="290" aria-label="Pulse width IC31">
+<div class="row"><span>IC36 write <span class="tag t-ve">estimated</span></span><output id="o36"></output></div>
+<input type="range" id="w36" min="100" max="700" step="10" value="290" aria-label="Pulse width IC36">
+<div class="row"><span>IC18 <span class="tag t-ve">placeholder</span></span><output id="o18"></output></div>
+<input type="range" id="w18" min="20" max="400" step="10" value="100" aria-label="Pulse width IC18">
+<div class="row"><span>Delay per inverter stage</span><output id="ots"></output></div>
+<input type="range" id="ts" min="5" max="20" step="1" value="10" aria-label="Gate delay">
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border-top:2px solid var(--ink)}
+.step{padding:14px 16px 4px 0;border-right:1px solid var(--line);margin-right:16px}
+.step:last-child{border-right:0}
+.step h3{font-size:17px;margin:0 0 4px}
+.step .when{font:500 14px 'Geist Mono',ui-monospace,monospace;color:var(--acc);margin-bottom:6px}
+.step p{font-size:15px}
+</style>
+<section class="band"><div class="wrap">
+<h2>The cycle runs in four parts</h2>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.two h3{font-size:18px;margin:0 0 6px}
+.two p{font-size:15.5px}
+ul.open{margin:0;padding-left:18px}
+ul.open li{margin:0 0 9px;font-size:15.5px}
+#info{min-height:120px}
+#info h3 span{font-weight:400;color:var(--mut)}
+</style>
+<section class="band"><div class="wrap two">
+<div>
+<h2>What the selected block does</h2>
+<div id="info" class="card"></div>
+<h3 style="margin-top:22px">Coincident current in three sentences <span class="tag t-al">general</span></h3>
+<p>Each wire carries only half the current that switches a core. Only the core at the crossing of both wires sees the full current and switches; all others on the two wires stay as they are. Reading switches the core to 0 and gives a pulse in the sense wire only if it held a 1; so the bit is written back with the opposite current afterwards, and an inhibit current prevents that where a 0 belongs.</p>
+<p>On this board the wires of each set are switched as a matrix of 4 groups by 8 lines: one group switch and one line switch together select exactly one of 32 wires. The diodes for this are probably on the core board. <span class="tag t-ve">assumed</span></p>
+</div>
+<div>
+<h2>What is still open</h2>
+<ul class="open">
+<li><b>IC34 blocks both strobes.</b> IC31 starts on the rising edge of IC34, but current only flows once IC34 has dropped out again. Move the IC34 slider past the IC31 width and no read current flows at all. Settled by the value of C23. <span class="tag t-ab">traced</span></li>
+<li><b>The IC33 node.</b> Only the reading “follows IC33E” gives a write current over the whole IC36 time; with “low wins” current flows almost all the time. A simulation of both output stages sits close to the switching threshold at idle. Measurable as the DC voltage on IC33 pin 9 with no cycle running. <span class="tag t-ve">assumed</span></li>
+<li><b>Set 1 starts later.</b> In the read, group switches IC1/IC7 are only enabled by stage 13 of delay line 1, about 130 ns after set 2. In the write both sets start together. The purpose is not known. <span class="tag t-ab">traced</span></li>
+<li><b>The core board.</b> Sense amplifiers, data register and inhibit drivers are assumed there and not traced yet. IC18 with A71/A72, and A7, A12, A23, A26, A27, A32 are the candidates for their timing. <span class="tag t-ve">assumed</span></li>
+<li><b>Values.</b> C21, C23, C24, C16, R33*; the pulse widths above are estimates from C = 100 pF. VCC_TIM through R13 and CR17 is probably a Zener shunt regulator for the monoflops. <span class="tag t-ve">assumed</span></li>
+<li><b>Inputs.</b> Which control A4, A5, A6, A9, A10 and A70 get from outside is unknown; the three cycle types are derived from the gate logic.</li>
+</ul>
+</div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const S={mode:'rr',x:13,y:22,bit:1,node:'e',a70:1,ts:10,w34:100,w31:290,w36:290,w18:100,t:200,play:false};
+const T0=-40;
+let sim=null;
+
+/* ---------- simulation, 1 ns steps ---------- */
+function run(){
+  const ts=S.ts, est=Math.max(S.w34,S.w31)+14*ts+S.w36+16*ts+120;
+  const T1=Math.ceil(Math.max(500,est)/10)*10, N=T1-T0+1;
+  const Z=()=>new Int8Array(N), K=v=>new Int8Array(N).fill(v);
+  const pulse=(s,w)=>{const a=Z();for(let i=0;i<N;i++){const t=i+T0;a[i]=t>=s&&t<s+w?1:0}return a};
+  const dl=(a,d)=>{d=Math.round(d);const b=Z();for(let i=0;i<N;i++){const j=i-d;b[i]=j<0?a[0]:j>=N?a[N-1]:a[j]}return b};
+  const nt=a=>a.map(v=>1-v), and=(a,b)=>a.map((v,i)=>v&b[i]), or=(a,b)=>a.map((v,i)=>v|b[i]);
+  const rise=a=>{const r=[];for(let i=1;i<N;i++)if(a[i]&&!a[i-1])r.push(i+T0);return r};
+  const mono=(edges,w)=>{const a=Z();let busy=-1e9;for(const e of edges){if(e<busy)continue;busy=e+w;for(let t=e;t<e+w&&t<=T1;t++)a[t-T0]=1}return a};
+  const m=S.mode, A9A10=m==='rr'?1:0, A5=m==='ro'?1:0, A6=m==='wo'?1:0;
+  const q34=pulse(0,S.w34);
+  const q31=mono(rise(or(K(A6),q34)),S.w31);
+  const c1=[...Array(13)].map((_,k)=>dl(q31,k*ts));
+  const sb=dl(and(q31,nt(q34)),ts);
+  const s17=dl(q31,13*ts);
+  const q18=S.a70?mono(rise(dl(q31,12*ts)),S.w18):Z();
+  const a71=dl(q18,6*ts);
+  const y2=A9A10?dl(q31,12*ts):dl(nt(or(K(A5),q34)),ts);
+  const q36=mono(rise(nt(y2)),S.w36);
+  const c3=[...Array(13)].map((_,k)=>dl(q36,k*ts));
+  const e33=nt(dl(q36,ts)), tap=S.node[1]==='b'?c3[4]:c3[10];
+  const node=S.node==='e'?e33:S.node[0]==='h'?or(e33,tap):and(e33,tap);
+  const sa=dl(and(nt(dl(node,ts)),nt(q34)),ts);
+  const cur=(r,w)=>r.map((v,i)=>v&&w[i]?9:v?1:w[i]?-1:0);
+  const iy=cur(sb,sa), ix=cur(and(sb,s17),sa);
+  const core=Z(), sense=Z(), inh=Z();
+  let c=m==='wo'?0:S.bit, reg=m==='wo'?S.bit:null, senseAt=null, readSeen=false, flipAt=null, readAt=m==='wo'?T0:null;
+  for(let i=0;i<N;i++){
+    const rd=ix[i]===1&&iy[i]===1, wr=ix[i]===-1&&iy[i]===-1;
+    if(rd){if(!readSeen){readSeen=true;readAt=i+T0;if(c===1){c=0;senseAt=i+T0;reg=1}else reg=0}}
+    if(sa[i]&&reg===0)inh[i]=1;
+    if(wr&&reg!==0&&c===0){c=1;flipAt=i+T0}
+    core[i]=c;
+  }
+  if(senseAt!==null)for(let t=senseAt;t<senseAt+40&&t<=T1;t++)sense[t-T0]=1;
+  sim={N,T1,q34,q31,sb,s17,q18,a71,q36,sa,node,ix,iy,core,sense,inh,c1,c3,y2,senseAt,flipAt,reg,readAt};
+  $('tslide').max=T1;
+  if(S.t>T1)S.t=T1;
+}
+
+/* ---------- block diagram ---------- */
+const bd=$('bd');
+const el=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(parent||bd).appendChild(e);return e};
+const txt=(x,y,s,cls,parent,anchor)=>{const e=el('text',{x,y,class:cls||'md','text-anchor':anchor||'start'},parent);e.textContent=s;return e};
+const B={};
+function blk(id,x,y,w,h,title,sub){
+  const g=el('g',{class:'blk',tabindex:0,role:'button','aria-label':title});
+  el('rect',{x,y,width:w,height:h,rx:6,class:'box'},g);
+  txt(x+8,y+18,title,'lg',g);
+  if(sub)txt(x+8,y+33,sub,'sm',g);
+  const st=h<55?txt(x+w-8,y+18,'','sm',g,'end'):txt(x+8,y+h-8,'','sm',g);
+  g.addEventListener('click',()=>info(id));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();info(id)}});
+  B[id]={g,st,x,y,w,h};
+  return g;
+}
+const L=(pts,cls)=>el('polyline',{points:pts,class:cls||'ln'});
+function draw(){
+  bd.textContent='';
+  /* lines first */
+  L('110,105 130,105');L('250,105 270,105');
+  L('390,47 410,47');L('390,97 410,97');L('390,152 410,152');L('390,202 410,202');
+  L('580,47 600,47');L('580,97 600,97');L('580,152 600,152');L('580,202 600,202');
+  L('110,330 130,330');L('110,410 130,410');
+  L('240,310 255,310');L('185,340 185,380');L('240,410 255,410');
+  L('465,410 480,410');L('530,410 560,410');L('655,410 668,410');
+  L('437,398 437,364 300,364 300,345');L('345,310 355,310');L('455,310 470,310');L('680,310 692,310');
+  L('765,310 790,310');L('185,440 185,456 850,456 850,430');L('185,280 185,272 820,272 820,280');
+  L('185,272 185,150');
+  L('840,280 840,250 590,250 590,232');txt(700,264,'strobes A, B to the drivers','sm');
+  /* address path */
+  blk('in',10,70,100,70,'Address','A13–A22');
+  blk('lat',130,60,120,90,'Latches','IC19 IC20 IC21');
+  blk('dec',270,20,120,210,'Decoders','');
+  B.decT=[['IC13','group S1',62],['IC14','line S1',107],['IC15','line S2',157],['IC16','group S2',202]].map(([a,b,y])=>{txt(280,y,a,'md');return txt(280,y+13,b,'sm')});
+  blk('g1',410,24,170,46,'IC1/IC7','groups, set 1');
+  blk('l1',410,74,170,46,'IC3/IC9','lines, set 1');
+  blk('l2',410,129,170,46,'IC5/IC11','lines, set 2');
+  blk('g2',410,179,170,46,'IC6/IC12','groups, set 2');
+  for(const id of ['g1','l1','l2','g2']){const b=B[id];b.src=el('rect',{x:b.x+b.w-64,y:b.y+24,width:28,height:16,rx:3,class:'chip'});b.snk=el('rect',{x:b.x+b.w-32,y:b.y+24,width:28,height:16,rx:3,class:'chip'});txt(b.x+b.w-50,b.y+36,'Q','chipt',null,'middle');txt(b.x+b.w-18,b.y+36,'S','chipt',null,'middle');}
+  /* core board */
+  el('rect',{x:600,y:8,width:392,height:232,rx:8,class:'dash'});
+  txt(612,26,'Core board','lg');txt(612,40,'not traced yet','sm');
+  const gx=620,gy=46,cs=5.4;B.grid={gx,gy,cs};
+  const gg=el('g',{});
+  for(let i=0;i<32;i++)for(let j=0;j<32;j++){const c=el('circle',{cx:gx+i*cs+cs/2,cy:gy+j*cs+cs/2,r:1.6,class:'core'},gg);}
+  B.xw=el('line',{x1:0,y1:gy-4,x2:0,y2:gy+32*cs+4,stroke:'var(--off)','stroke-width':2.4});
+  B.yw=el('line',{x1:gx-4,y1:0,x2:gx+32*cs+4,y2:0,stroke:'var(--off)','stroke-width':2.4});
+  B.sel=el('circle',{r:5,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':2});
+  B.selt=txt(0,0,'','md');
+  txt(gx,gy+32*cs+14,'wires X, set 1 →','sm');txt(gx+32*cs+4,gy+96,'Y','sm');txt(gx+32*cs+4,gy+110,'set 2','sm');
+  const hit=el('rect',{x:gx,y:gy,width:32*cs,height:32*cs,fill:'transparent',style:'cursor:crosshair'});
+  hit.addEventListener('click',e=>{const p=bd.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(bd.getScreenCTM().inverse());S.x=Math.max(0,Math.min(31,Math.floor((q.x-gx)/cs)));S.y=Math.max(0,Math.min(31,Math.floor((q.y-gy)/cs)));$('xa').value=S.x;$('ya').value=S.y;upd();});
+  blk('sns',838,48,146,46,'Sense amps','assumed');
+  blk('reg',838,102,146,46,'Data register','assumed');
+  blk('inh',838,156,146,46,'Inhibit','assumed');
+  /* timing */
+  blk('ctl',10,290,100,150,'Control','A4 A5 A6 A9 A10');
+  B.ctlT=txt(18,360,'','sm');B.ctlT2=txt(18,376,'','sm');B.ctlT3=txt(18,392,'','sm');B.ctlT4=txt(18,408,'','sm');
+  blk('ic34',130,280,110,60,'IC34','74122 cycle');
+  blk('ic31',130,380,110,60,'IC31','74121 read');
+  blk('ic29',255,285,90,60,'IC29','start select');
+  blk('ic36',355,280,100,60,'IC36','74121 write');
+  B.c3=[];for(let k=1;k<=12;k++)B.c3.push(el('rect',{x:470+(k-1)*17.5,y:298,width:14,height:24,rx:2,class:'cell'}));
+  txt(470,290,'delay line 3 IC25/IC26','sm');
+  blk('ic33',692,284,73,60,'IC33','node');
+  B.c1=[];for(let k=1;k<=12;k++)B.c1.push(el('rect',{x:255+(k-1)*17.5,y:398,width:14,height:24,rx:2,class:'cell'}));
+  txt(255,390,'delay line 1 IC23/IC24','sm');txt(255,436,'stage 11 → IC29, 12 → IC18, 13 → IC1/IC7','sm');
+  blk('ic32',480,385,50,46,'IC32','stage 13');
+  blk('ic18',560,380,95,60,'IC18','74121');
+  txt(670,404,'→ A71','md');txt(670,422,'→ A72','md');
+  blk('ic28',790,280,100,150,'IC28','strobes');
+  B.sA=el('rect',{x:800,y:330,width:80,height:30,rx:4,class:'chip'});txt(840,350,'A write','chipt',null,'middle');
+  B.sB=el('rect',{x:800,y:370,width:80,height:30,rx:4,class:'chip'});txt(840,390,'B read','chipt',null,'middle');
+  blk('vt',910,290,82,70,'VCC_TIM','R13 CR17');
+}
+
+/* ---------- block texts ---------- */
+const INFO={
+ in:['Address','A13–A22',`Ten address bits come in on contacts A13–A22. Five bits select the wire of set 1, five the wire of set 2. <span class="tag t-ab">traced</span> Which bit sits on which contact is in the netlist; which set is X and which is Y is open.`],
+ lat:['Latches','IC19, IC20, IC21 (7475)',`Hold the address while IC34 runs: IC28A turns IC34 Q into the enable, which is then low. Afterwards they are transparent again, also while current flows, so the address has to stay stable from outside. <span class="tag t-ab">traced</span>`],
+ dec:['Decoders','IC13 IC14 IC15 IC16 (7442)',`Turn 2 + 3 + 3 + 2 bits into one active line each: IC13 selects the group of set 1 (1 of 4), IC14 the line of set 1 (1 of 8), IC15 and IC16 the same for set 2. The upper inputs are tied to GND. <span class="tag t-ab">traced</span>`],
+ g1:['Group switches, set 1','IC1/IC7 (SN75325)',`Each decoder output goes to the source select of one chip and the sink select of the other. Source (Q) on: current in the read direction, enabled through IC32 pin 4, stage 13 of delay line 1. Sink (S) on: write direction, through strobe A. <span class="tag t-ab">traced</span>`],
+ l1:['Line switches, set 1','IC3/IC9 (lines 0–3), IC2/IC8 (4–7)',`Sink on with strobe B (read), source on with strobe A (write). The source side runs through diodes CR1–CR8. <span class="tag t-ab">traced</span>`],
+ l2:['Line switches, set 2','IC5/IC11 (0–3), IC4/IC10 (4–7)',`As set 1: sink with strobe B, source with strobe A, diodes CR9–CR16. <span class="tag t-ab">traced</span>`],
+ g2:['Group switches, set 2','IC6/IC12 (SN75325)',`Source on with strobe B, together with the line sinks: set 2 gets the read current at once. Sink on with strobe A. <span class="tag t-ab">traced</span>`],
+ sns:['Sense amplifiers','core board',`Detect the pulse a switching core induces in the sense wire. Not on this board. They have to be sampled at the right moment, probably by IC18 through A71/A72. <span class="tag t-ve">assumed</span>`],
+ reg:['Data register','core board',`Reading clears the core, so the bit has to be held somewhere until it is written back. <span class="tag t-al">general</span> Where, is not traced yet.`],
+ inh:['Inhibit drivers','core board',`During the write they drive a counter-current through the bit plane where a 0 belongs, so that the core there does not switch. Has to run together with strobe A. <span class="tag t-al">general</span> <span class="tag t-ve">location assumed</span>`],
+ ctl:['Control inputs','A4, A5, A6, A9, A10, A24, A25, A70',`IC31 starts on a rising edge of A6 or IC34 Q (IC30A). IC36 starts through IC29: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q. The three cycle types follow from this. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">meaning assumed</span>`],
+ ic34:['IC34','74122, cycle monoflop',`Started through A24/A25 and IC30. While its Q is high, the latches hold the address and both strobes are blocked (through IC33F and IC28). Width set by R28 (47.5 kΩ) and C23; the value of C23 is open. <span class="tag t-ab">traced</span>`],
+ ic31:['IC31','74121, read monoflop',`A1/A2 on GND <span class="tag t-ge">measured</span>, started on B. Q enables strobe B (IC28B) and runs into delay line 1. Timing by R22 + R24 and C21, estimated 250–335 ns with C21 = 100 pF. <span class="tag t-ab">traced</span>`],
+ ic29:['IC29','74H50, AND-OR-invert',`2Y = NOT(2A·2B + 2C·2D) starts IC36 on its falling edge. With A9 = A10 = high it follows stage 11 of delay line 1, otherwise A5 or IC34 Q. <span class="tag t-ab">traced</span>`],
+ ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and through IC33E/IC33D to strobe A. Timing by R29 + R30 and C24, estimated 250–335 ns. <span class="tag t-ab">traced</span>`],
+ ic33:['IC33 node','pins 9/10',`The node joins IC33E (stage 1) and a tap of the delay line. The track from IC26 pin 10 is cut, and a wire glued in at the factory runs from IC25 pin 10 to the node (IC33 pin 10) <span class="tag t-ge">measured</span>. The rest of delay line 3 continues from the node. How the node resolves decides strobe A, see the selector below. <span class="tag t-ve">open</span>`],
+ ic32:['IC32B','stage 13 of delay line 1',`Inverts stage 12 and so enables the sources of IC1/IC7: set 1 gets the read current about 13 stages later than set 2. <span class="tag t-ab">traced</span>`],
+ ic18:['IC18','74121',`Started by stage 12 of delay line 1, enabled through A70. Q runs through six inverters of IC17 to A71, Q̄ straight to A72; nothing else is connected. Probably the sampling window for the sense amplifiers. Timing by R33* and C16, both unknown. <span class="tag t-ab">traced</span> <span class="tag t-ve">purpose assumed</span>`],
+ ic28:['IC28','7437, strobe buffer',`Strobe B = NAND(IC31 Q, NOT IC34 Q): line sinks and group sources IC6/IC12. Strobe A = NAND(IC33 pin 8, NOT IC34 Q): line sources and all group sinks. Active low per the DS75325 truth table. <span class="tag t-ab">traced</span>`],
+ vt:['VCC_TIM','R13, CR17, C3, C4, C27',`Separate supply for IC28, IC31, IC33, IC36 and the timing resistors, through 82 Ω from A31/A68, CR17 to GND. Probably a Zener shunt regulator so that the pulse widths do not follow +5 V. <span class="tag t-ab">traced</span> <span class="tag t-ve">function assumed</span>`]
+};
+function info(id){const d=INFO[id];if(!d)return;$('info').innerHTML=`<h3>${d[0]} <span>${d[1]}</span></h3><p>${d[2]}</p>`}
+
+/* ---------- update diagram for time t ---------- */
+const at=(a,t)=>a[Math.max(0,Math.min(sim.N-1,Math.round(t)-T0))];
+function upd(){
+  run();
+  const t=S.t, i=Math.round(t);
+  const v=k=>at(sim[k],i);
+  $('tnum').innerHTML=`${i} <small>ns</small>`;$('tslide').value=i;
+  const gs1=S.x>>3, ln1=S.x&7, gs2=S.y>>3, ln2=S.y&7;
+  $('xo').textContent=`wire ${S.x}: group ${gs1}, line ${ln1}`;$('yo').textContent=`wire ${S.y}: group ${gs2}, line ${ln2}`;
+  [gs1,ln1,ln2,gs2].forEach((n,k)=>B.decT[k].textContent=['group S1','line S1','line S2','group S2'][k]+' → '+n);
+  B.l1.g.querySelector('text').textContent=ln1<4?'IC3/IC9':'IC2/IC8';
+  B.l2.g.querySelector('text').textContent=ln2<4?'IC5/IC11':'IC4/IC10';
+  const q34=v('q34'),q31=v('q31'),q36=v('q36'),sb=v('sb'),sa=v('sa'),s17=v('s17'),q18=v('q18'),ix=v('ix'),iy=v('iy'),core=v('core'),inh=v('inh');
+  const on=(id,c)=>B[id].g.classList.toggle('on',!!c);
+  on('ic34',q34);on('ic31',q31);on('ic36',q36);on('ic18',q18);on('lat',q34);on('ic32',s17);
+  B.lat.st.textContent=q34?'holding the address':'transparent';
+  B.ic34.st.textContent=q34?'Q high: strobes blocked':'';
+  B.ic31.st.textContent=q31?'Q high':'';B.ic36.st.textContent=q36?'Q high':'';
+  B.ic18.st.textContent=q18?'Q high → A71':'';
+  const chip=(r,cls,c)=>r.setAttribute('class','chip'+(c?' '+cls:''));
+  chip(B.sA,'wa',sa);chip(B.sB,'ra',sb);
+  chip(B.g1.src,'ra',s17);chip(B.g1.snk,'wa',sa);
+  chip(B.l1.src,'wa',sa);chip(B.l1.snk,'ra',sb);
+  chip(B.l2.src,'wa',sa);chip(B.l2.snk,'ra',sb);
+  chip(B.g2.src,'ra',sb);chip(B.g2.snk,'wa',sa);
+  for(const id of ['g1','l1','l2','g2'])on(id,0);
+  B.c1.forEach((r,k)=>r.setAttribute('class','cell'+(at(sim.c1[k+1],i)?' hot':'')));
+  B.c3.forEach((r,k)=>r.setAttribute('class','cell'+(at(sim.c3[k+1],i)?' hotw':'')));
+  const nd=v('node');B.ic33.st.textContent='node '+(nd?'H':'L');
+  const m=S.mode;B.ctlT.textContent='A9·A10 = '+(m==='rr'?'1':'0');B.ctlT2.textContent='A5 = '+(m==='ro'?'1':'0');B.ctlT3.textContent='A6 = '+(m==='wo'?'1':'0');B.ctlT4.textContent='A70 → IC18 '+(S.a70?'enabled':'blocked');
+  B.ic29.st.textContent=m==='rr'?'after line 1':m==='wo'?'with the cycle':'does not start';
+  /* core plane */
+  const {gx,gy,cs}=B.grid, cx=gx+S.x*cs+cs/2, cy=gy+S.y*cs+cs/2;
+  const col=c=>c===1?'var(--acc)':c===-1?'var(--wr)':c===9?'var(--bad)':'var(--off)';
+  B.xw.setAttribute('x1',cx);B.xw.setAttribute('x2',cx);B.xw.setAttribute('stroke',col(ix));B.xw.setAttribute('stroke-width',ix?3.4:2);
+  B.yw.setAttribute('y1',cy);B.yw.setAttribute('y2',cy);B.yw.setAttribute('stroke',col(iy));B.yw.setAttribute('stroke-width',iy?3.4:2);
+  B.sel.setAttribute('cx',cx);B.sel.setAttribute('cy',cy);B.sel.setAttribute('fill',core?'var(--ink)':'var(--bg)');
+  B.selt.setAttribute('x',Math.min(cx+9,gx+32*cs-50));B.selt.setAttribute('y',cy>gy+20?cy-8:cy+18);B.selt.textContent='core '+core;
+  const regOn=sim.reg!==null&&sim.readAt!==null&&i>=sim.readAt;
+  on('sns',v('sense'));on('inh',inh);on('reg',regOn);
+  B.sns.st.textContent=v('sense')?'pulse':'';B.inh.st.textContent=inh?'counter-current':'';
+  B.reg.st.textContent=regOn?'holds '+sim.reg:'';
+  phase(i);drawTD();
+}
+function phase(i){
+  const v=k=>at(sim[k],i), L=[];
+  const ix=v('ix'),iy=v('iy');
+  if(i<0)L.push('<b>Idle.</b> The address is applied, the latches are transparent, the decoders have already selected their outputs.');
+  if(v('q34'))L.push('<b>IC34 running:</b> the latches hold the address'+(v('q31')||v('q36')?', both strobes are blocked, no current flows yet.':'.'));
+  if(ix===9||iy===9)L.push('<b>Conflict:</b> source and sink of the same wires are on at the same time; that would be a continuous current through the drivers.');
+  else if(ix===1&&iy===1)L.push('<b>Read, full current:</b> both wires carry half the current in the read direction, the core at the crossing switches to 0.');
+  else if(iy===1)L.push('<b>Read, set 2 only:</b> strobe B is on, IC1/IC7 still wait for stage 13 of delay line 1. Half the current alone switches no core.');
+  else if(ix===1)L.push('<b>Read, set 1 only.</b>');
+  if(ix===-1&&iy===-1)L.push('<b>'+(!v('q36')?'Write current without an IC36 pulse':S.mode==='wo'?'Write':'Write back')+':</b> counter-current on both wires'+(v('inh')?', the inhibit current cancels it in the bit plane: the core stays 0.':', the core switches to 1.'));
+  else if(ix===-1||iy===-1)L.push('<b>Write current on one wire.</b>');
+  if(v('sense'))L.push('<b>Sense pulse:</b> the core held a 1 and has switched.');
+  if(v('q18'))L.push('<b>IC18 running</b> (stage 12 of delay line 1), A71 follows six stages later: probably the window for the sense amplifiers.');
+  const st36=sim.q36.indexOf(1);
+  if(S.mode==='rr'&&i>0&&!v('q31')&&!v('q36')&&!v('q34')&&!ix&&!iy&&st36>=0&&i<st36+T0)L.push('<b>Hand-over:</b> the read pulse is over, its edge runs through delay line 1; at stage 11 IC29 starts the write monoflop IC36.');
+  if(i<0&&(ix||iy))L.push('<b>Current even at idle:</b> with this reading of the IC33 node the drivers would be on all the time.');
+  if(!ix&&!iy&&!v('q34')){
+    if(v('q31'))L.push('<b>IC31 running,</b> strobe B follows one stage later.');
+    if(v('q36'))L.push('<b>IC36 has started,</b> strobe A follows three stages later through IC33E, IC33D and IC28.');
+  }
+  if(!L.length){
+    const ends=['q31','q36','q18','a71','sa','sb'].map(k=>{const a=sim[k];for(let j=a.length-1;j>=0;j--)if(a[j])return j+T0;return -1e9});
+    L.push(i>Math.max(...ends)?'<b>Cycle finished.</b> All monoflops have dropped out.':'<b>In between.</b>');
+  }
+  $('phase').innerHTML=L.map(s=>`<div>${s}</div>`).join('');
+}
+
+/* ---------- timing diagram ---------- */
+const td=$('td');
+const ROWS=[['q34','IC34 cycle'],['q31','IC31 read'],['sb','strobe B'],['s17','IC32.4 set 1'],['q18','IC18'],['a71','A71'],['q36','IC36 write'],['sa','strobe A'],['ix','current set 1',1],['iy','current set 2',1],['core','core'],['sense','sense pulse'],['inh','inhibit']];
+const RC={q34:'ink',q31:'acc',sb:'acc',s17:'acc',q18:'mut',a71:'mut',q36:'wr',sa:'wr',core:'ink',sense:'acc',inh:'wr'};
+function drawTD(){
+  const W=td.clientWidth||800, LW=Math.min(130,W*.3), RH=22, H=ROWS.length*RH+26;
+  td.setAttribute('viewBox',`0 0 ${W} ${H}`);td.setAttribute('height',H);
+  const x=t=>LW+(t-T0)/(sim.T1-T0)*(W-LW-6);
+  let o='';
+  for(let t=0;t<=sim.T1;t+=100)o+=`<line x1="${x(t)}" y1="0" x2="${x(t)}" y2="${H-20}" stroke="var(--line)" stroke-dasharray="2 3"/>`+(x(t)<W-24?`<text class="ax" x="${x(t)}" y="${H-6}" text-anchor="middle">${t}</text>`:'');
+  ROWS.forEach(([k,l,bip],r)=>{
+    const y0=r*RH+RH-5, a=sim[k], amp=bip?7:12, mid=bip?y0-8:y0;
+    o+=`<text x="0" y="${y0-2}">${l}</text>`;
+    let d='',prev=null,segs='';
+    for(let t=T0;t<=sim.T1;t++){
+      const val=a[t-T0], yy=bip?(val===9?mid:mid-amp*val):y0-amp*val;
+      if(val===9)segs+=`<rect x="${x(t)}" y="${mid-amp}" width="${Math.max(1,x(t+1)-x(t))}" height="${2*amp}" fill="var(--bad)" opacity=".55"/>`;
+      if(prev===null)d=`M${x(t)},${yy}`;else if(yy!==prev)d+=`L${x(t)},${prev}L${x(t)},${yy}`;
+      prev=yy;
+    }
+    d+=`L${x(sim.T1)},${prev}`;
+    const c=bip?'var(--ink)':`var(--${RC[k]})`;
+    if(bip){
+      for(let t=T0;t<=sim.T1;t++){const val=a[t-T0];if(val===1||val===-1){let e=t;while(e<=sim.T1&&a[e-T0]===val)e++;o+=`<rect x="${x(t)}" y="${val===1?mid-amp:mid}" width="${x(e)-x(t)}" height="${amp}" fill="${val===1?'var(--acc)':'var(--wr)'}" opacity=".85"/>`;t=e-1}}
+      o+=`<line x1="${LW}" y1="${mid}" x2="${W-6}" y2="${mid}" stroke="var(--line)"/>`+segs;
+    } else o+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.8"/>`;
+  });
+  const cx=x(S.t);
+  o+=`<line x1="${cx}" y1="0" x2="${cx}" y2="${H-18}" stroke="var(--acc)" stroke-width="2"/><path d="M${cx-6},0 L${cx+6},0 L${cx},8Z" fill="var(--acc)"/>`;
+  td.innerHTML=o;
+  td._x=x;td._LW=LW;td._W=W;
+}
+const tdRO=new ResizeObserver(()=>sim&&drawTD());tdRO.observe(td);
+let drag=false;
+const setFromX=e=>{const r=td.getBoundingClientRect(), W=td._W, LW=td._LW, px=(e.clientX-r.left)*W/r.width;const t=T0+(px-LW)/(W-LW-6)*(sim.T1-T0);S.t=Math.max(T0,Math.min(sim.T1,Math.round(t)));upd()};
+td.addEventListener('pointerdown',e=>{drag=true;td.setPointerCapture(e.pointerId);setFromX(e)});
+td.addEventListener('pointermove',e=>{if(drag)setFromX(e)});
+td.addEventListener('pointerup',()=>drag=false);
+
+/* ---------- steps ---------- */
+function steps(){
+  const f=a=>{const s=a.indexOf(1);if(s<0)return null;let e=s;while(e<a.length&&a[e])e++;return [s+T0,e+T0]};
+  const z=f(sim.q34), rdY=f(sim.iy.map(v=>v===1?1:0)), rdX=f(sim.ix.map(v=>v===1?1:0)), w=f(sim.ix.map(v=>v===-1?1:0)), q36=f(sim.q36);
+  const r=x=>x?`${x[0]}–${x[1]} ns`:'none';
+  const H=[
+   ['Hold the address',r(z),'IC34 starts, the latches hold the address, both strobes are blocked. IC31 starts at the same moment.'],
+   ['Read',rdY?`set 2 ${r(rdY)}, set 1 ${rdX?'from '+rdX[0]+' ns':'never'}`:'no read current','Strobe B switches the line sinks and group sources. Set 1 only follows with stage 13 of delay line 1; the core switches only once both wires carry current.'],
+   ['Hand-over',q36&&S.mode==='rr'?`IC36 from ${q36[0]} ns`:'none','The edge of the read pulse runs through delay line 1. Stage 12 starts IC18 (→ A71/A72); after the pulse IC29 starts the write monoflop through stage 11.'],
+   ['Write back',w?r(w):'no write current','Strobe A switches the line sources and group sinks: current in the opposite direction on both sets at once. Where a 0 belongs, the inhibit current cancels it.']];
+  $('steps').innerHTML=H.map(h=>`<div class="step"><h3>${h[0]}</h3><div class="when">${h[1]}</div><p>${h[2]}</p></div>`).join('');
+}
+
+/* ---------- controls ---------- */
+const TXT={rr:'A9 = A10 = high: IC36 starts after the read, at the end of delay line 1.',ro:'A5 high holds IC29: only IC31 runs, the core stays cleared, the bit is in the register.',wo:'A6 high: IC31 gets no edge, IC36 starts with IC34. Assumption: the core was cleared before.'};
+const NT={e:'Strobe A follows the IC36 pulse, three stages late.',hb:'Strobe A only about 3 stages long, at the start.',hf:'Strobe A only about 9 stages long, at the start.',lb:'Strobe A on almost all the time: does not fit a board that worked.',lf:'Strobe A on almost all the time: does not fit a board that worked.'};
+function seg(id,key,cast){const box=$(id);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=cast(b.dataset.v);for(const x of box.children)x.setAttribute('aria-pressed',x===b);sync();upd()})}
+seg('mode','mode',String);seg('bit','bit',Number);
+$('node').addEventListener('change',e=>{S.node=e.target.value;sync();upd()});
+$('a70').addEventListener('change',e=>{S.a70=+e.target.value;upd()});
+for(const k of ['w34','w31','w36','w18','ts'])$(k).addEventListener('input',e=>{S[k]=+e.target.value;sync();upd()});
+$('xa').addEventListener('input',e=>{S.x=+e.target.value;upd()});
+$('ya').addEventListener('input',e=>{S.y=+e.target.value;upd()});
+$('tslide').addEventListener('input',e=>{S.t=+e.target.value;upd()});
+$('back').addEventListener('click',()=>{S.t=Math.max(T0,S.t-10);upd()});
+$('fwd').addEventListener('click',()=>{S.t=Math.min(sim.T1,S.t+10);upd()});
+function sync(){
+  $('modetxt').textContent=TXT[S.mode];$('nodetxt').textContent=NT[S.node];
+  $('bittxt').textContent=S.mode==='wo'?'Here: the bit to be written.':'What the selected core holds before the cycle.';
+  $('o34').textContent=S.w34+' ns';$('o31').textContent=S.w31+' ns';$('o36').textContent=S.w36+' ns';$('o18').textContent=S.w18+' ns';$('ots').textContent=S.ts+' ns';
+}
+let last=0,raf=0;
+function tick(now){if(!S.play)return;const dt=last?(now-last)/1000:0;last=now;S.t+=dt*(+$('speed').value);if(S.t>sim.T1)S.t=T0;upd();raf=requestAnimationFrame(tick)}
+$('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play';if(S.play){last=0;if(S.t>=sim.T1-1)S.t=T0;raf=requestAnimationFrame(tick)}});
+draw();sync();run();info('ic31');upd();steps();
+for(const id of ['mode','bit','node','a70','w34','w31','w36','w18','ts'])$(id).addEventListener(id==='mode'||id==='bit'?'click':'input',()=>steps());
+$('node').addEventListener('change',()=>steps());$('a70').addEventListener('change',()=>steps());
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Check points for the predicted board: id;targets (REF.PIN or x,y);text
+# Written by Claude from the circuit analysis (docs/driver_board_circuit.md), state 13 Dec 2026.
+id;targets;text
+1;IC35.11 IC35.9;IC35 pin 11 open, outputs 8 and 10 paralleled: pin 11 tied to pin 9?
+2;IC25.10 IC33.10 19.96,29.42 20.90,29.05;IC25 pin 10 and IC33 pin 10 on one net (opposite levels); track ends near IC26 pin 10
+3;IC31.3 IC31.4;IC31 (74121) A1/A2 open: expected on GND
+4;IC28.7;IC28 GND pin not connected
+5;IC28.1 IC28.4;IC28 inputs 1 and 4 open, both gates are used
+6;IC12.11 IC6.14;IC12 pin 11 (D) open: expected on SEL2_G3_N with IC6 pin 14
+7;A54.1 CR10.1 IC4.10;LINE2_5 (IC4 pin 10, CR10) does not reach A54
+8;IC1.2 IC7.7 A42.1 A43.1;IC1 pin 2 / IC7 pin 7 (group 2, set 1) go nowhere; A42/A43 open
+9;IC1.5 IC7.5;strobe S2 of IC1/IC7 open
+10;IC2.4 IC8.4 IC2.5 IC8.5;strobes of IC2/IC8: S1 tied but undriven, S2 open
+11;IC3.4 IC9.4 IC3.5 IC9.5;strobes of IC3/IC9: S2 tied but undriven, S1 open
+12;IC4.4 IC10.4 IC4.5 IC10.5;strobes of IC4/IC10: S2 tied but undriven, S1 open
+13;IC5.4 IC11.4 IC5.5 IC11.5;strobes of IC5/IC11: S1 tied but undriven, S2 open
+14;IC6.4 IC12.4 IC6.5 IC12.5;strobes of IC6/IC12: both tied pairwise but undriven
+15;IC9.1 R14.2 R15.2 R17.2 R18.2 R21.2;source collectors: IC9 pin 1 alone, R14/R15/R17/R18/R21 second end open
+16;IC34.6 IC28.11 IC35.12 IC33.2 30.66,108.42;outputs driving nothing (IC34 Q~, IC28 4Y, IC35 6Y; IC33 2Y only RC); latch-enable track ends near an IC34 pin 6 track
+17;149.20,13.28 149.20,16.50 149.20,19.80 149.20,22.88 149.20,26.10;track ends 0.1-0.3 mm short of A37-A41
+18;129.60,149.42 144.21,4.89 110.50,149.50 79.80,149.50 39.20,140.12 32.10,96.92 60.00,146.12 53.00,149.22;duplicate references C6, C8, C23, R24 (pairs)

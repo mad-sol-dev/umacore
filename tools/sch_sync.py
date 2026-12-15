@@ -176,6 +176,7 @@ def pins_of(libsym, unit, style=1):
             at = find(p, "at")
             hide = find(p, "hide")
             pins.append({
+                "type": p[1],
                 "unit": u,
                 "x": float(at[1]), "y": float(at[2]),
                 "angle": float(at[3]) if len(at) > 3 else 0.0,

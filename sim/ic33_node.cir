@@ -1,0 +1,82 @@
+* IC33 pin 9/10 node: 74H04 output (IC33E) wired to a 7404 output (IC25E / IC26E)
+* Question: which output wins in each static state, node voltage, current.
+* Written by Claude. Transistor models are generic assumptions, not measured parts.
+* 7404 gate: TI SDLS029 schematic values (4k, 1.6k, 1k, 130 ohm).
+* 74H04 gate: H-series topology with Darlington pull-up; values are assumptions,
+*   checked against the 74H short-circuit current range of -40...-100 mA (NTE74H00 data sheet).
+
+.model QT NPN(IS=1e-15 BF={bf} BR=0.3 RB=40 RC=8 RE=1 VAF=60 CJE=0.8p CJC=0.5p TF=0.2n TR=8n)
+.model DT D(IS=1e-15 RS=5)
+
+.subckt INV74 A Y VCC GND
+R1 VCC b1 4k
+Q1 c1 b1 A QT
+Q2 c2 c1 e2 QT
+R2 VCC c2 1.6k
+R3 e2 GND 1k
+Q3 c3 c2 e3 QT
+R4 VCC c3 130
+D1 e3 Y DT
+Q4 Y e2 GND QT
+Dc GND A DT
+.ends INV74
+
+.subckt INV74H A Y VCC GND
+R1 VCC b1 2.8k
+Q1 c1 b1 A QT
+Q2 c2 c1 e2 QT
+R2 VCC c2 760
+R3 e2 GND 470
+Q3 c3 c2 e3 QT
+R5 e3 Y 4k
+Q5 c3 e3 Y QT
+R4 VCC c3 {RpuH}
+Q4 Y e2 GND QT
+Dc GND A DT
+.ends INV74H
+
+.param bf=50 RpuH=58
+.step param bf list 25 50 100
+.step param RpuH list 40 58 90
+
+VCC vcc 0 5
+VinLo ilo 0 0.2
+VinHi ihi 0 3.4
+
+* state A, IC36 idle (Q low): IC33E drives high, IC25E drives low
+XA1 ilo ya1 vcc 0 INV74H
+XA2 ihi ya2 vcc 0 INV74
+VmA1 ya1 na 0
+VmA2 ya2 na 0
+XA3 na ya3 vcc 0 INV74H
+
+* state B, inside the IC36 pulse: IC33E drives low, IC25E drives high
+XB1 ihi yb1 vcc 0 INV74H
+XB2 ilo yb2 vcc 0 INV74
+VmB1 yb1 nb 0
+VmB2 yb2 nb 0
+XB3 nb yb3 vcc 0 INV74H
+
+* calibration of the gate models against data sheet limits
+XC1 ilo yc1 vcc 0 INV74
+VsC1 yc1 0 0
+XC2 ilo yc2 vcc 0 INV74H
+VsC2 yc2 0 0
+XC3 ihi yc3 vcc 0 INV74
+IlC3 vcc yc3 16m
+XC4 ihi yc4 vcc 0 INV74H
+IlC4 vcc yc4 20m
+
+.dc VCC 4.75 5.25 0.25
+
+.meas DC VnodeA FIND V(na) AT 5
+.meas DC InodeA FIND I(VmA1) AT 5
+.meas DC Vic33d_outA FIND V(ya3) AT 5
+.meas DC VnodeB FIND V(nb) AT 5
+.meas DC InodeB FIND I(VmB2) AT 5
+.meas DC Vic33d_outB FIND V(yb3) AT 5
+.meas DC IOS_7404 FIND I(VsC1) AT 5
+.meas DC IOS_74H04 FIND I(VsC2) AT 5
+.meas DC VOL_7404_16mA FIND V(yc3) AT 5
+.meas DC VOL_74H04_20mA FIND V(yc4) AT 5
+.end

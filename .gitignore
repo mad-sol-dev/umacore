@@ -12,3 +12,14 @@ _autosave-*
 
 # Python
 __pycache__/
+
+# Claude desktop app staging folder
+Claude outputs/
+
+# board snapshots kept locally (too large for GitHub)
+kicad/*.zip
+
+# LTspice output
+sim/*.log
+sim/*.raw
+sim/*.db

@@ -6,7 +6,7 @@ Written by Claude from the maintainer's photos, notes and part readings. Who did
 
 Parts of the [driver board](driver_board.md) and the [core board](core_board.md).
 
-As of December 2026, checked at Mouser by Claude. Old stock from other sources not included.
+As of December 2026, checked at Mouser by Claude. Old stock bought so far: see [parts sourcing](parts_sourcing.md).
 
 | Part | Original still made? | Replacement in stock |
 |---|---|---|
@@ -38,4 +38,4 @@ Notes on the replacements, in case they are used:
 - With a 74LS122 the pulse width can differ for the same RC values. Since the monoflop probably sets the memory timing, measure it after swapping.
 - For the 74H50 a 74S51/74LS51 might do if the expander pins are unused; pinout to be checked against the datasheet.
 
-The critical parts are the 14 core drivers and the 74H50 on the driver board, and the five SN7524 sense amplifiers and the 74H01 on the core board. If the SN75325 ever runs out, a fallback would be a small adapter board in DIP-16 format with discrete transistors. That needs the drive currents and edges of the original measured first. Let's come back to this if it gets that far.
+The critical parts are the 12 core drivers and the 74H50 on the driver board, and the five SN7524 sense amplifiers and the 74H01 on the core board. If the SN75325 ever runs out, a fallback would be a small adapter board in DIP-16 format with discrete transistors. That needs the drive currents and edges of the original measured first. Let's come back to this if it gets that far.

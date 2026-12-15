@@ -1,7 +1,7 @@
-# Prediction overlay for the driver board schematic, applied on top of the traced board.
+# Prediction overlay for the driver board, applied on top of the traced board.
+# Used for the predicted schematic and the predicted board in kicad/prediction/.
 # Written by Claude from the circuit analysis in docs/driver_board_circuit.md; every line is an assumption.
 # Delete a line to drop that assumption. Format: see tools/sch_build.py.
-# Supply, address, select and drive-line names are already in the board (kicad/net_names.csv).
 #
 # control nets, named after their assumed function
 rename;@IC28.3;LATCH_EN;enable of all three 7475
@@ -11,12 +11,7 @@ rename;@IC24.8;DELAY1_END;end of inverter chain IC23-IC24
 rename;@IC18.6;DELAY2_START;Q of IC18, input of inverter chain IC17
 rename;@IC36.6;DELAY3_START;Q of IC36, input of inverter chain IC25-IC26
 rename;@IC12.10;GRP2_3_SNK;group 3 sink of IC6/IC12, by symmetry with the other group outputs
-# corrections of probable tracing errors
-pin;IC13.1;SEL1_G0_N;F.Cu track from (74.77, 14.22) ties decoder output 0 to GND; bottom copper links it to IC1.6 and IC7.3
-pin;IC1.6;SEL1_G0_N;see IC13.1
-pin;IC7.3;SEL1_G0_N;see IC13.1
-pin;IC1.13;Net-(R1-Pad2);F.Cu +5V track ends on R1 pin 2; node R on its own resistor to VCC2 like IC2-IC12
-pin;R1.2;Net-(R1-Pad2);see IC1.13
+# probable missing connections
 pin;IC12.11;@IC6.14;IC16 output 3 to both chips of the pair, like the other outputs
 pin;A54.1;@IC4.10;LINE2_5 to its contact, the contacts of LINE2_0..7 run A59..A52
 pin;IC35.11;@IC35.9;input of the second paralleled inverter, outputs 8 and 10 are tied
@@ -30,5 +25,5 @@ symbol;IC36;74121;74121 (predicted);unmarked, wiring matches a 74121 monoflop
 # known gaps that are not filled in
 note;IC1 W (pin 2) and IC7 Y (pin 7) are group 2 of set 1 (GRP1_2_SRC/SNK), presumably on A42/A43
 note;strobes: each pair has one strobe net between its two chips without a driver, the other strobe open
-note;IC22 (positive-OR) inputs 1B/2A are tied but undriven; open they block both outputs
-note;IC25 pin 10 and IC33 pin 10 (two inverter outputs of opposite polarity) are on one net
+note;IC25 pin 10 and IC33 pin 10 (two inverter outputs of opposite level) are on one net
+note;IC28 pins 1 and 4: inputs of used gates open
