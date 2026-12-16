@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "umacore")(type "KiCad")(uri "${KIPRJMOD}/umacore.pretty")(options "")(descr "UMACORE footprints taken from the traced driver board"))
+)

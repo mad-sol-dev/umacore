@@ -1,0 +1,179 @@
+(footprint "TE_87003_Receptacle_MOD-I_PlatedSlot"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
+	(tags "AMP MODU MOD I receptacle 87003 slot")
+	(property "Reference" "REF**"
+		(at 0 -2.8 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3a84fc41-ccfd-4dba-82bf-158a74f68008")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TE 87003-2"
+		(at 0 2.8 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7b9755e4-9dd1-49f2-b94a-97d7bb9783ae")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.te.com/usa-en/product-87003-2.html"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "939b59a3-01af-4701-8455-cd560c84bd29")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Receptacle MOD I type B, in plated slot"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fff2bf20-c9c0-42c9-ad6a-114e16e76fa7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.55 -3)
+		(end 1.55 -3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7e628700-80ed-4fee-94d2-165b44bbe96e")
+	)
+	(fp_line
+		(start -1.55 3)
+		(end -1.55 -3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "66e74a66-553d-490f-b3dd-cd15a47ff060")
+	)
+	(fp_line
+		(start 1.55 -3)
+		(end 1.55 3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bd720e7a-4856-444d-b433-acdf75bbb0c7")
+	)
+	(fp_line
+		(start 1.55 3)
+		(end -1.55 3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c1447d07-2189-4f8e-921a-883c9b9f5e21")
+	)
+	(fp_line
+		(start -1.18 -1.59)
+		(end 1.18 -1.59)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "944c798a-2028-4d9d-b395-9bf22bdce469")
+	)
+	(fp_line
+		(start -1.18 1.59)
+		(end -1.18 -1.59)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1fe8433a-2043-4266-b7e7-d1cc70add1ba")
+	)
+	(fp_line
+		(start 1.18 -1.59)
+		(end 1.18 1.59)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8dae3380-f32b-4285-936c-fee5dad9685e")
+	)
+	(fp_line
+		(start 1.18 1.59)
+		(end -1.18 1.59)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9ab967d1-05db-459d-a029-aeaa0e62f8a9")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "cf0cd3c6-8380-4b1a-8a30-288a1d0b301f")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 2.8 5.8)
+		(drill oval 1.1 4.25)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.1)
+		(uuid "a99b8d85-d1f9-4259-8d8b-cd2db96d28d2")
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 2.8 5.8)
+		(drill oval 1.6 2.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.1)
+		(uuid "dfde576c-69db-490c-b745-1353176e5d93")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/umacore.3dshapes/TE_87003_Receptacle.stp"
+		(offset
+			(xyz 0 0 -1.6)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -180 -0)
+		)
+	)
+)

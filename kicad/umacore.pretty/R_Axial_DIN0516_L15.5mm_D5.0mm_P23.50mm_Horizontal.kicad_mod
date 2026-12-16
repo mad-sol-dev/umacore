@@ -1,0 +1,253 @@
+(footprint "R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
+	(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
+	(property "Reference" "REF**"
+		(at 13.244903 -3.626351 0)
+		(layer "F.SilkS")
+		(uuid "5fb42e8a-9e24-4179-98eb-f60acc47706e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"
+		(at 10.16 3.62 0)
+		(layer "F.Fab")
+		(uuid "53f0399f-96bd-4eac-983b-ee9bad878da9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c32ca144-a7e9-45f2-9a2f-9c64abb28114")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7228e959-2f9e-41c0-b782-6e31a029ee4a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 1.3 0)
+		(end 5.374903 -0.006351)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "88af62cb-4203-41d6-a0b3-effff2d23f60")
+	)
+	(fp_line
+		(start 5.374903 -2.626351)
+		(end 5.374903 2.613649)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "adc45b47-b337-4069-9c6d-474a451a1e3b")
+	)
+	(fp_line
+		(start 5.374903 2.613649)
+		(end 18.225096 2.626351)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "af13cbe0-5c2b-4ac2-98a4-d4689a56e906")
+	)
+	(fp_line
+		(start 18.225096 -2.613649)
+		(end 5.374903 -2.626351)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d5611f85-939b-4ed6-93d5-f80d7123d26b")
+	)
+	(fp_line
+		(start 18.225096 2.626351)
+		(end 18.225096 -2.613649)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "49df9dd1-1e90-4bb5-a230-b3e22b753e3f")
+	)
+	(fp_line
+		(start 22.2 0)
+		(end 18.225096 0.006351)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5172e6c2-eff8-4757-852f-f83c13341af9")
+	)
+	(fp_line
+		(start -1.45 -2.75)
+		(end -1.45 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f0966713-e3e5-47a9-a772-b9370831938c")
+	)
+	(fp_line
+		(start -1.45 2.75)
+		(end 25 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "29790180-a54d-4f86-a204-197ef84f812a")
+	)
+	(fp_line
+		(start 25 -2.75)
+		(end -1.45 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a92c22c7-9d57-4ad3-976d-5f505d04db8e")
+	)
+	(fp_line
+		(start 25 2.75)
+		(end 25 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "75759e28-6f7d-4ff2-a19c-1d03ccef83b8")
+	)
+	(fp_line
+		(start 0 -0.006351)
+		(end 5.494903 -0.006351)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c9e3fb6a-32c2-4f16-9e17-80a8ca0432c9")
+	)
+	(fp_line
+		(start 5.494903 -2.506351)
+		(end 5.494903 2.493649)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "aa32dbee-62ea-4426-9d4b-32a44fb1e465")
+	)
+	(fp_line
+		(start 5.494903 2.493649)
+		(end 18.105096 2.506351)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5614d874-603c-42ae-ad50-368d3c5845f8")
+	)
+	(fp_line
+		(start 18.105096 -2.493649)
+		(end 5.494903 -2.506351)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "64cd53d8-b4e4-4b04-8a3f-028e9e763f03")
+	)
+	(fp_line
+		(start 18.105096 2.506351)
+		(end 18.105096 -2.493649)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c715d2e8-2b45-45e7-9052-bcd4f401768f")
+	)
+	(fp_line
+		(start 23.5 0.006351)
+		(end 18.105096 0.006351)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "aa387d87-d84a-4ce4-9c16-dd7ad777dac5")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 11.884903 -0.006351 0)
+		(layer "F.Fab")
+		(uuid "9d28e1eb-43f0-4578-b397-cd9000ed1c76")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.4 2.4)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0cdd1775-e568-428b-a3f2-0476b8a3952c")
+	)
+	(pad "2" thru_hole oval
+		(at 23.5 0)
+		(size 2.4 2.4)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c399d62f-0fdc-45b9-af9b-1ba977a55883")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/umacore.3dshapes/R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

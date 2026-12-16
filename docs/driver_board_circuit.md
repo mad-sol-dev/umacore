@@ -58,6 +58,8 @@ Measured in circuit by the maintainer, board unpowered, multimeter minimum funct
 
 The groups end up about 20 % apart (23.9 to 28.7 Ω). A replica should keep the values per group.
 
+Each resistor pair has a capacitor position in parallel, not fitted at the factory: C7 (R14/R15), C9 (R16/R17), C10 (R18/R19), C12 (R20/R21). *Assumed:* speed-up capacitors, which would bypass the resistors at switch-on and steepen the current rise against the line inductance; the current rise was evidently fast enough without them. They are in the KiCad project, marked not fitted. A replica should keep them.
+
 ## Timing
 
 How these parts work together in a cycle, with timing sketches and the open questions, is in [Findings and hypotheses](driver_board_findings.md).
@@ -67,7 +69,7 @@ How these parts work together in a cycle, with timing sketches and the open ques
 - **Inverter delay lines**: IC23 → IC24 (12 inverters, started by IC31 Q), IC17 (6 inverters, started by IC18 Q, output to A71), IC25 → IC26 (12 inverters, started by IC36 Q). A factory wire joins IC25 pin 10 to IC33 pin 10; the track from IC26 pin 10 to IC33 pin 9 is cut. Taps go to IC27 (74H00), IC29 (74H50), IC32 and IC33 (74H04).
 - **Chain**: IC31 starts delay line 1; stage 12 (IC24 pin 8) goes to A7, starts IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is started by IC29 2Y: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q.
 - **Strobes**: IC28 pin 6 (from IC31 Q) is the sink strobe of all line switches and the source strobe of IC6/IC12; IC28 pin 11 (from IC36 through IC33) is the source strobe of all line switches and the sink strobe of all group switches. Both are active low.
-- **IC22 (75453)** drives TR1, entered as a 4-pin pulse transformer, with both outputs in parallel, from strobe B and A4 (inverted by IC35); TR1 reaches A32 through CR18.
+- **IC22 (75453)** drives TR1, a pulse transformer (4 pins, marked `0514-00` with a logo like a T and date code 7324, type not identified yet), with both outputs in parallel, from strobe B and A4 (inverted by IC35); TR1 reaches A32 through CR18.
 - **VCC_TIM**: IC28, IC31, IC33, IC36 and the timing resistors R22, R28, R29 run on a rail of their own, fed from A31/A68 through R13 (82 Ω), with CR17 to GND and C3, C4, C27; it also reaches A35 and A69. *Assumed:* a Zener shunt regulator.
 
 ## Net names
