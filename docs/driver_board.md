@@ -45,16 +45,33 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC13–IC16 | SN7442AN | BCD-to-decimal decoder | address decoders, select the drivers |
 | IC19 | SN7475N | 7475, 4-bit latch | address latch |
 | IC20, IC21 | SW7475-J | 7475, 4-bit latch | address latches |
-| IC34 | SN74122N | retriggerable monoflop | cycle monoflop: holds the address, blocks the strobes |
+| IC34 | SN74122N | retriggerable monoflop | cycle monoflop: holds the address, enables the strobes |
 | IC18, IC31, IC36 | not legible, grey plastic, only "73" visible | 74121 monoflop, identified by its wiring | *assumed:* IC31 read pulse, IC36 write pulse, IC18 window on A71/A72 |
 | IC17, IC23–IC26 | Sprague US7404A, U97404A | 7404, hex inverter | inverter delay lines |
-| IC32, IC33, IC35 | SN74H04N | 74H04, hex inverter | logic around the delay lines and the control inputs |
+| IC32, IC35 | SN74H04N | 74H04, hex inverter | logic around the delay lines and the control inputs |
+| IC33 | to be read again (first entered as SN74H04N) | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open | enables the strobes, sets the start of strobe A |
 | IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | trigger and tap logic |
 | IC28 | SN7437N | quad NAND buffer | driver strobes, latch enable |
 | IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |
 | IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32); purpose not known |
 | CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
 | CR17 | not read | diode | VCC_TIM to GND, *assumed* Zener |
+| TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number | driven by IC22, out on A32 through CR18 |
+
+Capacitors, as read by the maintainer on 15 December 2026:
+
+| Ref | Marking | Value | Where |
+|---|---|---|---|
+| C2, C3, C13, C15–C20 | .01M 50V X5F | 10 nF ±20 %, ceramic disc | decoupling on +5V, VCC_TIM (C3) and VCC2 (C17); C16 times IC18 |
+| C6 | read as CM05FD103J03 | 10 nF ±5 %, mica; a CM05 that large is unusual, marking to be checked | VCC2 |
+| C21, C23, C24, C25 | 100G | mica; *assumed* 100 pF, a three-digit code would mean 10 pF; to be measured | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
+| C22 | Hi-Q CK60, 471K, 7035 | 470 pF ±10 %, ceramic | edge pulse that clears IC34 |
+| C7, C9, C10, C12 | – | not fitted; entered as 10 nF in the KiCad project | parallel to the source resistor pairs, see [circuit](driver_board_circuit.md#drive-switches-sn75325) |
+| C8, C11 | 15 µ | electrolytic | VCC2 |
+| C4 | 2.8 µF noted | electrolytic | VCC_TIM |
+| C1, C5, C14, C26, C27 | – | not read yet | |
+
+The electrolytics (C1, C4, C5, C8, C11, C14, C26, C27) are to be taken out and measured.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 

@@ -16,6 +16,7 @@ As of December 2026, checked at Mouser by Claude. Old stock bought so far: see [
 | SN7404N | yes, in stock | |
 | 1N4150 | yes, plenty | |
 | SN74H04N | no | SN74S04N |
+| 7411 / 74H11 (IC33; series open) | no, neither SN7411N nor SN74H11N listed | SN74LS11N in stock; SN74S11N not listed |
 | 74H00 | no | SN74S00N, or SN7400N |
 | SN7442AN | listed, not orderable | SN74LS42N |
 | SN7437N | no | SN74LS37N listed but without stock in DIP; the SMD version is available |
@@ -34,6 +35,7 @@ As of December 2026, checked at Mouser by Claude. Old stock bought so far: see [
 Notes on the replacements, in case they are used:
 
 - The 74H series was the fast, power-hungry TTL of the time. 74S comes closest; 74LS is slower and drives less, so 74S is the better choice in the timing path.
+- For IC33 only the 74LS11 is in stock. It sits in the path of both strobes, so its longer delay shifts them; measure strobe A after swapping.
 - The 74LS37 drives considerably less than the 7437 buffer. Where it drives many inputs or the 75325, an old-stock 7437 is the safer choice.
 - With a 74LS122 the pulse width can differ for the same RC values. The 74122 is the cycle monoflop that holds the address, so measure its pulse after swapping.
 - For the 74H50 a 74S51/74LS51 might do if the expander pins are unused; pinout to be checked against the datasheet.

@@ -15,7 +15,7 @@ The module is a stack of two boards: the driver board, which is traced, and the 
 |---|---|
 | [Driver board](driver_board.md) | photos, part numbers, condition, part list, board-to-board contacts, replica plan |
 | [Driver board, circuit structure](driver_board_circuit.md) | the traced circuit block by block: address path, drive switches, timing, net names, connector, open points in the tracing, schematics |
-| [Driver board, findings and hypotheses](driver_board_findings.md) | running notes on how the timing works: supply of the timing parts, delay lines, the factory wire at IC26/IC33, strobes, the cycle hypothesis, LTspice result, open questions |
+| [Driver board, findings and hypotheses](driver_board_findings.md) | running notes on how the timing works: supply of the timing parts, delay lines, IC33 and the factory wire, strobes, the cycle hypothesis, open questions |
 | [Interactive model](driver_board_model.html) | one memory cycle animated: block diagram, timing traces, adjustable address, cycle type and pulse widths |
 | [Core board](core_board.md) | part numbers, part list, condition, temperature compensation |
 | [Parts availability](parts_availability.md) | which parts are still made, replacements |

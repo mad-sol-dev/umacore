@@ -139,20 +139,17 @@ button,select,input{font:inherit;color:inherit}
 <select id="a70"><option value="1">yes</option><option value="0">no</option></select>
 </div>
 <div class="card">
-<h3>Node IC33 pin 9/10 <span class="tag t-ve">open</span></h3>
-<select id="node" aria-label="Reading of the IC33 node">
-<option value="e">follows IC33E (the 74H04 wins at idle)</option>
-<option value="hb">with the wire, high wins</option>
-<option value="hf">original layout, high wins</option>
-<option value="lb">with the wire, low wins</option>
-<option value="lf">original layout, low wins</option>
-</select>
-<p class="sub" id="nodetxt"></p>
+<h3>Factory wire at IC33 <span class="tag t-ge">measured</span></h3>
+<div class="seg" id="tap">
+<button type="button" data-v="4" aria-pressed="true">With the wire (stage 4)</button>
+<button type="button" data-v="10" aria-pressed="false">Original (stage 10)</button>
+</div>
+<p class="sub" id="taptxt"></p>
 </div>
 <div class="card">
 <h3>Pulse widths and delay</h3>
-<div class="row"><span>IC34 cycle <span class="tag t-ve">C23 unknown</span></span><output id="o34"></output></div>
-<input type="range" id="w34" min="20" max="800" step="10" value="100" aria-label="Pulse width IC34">
+<div class="row"><span>IC34 own time <span class="tag t-ve">C23 unknown</span></span><output id="o34"></output></div>
+<input type="range" id="w34" min="100" max="2000" step="10" value="1500" aria-label="Pulse width IC34">
 <div class="row"><span>IC31 read <span class="tag t-ve">estimated</span></span><output id="o31"></output></div>
 <input type="range" id="w31" min="100" max="700" step="10" value="290" aria-label="Pulse width IC31">
 <div class="row"><span>IC36 write <span class="tag t-ve">estimated</span></span><output id="o36"></output></div>
@@ -173,7 +170,7 @@ button,select,input{font:inherit;color:inherit}
 .step p{font-size:15px}
 </style>
 <section class="band"><div class="wrap">
-<h2>The cycle runs in four parts</h2>
+<h2>The cycle runs in five parts</h2>
 <div class="steps" id="steps"></div>
 </div></section>
 
@@ -197,11 +194,11 @@ ul.open li{margin:0 0 9px;font-size:15.5px}
 <div>
 <h2>What is still open</h2>
 <ul class="open">
-<li><b>IC34 blocks both strobes.</b> IC31 starts on the rising edge of IC34, but current only flows once IC34 has dropped out again. Move the IC34 slider past the IC31 width and no read current flows at all. Settled by the value of C23. <span class="tag t-ab">traced</span></li>
-<li><b>The IC33 node.</b> Only the reading “follows IC33E” gives a write current over the whole IC36 time; with “low wins” current flows almost all the time. A simulation of both output stages sits close to the switching threshold at idle. Measurable as the DC voltage on IC33 pin 9 with no cycle running. <span class="tag t-ve">assumed</span></li>
+<li><b>C23 and the IC34 window.</b> Both strobes are only enabled while IC34 Q is high. Normally the clear at the end of delay line 3 ends it; with C23 = 100 pF its own time is about 1.5 µs, longer than the cycle. With 10 pF it would be about 150 ns and cut off the read. Move the IC34 slider below the cycle length to see it. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">times assumed</span></li>
+<li><b>IC33 pin 2 and A4.</b> The strobe enable also needs A4 high and a divider R25/R26 from +5V, probably a check that +5V is present. The model takes both as high. <span class="tag t-ve">assumed</span></li>
 <li><b>Set 1 starts later.</b> In the read, group switches IC1/IC7 are only enabled by stage 13 of delay line 1, about 130 ns after set 2. In the write both sets start together. The purpose is not known. <span class="tag t-ab">traced</span></li>
 <li><b>The core board.</b> Sense amplifiers, data register and inhibit drivers are assumed there and not traced yet. IC18 with A71/A72, and A7, A12, A23, A26, A27, A32 are the candidates for their timing. <span class="tag t-ve">assumed</span></li>
-<li><b>Values.</b> C21, C23, C24, C16, R33*; the pulse widths above are estimates from C = 100 pF. VCC_TIM through R13 and CR17 is probably a Zener shunt regulator for the monoflops. <span class="tag t-ve">assumed</span></li>
+<li><b>Values.</b> C21, C23, C24 and C25 are marked “100G”: 100 pF or 10 pF. The pulse widths above are estimates from 100 pF. C16 was read as 10 nF, which would make IC18 at least about 10 µs long, not a window inside one cycle; R33 is not known. VCC_TIM through R13 and CR17 is probably a Zener shunt regulator for the monoflops. <span class="tag t-ve">assumed</span></li>
 <li><b>Inputs.</b> Which control A4, A5, A6, A9, A10 and A70 get from outside is unknown; the three cycle types are derived from the gate logic.</li>
 </ul>
 </div>
@@ -211,13 +208,13 @@ ul.open li{margin:0 0 9px;font-size:15.5px}
 {
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg';
-const S={mode:'rr',x:13,y:22,bit:1,node:'e',a70:1,ts:10,w34:100,w31:290,w36:290,w18:100,t:200,play:false};
+const S={mode:'rr',x:13,y:22,bit:1,tap:4,a70:1,ts:10,w34:1500,w31:290,w36:290,w18:100,t:200,play:false};
 const T0=-40;
 let sim=null;
 
 /* ---------- simulation, 1 ns steps ---------- */
 function run(){
-  const ts=S.ts, est=Math.max(S.w34,S.w31)+14*ts+S.w36+16*ts+120;
+  const ts=S.ts, est=S.w31+14*ts+S.w36+16*ts+120;
   const T1=Math.ceil(Math.max(500,est)/10)*10, N=T1-T0+1;
   const Z=()=>new Int8Array(N), K=v=>new Int8Array(N).fill(v);
   const pulse=(s,w)=>{const a=Z();for(let i=0;i<N;i++){const t=i+T0;a[i]=t>=s&&t<s+w?1:0}return a};
@@ -226,19 +223,23 @@ function run(){
   const rise=a=>{const r=[];for(let i=1;i<N;i++)if(a[i]&&!a[i-1])r.push(i+T0);return r};
   const mono=(edges,w)=>{const a=Z();let busy=-1e9;for(const e of edges){if(e<busy)continue;busy=e+w;for(let t=e;t<e+w&&t<=T1;t++)a[t-T0]=1}return a};
   const m=S.mode, A9A10=m==='rr'?1:0, A5=m==='ro'?1:0, A6=m==='wo'?1:0;
-  const q34=pulse(0,S.w34);
-  const q31=mono(rise(or(K(A6),q34)),S.w31);
+  const q34o=pulse(0,1e6);                        /* rising edge of IC34 Q; its end follows below */
+  const q31=mono(rise(or(K(A6),q34o)),S.w31);
   const c1=[...Array(13)].map((_,k)=>dl(q31,k*ts));
-  const sb=dl(and(q31,nt(q34)),ts);
   const s17=dl(q31,13*ts);
   const q18=S.a70?mono(rise(dl(q31,12*ts)),S.w18):Z();
   const a71=dl(q18,6*ts);
-  const y2=A9A10?dl(q31,12*ts):dl(nt(or(K(A5),q34)),ts);
+  const y2=A9A10?dl(q31,12*ts):dl(nt(or(K(A5),q34o)),ts);
   const q36=mono(rise(nt(y2)),S.w36);
   const c3=[...Array(13)].map((_,k)=>dl(q36,k*ts));
-  const e33=nt(dl(q36,ts)), tap=S.node[1]==='b'?c3[4]:c3[10];
-  const node=S.node==='e'?e33:S.node[0]==='h'?or(e33,tap):and(e33,tap);
-  const sa=dl(and(nt(dl(node,ts)),nt(q34)),ts);
+  /* IC29 1Y: rising edge clears IC34 through C22 and IC35 */
+  const y1=A9A10?nt(dl(q36,13*ts)):and(nt(dl(q31,13*ts)),nt(dl(q36,13*ts)));
+  const tc=rise(y1).find(t=>t>0), tclr=tc===undefined?1e9:tc+ts;
+  const q34=pulse(0,Math.min(S.w34,tclr));
+  const en=dl(q34,ts);                            /* IC33 gate 1: IC34 Q, A4 and the +5V divider (taken high) */
+  const sb=dl(and(q31,en),ts);                    /* IC28B */
+  const g3=dl(and(q36,c3[S.tap]),ts);             /* IC33 gate 3: IC36 Q AND the tap */
+  const sa=dl(and(g3,en),ts);                     /* IC28D */
   const cur=(r,w)=>r.map((v,i)=>v&&w[i]?9:v?1:w[i]?-1:0);
   const iy=cur(sb,sa), ix=cur(and(sb,s17),sa);
   const core=Z(), sense=Z(), inh=Z();
@@ -251,7 +252,7 @@ function run(){
     core[i]=c;
   }
   if(senseAt!==null)for(let t=senseAt;t<senseAt+40&&t<=T1;t++)sense[t-T0]=1;
-  sim={N,T1,q34,q31,sb,s17,q18,a71,q36,sa,node,ix,iy,core,sense,inh,c1,c3,y2,senseAt,flipAt,reg,readAt};
+  sim={N,T1,q34,q31,sb,s17,q18,a71,q36,sa,g3,en,tclr:tc===undefined?null:tclr,ix,iy,core,sense,inh,c1,c3,y2,senseAt,flipAt,reg,readAt};
   $('tslide').max=T1;
   if(S.t>T1)S.t=T1;
 }
@@ -321,7 +322,7 @@ function draw(){
   blk('ic36',355,280,100,60,'IC36','74121 write');
   B.c3=[];for(let k=1;k<=12;k++)B.c3.push(el('rect',{x:470+(k-1)*17.5,y:298,width:14,height:24,rx:2,class:'cell'}));
   txt(470,290,'delay line 3 IC25/IC26','sm');
-  blk('ic33',692,284,73,60,'IC33','node');
+  blk('ic33',692,284,73,60,'IC33','7411');
   B.c1=[];for(let k=1;k<=12;k++)B.c1.push(el('rect',{x:255+(k-1)*17.5,y:398,width:14,height:24,rx:2,class:'cell'}));
   txt(255,390,'delay line 1 IC23/IC24','sm');txt(255,436,'stage 11 → IC29, 12 → IC18, 13 → IC1/IC7','sm');
   blk('ic32',480,385,50,46,'IC32','stage 13');
@@ -345,15 +346,15 @@ const INFO={
  sns:['Sense amplifiers','core board',`Detect the pulse a switching core induces in the sense wire. Not on this board. They have to be sampled at the right moment, probably by IC18 through A71/A72. <span class="tag t-ve">assumed</span>`],
  reg:['Data register','core board',`Reading clears the core, so the bit has to be held somewhere until it is written back. <span class="tag t-al">general</span> Where, is not traced yet.`],
  inh:['Inhibit drivers','core board',`During the write they drive a counter-current through the bit plane where a 0 belongs, so that the core there does not switch. Has to run together with strobe A. <span class="tag t-al">general</span> <span class="tag t-ve">location assumed</span>`],
- ctl:['Control inputs','A4, A5, A6, A9, A10, A24, A25, A70',`IC31 starts on a rising edge of A6 or IC34 Q (IC30A). IC36 starts through IC29: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q. The three cycle types follow from this. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">meaning assumed</span>`],
- ic34:['IC34','74122, cycle monoflop',`Started through A24/A25 and IC30. While its Q is high, the latches hold the address and both strobes are blocked (through IC33F and IC28). Width set by R28 (47.5 kΩ) and C23; the value of C23 is open. <span class="tag t-ab">traced</span>`],
+ ctl:['Control inputs','A4, A5, A6, A9, A10, A24, A25, A70',`IC31 starts on a rising edge of A6 or IC34 Q (IC30A). IC36 starts through IC29: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q. A4 triggers IC34 and has to stay high for the strobes. The three cycle types follow from this. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">meaning assumed</span>`],
+ ic34:['IC34','74122, cycle monoflop',`Started through A4/A24 and IC30. While its Q is high, the latches hold the address and IC33 gate 1 enables both strobes; its rising edge also starts IC31 through IC30A. Normally the clear from IC35 pin 6 ends it, an edge pulse made by C22/R27 when IC29 1Y rises at the end of delay line 3. Own time set by R28 (47.5 kΩ) and C23, about 1.5 µs with 100 pF. <span class="tag t-ab">traced</span> <span class="tag t-ve">times assumed</span>`],
  ic31:['IC31','74121, read monoflop',`A1/A2 on GND <span class="tag t-ge">measured</span>, started on B. Q enables strobe B (IC28B) and runs into delay line 1. Timing by R22 + R24 and C21, estimated 250–335 ns with C21 = 100 pF. <span class="tag t-ab">traced</span>`],
- ic29:['IC29','74H50, AND-OR-invert',`2Y = NOT(2A·2B + 2C·2D) starts IC36 on its falling edge. With A9 = A10 = high it follows stage 11 of delay line 1, otherwise A5 or IC34 Q. <span class="tag t-ab">traced</span>`],
- ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and through IC33E/IC33D to strobe A. Timing by R29 + R30 and C24, estimated 250–335 ns. <span class="tag t-ab">traced</span>`],
- ic33:['IC33 node','pins 9/10',`The node joins IC33E (stage 1) and a tap of the delay line. The track from IC26 pin 10 is cut, and a wire glued in at the factory runs from IC25 pin 10 to the node (IC33 pin 10) <span class="tag t-ge">measured</span>. The rest of delay line 3 continues from the node. How the node resolves decides strobe A, see the selector below. <span class="tag t-ve">open</span>`],
+ ic29:['IC29','74H50, AND-OR-invert',`2Y = NOT(2A·2B + 2C·2D) starts IC36 on its falling edge. With A9 = A10 = high it follows stage 11 of delay line 1, otherwise A5 or IC34 Q. 1Y ends the cycle: with A9 = A10 = high it is NOT(stage 12 of delay line 3), otherwise it rises once both delay lines have passed stage 11; its rising edge clears IC34. <span class="tag t-ab">traced</span>`],
+ ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and to IC33 pin 11 (gate 3, strobe A). Timing by R29 + R30 and C24, estimated 250–335 ns. <span class="tag t-ab">traced</span>`],
+ ic33:['IC33','7411, three AND gates with three inputs',`Gate 3: IC36 Q AND the tap of delay line 3 on pins 9/10, output to strobe A. Strobe A therefore starts when the tap arrives and ends with the IC36 pulse. The tap is stage 4, through a wire glued in at the factory from IC25 pin 10; the original track from stage 10 is cut <span class="tag t-ge">measured</span>. Gate 1: IC34 Q AND A4 AND a divider from +5V, enables both strobes. <span class="tag t-ab">traced</span> Whether 7411, 74H11 or 74LS11 is open.`],
  ic32:['IC32B','stage 13 of delay line 1',`Inverts stage 12 and so enables the sources of IC1/IC7: set 1 gets the read current about 13 stages later than set 2. <span class="tag t-ab">traced</span>`],
- ic18:['IC18','74121',`Started by stage 12 of delay line 1, enabled through A70. Q runs through six inverters of IC17 to A71, Q̄ straight to A72; nothing else is connected. Probably the sampling window for the sense amplifiers. Timing by R33* and C16, both unknown. <span class="tag t-ab">traced</span> <span class="tag t-ve">purpose assumed</span>`],
- ic28:['IC28','7437, strobe buffer',`Strobe B = NAND(IC31 Q, NOT IC34 Q): line sinks and group sources IC6/IC12. Strobe A = NAND(IC33 pin 8, NOT IC34 Q): line sources and all group sinks. Active low per the DS75325 truth table. <span class="tag t-ab">traced</span>`],
+ ic18:['IC18','74121',`Started by stage 12 of delay line 1, enabled through A70. Q runs through six inverters of IC17 to A71, Q̄ straight to A72; nothing else is connected. Probably the sampling window for the sense amplifiers. Timing by R33 (not known) and C16, read as 10 nF, which would make the pulse at least about 10 µs. <span class="tag t-ab">traced</span> <span class="tag t-ve">purpose assumed</span>`],
+ ic28:['IC28','7437, strobe buffer',`Strobe B = NAND(IC31 Q, IC33 pin 12): line sinks and group sources IC6/IC12. Strobe A = NAND(IC33 pin 8, IC33 pin 12): line sources and all group sinks. IC33 pin 12 is the enable from IC34. Active low per the DS75325 truth table. <span class="tag t-ab">traced</span>`],
  vt:['VCC_TIM','R13, CR17, C3, C4, C27',`Separate supply for IC28, IC31, IC33, IC36 and the timing resistors, through 82 Ω from A31/A68, CR17 to GND. Probably a Zener shunt regulator so that the pulse widths do not follow +5 V. <span class="tag t-ab">traced</span> <span class="tag t-ve">function assumed</span>`]
 };
 function info(id){const d=INFO[id];if(!d)return;$('info').innerHTML=`<h3>${d[0]} <span>${d[1]}</span></h3><p>${d[2]}</p>`}
@@ -374,7 +375,7 @@ function upd(){
   const on=(id,c)=>B[id].g.classList.toggle('on',!!c);
   on('ic34',q34);on('ic31',q31);on('ic36',q36);on('ic18',q18);on('lat',q34);on('ic32',s17);
   B.lat.st.textContent=q34?'holding the address':'transparent';
-  B.ic34.st.textContent=q34?'Q high: strobes blocked':'';
+  B.ic34.st.textContent=q34?'strobes enabled':'';
   B.ic31.st.textContent=q31?'Q high':'';B.ic36.st.textContent=q36?'Q high':'';
   B.ic18.st.textContent=q18?'Q high → A71':'';
   const chip=(r,cls,c)=>r.setAttribute('class','chip'+(c?' '+cls:''));
@@ -386,7 +387,7 @@ function upd(){
   for(const id of ['g1','l1','l2','g2'])on(id,0);
   B.c1.forEach((r,k)=>r.setAttribute('class','cell'+(at(sim.c1[k+1],i)?' hot':'')));
   B.c3.forEach((r,k)=>r.setAttribute('class','cell'+(at(sim.c3[k+1],i)?' hotw':'')));
-  const nd=v('node');B.ic33.st.textContent='node '+(nd?'H':'L');
+  B.ic33.st.textContent='8:'+(v('g3')?'H':'L')+' 12:'+(v('en')?'H':'L');
   const m=S.mode;B.ctlT.textContent='A9·A10 = '+(m==='rr'?'1':'0');B.ctlT2.textContent='A5 = '+(m==='ro'?'1':'0');B.ctlT3.textContent='A6 = '+(m==='wo'?'1':'0');B.ctlT4.textContent='A70 → IC18 '+(S.a70?'enabled':'blocked');
   B.ic29.st.textContent=m==='rr'?'after line 1':m==='wo'?'with the cycle':'does not start';
   /* core plane */
@@ -406,7 +407,8 @@ function phase(i){
   const v=k=>at(sim[k],i), L=[];
   const ix=v('ix'),iy=v('iy');
   if(i<0)L.push('<b>Idle.</b> The address is applied, the latches are transparent, the decoders have already selected their outputs.');
-  if(v('q34'))L.push('<b>IC34 running:</b> the latches hold the address'+(v('q31')||v('q36')?', both strobes are blocked, no current flows yet.':'.'));
+  if(v('q34'))L.push('<b>IC34 running:</b> the latches hold the address, both strobes are enabled.');
+  else if(i>0&&(v('q31')||v('q36')))L.push('<b>IC34 has dropped out early:</b> both strobes are blocked although a monoflop is still running.');
   if(ix===9||iy===9)L.push('<b>Conflict:</b> source and sink of the same wires are on at the same time; that would be a continuous current through the drivers.');
   else if(ix===1&&iy===1)L.push('<b>Read, full current:</b> both wires carry half the current in the read direction, the core at the crossing switches to 0.');
   else if(iy===1)L.push('<b>Read, set 2 only:</b> strobe B is on, IC1/IC7 still wait for stage 13 of delay line 1. Half the current alone switches no core.');
@@ -416,12 +418,12 @@ function phase(i){
   if(v('sense'))L.push('<b>Sense pulse:</b> the core held a 1 and has switched.');
   if(v('q18'))L.push('<b>IC18 running</b> (stage 12 of delay line 1), A71 follows six stages later: probably the window for the sense amplifiers.');
   const st36=sim.q36.indexOf(1);
-  if(S.mode==='rr'&&i>0&&!v('q31')&&!v('q36')&&!v('q34')&&!ix&&!iy&&st36>=0&&i<st36+T0)L.push('<b>Hand-over:</b> the read pulse is over, its edge runs through delay line 1; at stage 11 IC29 starts the write monoflop IC36.');
-  if(i<0&&(ix||iy))L.push('<b>Current even at idle:</b> with this reading of the IC33 node the drivers would be on all the time.');
-  if(!ix&&!iy&&!v('q34')){
-    if(v('q31'))L.push('<b>IC31 running,</b> strobe B follows one stage later.');
-    if(v('q36'))L.push('<b>IC36 has started,</b> strobe A follows three stages later through IC33E, IC33D and IC28.');
+  if(S.mode==='rr'&&i>0&&!v('q31')&&!v('q36')&&!ix&&!iy&&st36>=0&&i<st36+T0)L.push('<b>Hand-over:</b> the read pulse is over, its edge runs through delay line 1; at stage 11 IC29 starts the write monoflop IC36.');
+  if(!ix&&!iy&&v('q34')){
+    if(v('q31'))L.push('<b>IC31 running,</b> strobe B follows through IC28.');
+    if(v('q36'))L.push('<b>IC36 has started,</b> strobe A follows once stage '+S.tap+' of delay line 3 reaches IC33.');
   }
+  if(sim.tclr!==null&&i>=sim.tclr&&i<sim.tclr+3*S.ts)L.push('<b>Clear:</b> IC29 1Y has risen at the end of the delay lines; C22 and IC35 clear IC34, the window closes.');
   if(!L.length){
     const ends=['q31','q36','q18','a71','sa','sb'].map(k=>{const a=sim[k];for(let j=a.length-1;j>=0;j--)if(a[j])return j+T0;return -1e9});
     L.push(i>Math.max(...ends)?'<b>Cycle finished.</b> All monoflops have dropped out.':'<b>In between.</b>');
@@ -474,19 +476,19 @@ function steps(){
   const z=f(sim.q34), rdY=f(sim.iy.map(v=>v===1?1:0)), rdX=f(sim.ix.map(v=>v===1?1:0)), w=f(sim.ix.map(v=>v===-1?1:0)), q36=f(sim.q36);
   const r=x=>x?`${x[0]}–${x[1]} ns`:'none';
   const H=[
-   ['Hold the address',r(z),'IC34 starts, the latches hold the address, both strobes are blocked. IC31 starts at the same moment.'],
+   ['Open the window',r(z),'IC34 starts, the latches hold the address, IC33 gate 1 enables both strobes. IC31 starts on the same edge.'],
    ['Read',rdY?`set 2 ${r(rdY)}, set 1 ${rdX?'from '+rdX[0]+' ns':'never'}`:'no read current','Strobe B switches the line sinks and group sources. Set 1 only follows with stage 13 of delay line 1; the core switches only once both wires carry current.'],
    ['Hand-over',q36&&S.mode==='rr'?`IC36 from ${q36[0]} ns`:'none','The edge of the read pulse runs through delay line 1. Stage 12 starts IC18 (→ A71/A72); after the pulse IC29 starts the write monoflop through stage 11.'],
-   ['Write back',w?r(w):'no write current','Strobe A switches the line sources and group sinks: current in the opposite direction on both sets at once. Where a 0 belongs, the inhibit current cancels it.']];
+   ['Write back',w?r(w):'no write current','Strobe A switches the line sources and group sinks, from stage '+S.tap+' of delay line 3 to the end of the IC36 pulse: current in the opposite direction on both sets at once. Where a 0 belongs, the inhibit current cancels it.'],
+   ['Close',sim.tclr!==null&&sim.tclr<z[1]+1?`clear at ${sim.tclr} ns`:'IC34 runs out','IC29 1Y rises at the end of the delay lines; C22 and IC35 turn the edge into a clear pulse for IC34. The window closes, the latches are transparent again.']];
   $('steps').innerHTML=H.map(h=>`<div class="step"><h3>${h[0]}</h3><div class="when">${h[1]}</div><p>${h[2]}</p></div>`).join('');
 }
 
 /* ---------- controls ---------- */
 const TXT={rr:'A9 = A10 = high: IC36 starts after the read, at the end of delay line 1.',ro:'A5 high holds IC29: only IC31 runs, the core stays cleared, the bit is in the register.',wo:'A6 high: IC31 gets no edge, IC36 starts with IC34. Assumption: the core was cleared before.'};
-const NT={e:'Strobe A follows the IC36 pulse, three stages late.',hb:'Strobe A only about 3 stages long, at the start.',hf:'Strobe A only about 9 stages long, at the start.',lb:'Strobe A on almost all the time: does not fit a board that worked.',lf:'Strobe A on almost all the time: does not fit a board that worked.'};
+
 function seg(id,key,cast){const box=$(id);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=cast(b.dataset.v);for(const x of box.children)x.setAttribute('aria-pressed',x===b);sync();upd()})}
-seg('mode','mode',String);seg('bit','bit',Number);
-$('node').addEventListener('change',e=>{S.node=e.target.value;sync();upd()});
+seg('mode','mode',String);seg('bit','bit',Number);seg('tap','tap',Number);
 $('a70').addEventListener('change',e=>{S.a70=+e.target.value;upd()});
 for(const k of ['w34','w31','w36','w18','ts'])$(k).addEventListener('input',e=>{S[k]=+e.target.value;sync();upd()});
 $('xa').addEventListener('input',e=>{S.x=+e.target.value;upd()});
@@ -495,7 +497,7 @@ $('tslide').addEventListener('input',e=>{S.t=+e.target.value;upd()});
 $('back').addEventListener('click',()=>{S.t=Math.max(T0,S.t-10);upd()});
 $('fwd').addEventListener('click',()=>{S.t=Math.min(sim.T1,S.t+10);upd()});
 function sync(){
-  $('modetxt').textContent=TXT[S.mode];$('nodetxt').textContent=NT[S.node];
+  $('modetxt').textContent=TXT[S.mode];$('taptxt').textContent=`IC33 waits for stage ${S.tap} of delay line 3: strobe A starts about ${S.tap+2} stages after IC36 and ends with it.`;
   $('bittxt').textContent=S.mode==='wo'?'Here: the bit to be written.':'What the selected core holds before the cycle.';
   $('o34').textContent=S.w34+' ns';$('o31').textContent=S.w31+' ns';$('o36').textContent=S.w36+' ns';$('o18').textContent=S.w18+' ns';$('ots').textContent=S.ts+' ns';
 }
@@ -503,8 +505,8 @@ let last=0,raf=0;
 function tick(now){if(!S.play)return;const dt=last?(now-last)/1000:0;last=now;S.t+=dt*(+$('speed').value);if(S.t>sim.T1)S.t=T0;upd();raf=requestAnimationFrame(tick)}
 $('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play';if(S.play){last=0;if(S.t>=sim.T1-1)S.t=T0;raf=requestAnimationFrame(tick)}});
 draw();sync();run();info('ic31');upd();steps();
-for(const id of ['mode','bit','node','a70','w34','w31','w36','w18','ts'])$(id).addEventListener(id==='mode'||id==='bit'?'click':'input',()=>steps());
-$('node').addEventListener('change',()=>steps());$('a70').addEventListener('change',()=>steps());
+for(const id of ['mode','bit','tap','a70','w34','w31','w36','w18','ts'])$(id).addEventListener(id==='mode'||id==='bit'||id==='tap'?'click':'input',()=>steps());
+$('a70').addEventListener('change',()=>steps());
 }
 </script>
 </body>
