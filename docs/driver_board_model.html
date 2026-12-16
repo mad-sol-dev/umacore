@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);--acc:#ff4f00;--wr:light-dark(#1b5fd1,#5d9bff);--bad:#d11a2a;--off:light-dark(#d6d8dc,#2a2d31)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);--acc:#ff4f00;--rd:light-dark(#13873c,#3fd270);--wr:light-dark(#1b5fd1,#5d9bff);--bad:#d11a2a;--off:light-dark(#d6d8dc,#2a2d31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -36,7 +36,7 @@ button,select,input{font:inherit;color:inherit}
 <h1>Driver board, one memory cycle</h1>
 <p class="lede">With ten address bits the board selects one of 1024 cores and sends two currents in turn through the two wires that cross in that core: first the read current, then the write current in the opposite direction. Drag the time marker or press play.</p>
 <div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ve">assumed</span> a reading, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
-<div class="legend"><span>Lines and boxes:</span><span><i class="sw" style="background:var(--acc)"></i>read path active</span><span><i class="sw" style="background:var(--wr)"></i>write path active</span><span><i class="sw" style="background:var(--ink)"></i>trigger, enable, clear active</span><span><i class="sw" style="background:var(--bad)"></i>conflict</span><span><i class="sw" style="background:var(--line)"></i>idle</span></div>
+<div class="legend"><span>Lines and boxes:</span><span><i class="sw" style="background:var(--rd)"></i>read path active</span><span><i class="sw" style="background:var(--wr)"></i>write path active</span><span><i class="sw" style="background:var(--ink)"></i>trigger, enable, clear active</span><span><i class="sw" style="background:var(--bad)"></i>conflict</span><span><i class="sw" style="background:var(--line)"></i>idle</span></div>
 <p class="sub" style="max-width:none">Every line drawn on the driver board stands for a traced connection; small gates in between (IC27, IC30, IC32D–F, IC35) are not drawn as blocks. The blocks on the core board are assumed.</p>
 </div></header>
 
@@ -57,20 +57,21 @@ button,select,input{font:inherit;color:inherit}
 #bd .box{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
 #bd .blk{cursor:pointer}
 #bd .blk:hover .box{stroke:var(--ink)}
-#bd .on .box{stroke:var(--acc);stroke-width:2.4}
+#bd .on .box{stroke:var(--rd);stroke-width:2.4}
+#bd .onk .box{stroke:var(--ink);stroke-width:2.4}
 #bd .wonly .box{stroke:var(--wr);stroke-width:2.4}
 #bd .dash{fill:none;stroke:var(--mut);stroke-dasharray:5 4}
 #bd .ln{fill:none;stroke:var(--line);stroke-width:1.6}
 #bd .cell{fill:var(--off)}
-#bd .cell.hot{fill:var(--acc)}
+#bd .cell.hot{fill:var(--rd)}
 #bd .cell.hotw{fill:var(--wr)}
 #bd .core{fill:none;stroke:var(--line);stroke-width:1}
 #bd .chip{fill:var(--off)}
-#bd .chip.ra{fill:var(--acc)}
+#bd .chip.ra{fill:var(--rd)}
 #bd .chip.wa{fill:var(--wr)}
 #bd .chip.bad{fill:var(--bad)}
 #bd .chipt{font-size:11px;fill:var(--ink)}
-#bd .ln.on{stroke:var(--acc);stroke-width:2.6}
+#bd .ln.on{stroke:var(--rd);stroke-width:2.6}
 #bd .ln.onw{stroke:var(--wr);stroke-width:2.6}
 #bd .ln.onk{stroke:var(--ink);stroke-width:2.6}
 #bd .ln.bad{stroke:var(--bad);stroke-width:2.6}
@@ -104,7 +105,7 @@ button,select,input{font:inherit;color:inherit}
 <input type="range" id="tslide" min="-40" max="900" step="1" value="200" aria-label="Time marker">
 <select id="speed" aria-label="Playback speed" class="btn ghost"><option value="60">slow</option><option value="150" selected>medium</option><option value="400">fast</option></select>
 </div>
-<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current orange and up, write current blue and down. Each gate and inverter counts as one stage delay; the trigger delays of the monoflops (about 30–50 ns each) are left out. Model by Claude from the traced board, not a measurement. Point at a block or a stage of a delay line to see its delay; click for details.</p>
+<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current green and up, write current blue and down. Each gate and inverter counts as one stage delay; the trigger delays of the monoflops (about 30–50 ns each) are left out. Model by Claude from the traced board, not a measurement. Point at a block or a stage of a delay line to see its delay; click for details.</p>
 </div></section>
 
 <style>
@@ -445,7 +446,8 @@ function upd(){
   B.l1.g.querySelector('text').textContent=ln1<4?'IC3/IC9':'IC2/IC8';
   B.l2.g.querySelector('text').textContent=ln2<4?'IC5/IC11':'IC4/IC10';
   const q34=v('q34'),q31=v('q31'),q36=v('q36'),sb=v('sb'),sa=v('sa'),s17=v('s17'),q18=v('q18'),ix=v('ix'),iy=v('iy'),core=v('core'),inh=v('inh');
-  const on=(id,c)=>B[id].g.classList.toggle('on',!!c);
+  const PC={ic36:'wonly',inh:'wonly',ic34:'onk',lat:'onk',reg:'onk'};
+  const on=(id,c)=>B[id].g.classList.toggle(PC[id]||'on',!!c);
   on('ic34',q34);on('ic31',q31);on('ic36',q36);on('ic18',q18);on('lat',q34);on('ic32',s17);
   B.lat.st.textContent=q34?'holding the address':'transparent';
   B.ic34.st.textContent=q34?TX.s34[sim.enOK?0:1]:'';
@@ -485,7 +487,7 @@ function upd(){
   {const lv=sim.lv,O=[['A1',lv.A4?'H':'L'],['A7',at(sim.c1[12],i)?'H':'L'],['A12',v('a12')?'H':'L'],['A23',v('a23')?'H':'L'],['A25',v('a25')?'H':'L'],['A26',v('a26')?'H':'L'],['A27',lv.A9?'H':'L'],['A32',v('a32')?'~':'–'],['A71',v('a71')?'H':'L'],['A72',v('a72')?'H':'L']];O.forEach(([k,x],j)=>B.outT[j].textContent=k+' '+x)}
   /* core plane */
   const {gx,gy,cs}=B.grid, cx=gx+S.x*cs+cs/2, cy=gy+S.y*cs+cs/2;
-  const col=c=>c===1?'var(--acc)':c===-1?'var(--wr)':c===9?'var(--bad)':'var(--off)';
+  const col=c=>c===1?'var(--rd)':c===-1?'var(--wr)':c===9?'var(--bad)':'var(--off)';
   B.xw.setAttribute('x1',cx);B.xw.setAttribute('x2',cx);B.xw.setAttribute('stroke',col(ix));B.xw.setAttribute('stroke-width',ix?3.4:2);
   B.yw.setAttribute('y1',cy);B.yw.setAttribute('y2',cy);B.yw.setAttribute('stroke',col(iy));B.yw.setAttribute('stroke-width',iy?3.4:2);
   B.sel.setAttribute('cx',cx);B.sel.setAttribute('cy',cy);B.sel.setAttribute('fill',core?'var(--ink)':'var(--bg)');
@@ -535,7 +537,7 @@ if(document.fonts)document.fonts.ready.then(()=>{phSig='';sim&&upd()});
 /* ---------- timing diagram ---------- */
 const td=$('td');
 const ROWS=[['q34','IC34 cycle'],['q31','IC31 read'],['sb','strobe B'],['s17','IC32.4 set 1'],['q18','IC18'],['a71','A71'],['a72','A72'],['q36','IC36 write'],['sa','strobe A'],['ix','current set 1',1],['iy','current set 2',1],['core','core'],['sense','sense pulse'],['inh','inhibit']];
-const RC={q34:'ink',q31:'acc',sb:'acc',s17:'acc',q18:'mut',a71:'mut',a72:'mut',q36:'wr',sa:'wr',core:'ink',sense:'acc',inh:'wr'};
+const RC={q34:'ink',q31:'rd',sb:'rd',s17:'rd',q18:'mut',a71:'mut',a72:'mut',q36:'wr',sa:'wr',core:'ink',sense:'rd',inh:'wr'};
 function drawTD(){
   const W=td.clientWidth||800, LW=Math.min(130,W*.3), RH=22, H=ROWS.length*RH+26;
   td.setAttribute('viewBox',`0 0 ${W} ${H}`);td.setAttribute('height',H);
@@ -555,12 +557,12 @@ function drawTD(){
     d+=`L${x(sim.T1)},${prev}`;
     const c=bip?'var(--ink)':`var(--${RC[k]})`;
     if(bip){
-      for(let t=T0;t<=sim.T1;t++){const val=a[t-T0];if(val===1||val===-1){let e=t;while(e<=sim.T1&&a[e-T0]===val)e++;o+=`<rect x="${x(t)}" y="${val===1?mid-amp:mid}" width="${x(e)-x(t)}" height="${amp}" fill="${val===1?'var(--acc)':'var(--wr)'}" opacity=".85"/>`;t=e-1}}
+      for(let t=T0;t<=sim.T1;t++){const val=a[t-T0];if(val===1||val===-1){let e=t;while(e<=sim.T1&&a[e-T0]===val)e++;o+=`<rect x="${x(t)}" y="${val===1?mid-amp:mid}" width="${x(e)-x(t)}" height="${amp}" fill="${val===1?'var(--rd)':'var(--wr)'}" opacity=".85"/>`;t=e-1}}
       o+=`<line x1="${LW}" y1="${mid}" x2="${W-6}" y2="${mid}" stroke="var(--line)"/>`+segs;
     } else o+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.8"/>`;
   });
   const cx=x(S.t);
-  o+=`<line x1="${cx}" y1="0" x2="${cx}" y2="${H-18}" stroke="var(--acc)" stroke-width="2"/><path d="M${cx-6},0 L${cx+6},0 L${cx},8Z" fill="var(--acc)"/>`;
+  o+=`<line x1="${cx}" y1="0" x2="${cx}" y2="${H-18}" stroke="var(--ink)" stroke-width="2"/><path d="M${cx-6},0 L${cx+6},0 L${cx},8Z" fill="var(--ink)"/>`;
   td.innerHTML=o;
   td._x=x;td._LW=LW;td._W=W;
 }
