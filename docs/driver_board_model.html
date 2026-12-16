@@ -19,7 +19,8 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:600;margin:0 0 10
 h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:600;margin:0 0 14px}
 p{max-width:70ch;margin:0 0 12px}
 .tag{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
-.t-ab{color:var(--ink)}.t-ge{color:var(--acc)}.t-ve{color:var(--wr);border-style:dashed}.t-al{color:var(--mut)}
+.t-ab{color:var(--ink)}.t-ge{color:var(--ink);border-style:double;border-width:3px;padding:0 5px}.t-ve{color:var(--mut);border-style:dashed}.t-al{color:var(--mut);border-style:dotted}
+.sw{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 button,select,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -35,6 +36,8 @@ button,select,input{font:inherit;color:inherit}
 <h1>Driver board, one memory cycle</h1>
 <p class="lede">With ten address bits the board selects one of 1024 cores and sends two currents in turn through the two wires that cross in that core: first the read current, then the write current in the opposite direction. Drag the time marker or press play.</p>
 <div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ve">assumed</span> a reading, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
+<div class="legend"><span>Lines and boxes:</span><span><i class="sw" style="background:var(--acc)"></i>read path active</span><span><i class="sw" style="background:var(--wr)"></i>write path active</span><span><i class="sw" style="background:var(--ink)"></i>trigger, enable, clear active</span><span><i class="sw" style="background:var(--bad)"></i>conflict</span><span><i class="sw" style="background:var(--line)"></i>idle</span></div>
+<p class="sub" style="max-width:none">Every line drawn on the driver board stands for a traced connection; small gates in between (IC27, IC30, IC32D–F, IC35) are not drawn as blocks. The blocks on the core board are assumed.</p>
 </div></header>
 
 <style>
@@ -101,7 +104,7 @@ button,select,input{font:inherit;color:inherit}
 <input type="range" id="tslide" min="-40" max="900" step="1" value="200" aria-label="Time marker">
 <select id="speed" aria-label="Playback speed" class="btn ghost"><option value="60">slow</option><option value="150" selected>medium</option><option value="400">fast</option></select>
 </div>
-<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current orange and up, write current blue and down. Model by Claude from the traced board, not a measurement. Point at a block or a stage of a delay line to see its delay; click for details.</p>
+<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current orange and up, write current blue and down. Each gate and inverter counts as one stage delay; the trigger delays of the monoflops (about 30–50 ns each) are left out. Model by Claude from the traced board, not a measurement. Point at a block or a stage of a delay line to see its delay; click for details.</p>
 </div></section>
 
 <style>
@@ -240,12 +243,12 @@ function run(){
   const A9A10=lv.A9&&lv.A10, enOK=lv.A4&&lv.V5;
   const start=lv.A24&&lv.A4&&!(lv.A5&&lv.A6);            /* IC34: rising edge of B1·B2·NOT(A1·A2) */
   const q34o=start?pulse(0,1e6):Z();                      /* rising edge of IC34 Q; its end follows below */
-  const q31=mono(rise(or(K(lv.A6?1:0),q34o)),S.w31);      /* IC30A: A6 OR IC34 Q */
+  const q31=mono(rise(dl(or(K(lv.A6?1:0),q34o),2*ts)),S.w31); /* IC28A, IC30A: A26 = A6 OR IC34 Q */
   const c1=[...Array(13)].map((_,k)=>dl(q31,k*ts));
   const s17=dl(q31,13*ts);
   const q18=lv.A70?Z():mono(rise(c1[12]),S.w18);          /* 74121: B rises while A1/A2 (A70) are low */
   const c2=[...Array(7)].map((_,k)=>dl(q18,k*ts)), a71=c2[6], a72=nt(q18);
-  const y2=A9A10?dl(q31,12*ts):dl(nt(or(K(lv.A5?1:0),q34o)),ts);
+  const y2=A9A10?dl(q31,12*ts):dl(nt(or(K(lv.A5?1:0),q34o)),3*ts); /* IC28A, IC30B, IC29 */
   const q36=mono(rise(nt(y2)),S.w36);
   const c3=[...Array(13)].map((_,k)=>dl(q36,k*ts));
   /* IC29 1Y: rising edge clears IC34 through C22 and IC35 */
@@ -257,6 +260,7 @@ function run(){
   const g3=dl(and(q36,c3[S.tap]),ts);                     /* IC33 gate 3: IC36 Q AND the tap */
   const sa=dl(and(g3,en),ts);                             /* IC28D */
   const hasRead=q31.includes(1), hasWrite=q36.includes(1);
+  const a12=dl(nt(or(q36,c3[7])),2*ts), a23=dl(nt(q34),ts), a25=dl(or(K(lv.A5?1:0),q34),2*ts), a26=dl(or(K(lv.A6?1:0),q34),2*ts), a32=dl(and(sb,K(lv.A4?1:0)),ts);
   const cur=(r,w)=>r.map((v,i)=>v&&w[i]?9:v?1:w[i]?-1:0);
   const iy=cur(sb,sa), ix=cur(and(sb,s17),sa);
   const core=Z(), sense=Z(), inh=Z();
@@ -269,16 +273,16 @@ function run(){
     core[i]=c;
   }
   if(senseAt!==null)for(let t=senseAt;t<senseAt+40&&t<=T1;t++)sense[t-T0]=1;
-  sim={N,T1,q34,q31,sb,s17,q18,a71,a72,q36,sa,g3,en,tclr:tc===undefined?null:tclr,ix,iy,core,sense,inh,c1,c2,c3,y2,senseAt,flipAt,reg,readAt,lv,A9A10,enOK,start,hasRead,hasWrite};
+  sim={N,T1,q34,q31,sb,s17,q18,a71,a72,q36,sa,g3,en,tclr:tc===undefined?null:tclr,ix,iy,core,sense,inh,c1,c2,c3,y2,senseAt,flipAt,reg,readAt,a12,a23,a25,a26,a32,lv,A9A10,enOK,start,hasRead,hasWrite};
   $('tslide').max=T1;
   if(S.t>T1)S.t=T1;
 }
 
 const TX={
  left:n=>n+' ns left',
- dl:(k,n,ts)=>`Delay line ${k} · ${n} × ${ts} ns = ${n*ts} ns`,
+ dl:(k,n,ts)=>`Delay line ${k} · ${n} × ${ts} = ${n*ts} ns`,
  cell:(c,k,ts,src)=>`Stage ${k} · ${c[0]} · ${k*ts} ns after ${src}`+(c[1]?' · '+c[1]:''),
- dln:{dl1:'Delay line 1',dl2:'Delay line 2',dl3:'Delay line 3',out:'Outputs A71, A72'},
+ dln:{dl1:'Delay line 1',dl2:'Delay line 2',dl3:'Delay line 3',outs:'Outputs',out:'Outputs A71, A72'},
  ctl:'Inputs', wire:'factory wire',
  s34:['strobes enabled','strobes blocked'], s29:['after line 1','held (A5)','with the cycle'],
  off18:'off (A70 H)', start:['start','no start'], v5:['ok','low'],
@@ -327,6 +331,8 @@ function blk(id,x,y,w,h,title,sub){
 }
 const LN={};
 const L=(pts,key)=>{const e=el('polyline',{points:pts,class:'ln'});if(key)LN[key]=e;return e};
+const P=(d,key)=>{const e=el('path',{d,class:'ln'});if(key)LN[key]=e;return e};
+const dot=(cx,cy)=>el('circle',{cx,cy,r:2.6,fill:'var(--mut)'});
 const dlg=id=>{const g=el('g',{class:'blk',tabindex:0,role:'button','aria-label':TX.dln[id]});g.addEventListener('click',()=>info(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();info(id)}});return g};
 function draw(){
   bd.textContent='';
@@ -336,14 +342,15 @@ function draw(){
   L('580,47 600,47','o1');L('580,97 600,97','o2');L('580,152 600,152','o3');L('580,202 600,202','o4');
   L('110,330 130,330','trg34');L('110,410 130,410','a6');
   L('240,310 255,310','a25');L('185,340 185,380','trg31');L('240,410 255,410','q31');
-  L('465,410 480,410','s12');L('530,410 560,410','s12b');
+  L('462,410 480,410','s12');L('474,410 474,378 548,378 548,395 560,395','s12b');
   L('437,398 437,364 300,364 300,345','s11');L('345,310 355,310','trg36');L('455,310 470,310','q36');
-  L('669,322 669,352 320,352 320,345','s12c');L('255,330 240,330','clr');
-  L('765,310 790,310','g3');L('185,440 185,456 850,456 850,430','q31b');L('185,280 185,272 820,272 820,280','en');
+  L('669,322 669,358 320,358 320,345','s12c');L('255,330 240,330','clr');P('M462,310 V331 H663 a6,6 0 0 0 12,0 H692','q36b');
+  L('765,310 790,310','g3');L('185,440 185,456 850,456 850,430','q31b');L('185,280 185,272 728,272 728,284','en');L('765,334 790,334','en2');
   L('185,272 185,150','le');
   L('529.5,298 529.5,287 688,287 688,300 692,300','wire');L('634.5,298 634.5,292 681,292 681,314 692,314','trk');
-  L('655,408 664,408','q18');L('739,408 745,408','a71l');L('655,431 745,431','a72l');L('60,440 60,470 600,470 600,440','a70');
-  L('840,280 840,250 590,250 590,232','str');txt(700,264,'strobes A, B to the drivers','sm');
+  L('655,408 664,408','q18');L('739,408 745,408','a71l');L('655,431 745,431','a72l');P('M60,440 V470 H600 V462 a6,6 0 0 0 0,-12 V440','a70');
+  P('M840,280 V250 H590 V208 a6,6 0 0 0 0,-12 V158 a6,6 0 0 0 0,-12 V103 a6,6 0 0 0 0,-12 V62 M590,217 H580 M590,167 H580 M590,112 H580 M590,62 H580','str');txt(600,262,'STROBE_A, STROBE_B (IC28)','sm');
+  dot(474,410);dot(462,310);
   /* address path */
   blk('in',10,70,100,70,'Address','A13–A22');
   blk('lat',130,60,120,90,'Latches','IC19 IC20 IC21');
@@ -378,11 +385,11 @@ function draw(){
   blk('ic29',255,285,90,60,'IC29','start select');
   blk('ic36',355,280,100,60,'IC36','74121 write');
   B.c3=[];B.c3t=[];{const g=dlg('dl3');for(let k=1;k<=12;k++){const r=el('rect',{x:470+(k-1)*17.5,y:298,width:14,height:24,rx:2,class:'cell'},g);B.c3t.push(el('title',{},r));B.c3.push(r)}}
-  B.dl3L=txt(470,337,'','sm');B.wireL=txt(535,284,TX.wire,'sm');B.cutX=txt(657,296,'×','md',null,'middle');
+  B.dl3L=txt(470,349,'','sm');B.wireL=txt(535,284,TX.wire,'sm');B.cutX=txt(657,296,'×','md',null,'middle');
   blk('ic33',692,284,73,60,'IC33','7411');
   B.c1=[];B.c1t=[];{const g=dlg('dl1');for(let k=1;k<=12;k++){const r=el('rect',{x:255+(k-1)*17.5,y:398,width:14,height:24,rx:2,class:'cell'},g);B.c1t.push(el('title',{},r));B.c1.push(r)}}
   B.dl1L=txt(255,390,'','sm');txt(255,436,'stage 11 → IC29, 12 → IC18, 13 → IC1/IC7','sm');
-  blk('ic32',480,385,50,46,'IC32','stage 13');
+  blk('ic32',480,385,60,46,'IC32B','→ IC1/IC7');
   blk('ic18',560,380,95,60,'IC18','74121');
   B.c2=[];B.c2t=[];{const g=dlg('dl2');for(let k=1;k<=6;k++){const r=el('rect',{x:664+(k-1)*13,y:398,width:10,height:20,rx:2,class:'cell'},g);B.c2t.push(el('title',{},r));B.c2.push(r)}}
   B.dl2L=txt(664,451,'','sm');
@@ -390,7 +397,8 @@ function draw(){
   blk('ic28',790,280,100,150,'IC28','strobes');
   B.sA=el('rect',{x:800,y:330,width:80,height:30,rx:4,class:'chip'});txt(840,350,'A write','chipt',null,'middle');
   B.sB=el('rect',{x:800,y:370,width:80,height:30,rx:4,class:'chip'});txt(840,390,'B read','chipt',null,'middle');
-  blk('vt',910,290,82,70,'VCC_TIM','R13 CR17');
+  blk('vt',910,284,82,42,'VCC_TIM','R13 CR17');
+  blk('outs',910,334,82,106,TX.dln.outs,'');B.outT=[...Array(10)].map((_,j)=>txt(j<5?917:954,370+(j%5)*15,'','sm'));
 }
 
 /* ---------- block texts ---------- */
@@ -408,10 +416,10 @@ const INFO={
  ctl:['Inputs','A4, A5, A6, A9, A10, A24, A70',`Set the levels in the “Input contacts” card. IC34 starts on the rising edge of B1·B2·NOT(A1·A2): B1 = A4, B2 = A24, A1 = A5 OR IC34 Q, A2 = A6 OR IC34 Q. IC31 starts on a rising edge of A6 OR IC34 Q (IC30A). IC36 starts through IC29: with A9 and A10 both high at the end of delay line 1, otherwise with A5 OR IC34 Q. A70 low lets IC18 start. Open TTL inputs read as high; R31 holds A24 low. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">meaning assumed</span>`],
  ic34:['IC34','74122, cycle monoflop',`Starts on the rising edge of B1·B2·NOT(A1·A2): A24 (B2) with A4 high (B1), unless A5 and A6 are both high. Since A1/A2 = A5/A6 OR Q, Q high also blocks retriggering. While Q is high, the latches hold the address and IC33 gate 1 enables both strobes; the rising edge also starts IC31 through IC30A. Normally the clear from IC35 pin 6 ends it, an edge pulse made by C22/R27 when IC29 1Y rises at the end of delay line 3. Own time set by R28 (47.5 kΩ) and C23, about 1.5 µs with 100 pF. <span class="tag t-ab">traced</span> <span class="tag t-ve">times assumed</span>`],
  ic31:['IC31','74121, read monoflop',`A1/A2 on GND <span class="tag t-ge">measured</span>, started on B. Q enables strobe B (IC28B) and runs into delay line 1. Timing by R22 + R24 and C21, estimated 250–335 ns with C21 = 100 pF. <span class="tag t-ab">traced</span>`],
- ic29:['IC29','74H50, AND-OR-invert',`2Y = NOT(2A·2B + 2C·2D) starts IC36 on its falling edge. With A9 = A10 = high it follows stage 11 of delay line 1, otherwise A5 or IC34 Q. 1Y ends the cycle: with A9 = A10 = high it is NOT(stage 12 of delay line 3), otherwise it rises once both delay lines have passed stage 11; its rising edge clears IC34. <span class="tag t-ab">traced</span>`],
+ ic29:['IC29','74H50, AND-OR-invert',`2Y = NOT(2A·2B + 2C·2D) starts IC36 on its falling edge: 2A = NOT(A9·A10) from IC27C, 2B = A25 = A5 OR IC34 Q, 2C = A9·A10 from IC32F, 2D = stage 11 of delay line 1. With A9 = A10 = high it follows stage 11 of delay line 1, otherwise A5 OR IC34 Q. 1Y ends the cycle: 1A = stage 12 of delay line 3 (IC32A), 1B = A9·A10, 1C = NAND of stage 11 of delay lines 1 and 3 (IC27D), 1D = NOT(A9·A10); its rising edge clears IC34 through C22 and IC35C. A9 and A10 reach IC29 through IC27 and IC32; that path is not drawn as a line. <span class="tag t-ab">traced</span>`],
  ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and to IC33 pin 11 (gate 3, strobe A). Timing by R29 + R30 and C24, estimated 250–335 ns. <span class="tag t-ab">traced</span>`],
  ic33:['IC33','7411, three AND gates with three inputs',`Gate 3: IC36 Q (pin 11) AND the tap of delay line 3 on pins 9/10, output pin 8 to strobe A. Strobe A therefore starts when the tap arrives and ends with the IC36 pulse. The tap is stage 4, through a wire glued in at the factory from IC25 pin 10 to pin 10; the original track from stage 10 to pin 9 is cut <span class="tag t-ge">measured</span>. Gate 1: IC34 Q (pin 13) AND A1_TRIG_B1 = A4 (pin 1) AND the divider R25/R26 from +5V (pin 2), enables both strobes. <span class="tag t-ab">traced</span> Whether 7411, 74H11 or 74LS11 is open.`],
- ic32:['IC32B','stage 13 of delay line 1',`Inverts stage 12 and so enables the sources of IC1/IC7: set 1 gets the read current about 13 stages later than set 2. <span class="tag t-ab">traced</span>`],
+ ic32:['IC32B','stage 13 of delay line 1',`Inverts stage 12 of delay line 1 and drives S1, the source strobe, of IC1/IC7 (net S1_IC1_IC7): set 1 gets the read current about 13 stages after IC31 starts, set 2 at once. IC18 is fed from stage 12 directly, not from IC32B. The other gates of IC32: IC32A is stage 12 of delay line 3, IC32E/IC32D buffer A9 to A27 and IC27, IC32F turns NOT(A9·A10) into A9·A10 for IC29. <span class="tag t-ab">traced</span>`],
  ic18:['IC18','74121',`A1/A2 on A70, B on stage 12 of delay line 1. A 74121 starts on a rising B only while an A input is low: A70 low enables IC18, A70 high or open blocks it. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72; nothing else on this board uses them. Timing by R33 (to +5V, not known) and C16, read as 10 nF, which would make the pulse at least about 10 µs; the slider is a placeholder. <span class="tag t-ab">traced</span> <span class="tag t-ve">purpose assumed</span>`],
  ic28:['IC28','7437, strobe buffer',`Strobe B = NAND(IC31 Q, IC33 pin 12): line sinks and group sources IC6/IC12. Strobe A = NAND(IC33 pin 8, IC33 pin 12): line sources and all group sinks. IC33 pin 12 is the enable from IC34. Active low per the DS75325 truth table. <span class="tag t-ab">traced</span>`],
  vt:['VCC_TIM','R13, CR17, C3, C4, C27',`Separate supply for IC28, IC31, IC33, IC36 and the timing resistors, through 82 Ω from A31/A68, CR17 to GND. Probably a Zener shunt regulator so that the pulse widths do not follow +5 V. <span class="tag t-ab">traced</span> <span class="tag t-ve">function assumed</span>`]
@@ -420,6 +428,7 @@ INFO.dl1=()=>['Delay line 1','IC23, IC24 (7404), 12 stages',`Each inverter delay
 INFO.dl3=()=>['Delay line 3','IC25, IC26 (7404) and IC32A, 12 stages',`Each inverter delays the edge of IC36 Q by about ${S.ts} ns; 12 stages make ${12*S.ts} ns. Taps: stage ${S.tap} (${S.tap*S.ts} ns) → IC33 pins 9/10, start of strobe A (stage 4 through the factory wire, originally stage 10); stage 7 → IC27 → A12; stage 11 → IC27 → IC29 1C; stage 12 → IC29 1A, whose rising edge after the pulse clears IC34. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
 INFO.dl2=()=>['Delay line 2','IC17 (7404), 6 stages',`Delays IC18 Q by six inverters, about ${6*S.ts} ns, to A71. An even number of stages, so A71 has the polarity of Q. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
 INFO.out=()=>['A71, A72','outputs to the core board',`A71 = IC18 Q after six inverters (IC17), about ${6*S.ts} ns later; A72 = IC18 Q̄, directly. Both only go to the connector. Idle, or with A70 high: A71 low, A72 high. <span class="tag t-ab">traced</span> Assumed: a sampling signal for the sense amplifiers on the core board. The model does not tie the sense pulse or the data register to them, because the core board is not traced.`];
+INFO.outs=['Outputs','A1, A7, A12, A23, A25, A26, A27, A32, A71, A72',`All from the schematic; where they go on the core board is not traced yet. A1 = A4 through two inverters of IC35 (A1_TRIG_B1). A7 = stage 12 of delay line 1. A12 = NOT(IC36 Q OR stage 7 of delay line 3) through IC27A and IC28C: low from the start of the IC36 pulse until 7 stages after its end. A23 = IC34 Q inverted (IC35D). A25 = A5 OR IC34 Q, A26 = A6 OR IC34 Q (IC28A, IC30). A27 = A9 buffered (IC32E, IC32D). A32: IC22 (75453) pulls TR1 pin 1 low while strobe B is on and A4 is high; the secondary reaches A32 through CR18 (anode at A32), so A32 gets a pulse at one of the edges, which one depends on the winding sense (shown as ~ while IC22 is on). A71 and A72 come from IC18. <span class="tag t-ab">traced</span>`];
 function info(id){let d=INFO[id];if(!d)return;if(typeof d==='function')d=d();$('info').innerHTML=`<h3>${d[0]} <span>${d[1]}</span></h3><p>${d[2]}</p>`}
 
 /* ---------- update diagram for time t ---------- */
@@ -466,13 +475,14 @@ function upd(){
   lit('trg36',st36>=0&&i>=st36+T0-tsd&&i<st36+T0+tsd,'onw');lit('q36',q36,'onw');lit('g3',v('g3'),'onw');
   lit('wire',w4&&at(sim.c3[4],i),'onw');if(w4)LN.trk.setAttribute('class','ln cut');else lit('trk',at(sim.c3[10],i),'onw');
   lit('s12c',at(sim.c3[sim.A9A10?12:11],i),'onw');lit('clr',sim.tclr!==null&&i>=sim.tclr&&i<sim.tclr+2*tsd,'onk');
-  lit('en',v('en'),'onk');lit('le',q34,'onk');lit('str',sa||sb,sa&&sb?'bad':sa?'onw':'on');
+  lit('en',q34,'onk');lit('en2',v('en'),'onk');lit('q36b',q36,'onw');lit('le',q34,'onk');lit('str',sa||sb,sa&&sb?'bad':sa?'onw':'on');
   B.dl1L.textContent=TX.dl(1,12,tsd);B.dl2L.textContent=TX.dl(2,6,tsd);B.dl3L.textContent=TX.dl(3,12,tsd);
   B.c1t.forEach((e,k)=>e.textContent=TX.cell(DL1[k],k+1,tsd,'IC31'));B.c2t.forEach((e,k)=>e.textContent=TX.cell(DL2[k],k+1,tsd,'IC18'));B.c3t.forEach((e,k)=>e.textContent=TX.cell(DL3[k],k+1,tsd,'IC36'));
   for(const k in TX.tt)B[k].tt.textContent=TX.tt[k](tsd);
   B.ic33.st.textContent=(sim.lv.V5?'':'2:L ')+'8:'+(v('g3')?'H':'L')+' 12:'+(v('en')?'H':'L');
   {const lt=k=>{const r=S.in[k];if(k==='A24')return 'A24 '+(r==='P'?'↑':r==='L'?'L':'(L)');if(k==='V5')return '5V '+TX.v5[r==='ok'?0:1];return k+' '+(r==='o'?'(H)':r)};['A4','A24','A5','A6','A9','A10','A70','V5'].forEach((k,j)=>B.ctlT[j].textContent=lt(k));B.ctl.st.textContent=TX.start[sim.start?0:1]}
   B.ic29.st.textContent=sim.A9A10?TX.s29[0]:sim.lv.A5?TX.s29[1]:TX.s29[2];$('bittxt').textContent=TX.bit[sim.hasRead?0:1];
+  {const lv=sim.lv,O=[['A1',lv.A4?'H':'L'],['A7',at(sim.c1[12],i)?'H':'L'],['A12',v('a12')?'H':'L'],['A23',v('a23')?'H':'L'],['A25',v('a25')?'H':'L'],['A26',v('a26')?'H':'L'],['A27',lv.A9?'H':'L'],['A32',v('a32')?'~':'–'],['A71',v('a71')?'H':'L'],['A72',v('a72')?'H':'L']];O.forEach(([k,x],j)=>B.outT[j].textContent=k+' '+x)}
   /* core plane */
   const {gx,gy,cs}=B.grid, cx=gx+S.x*cs+cs/2, cy=gy+S.y*cs+cs/2;
   const col=c=>c===1?'var(--acc)':c===-1?'var(--wr)':c===9?'var(--bad)':'var(--off)';

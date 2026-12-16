@@ -3,7 +3,7 @@
 IC34 opens the window and starts IC31, delay line 1, IC18, IC36 started from the end of delay line 1,
 strobe A through IC33 (7411), and the clear of IC34 from the end of delay line 3 (IC29 1Y, C22, IC35).
 Usage: python3 timing_sketch_cycle.py ../docs/driver_board_timing_cycle.svg
-1 unit = one gate delay (about 10 ns for a 7404). Monoflop trigger delays are left out; the IC34
+1 unit = one gate delay (about 10 ns for a 7404). Monoflop trigger delays are left out; IC31 starts two gates (IC28A, IC30A) after IC34 Q; the IC34
 pulse is taken as longer than the cycle, so the clear ends it. A4 and the +5V divider on IC33 are
 taken as high. IC18 pulse width is a placeholder (R33 unknown). Written by Claude; not a measurement."""
 import sys
@@ -24,7 +24,7 @@ def mono(trig_rise, width):                    # pulse of given width at each ri
                 if t + k in out: out[t + k] = 1
     return out
 Q34_open = {t: 1 if t >= 0 else 0 for t in ts}       # IC34 Q rises at 0, ended by the clear below
-Q31 = {t: 1 if 0 <= t < T31 else 0 for t in ts}
+Q31 = {t: 1 if 2 <= t < 2 + T31 else 0 for t in ts}  # IC31 B = A26: IC28A, IC30A after IC34 Q
 d11 = chain(11, Q31); d12 = chain(12, Q31)
 s1_17 = inv(d12)                                 # IC32B: S1 of IC1/IC7
 Q18 = mono(d12, T18)                             # IC18 B = end of delay line 1

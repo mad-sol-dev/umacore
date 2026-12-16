@@ -109,7 +109,7 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 | A35, A69 | VCC_TIM |
 | A13–A22 | address in |
 | A24 | cycle start (IC34 B2) |
-| A4, A5, A6, A9, A10, A70 | control inputs (IC35, IC32, IC27, IC18) |
+| A4, A5, A6, A9, A10, A70 | control inputs (IC35, IC32, IC27, IC18; A70 enables IC18 when low), see [findings](driver_board_findings.md#inputs-and-outputs-of-the-timing) |
 | A1, A23, A25, A26, A7, A12, A27, A71, A72 | control and timing outputs |
 | A32 | TR1 through CR18 |
 | A36–A43, A60–A67 | group switch outputs |

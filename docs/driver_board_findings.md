@@ -2,7 +2,7 @@
 
 [← Circuit structure](driver_board_circuit.md)
 
-Running notes on what the board does and why, kept while the tracing is checked and before the board is powered. An interactive model of one cycle, built from these notes, is in [driver_board_model.html](driver_board_model.html); download it and open it in a browser. Written by Claude from the traced KiCad board and the maintainer's measurements on the board. Every point says where it comes from:
+Running notes on what the board does and why, kept while the tracing is checked and before the board is powered. An interactive model of one cycle, built from these notes, is in [driver_board_model.html](driver_board_model.html); download it and open it in a browser. The connections the model relies on are checked against the netlist of the KiCad schematic by `tools/check_model_nets.py` (92 checks, all passing on 16 December 2026). Written by Claude from the traced KiCad board and the maintainer's measurements on the board. Every point says where it comes from:
 
 - *measured*: by the maintainer, on the board
 - *traced*: from the KiCad project, board and schematic (state of 16 December 2026)
@@ -74,7 +74,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 ## Delay line 1 (IC31 → IC23/IC24) and delay line 2 (IC18 → IC17)
 
-*Traced:* IC31 (74121, A1/A2 on GND, *measured*) is started on B by IC30A = NOT(NOT A6 · NOT IC34 Q), i.e. by a rising edge of A6 or of IC34 Q. The same net goes to IC34 A2 and A26. Its Q runs through twelve 7404 inverters:
+*Traced:* IC31 (74121, A1/A2 on GND, *measured*) is started on B by IC30A = NOT(NOT A6 · NOT IC34 Q), i.e. by a rising edge of A6 or of IC34 Q. IC34 Q reaches IC30A through IC28A (the latch enable), so IC31 starts two gates after IC34. The same net goes to IC34 A2 and A26. Its Q runs through twelve 7404 inverters:
 
 | Stage | Inverter (in → out) | Output also goes to |
 |---|---|---|
@@ -87,9 +87,9 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 IC31 timing: R22 3.0 kΩ + R24 1.2 kΩ, C21 marked "100G" and assumed 100 pF; same estimate as IC36, about 250–335 ns. IC31 Q̄ is not used.
 
-*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. Q runs through six inverters of IC17 to A71, Q̄ goes straight to A72. Timing by R33 (value not known yet) and C16, read by the maintainer as .01M 50V X5F, i.e. 10 nF.
+*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33 (value not known yet) and C16, read by the maintainer as .01M 50V X5F, i.e. 10 nF.
 
-*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 would enable it only in some cycles. This does not fit C16 well: a 74121 needs at least 1.4 kΩ as timing resistor, so with 10 nF the IC18 pulse is at least about 10 µs (tw ≈ 0.7 · R · C), more than ten times one cycle. Either the reading of C16 or this reading of IC18 is wrong; R33 and C16 will tell.
+*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 low would enable it only in some cycles. This does not fit C16 well: a 74121 needs at least 1.4 kΩ as timing resistor, so with 10 nF the IC18 pulse is at least about 10 µs (tw ≈ 0.7 · R · C), more than ten times one cycle. Either the reading of C16 or this reading of IC18 is wrong; R33 and C16 will tell.
 
 ## Strobes: which monoflop switches which current
 
@@ -111,7 +111,7 @@ A current path needs a group switch and a line switch of the same set (set 1: IC
 
 *Assumed:* a core memory cycle in two halves, inside a window set by IC34:
 
-1. IC34 starts. Its Q closes the address latches (IC28A, enable low while Q is high), enables both strobes through IC33 gate 1 and, through IC30A, starts IC31 with its rising edge.
+1. IC34 starts. Its Q closes the address latches (IC28A, enable low while Q is high), enables both strobes through IC33 gate 1 and, through IC28A and IC30A, starts IC31 two gates later.
 2. Read: IC31 drives strobe B for its whole pulse. Set 2 is on from the start, set 1 only from stage 13 of delay line 1 (about 130 ns later) to the end. Why, is open; one reason could be to keep the switching noise of the two half-currents apart.
 3. Hand-over: about 12 stages after the end of the read pulse, IC29 starts IC36.
 4. Write back: strobe A in the opposite direction, from stage 4 of delay line 3 to the end of the IC36 pulse.
@@ -123,7 +123,37 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 width a placeholder.*
 
-*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 84 stages, roughly 850 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With 100 pF the data sheet formula gives about 1.5 µs (tw = 0.32 · R · C · (1 + 0.7/R), R in kΩ, C in pF, tw in ns; given for larger capacitors, so only a rough figure), longer than the cycle, and the clear ends the window. With 10 pF it would be about 150 ns and cut off the read current. This is one more reason to take "100G" as 100 pF.
+*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With 100 pF the data sheet formula gives about 1.5 µs (tw = 0.32 · R · C · (1 + 0.7/R), R in kΩ, C in pF, tw in ns; given for larger capacitors, so only a rough figure), longer than the cycle, and the clear ends the window. With 10 pF it would be about 150 ns and cut off the read current. This is one more reason to take "100G" as 100 pF.
+
+## Inputs and outputs of the timing
+
+*Traced:* IC34 (74122) starts on the rising edge of B1·B2·NOT(A1·A2). B1 is A4 through two inverters of IC35 (`A1_TRIG_B1`), B2 is A24 with R31 to GND, A1 is A25 = A5 OR IC34 Q (IC30B), A2 is A26 = A6 OR IC34 Q (IC30A). Q high therefore also blocks retriggering during the cycle. Open TTL inputs read as high; A24 is held low by R31.
+
+| Contact | Goes to | Open reads | Effect |
+|---|---|---|---|
+| A4 | IC35B/IC35E → IC34 B1, IC33 pin 1, IC22; out on A1 | high | low: IC34 does not start, both strobes blocked |
+| A24 | IC34 B2, R31 to GND | low | rising edge starts IC34 (with A4 high) |
+| A5 | IC35F → IC30B → IC34 A1, IC29 2B; out on A25 | high | high: IC36 does not start with the cycle |
+| A6 | IC35A → IC30A → IC34 A2, IC31 B; out on A26 | high | high: IC31 gets no edge, no read current |
+| A5 and A6 | | | both high: IC34 cannot start at all |
+| A9, A10 | IC32E/D → IC27 pin 9 (A27), IC27 pin 10 | high | both high: IC36 after delay line 1, end of cycle after delay line 3 |
+| A70 | IC18 A1/A2 | high | low: IC18 runs; high or open: IC18 blocked |
+| +5V | R25/R26 → IC33 pin 2 | | below about 3.65 V: both strobes blocked |
+
+With every input open nothing happens, since A5 and A6 then block IC34. With A5 and A6 both low and A9/A10 not both high, IC31 and IC36 start together and strobe A and strobe B overlap, source and sink of the same lines on at once; that setting is presumably not used.
+
+| Output | Source |
+|---|---|
+| A1 | A4 through two inverters of IC35 |
+| A7 | stage 12 of delay line 1 |
+| A12 | NOT(IC36 Q OR stage 7 of delay line 3), through IC27A and IC28C |
+| A23 | IC34 Q inverted (IC35D) |
+| A25, A26 | A5 OR IC34 Q, A6 OR IC34 Q |
+| A27 | A9 buffered (IC32E, IC32D) |
+| A32 | TR1 secondary through CR18 (anode at A32); IC22 drives TR1 while strobe B is on and A4 is high |
+| A71, A72 | IC18 Q after six inverters of IC17, IC18 Q̄ |
+
+*Assumed:* A24 carries the start edge and is a short pulse. Both B inputs could do it, but A4 also enables the strobes and so has to stay high for the whole cycle. A level on A24 that is still high when the clear ends would start IC34 again, since a rising clear triggers a 74122 whose other inputs are active (TI function table). Which edge of the TR1 pulse reaches A32 depends on the winding sense and is not known.
 
 ## Open points
 
