@@ -34,6 +34,7 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 - Driver board, component side: backlit photos stitched into one image (`stitched/`). The `_max_under_ics` variant takes the brightest pixel across all oblique views, so pads under parts become visible.
 - Connector: the driver board side of the 73 contacts is known: +5 V on A29, the driver supply VCC2 on A73, a separate supply for the timing parts (VCC_TIM) fed through R13 from A31/A68 and present on A35/A69, address on A13–A22, drive lines on A36–A67. Supply voltages and the card-edge pinout of the core board are not known yet. From the traced logic the driver board seems to run the whole read-restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)).
 - Core board: semiconductors listed (see [core board](docs/core_board.md)), not scanned or traced yet. Chipped diodes to be replaced. Sense amplifiers, data register and inhibit drivers are expected there.
+- Later: once the core board is traced, the [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) is to grow into a full core memory simulator: write an image into the core plane, switch off, read it back. As with the driver board, the schematic is to be drawn alongside the tracing, since unconnected pins show where tracks are still missing.
 
 ## Documentation
 
