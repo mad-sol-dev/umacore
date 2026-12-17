@@ -29,6 +29,9 @@ pixels / ppi * 25.4 mm * scale, ppi from the PNG pHYs chunk or 300 if there is n
 default). --hires takes a larger photo of the same board (any of the 8 rotations/mirrorings),
 finds the orientation that matches the embedded image and puts it on the same rectangle.
 
+Stills: --stills renders the images in STILLS below from the page itself (docs/driver_board_nets.html
+?still=1, with the page's default slider values, nothing moving) in headless Chromium.
+
 Model signals: docs/net_highlight/signal_pins.json maps the signals of the function model
 (docs/driver_board_model.html) to pins such as "IC31.6"; this script looks up the net of each
 pin on the board and writes the result into nets.js. Pins rather than net names, so that a net
@@ -66,6 +69,14 @@ SUPPLY = {
     "VCC_TIM": (["R13.2"], "out"),
     "A31_A68_VTIM_FEED": (None, "out"),
 }
+
+# Still images rendered by --stills into <out>: file name, width in pixels, lit net (None: none).
+# The net for the start page preview is the maintainer's choice.
+STILLS = [
+    ("driver_board_copper.jpg", 2400, None),            # driver board page, full size
+    ("driver_board_copper_small.jpg", 1040, None),      # driver board page, shown at 520 px
+    ("driver_board_srccol_ic1_ic7.jpg", 1000, "SRCCOL_IC1_IC7"),   # start page preview, shown at 500 px
+]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -476,8 +487,40 @@ def poster_svg(board, nets_out, photo_b64, width_mm, title):
     return "\n".join(o)
 
 
+def chromium():
+    return shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
+
+
+def render_stills(out, view):
+    """Screenshots of the page in still mode, one per entry of STILLS."""
+    from urllib.parse import quote
+    from PIL import Image
+    exe = chromium()
+    if not exe:
+        print("no chromium found, stills skipped")
+        return
+    page = os.path.join(REPO, "docs", "driver_board_nets.html")
+    for name, px, net in STILLS:
+        h = math.ceil(px * view[3] / view[2])
+        url = "file://" + page + "?still=1" + (f"&net={quote(net)}" if net else "")
+        with tempfile.TemporaryDirectory() as td:
+            png = os.path.join(td, "still.png")
+            r = subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                                "--allow-file-access-from-files", f"--user-data-dir={td}/prof",
+                                f"--window-size={px},{h}", "--virtual-time-budget=8000",
+                                f"--screenshot={png}", url], capture_output=True, text=True, timeout=300)
+            if not os.path.exists(png):
+                print(f"{name}: no screenshot\n{r.stderr[-1500:]}")
+                continue
+            im = Image.open(png).convert("RGB").crop((0, 0, px, h))
+            dst = os.path.join(out, name)
+            with open(dst, "wb") as f:
+                f.write(jpeg_bytes(im, 85))
+            print(f"wrote {dst} ({px}x{h}, {os.path.getsize(dst) // 1024} kB)" + (f", lit net {net}" if net else ""))
+
+
 def svg_to_pdf(svg_path, pdf_path, w_mm, h_mm):
-    exe = shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
+    exe = chromium()
     if not exe:
         print("no chromium found, PDF skipped")
         return False
@@ -508,6 +551,7 @@ def main():
     ap.add_argument("--hires", help="larger photo of the same board for the poster (orientation found automatically)")
     ap.add_argument("--poster-width", type=float, default=600, help="poster width in mm (default 600)")
     ap.add_argument("--pdf", action="store_true", help="also write the poster as PDF (needs chromium)")
+    ap.add_argument("--stills", action="store_true", help="render the still images in STILLS from the page (needs chromium)")
     a = ap.parse_args()
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = None
@@ -547,6 +591,9 @@ def main():
           f"{len(sig_out)} model signals")
     for m in missing:
         print("signal pin not on the board:", m)
+
+    if a.stills:
+        render_stills(a.out, board["view"])
 
     if a.poster:
         photo = ref

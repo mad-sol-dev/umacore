@@ -18,11 +18,11 @@ How the board works: [circuit structure](driver_board_circuit.md), [findings and
 
 Click an image for the full-size version.
 
-### KiCad layout, work in progress
+### KiCad layout
 
-<a href="../photos/driver_board_kicad_in_progress.png"><img src="../photos/thumbs/driver_board_kicad_in_progress.jpg" width="520" alt="KiCad layout of the driver board, December 2026"></a>
+<a href="net_highlight/driver_board_copper.jpg"><img src="net_highlight/driver_board_copper_small.jpg" width="520" alt="Traced copper of the driver board over the backlit photo"></a>
 
-*State of 8 December 2026: solder side vectorised from the scan (blue), front copper (red), board outline, mounting holes H1–H4 and the 73 board-to-board contacts placed from caliper measurements. The scan is underlaid as a reference image.*
+*The traced copper over the backlit photo: front copper red, back copper blue, pads and vias ochre, the supply nets with a faint glow. Drawn from `kicad/driver_board.kicad_pcb` by `tools/net_highlight.py --stills` (written by Claude), the photo is the reference image the maintainer aligned on layer User.2 of the board. The interactive version, one net at a time: [nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html).*
 
 ## Part numbers
 

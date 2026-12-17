@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);
   --rd:#3fd270;--wr:#5d9bff;--k:#f0b44a;--hf:#ffe6ea;--hb:#e4f2ff;--hp:#fff4e2;
-  --photo:.5;--cu:.36;--net:.53;--sup:.19;--flow:.28}
+  --photo:.5;--cu:.59;--net:.53;--sup:.19;--flow:.28}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -28,7 +28,6 @@ button,select,input{font:inherit;color:inherit}
 .stage{position:relative;background:#0c0d0e;border-radius:10px;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 150px);margin:0 auto;touch-action:none}
 #bd{display:block;width:100%;height:100%;cursor:grab}
 .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#photo{filter:brightness(var(--photo))}
 .sup{opacity:0;will-change:opacity;animation:breathe 5.2s ease-in-out infinite alternate}
 .sup .glow .F{stroke:#ff6f86}.sup .glow .B{stroke:#62b2ff}.sup .glow .zF{fill:#ff6f86}.sup .glow .zB{fill:#62b2ff}.sup .glow .pad{fill:#ffc27a}
 .sup .top{opacity:.6}.sup .top .F{stroke:var(--hf)}.sup .top .B{stroke:var(--hb)}.sup .top .zF{fill:var(--hf)}.sup .top .zB{fill:var(--hb)}.sup .top .pad{fill:var(--hp)}
@@ -42,6 +41,8 @@ button,select,input{font:inherit;color:inherit}
 #flow .F{stroke:#ffe3e8}#flow .B{stroke:#e2f0ff}
 #bd.drag{cursor:grabbing}
 #base{pointer-events:none}
+/* thin dark edge under the back copper, so the blue stands out against the light board */
+#baseBo{opacity:.85}#baseBo .B{stroke:#000}#baseBo .zB{fill:#000;stroke:#000}
 /* hit layer: invisible, a little wider than the copper, so a net is easy to catch with the pointer */
 #hit path{stroke:none;fill:none;pointer-events:stroke}#hit .zF,#hit .zB,#hit .pad{pointer-events:fill;fill-rule:nonzero}
 .hl.hv{transition:opacity .7s ease-out}.hl.hv.show{transition:opacity .08s}
@@ -95,6 +96,12 @@ body.embed header,body.embed .ctl,body.embed .note{display:none}
 body.embed .band{padding:0}
 body.embed .stage{border-radius:0;max-height:none}
 body.embed .cap{padding:0 12px 8px}
+/* ?still=1: the board alone, nothing moving, for rendering images (tools/net_highlight.py --stills) */
+body.still{background:#0c0d0e}
+body.still header,body.still .ctl,body.still .note,body.still .cap{display:none}
+body.still .band{padding:0}body.still .wrap{max-width:none}body.still .stage{border-radius:0;max-height:none}
+body.still .hl,body.still #base,body.still #dim{transition:none}body.still .hl.show .flare{animation:none}
+body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{display:none}
 @media (prefers-reduced-motion:reduce){.hl,#base,#dim{transition:none}.hl.show .flare{animation:none}.sup{animation:none;opacity:calc(var(--sup)*.7)}#flow{display:none}}
 </style>
 </head>
@@ -112,10 +119,11 @@ body.embed .cap{padding:0 12px 8px}
 <filter id="flare" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
 <filter id="sglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".3"/></filter>
 <filter id="satCu"><feColorMatrix type="saturate" values="1"/></filter>
-<filter id="satPh"><feColorMatrix type="saturate" values="1"/></filter></defs>
+<filter id="satPh" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1"/>
+<feComponentTransfer><feFuncR type="linear" slope="1"/><feFuncG type="linear" slope="1"/><feFuncB type="linear" slope="1"/></feComponentTransfer></filter></defs>
 <image id="photo" preserveAspectRatio="none"/>
 <rect id="dim" fill="#000"/>
-<g id="base" stroke-linecap="round" stroke-linejoin="round" fill="none"><g id="baseB"></g><g id="baseF"></g><g id="baseP"></g></g>
+<g id="base" stroke-linecap="round" stroke-linejoin="round" fill="none"><g id="baseBo"></g><g id="baseB"></g><g id="baseF"></g><g id="baseP"></g></g>
 <g id="hit" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></g>
 </svg>
 <div id="sups"></div>
@@ -144,7 +152,7 @@ body.embed .cap{padding:0 12px 8px}
 <span id="simst" class="tag t-ve" hidden>model</span>
 <details class="disp"><summary>Display</summary><div class="sl">
 <label>Photo <input type="range" id="s-photo" min="0" max="150" value="50"><output></output></label>
-<label>Copper <input type="range" id="s-cu" min="0" max="100" value="36"><output></output></label>
+<label>Copper <input type="range" id="s-cu" min="0" max="100" value="59"><output></output></label>
 <label>Lit net <input type="range" id="s-glow" min="0" max="100" value="53"><output></output></label>
 <label>Supply glow <input type="range" id="s-sup" min="0" max="100" value="19"><output></output></label>
 <label>Supply flow <input type="range" id="s-flow" min="0" max="100" value="28"><output></output></label>
@@ -164,6 +172,8 @@ body.embed .cap{padding:0 12px 8px}
 const D=window.UMACORE_BOARD, NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 if(Q.has('embed'))document.body.classList.add('embed');
+const STILL=Q.has('still');
+if(STILL)document.body.classList.add('embed','still');
 const svg=$('bd'), base=$('base');
 /* supply nets: not in the tour, they glow slowly instead */
 const SUPPLY=(D.supply||[]).map(x=>x.n);   /* from tools/net_highlight.py, SUPPLY there */
@@ -190,6 +200,10 @@ function draw(n,g,part){
 }
 /* all copper as in KiCad: back layer below front layer, pads on top; one group per net and part for clicking */
 for(const part of ['B','F','P'])D.nets.forEach((n,i)=>draw(n,el('g',{'data-i':i},$('base'+part)),part));
+const EDGE=.06;   /* mm, width of the dark edge on each side of the back copper */
+$('baseBo').replaceChildren(...$('baseB').cloneNode(true).childNodes);
+for(const p of $('baseBo').querySelectorAll('.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+2*EDGE).toFixed(3));
+for(const p of $('baseBo').querySelectorAll('.zB'))p.setAttribute('stroke-width',2*EDGE);
 for(const part of ['B','F','P'])D.nets.forEach((n,i)=>{const g=el('g',{'data-i':i},$('hit'));draw(n,g,part);
   for(const p of g.querySelectorAll('.F,.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+1).toFixed(2))});
 /* one overlay per supply net, each breathing with its own phase (opacity only, so the browser does not redraw the blur) */
@@ -285,7 +299,9 @@ const SL={photo:'--photo',cu:'--cu',glow:'--net',sup:'--sup',flow:'--flow',psat:
 function filters(){const cs=$('s-csat').value/100,ps=$('s-psat').value/100;
   $('satCu').firstElementChild.setAttribute('values',cs);$('satPh').firstElementChild.setAttribute('values',ps);
   $('base').style.filter=cs===1?'':'url(#satCu)';
-  $('photo').style.filter=(ps===1?'':'url(#satPh) ')+`brightness(${$('s-photo').value/100})`}
+  /* saturation and brightness of the photo in one SVG filter: Chrome drops a CSS filter list that mixes url() and brightness() on an SVG image */
+  const pb=$('s-photo').value/100;for(const f of $('satPh').querySelectorAll('feFuncR,feFuncG,feFuncB'))f.setAttribute('slope',pb);
+  $('photo').style.filter=ps===1&&pb===1?'':'url(#satPh)'}
 for(const k in SL){const r=$('s-'+k);if(Q.has(k))r.value=Q.get(k);
   const f=()=>{if(SL[k])document.documentElement.style.setProperty(SL[k],r.value/100);r.nextElementSibling.textContent=r.value+'%';filters()};
   r.oninput=f;r.onchange=writeURL;f()}
@@ -379,6 +395,7 @@ $('note').innerHTML=`${real.length} nets with two or more pins besides the suppl
 /* start */
 const startNet=Q.get('net');
 if(startNet){const k=D.nets.findIndex(n=>n.n===startNet);if(k>=0){pick(k);setPlay(false)}else go(0)}
+else if(STILL)playing=false;
 else go(0);
 setPlay(playing);
 </script>
