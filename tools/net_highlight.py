@@ -201,7 +201,7 @@ def load(path):
     copper = [lay[1] for lay in find(root, "layers")[1:]
               if isinstance(lay, list) and len(lay) >= 3 and lay[1].endswith(".Cu")]
 
-    nets = defaultdict(lambda: dict(t=defaultdict(list), z=defaultdict(list), pad=[], via=[],
+    nets = defaultdict(lambda: dict(t=defaultdict(list), z=defaultdict(list), pad=[], via=[], hole=[],
                                     pads=[], len=0.0, layers=set(), bb=[1e9, 1e9, -1e9, -1e9],
                                     raw=dict(tracks=[], pads=[], vias=[], zones=[])))
 
@@ -237,7 +237,10 @@ def load(path):
                     oc = rotate(*(xy(off) if off else (0.0, 0.0)), ang)
                     hc = (c[0] + oc[0], c[1] + oc[1])
                     hole = "oval" if dr[1] == "oval" and abs(dw - dh) > 1e-6 else "circle"
-                    d += outline_d(local_outline(hole, dw, dh, 0), hc, ang)
+                    # the hole goes into its own path; the page and the poster cut all holes out of
+                    # the copper with one mask (pads stay solid: two pads on one spot, as on the
+                    # edge contacts, would cancel out with an even-odd hole in the same path)
+                    nets[net_of(pd)]["hole"].append(outline_d(local_outline(hole, dw, dh, 0), hc, ang))
             n = net_of(pd)
             nets[n]["pad"].append(d)
             nets[n]["pads"].append(f"{ref}.{num}")
@@ -268,8 +271,10 @@ def load(path):
     for v in findall(root, "via"):
         c, size, n = xy(find(v, "at")), float(find(v, "size")[1]), net_of(v)
         drl = find(v, "drill")
-        d = circle_d(c, size / 2) + (circle_d(c, float(drl[1]) / 2) if drl else "")
+        d = circle_d(c, size / 2)
         nets[n]["via"].append(d)
+        if drl:
+            nets[n]["hole"].append(circle_d(c, float(drl[1]) / 2))
         nets[n]["raw"]["vias"].append(Via(c, size, set(copper), n))
         grow(n, c[0] - size / 2, c[1] - size / 2, c[0] + size / 2, c[1] + size / 2)
     for z in findall(root, "zone"):
@@ -397,7 +402,7 @@ def export_nets(nets, copper, pinnet, signals):
             L=[x for x in copper if x in e["layers"]],
             mm=round(e["len"], 1),
             t=t, z={k: "".join(v) for k, v in e["z"].items()},
-            pad="".join(e["pad"]), via="".join(e["via"]),
+            pad="".join(e["pad"]), via="".join(e["via"]), h="".join(e["hole"]),
             bb=[round(v, 2) for v in e["bb"]]))
     supply = []
     for name, (src, direction) in SUPPLY.items():
@@ -466,7 +471,12 @@ def poster_svg(board, nets_out, photo_b64, width_mm, title):
          f'<rect x="{f2(vb[0])}" y="{f2(vb[1])}" width="{f2(vb[2])}" height="{f2(vb[3])}" fill="#141517"/>',
          f'<image x="{f2(x)}" y="{f2(y)}" width="{f2(w)}" height="{f2(h)}" preserveAspectRatio="none" '
          f'href="data:image/jpeg;base64,{photo_b64}"/>',
-         f'<rect x="{f2(x)}" y="{f2(y)}" width="{f2(w)}" height="{f2(h)}" fill="#000" opacity="0.25"/>']
+         f'<rect x="{f2(x)}" y="{f2(y)}" width="{f2(w)}" height="{f2(h)}" fill="#000" opacity="0.25"/>',
+         # drill holes cut out of all copper, so the tracks that end in a pad do not show through its hole
+         f'<mask id="holes" maskUnits="userSpaceOnUse" x="{f2(x)}" y="{f2(y)}" width="{f2(w)}" height="{f2(h)}">'
+         f'<rect x="{f2(x)}" y="{f2(y)}" width="{f2(w)}" height="{f2(h)}" fill="#fff"/>'
+         f'<path fill="#000" d="{"".join(n["h"] for n in nets_out)}"/></mask>',
+         '<g mask="url(#holes)">']
     for lay in ("B.Cu", "F.Cu"):
         o.append(f'<g fill="none" stroke="{POSTER_CSS[lay]}" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">')
         for n in nets_out:
@@ -475,8 +485,9 @@ def poster_svg(board, nets_out, photo_b64, width_mm, title):
         o.append("</g>")
         o.append(f'<g fill="{POSTER_CSS[lay]}" opacity="0.6">' +
                  "".join(f'<path d="{n["z"][lay]}"/>' for n in nets_out if n["z"].get(lay)) + "</g>")
-    o.append(f'<g fill="{POSTER_CSS["pad"]}" fill-rule="evenodd" opacity="0.85">' +
+    o.append(f'<g fill="{POSTER_CSS["pad"]}" opacity="0.85">' +
              "".join(f'<path d="{n["pad"]}"/><path d="{n["via"]}"/>' for n in nets_out) + "</g>")
+    o.append("</g>")
     fs = cap * 0.32
     o.append(f'<text x="{f2(x)}" y="{f2(y + h + m + fs * 1.2)}" font-family="Geist, Helvetica, Arial, sans-serif" '
              f'font-size="{f2(fs)}" fill="#e9eaec">{title}</text>')

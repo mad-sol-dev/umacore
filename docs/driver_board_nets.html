@@ -44,7 +44,7 @@ button,select,input{font:inherit;color:inherit}
 /* thin dark edge under the back copper, so the blue stands out against the light board */
 #baseBo{opacity:.85}#baseBo .B{stroke:#000}#baseBo .zB{fill:#000;stroke:#000}
 /* hit layer: invisible, a little wider than the copper, so a net is easy to catch with the pointer */
-#hit path{stroke:none;fill:none;pointer-events:stroke}#hit .zF,#hit .zB,#hit .pad{pointer-events:fill;fill-rule:nonzero}
+#hit path{stroke:none;fill:none;pointer-events:stroke}#hit .zF,#hit .zB,#hit .pad{pointer-events:fill}
 .hl.hv{transition:opacity .7s ease-out}.hl.hv.show{transition:opacity .08s}
 #base .F{stroke:#c83434}#base .B{stroke:#4d7fc4}
 #base .zF{fill:#c83434}#base .zB{fill:#4d7fc4}
@@ -117,21 +117,25 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 <svg id="bd" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Driver board copper over the backlit photo">
 <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".5"/></filter>
 <filter id="flare" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<mask id="holes" maskUnits="userSpaceOnUse"><rect id="holesBg" fill="#fff"/><path id="holesP" fill="#000"/></mask>
 <filter id="sglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".3"/></filter>
 <filter id="satCu"><feColorMatrix type="saturate" values="1"/></filter>
 <filter id="satPh" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1"/>
 <feComponentTransfer><feFuncR type="linear" slope="1"/><feFuncG type="linear" slope="1"/><feFuncB type="linear" slope="1"/></feComponentTransfer></filter></defs>
 <image id="photo" preserveAspectRatio="none"/>
 <rect id="dim" fill="#000"/>
-<g id="base" stroke-linecap="round" stroke-linejoin="round" fill="none"><g id="baseBo"></g><g id="baseB"></g><g id="baseF"></g><g id="baseP"></g></g>
+<g id="base" stroke-linecap="round" stroke-linejoin="round" fill="none" mask="url(#holes)"><g id="baseBo"></g><g id="baseB"></g><g id="baseF"></g><g id="baseP"></g></g>
 <g id="hit" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></g>
 </svg>
 <div id="sups"></div>
-<svg id="flow" class="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+<svg id="flow" class="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="flowG" mask="url(#holes)"></g></svg>
 <svg id="hls" class="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g mask="url(#holes)">
 <g id="hlA" class="hl" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
 <g id="hlB" class="hl" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
 <g id="hov" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+<g id="simL"></g>
+</g>
 </svg>
 </div>
 <div class="cap" aria-live="polite">
@@ -186,6 +190,9 @@ setVB();
 for(const [k,v] of Object.entries({x:vx,y:vy,width:vw,height:vh,href:D.photo.href}))$('photo').setAttribute(k,v);
 for(const [k,v] of Object.entries({x:vx,y:vy,width:vw,height:vh}))$('dim').setAttribute(k,v);
 $('stage').style.aspectRatio=`${vw}/${vh}`;
+/* drill holes: one mask over all copper layers, so tracks that end in a pad do not show through its hole */
+{const m=$('holes'),M=10;for(const [k,v] of Object.entries({x:vx-M,y:vy-M,width:vw+2*M,height:vh+2*M})){m.setAttribute(k,v);$('holesBg').setAttribute(k,v)}
+ $('holesP').setAttribute('d',D.nets.map(n=>n.h||'').join(''))}
 
 /* net geometry into a group; cls F/B for tracks and zones per layer */
 const LC=l=>l==='F.Cu'?'F':l==='B.Cu'?'B':'F';
@@ -195,8 +202,8 @@ function draw(n,g,part){
     if(n.z[l])el('path',{d:n.z[l],class:'z'+LC(l)},g);
     for(const [w,d] of (n.t[l]||[]))el('path',{d,class:LC(l),'stroke-width':w},g)}
   if(part&&part!=='P')return;
-  if(n.pad)el('path',{d:n.pad,class:'pad','fill-rule':'evenodd'},g);
-  if(n.via)el('path',{d:n.via,class:'via pad','fill-rule':'evenodd'},g);
+  if(n.pad)el('path',{d:n.pad,class:'pad'},g);
+  if(n.via)el('path',{d:n.via,class:'via pad'},g);
 }
 /* all copper as in KiCad: back layer below front layer, pads on top; one group per net and part for clicking */
 for(const part of ['B','F','P'])D.nets.forEach((n,i)=>draw(n,el('g',{'data-i':i},$('base'+part)),part));
@@ -210,9 +217,10 @@ for(const part of ['B','F','P'])D.nets.forEach((n,i)=>{const g=el('g',{'data-i':
 SUPPLY.forEach((name,k)=>{const n=D.nets.find(x=>x.n===name);if(!n)return;
   const o=el('svg',{class:'ov sup','aria-hidden':'true'},$('sups'));o.style.animationDelay=(-k*1.9)+'s';
   const at={'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'};
-  const g=el('g',{...at,class:'glow',filter:'url(#sglow)'},o);draw(n,g);draw(n,el('g',{...at,class:'top'},o));
+  const mg=el('g',{mask:'url(#holes)'},o);
+  const g=el('g',{...at,class:'glow',filter:'url(#sglow)'},mg);draw(n,g);draw(n,el('g',{...at,class:'top'},mg));
   for(const p of g.querySelectorAll('.F,.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+.35).toFixed(2))});
-for(const sp of D.supply||[])for(const [w,d,o,l] of sp.flow){const e=el('path',{d,class:l+(sp.dir==='in'?' in':''),'stroke-width':(w*.8).toFixed(3)},$('flow'));e.style.setProperty('--o',o)}
+for(const sp of D.supply||[])for(const [w,d,o,l] of sp.flow){const e=el('path',{d,class:l+(sp.dir==='in'?' in':''),'stroke-width':(w*.8).toFixed(3)},$('flowG'));e.style.setProperty('--o',o)}
 /* one timer for the whole flow: --s grows by FLOW_V mm per second, period of the streak pattern 30 mm */
 const FLOW_V=2.5;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let fs=0,last=0;
@@ -375,7 +383,7 @@ const simLayers={};
 function drawSim(by,m){
   for(const g of [$('hlA'),$('hlB')])g.classList.remove('show');
   for(const cls of ['k','on','rd','wr']){
-    let g=simLayers[cls];if(!g){g=simLayers[cls]=el('g',{class:'hl show '+cls,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},$('hls'))}
+    let g=simLayers[cls];if(!g){g=simLayers[cls]=el('g',{class:'hl show '+cls,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},$('simL'))}
     const ids=[...(by[cls]||[])],key=ids.join(',');
     if(g.dataset.key===key)continue;g.dataset.key=key;g.replaceChildren();
     const glow=el('g',{class:'glow'},g),top=el('g',{class:'top'},g);
