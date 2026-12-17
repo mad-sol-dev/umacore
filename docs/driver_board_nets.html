@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver board, nets on the copper</title>
+<meta name="description" content="The traced copper of the UMACORE driver board over the backlit photo; one net after another lights up, with its name and pins below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);
+  --rd:#3fd270;--wr:#5d9bff;--k:#f0b44a;--hf:#ffe6ea;--hb:#e4f2ff;--hp:#fff4e2;
+  --photo:.5;--cu:.36;--net:.53;--sup:.19;--flow:.28}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
+.band{padding-block:clamp(16px,2.6vw,36px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+p{max-width:72ch;margin:0 0 10px}
+.lede{color:var(--mut);font-size:17px}
+.tag{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.t-ve{color:var(--mut);border-style:dashed}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+
+.stage{position:relative;background:#0c0d0e;border-radius:10px;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 150px);margin:0 auto;touch-action:none}
+#bd{display:block;width:100%;height:100%;cursor:grab}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#photo{filter:brightness(var(--photo))}
+.sup{opacity:0;will-change:opacity;animation:breathe 5.2s ease-in-out infinite alternate}
+.sup .glow .F{stroke:#ff6f86}.sup .glow .B{stroke:#62b2ff}.sup .glow .zF{fill:#ff6f86}.sup .glow .zB{fill:#62b2ff}.sup .glow .pad{fill:#ffc27a}
+.sup .top{opacity:.6}.sup .top .F{stroke:var(--hf)}.sup .top .B{stroke:var(--hb)}.sup .top .zF{fill:var(--hf)}.sup .top .zB{fill:var(--hb)}.sup .top .pad{fill:var(--hp)}
+@keyframes breathe{from{opacity:calc(var(--sup)*.25)}to{opacity:var(--sup)}}
+/* supply flow: long soft streaks travel along each track; --o is the copper distance from the source,
+   --s one shift for all tracks set by a single timer, so every streak moves at the same speed and
+   runs on from one track into the next */
+#flow{opacity:var(--flow);filter:blur(1.4px)}
+#flow path{fill:none;stroke-linecap:round;stroke-dasharray:6 24;stroke-dashoffset:calc((var(--o) - var(--s,0)) * 1px)}
+#flow .in{stroke-dashoffset:calc((var(--o) + var(--s,0)) * 1px)}
+#flow .F{stroke:#ffe3e8}#flow .B{stroke:#e2f0ff}
+#bd.drag{cursor:grabbing}
+#base path{pointer-events:visiblePainted}
+#base .F{stroke:#c83434}#base .B{stroke:#4d7fc4}
+#base .zF{fill:#c83434}#base .zB{fill:#4d7fc4}
+#base .pad{fill:#c2a14d}
+#base{opacity:var(--cu);transition:opacity .5s}
+body.nocu #base{opacity:0}
+body.nocu .sup,body.nocu #flow{display:none}
+#dim{transition:opacity .5s;opacity:0}
+body.lit #dim{opacity:.22}
+.hl{opacity:0;transition:opacity .45s ease}
+.hl.show{opacity:1}
+.hl .F{stroke:var(--hf)}.hl .B{stroke:var(--hb)}
+.hl .zF{fill:var(--hf)}.hl .zB{fill:var(--hb)}
+.hl .pad,.hl .via{fill:var(--hp)}
+.hl .glow .F{stroke:#ff6f86}.hl .glow .B{stroke:#62b2ff}
+.hl .glow .zF{fill:#ff6f86}.hl .glow .zB{fill:#62b2ff}
+.hl .glow .pad,.hl .glow .via{fill:#ffc27a}
+.hl .flare{filter:url(#flare);opacity:0}
+.hl .flare path{stroke:#fff;fill:#fff}.hl .flare .F,.hl .flare .B{fill:none}
+.hl.show .flare{animation:flare 1.3s ease-out}
+@keyframes flare{0%{opacity:0}12%{opacity:calc(var(--net)*.95)}100%{opacity:0}}
+.hl.rd .F,.hl.rd .B,.hl.rd .glow .F,.hl.rd .glow .B{stroke:var(--rd)}.hl.rd .zF,.hl.rd .zB,.hl.rd .pad,.hl.rd .via,.hl.rd .glow path{fill:var(--rd)}
+.hl.wr .F,.hl.wr .B,.hl.wr .glow .F,.hl.wr .glow .B{stroke:var(--wr)}.hl.wr .zF,.hl.wr .zB,.hl.wr .pad,.hl.wr .via,.hl.wr .glow path{fill:var(--wr)}
+.hl.k .F,.hl.k .B,.hl.k .glow .F,.hl.k .glow .B{stroke:var(--k)}.hl.k .zF,.hl.k .zB,.hl.k .pad,.hl.k .via,.hl.k .glow path{fill:var(--k)}
+.hl.on .F,.hl.on .B,.hl.on .glow .F,.hl.on .glow .B{stroke:#e9eaec}.hl.on .zF,.hl.on .zB,.hl.on .pad,.hl.on .via,.hl.on .glow path{fill:#e9eaec}
+.hl .glow{filter:url(#glow);opacity:var(--net)}
+.hl .top{opacity:calc(.3 + .7*var(--net))}
+.hl .glow .F,.hl .glow .B{fill:none}
+
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;margin-top:12px;min-height:5.2em}
+.nm{font:500 clamp(22px,3vw,34px)/1.15 'Geist Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.nm small{font:400 15px Geist,system-ui,sans-serif;color:var(--mut);margin-left:10px}
+.meta{color:var(--mut);font-size:14px;text-align:right;white-space:nowrap}
+.pins{grid-column:1/-1;color:var(--mut);font:14px/1.5 'Geist Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.pins b{color:var(--ink);font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.ctl button,.ctl select,.ctl input[type=search]{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:14px}
+.ctl button{cursor:pointer}
+.ctl button[aria-pressed=true]{border-color:var(--ink)}
+.ctl label{font-size:14px;color:var(--mut);display:inline-flex;gap:5px;align-items:center}
+.ctl input[type=search]{width:16em}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+details.disp{width:100%;font-size:14px}
+details.disp summary{cursor:pointer;color:var(--mut)}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 22px;margin-top:6px}
+.sl label{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.sl output{font:13px 'Geist Mono',ui-monospace,monospace;text-align:right}
+body.embed header,body.embed .ctl,body.embed .note{display:none}
+body.embed .band{padding:0}
+body.embed .stage{border-radius:0;max-height:none}
+body.embed .cap{padding:0 12px 8px}
+@media (prefers-reduced-motion:reduce){.hl,#base,#dim{transition:none}.hl.show .flare{animation:none}.sup{animation:none;opacity:calc(var(--sup)*.7)}#flow{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Driver board, net by net</h1>
+<p class="lede">The traced copper of the driver board drawn over the backlit photo. One net after another lights up, and its name and pins are shown below the board. Front copper is drawn red and back copper blue, as in KiCad; the supply nets (GND, +5V, VCC2, VCC_TIM and its feed) glow slowly, flow away from the contacts they are fed from (GND back to its contacts) and are left out of the tour. Click a trace to show its net. Scroll to zoom, drag to pan, double-click to reset the view.</p>
+<p class="lede">Geometry from <code>kicad/driver_board.kicad_pcb</code>, generated by <code>tools/net_highlight.py</code> (written by Claude). The photo is the reference image the maintainer aligned on layer User.2 of the board. <a href="driver_board_model.html">Function model</a> · <a href="README.md">Documentation</a></p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="stage" id="stage">
+<svg id="bd" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Driver board copper over the backlit photo">
+<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".5"/></filter>
+<filter id="flare" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<filter id="sglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".3"/></filter>
+<filter id="satCu"><feColorMatrix type="saturate" values="1"/></filter>
+<filter id="satPh"><feColorMatrix type="saturate" values="1"/></filter></defs>
+<image id="photo" preserveAspectRatio="none"/>
+<rect id="dim" fill="#000"/>
+<g id="base" stroke-linecap="round" stroke-linejoin="round" fill="none"><g id="baseB"></g><g id="baseF"></g><g id="baseP"></g></g>
+</svg>
+<div id="sups"></div>
+<svg id="flow" class="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+<svg id="hls" class="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g id="hlA" class="hl" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+<g id="hlB" class="hl" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+</svg>
+</div>
+<div class="cap" aria-live="polite">
+<div class="nm" id="nm">&nbsp;</div><div class="meta" id="meta"></div>
+<div class="pins" id="pins"></div>
+</div>
+<div class="ctl">
+<button type="button" id="play" aria-pressed="true">Pause</button>
+<button type="button" id="prev" aria-label="previous net">‹ Prev</button>
+<button type="button" id="next" aria-label="next net">Next ›</button>
+<label>Speed <select id="speed"><option value="4500">slow</option><option value="2600" selected>normal</option><option value="1300">fast</option></select></label>
+<label>Nets <select id="pool"><option value="long" selected>across the board</option><option value="all">all</option></select></label>
+<label>Order <select id="order"><option value="shuffle" selected>shuffled</option><option value="name">by name</option><option value="size">by size</option></select></label>
+<input type="search" id="find" list="netlist" placeholder="net or pin, e.g. STROBE_A, IC31.6" aria-label="find a net by name or pin">
+<datalist id="netlist"></datalist>
+<label><input type="checkbox" id="cu" checked> all copper</label>
+<label><input type="checkbox" id="zoom"> zoom to net</label>
+<span id="simst" class="tag t-ve" hidden>model</span>
+<details class="disp"><summary>Display</summary><div class="sl">
+<label>Photo <input type="range" id="s-photo" min="0" max="150" value="50"><output></output></label>
+<label>Copper <input type="range" id="s-cu" min="0" max="100" value="36"><output></output></label>
+<label>Lit net <input type="range" id="s-glow" min="0" max="100" value="53"><output></output></label>
+<label>Supply glow <input type="range" id="s-sup" min="0" max="100" value="19"><output></output></label>
+<label>Supply flow <input type="range" id="s-flow" min="0" max="100" value="28"><output></output></label>
+<label>Photo saturation <input type="range" id="s-psat" min="0" max="150" value="97"><output></output></label>
+<label>Copper saturation <input type="range" id="s-csat" min="0" max="150" value="71"><output></output></label>
+</div></details>
+</div>
+<p class="note" id="note"></p>
+</div></main>
+
+<script src="net_highlight/nets.js"></script>
+<script>
+'use strict';
+/* Claude: net highlight viewer. Data: window.UMACORE_BOARD from net_highlight/nets.js (tools/net_highlight.py).
+   Model link (goal 2): the page listens for {type:'umacore-sim', t, v:{signal:value}} on BroadcastChannel('umacore-sim')
+   and as window message (when embedded in an iframe). Signal keys and their pins: net_highlight/signal_pins.json. */
+const D=window.UMACORE_BOARD, NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+if(Q.has('embed'))document.body.classList.add('embed');
+const svg=$('bd'), base=$('base');
+/* supply nets: not in the tour, they glow slowly instead */
+const SUPPLY=(D.supply||[]).map(x=>x.n);   /* from tools/net_highlight.py, SUPPLY there */
+const LONG=40;   /* mm, diagonal of the net's extent: the tour shows nets that reach across the board */
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const [vx,vy,vw,vh]=D.view;
+let vb=[vx,vy,vw,vh];
+const setVB=()=>{const v=vb.map(v=>v.toFixed(3)).join(' ');for(const e of document.querySelectorAll('#stage svg'))e.setAttribute('viewBox',v)};
+setVB();
+for(const [k,v] of Object.entries({x:vx,y:vy,width:vw,height:vh,href:D.photo.href}))$('photo').setAttribute(k,v);
+for(const [k,v] of Object.entries({x:vx,y:vy,width:vw,height:vh}))$('dim').setAttribute(k,v);
+$('stage').style.aspectRatio=`${vw}/${vh}`;
+
+/* net geometry into a group; cls F/B for tracks and zones per layer */
+const LC=l=>l==='F.Cu'?'F':l==='B.Cu'?'B':'F';
+/* part: 'B' back copper, 'F' front copper, 'P' pads and vias, undefined all of it */
+function draw(n,g,part){
+  for(const l of ['B.Cu','F.Cu']){if(part&&part!==LC(l))continue;
+    if(n.z[l])el('path',{d:n.z[l],class:'z'+LC(l)},g);
+    for(const [w,d] of (n.t[l]||[]))el('path',{d,class:LC(l),'stroke-width':w},g)}
+  if(part&&part!=='P')return;
+  if(n.pad)el('path',{d:n.pad,class:'pad','fill-rule':'evenodd'},g);
+  if(n.via)el('path',{d:n.via,class:'via pad','fill-rule':'evenodd'},g);
+}
+/* all copper as in KiCad: back layer below front layer, pads on top; one group per net and part for clicking */
+for(const part of ['B','F','P'])D.nets.forEach((n,i)=>draw(n,el('g',{'data-i':i},$('base'+part)),part));
+/* one overlay per supply net, each breathing with its own phase (opacity only, so the browser does not redraw the blur) */
+SUPPLY.forEach((name,k)=>{const n=D.nets.find(x=>x.n===name);if(!n)return;
+  const o=el('svg',{class:'ov sup','aria-hidden':'true'},$('sups'));o.style.animationDelay=(-k*1.9)+'s';
+  const at={'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'};
+  const g=el('g',{...at,class:'glow',filter:'url(#sglow)'},o);draw(n,g);draw(n,el('g',{...at,class:'top'},o));
+  for(const p of g.querySelectorAll('.F,.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+.35).toFixed(2))});
+for(const sp of D.supply||[])for(const [w,d,o,l] of sp.flow){const e=el('path',{d,class:l+(sp.dir==='in'?' in':''),'stroke-width':(w*.8).toFixed(3)},$('flow'));e.style.setProperty('--o',o)}
+/* one timer for the whole flow: --s grows by FLOW_V mm per second, period of the streak pattern 30 mm */
+const FLOW_V=2.5;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let fs=0,last=0;
+  const tick=now=>{if(last)fs=(fs+Math.min(.1,(now-last)/1000)*FLOW_V)%30;last=now;$('flow').style.setProperty('--s',fs.toFixed(3));requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)}
+setVB();
+
+/* tour order */
+const span=n=>Math.hypot(n.bb[2]-n.bb[0],n.bb[3]-n.bb[1]);
+const real=D.nets.map((n,i)=>i).filter(i=>D.nets[i].p.length>1&&!SUPPLY.includes(D.nets[i].n));
+const pool=()=>$('pool').value==='all'?real:real.filter(i=>span(D.nets[i])>=LONG);
+const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeOrder(kind){
+  const o=pool().slice();
+  if(kind==='name')o.sort((a,b)=>nat(D.nets[a].n,D.nets[b].n));
+  else if(kind==='size')o.sort((a,b)=>D.nets[b].p.length-D.nets[a].p.length||D.nets[b].mm-D.nets[a].mm);
+  else{const r=mulberry(1973);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}}
+  return o;
+}
+if(Q.get('nets')==='all')$('pool').value='all';
+let order=makeOrder('shuffle'), pos=-1;
+
+/* signals per net (for the caption) */
+const sigOf={};
+for(const [k,s] of Object.entries(D.signals||{}))for(const i of s.nets)(sigOf[i]=sigOf[i]||[]).push(s.label);
+
+/* highlight: two groups cross-fade */
+let cur=$('hlA'), alt=$('hlB');
+function show(ids,cls){
+  [cur,alt]=[alt,cur];
+  cur.replaceChildren();cur.setAttribute('class','hl'+(cls?' '+cls:''));
+  const flare=el('g',{class:'flare'},cur), glow=el('g',{class:'glow'},cur), top=el('g',{class:'top'},cur);
+  let bb=null;
+  for(const i of ids){const n=D.nets[i];draw(n,flare);draw(n,glow);draw(n,top);
+    bb=bb?[Math.min(bb[0],n.bb[0]),Math.min(bb[1],n.bb[1]),Math.max(bb[2],n.bb[2]),Math.max(bb[3],n.bb[3])]:n.bb.slice()}
+  for(const p of glow.querySelectorAll('.F,.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+.6).toFixed(2));
+  for(const p of flare.querySelectorAll('.F,.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+1.6).toFixed(2));
+  alt.classList.remove('show');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cur.classList.add('show')));
+  document.body.classList.toggle('lit',ids.length>0);
+  if($('zoom').checked&&bb&&ids.length){const m=8,w=Math.max(bb[2]-bb[0]+2*m,25),h=Math.max(bb[3]-bb[1]+2*m,25),s=Math.max(w,h);
+    animVB([(bb[0]+bb[2])/2-s/2,(bb[1]+bb[3])/2-s/2,s,s])}
+}
+let vbAnim=0;
+function animVB(to){const from=vb.slice(),t0=performance.now(),T=700;cancelAnimationFrame(vbAnim);
+  const f=now=>{const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;vb=from.map((v,i)=>v+(to[i]-v)*e);setVB();if(k<1)vbAnim=requestAnimationFrame(f)};vbAnim=requestAnimationFrame(f)}
+
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function caption(i){
+  const n=D.nets[i];
+  const named=n.l===n.n;
+  $('nm').innerHTML=esc(named?n.n:n.l)+(named?'':`<small>${esc(n.n)}</small>`);
+  const lay=n.L.map(l=>l==='F.Cu'?'front':'back').join(' + ');
+  $('meta').textContent=`${n.p.length} pins · ${lay} · ${Math.round(n.mm)} mm of track`;
+  const pins=n.p.map(p=>/^A\d/.test(p)?`<b>${p}</b>`:p).join(' ');
+  const sp=(D.supply||[]).find(x=>x.i===i);
+  const sup=sp?`<br>supply: ${sp.dir==='in'?'returns to':'fed from'} ${sp.src.join(' ')}`:'';
+  $('pins').innerHTML=pins+sup+(sigOf[i]?`<br>model: ${esc(sigOf[i].join('; '))} <span class="tag t-ve">assumed</span>`:'');
+}
+function go(i){pos=(i+order.length)%order.length;const k=order[pos];show([k]);caption(k);writeURL()}
+function pick(k){let p=order.indexOf(k);if(p<0){order.splice(pos+1,0,k);p=pos+1}go(p)}
+
+/* tour timer */
+let playing=!Q.has('net'), timer=0;
+const interval=()=>+(Q.get('interval')||$('speed').value);
+function sched(){clearTimeout(timer);if(playing&&!simMode)timer=setTimeout(()=>{go(pos+1);sched()},interval())}
+function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';$('play').setAttribute('aria-pressed',p);sched()}
+$('play').onclick=()=>{if(simMode)leaveSim();setPlay(!playing)};
+$('next').onclick=()=>{if(simMode)leaveSim();go(pos+1);sched()};
+$('prev').onclick=()=>{if(simMode)leaveSim();go(pos-1);sched()};
+$('speed').onchange=sched;
+function reorder(){const k=order[pos];order=makeOrder($('order').value);pos=Math.max(0,order.indexOf(k));sched();writeURL()}
+$('order').onchange=reorder;$('pool').onchange=reorder;
+
+/* display sliders, also settable by URL: ?photo=&cu=&glow=&sup= (percent) */
+const SL={photo:'--photo',cu:'--cu',glow:'--net',sup:'--sup',flow:'--flow',psat:'',csat:''};
+function filters(){const cs=$('s-csat').value/100,ps=$('s-psat').value/100;
+  $('satCu').firstElementChild.setAttribute('values',cs);$('satPh').firstElementChild.setAttribute('values',ps);
+  $('base').style.filter=cs===1?'':'url(#satCu)';
+  $('photo').style.filter=(ps===1?'':'url(#satPh) ')+`brightness(${$('s-photo').value/100})`}
+for(const k in SL){const r=$('s-'+k);if(Q.has(k))r.value=Q.get(k);
+  const f=()=>{if(SL[k])document.documentElement.style.setProperty(SL[k],r.value/100);r.nextElementSibling.textContent=r.value+'%';filters()};
+  r.oninput=f;r.onchange=writeURL;f()}
+function writeURL(){if(Q.has('embed'))return;const u=new URLSearchParams();
+  if(pos>=0&&!simMode)u.set('net',D.nets[order[pos]].n);
+  for(const k in SL){const r=$('s-'+k);if(r.value!==r.defaultValue)u.set(k,r.value)}
+  if($('pool').value==='all')u.set('nets','all');
+  history.replaceState(null,'','?'+u.toString())}
+$('cu').onchange=()=>document.body.classList.toggle('nocu',!$('cu').checked);
+$('zoom').onchange=()=>{if(!$('zoom').checked)animVB([vx,vy,vw,vh]);else if(pos>=0)show([order[pos]])};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '){e.preventDefault();$('play').click()}});
+
+/* find by net name or pin */
+$('netlist').innerHTML=D.nets.map(n=>`<option value="${esc(n.n)}">${esc(n.l!==n.n?n.l:'')}</option>`).join('');
+$('find').addEventListener('change',()=>{const q=$('find').value.trim();if(!q)return;
+  let k=D.nets.findIndex(n=>n.n===q);
+  if(k<0)k=D.nets.findIndex(n=>n.p.includes(q.toUpperCase()));
+  if(k<0)k=D.nets.findIndex(n=>n.n.toLowerCase().includes(q.toLowerCase()));
+  if(k>=0){if(simMode)leaveSim();setPlay(false);pick(k)}});
+
+/* click a trace; zoom and pan */
+let drag=null,moved=false;
+const toBoard=(cx,cy)=>{const r=svg.getBoundingClientRect(),s=Math.max(vb[2]/r.width,vb[3]/r.height);
+  return[vb[0]+(cx-r.left-(r.width-vb[2]/s)/2)*s,vb[1]+(cy-r.top-(r.height-vb[3]/s)/2)*s,s]};
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:vb.slice()};moved=false;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4){moved=true;svg.classList.add('drag')}
+  if(moved){const s=toBoard(0,0)[2];vb=[drag.vb[0]-dx*s,drag.vb[1]-dy*s,vb[2],vb[3]];setVB()}});
+svg.addEventListener('pointerup',e=>{svg.classList.remove('drag');const was=drag;drag=null;if(moved||!was)return;
+  svg.releasePointerCapture(e.pointerId);
+  const hit=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('#base g[data-i]')).find(Boolean);
+  if(hit){if(simMode)leaveSim();setPlay(false);pick(+hit.dataset.i)}});
+svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(vbAnim);const [bx,by]=toBoard(e.clientX,e.clientY),f=Math.exp(e.deltaY*.0015);
+  const w=Math.min(vw*1.2,Math.max(6,vb[2]*f)),k=w/vb[2];vb=[bx-(bx-vb[0])*k,by-(by-vb[1])*k,w,vb[3]*k];setVB()},{passive:false});
+svg.addEventListener('dblclick',()=>animVB([vx,vy,vw,vh]));
+
+/* model link (goal 2): light the nets of the active model signals */
+let simMode=false, simTimer=0;
+function onSim(m){
+  if(!m||m.type!=='umacore-sim'||!D.signals)return;
+  if(!simMode){simMode=true;clearTimeout(timer);$('simst').hidden=false}
+  const by={};
+  for(const [k,v] of Object.entries(m.v||{})){const s=D.signals[k];if(!s||!v)continue;(by[s.cls]=by[s.cls]||new Set());s.nets.forEach(i=>by[s.cls].add(i))}
+  drawSim(by,m);
+  clearTimeout(simTimer);simTimer=setTimeout(()=>{$('simst').textContent='model (no update)'},4000);
+  $('simst').textContent=`model ${m.t} ns`;
+}
+const simLayers={};
+function drawSim(by,m){
+  for(const g of [$('hlA'),$('hlB')])g.classList.remove('show');
+  for(const cls of ['k','on','rd','wr']){
+    let g=simLayers[cls];if(!g){g=simLayers[cls]=el('g',{class:'hl show '+cls,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},$('hls'))}
+    const ids=[...(by[cls]||[])],key=ids.join(',');
+    if(g.dataset.key===key)continue;g.dataset.key=key;g.replaceChildren();
+    const glow=el('g',{class:'glow'},g),top=el('g',{class:'top'},g);
+    for(const i of ids){draw(D.nets[i],glow);draw(D.nets[i],top)}
+  }
+  const act=Object.entries(m.v||{}).filter(([k,v])=>v&&D.signals[k]).map(([k])=>D.signals[k].label);
+  document.body.classList.add('lit');
+  $('nm').textContent=`model at ${m.t} ns`;$('meta').textContent=`${act.length} signals active`;
+  $('pins').textContent=act.join(' · ')||'none';
+}
+function leaveSim(){simMode=false;for(const g of Object.values(simLayers)){g.replaceChildren();g.dataset.key=''}$('simst').hidden=true}
+try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
+window.addEventListener('message',e=>{if(e.origin===location.origin||location.protocol==='file:')onSim(e.data)});
+
+$('note').innerHTML=`${real.length} nets with two or more pins besides the supplies, ${real.filter(i=>span(D.nets[i])>=LONG).length} of them reach ${LONG} mm or more across the board. Geometry generated ${D.generated} from <code>${esc(D.source)}</code>. Pin names: IC, R, C, CR and TR parts as on the board; <b>A…</b> are the contacts of the edge connector. Net names are the ones given in the KiCad schematic; “unnamed net at …” is KiCad's automatic name. The model mapping is Claude's reading <span class="tag t-ve">assumed</span>.`;
+
+/* start */
+const startNet=Q.get('net');
+if(startNet){const k=D.nets.findIndex(n=>n.n===startNet);if(k>=0){pick(k);setPlay(false)}else go(0)}
+else go(0);
+setPlay(playing);
+</script>
+</body>
+</html>
