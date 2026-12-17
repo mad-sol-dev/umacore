@@ -50,7 +50,7 @@ This section is Claude's reasoning from how such memories usually work. None of 
 
 The switching threshold of ferrite cores drops as they warm up. In a coincident-current memory the selected core gets the full current and has to switch, while every other core on the same X or Y line gets half the current and must not. If the stack warms up and the current stays the same, half-selected cores start to switch and data is lost; if it is cold, the full current may not be enough. So the drive current is usually reduced as the temperature rises.
 
-The SN75325 on the driver board only switch; the current follows from the drive voltage and the line resistors (probably the "CAL-R" ones). To track the temperature, the drive voltage has to be regulated. The parts on the core board fit this:
+The SN75325 on the driver board only switch; the current follows from the drive voltage VCC2 (A73) and the source resistor pairs R14–R21 on the driver board (*traced*, see [circuit](driver_board_circuit.md#drive-switches-sn75325)). To track the temperature, the drive voltage has to be regulated. The parts on the core board fit this:
 
 - RT1, a can-shaped part with leads at the edge of the core plane, presumably an NTC (not measured).
 - IC31 (LM30x), regulator or op-amp providing the set point.

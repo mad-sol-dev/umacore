@@ -17,7 +17,7 @@ flowchart LR
   LAT -->|3 bit| D14["IC14 7442"] --> L1["IC2+IC8, IC3+IC9 75325<br>line switches, CR1–CR8"] --> C2["A44–A51"]
   LAT -->|3 bit| D15["IC15 7442"] --> L2["IC4+IC10, IC5+IC11 75325<br>line switches, CR9–CR16"] --> C3["A52–A59"]
   LAT -->|2 bit| D16["IC16 7442"] --> G2["IC6 + IC12 75325<br>group switches"] --> C4["A60–A67"]
-  CYC["A24, A25<br>cycle start"] --> M34["IC34 74122<br>cycle monoflop"]
+  CYC["A24 cycle start<br>A4, A5, A6 enables"] --> M34["IC34 74122<br>cycle monoflop"]
   M34 -->|latch enable via IC28| LAT
   M34 --> TIM["IC31, IC18, IC36 74121<br>+ inverter delay lines"]
   TIM -.->|strobes A, B| G1 & L1 & L2 & G2
@@ -64,9 +64,9 @@ Each resistor pair has a capacitor position in parallel, not fitted at the facto
 
 How these parts work together in a cycle, with timing sketches and the open questions, is in [Findings and hypotheses](driver_board_findings.md).
 
-- **IC34 (74122)**: cycle monoflop. B1 comes from A4 through two inverters of IC35 (the same net goes out on A1), B2 from A24 with pull-down R31, A1/A2 from IC30 (A5 or A6, each together with IC34 Q; these nets also go out on A25 and A26). Its Q closes the address latches through IC28A, enables both strobes while it is high (through IC33 gate 1 and IC28) and goes out on A23 through IC35. Q̄ (pin 6) is not used. Clear comes from IC35 pin 6, an edge pulse formed by C22/R27/CR19 from IC29 pin 8 at the end of delay line 3.
+- **IC34 (74122)**: cycle monoflop. B1 comes from A4 through two inverters of IC35 (the same net goes out on A1), B2 from A24 with pull-down R31, A1/A2 from IC30 (A5 or A6, each together with IC34 Q; these nets also go out on A25 and A26). Its Q closes the address latches through IC28A, enables both strobes while it is high (through IC33 gate 1 and IC28) and goes out on A23 through IC35. Q̄ (pin 6) drives nothing: its track is cut at the factory, and a wire runs from IC28 pin 3 to IC30 pin 5 (see [findings](driver_board_findings.md#the-second-factory-change-at-ic34ic30)). Clear comes from IC35 pin 6, an edge pulse formed by C22/R27/CR19 from IC29 pin 8 at the end of delay line 3.
 - **IC18, IC31, IC36 (74121)**: the markings are not legible; the wiring fits a 74121 pin for pin: timing capacitor between pins 10 and 11, timing resistor on pin 11, Rint (pin 9) open, inputs on 3/4 (A1/A2) and 5 (B), outputs on 6 (Q) and 1 (Q̄), supply on 14/7. *Assumed:* IC31 times the read current, IC36 the write current, IC18 a window on A71/A72 for the core board.
-- **Inverter delay lines**: IC23 → IC24 (12 inverters, started by IC31 Q), IC17 (6 inverters, started by IC18 Q, output to A71), IC25 → IC26 (12 inverters, started by IC36 Q). A factory wire joins IC25 pin 10 to IC33 pin 10; the track from IC26 pin 10 to IC33 pin 9 is cut. Taps go to IC27 (74H00), IC29 (74H50), IC32 (74H04) and IC33 (7411).
+- **Inverter delay lines**: IC23 → IC24 (12 inverters, started by IC31 Q), IC17 (6 inverters, started by IC18 Q, output to A71), IC25 → IC26 → IC32A (12 inverters, started by IC36 Q; IC26D hangs on stage 11 with its output open). A factory wire joins IC25 pin 10 to IC33 pin 10; the track from IC26 pin 10 to IC33 pin 9 is cut. Taps go to IC27 (74H00), IC29 (74H50), IC32 (74H04) and IC33 (7411).
 - **Chain**: IC31 starts delay line 1; stage 12 (IC24 pin 8) goes to A7, starts IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is started by IC29 2Y: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q.
 - **IC33 (7411)**: gate 1 (pins 1, 2, 13 → 12) ANDs IC34 Q, A4 (through two inverters of IC35, net `A1_TRIG_B1`) and the divider R25/R26/C25 from +5V; its output enables both strobes. Gate 3 (pins 9, 10, 11 → 8) ANDs IC36 Q with stage 4 of delay line 3 (pins 9 and 10 joined, fed by the factory wire). Gate 2 is not used.
 - **Strobes**: `STROBE_B` (IC28 pin 6) = NAND(IC31 Q, IC33 pin 12) is the sink strobe of all line switches and the source strobe of IC6/IC12; `STROBE_A` (IC28 pin 11) = NAND(IC33 pin 8, IC33 pin 12) is the source strobe of all line switches and the sink strobe of all group switches. Both are active low.
@@ -75,7 +75,7 @@ How these parts work together in a cycle, with timing sketches and the open ques
 
 ## Net names
 
-The board nets are named after the structure above where it follows from copper and data sheets alone; the old names are kept in `kicad/net_names.csv`. Names that depend on an assumed function (LATCH_EN, CYCLE, DELAY…) are only used in the prediction.
+The board nets are named after the structure above where it follows from copper and data sheets alone; the renames of 12 December 2026 are listed in `kicad/net_names.csv`. Nets that reach a contact carry the contact number and a short function name; some of these names follow the assumed function (`A24_CYC_START`, `A7_DL1_END`, `A71_DL2_OUT`).
 
 | Name | Meaning | Connector |
 |---|---|---|
@@ -85,7 +85,7 @@ The board nets are named after the structure above where it follows from copper 
 | VCC2 | driver supply, pin 16 of all SN75325 | A73 |
 | ADR1_G0, G1 / ADR1_L0…L2 | latched address bits, set 1 (decoders IC13 / IC14) | |
 | ADR2_L0…L2 / ADR2_G0, G1 | latched address bits, set 2 (decoders IC15 / IC16) | |
-| ADR…_IN | the same bits before the latches | A13–A22 |
+| A13_ADR…_IN … A22_ADR…_IN | the same bits before the latches | A13–A22 |
 | SEL1_G…_N, SEL1_L…_N, SEL2_… | decoder outputs (active low) to the driver select inputs | |
 | LINE1_0…7, LINE2_0…7 | line switch outputs; `_SRC` is the source side before the diode | A51…A44, A59…A52 |
 | GRP1_…, GRP2_…_SRC / _SNK | group switch outputs, source and sink end on neighbouring contacts | A36–A43, A60–A67 |
@@ -93,8 +93,6 @@ The board nets are named after the structure above where it follows from copper 
 | SRCCOL_… | source collectors of a driver pair | |
 
 Nets that reach a contact carry the contact number in front, followed by the function: `A44_LINE1_7`, `A36_GRP1_3_SNK`, `A1_TRIG_B1`.
-
-VCC2 still consists of several copper pieces on the board, see the open points.
 
 The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59 down to A52, and every group uses two neighbouring contacts (set 2: group 3 on A60/A61 up to group 0 on A66/A67; set 1: group 3 on A36/A37, 1 on A38/A39, 0 on A40/A41, 2 on A42/A43).
 
@@ -114,23 +112,14 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 | A32 | TR1 through CR18 |
 | A36–A43, A60–A67 | group switch outputs |
 | A44–A59 | line switch outputs |
+| A8, A11, A28, A30, A33 | not connected |
 
 ## Open points in the tracing
 
-State of 16 December 2026, from the board check (`tools/board_nets.py`) and a comparison of board and schematic netlists.
+State of 17 December 2026: board and schematic agree, the board check finds no shorts and no split nets; the only loose track ends are the two factory cuts (IC26 pin 10, IC34 pin 6) and the end of the first factory wire.
 
-1. VCC2: R3, R4, R6, R8, R14–R21, C8, C11 and C17 carry the name but have no copper to the rest of VCC2. GND the same for C17 pin 1.
-2. IC34 pin 6 (Q̄) drives nothing; a track end of the latch-enable net stops 1.2 mm from it.
-3. Values: IC33 is entered as 7411, the series is open; R33 and most resistor and capacitor values are still to be measured (see [driver board, parts](driver_board.md#parts)).
-
-The numbered marks on the prediction board (`kicad/prediction/driver_board_predicted.kicad_pcb`, layer User.Comments, list in `kicad/checks.csv`) are from the check of 13 December 2026.
+1. Values: the IC33 marking is not legible, its series (7411, 74H11, 74LS11) is open. Without a value in KiCad: R1, R7, R23, R27, R33, C1, C5, C6, CR17–CR19, TR1. Read by the maintainer but not entered yet: C2, C14–C27 and the small resistors R15, R17, R19, R21 (see [driver board, parts](driver_board.md#parts)).
 
 ## Schematics
 
-Generated from the board by `tools/build_schematics.sh`:
-
-- `kicad/readable/driver_board_readable.kicad_pro`, **as traced, gate level**: KiCad 74xx symbols, one symbol per gate, supply units in their own block. Chains of gates (the inverter delay lines) are found automatically and drawn as wired rows. Same netlist and net names as the board (checked with the KiCad netlist export).
-- `kicad/prediction/driver_board_predicted.kicad_pro`, **prediction**: the gate-level sheet and a copy of the board with `kicad/prediction.csv` applied: control nets named after their assumed function, missing connections filled in (shown on the board copy as ratsnest lines), IC18/IC31/IC36 as 74121, and the check points of `kicad/checks.csv` marked. Each line of the overlay is one assumption and is listed on the sheet.
-- `kicad/driver_board.kicad_sch`: the project's own schematic. It started as a generated label-only sheet and is now edited by hand: 74121 symbols for IC18, IC31 and IC36, power symbols for all supplies. The build script leaves it alone once it differs from the generated file.
-
-Inputs: `kicad/parts_readable.csv` (symbol and marking per IC), `kicad/blocks_readable.csv` (blocks on the sheet), symbols from the KiCad 74xx library and `kicad/umacore.kicad_sym` (SN75325, SN75453, 7450, passives, contacts; written by `tools/make_symbols.py`).
+`kicad/driver_board.kicad_sch` is the project's schematic. It started as a label-only sheet generated from the traced board and is now edited by hand: 74121 symbols for IC18, IC31 and IC36, a 7411 for IC33, TE 87003-2 contacts, power symbols for all supplies. Symbols not in the KiCad libraries are in `kicad/umacore.kicad_sym` (SN75325, SN75453, 7450, passives, contacts; written by `tools/make_symbols.py`). `tools/check_model_nets.py` checks the connections the [interactive model](driver_board_model.html) relies on against the netlist of this schematic.

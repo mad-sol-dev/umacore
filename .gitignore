@@ -23,3 +23,6 @@ kicad/*.zip
 sim/*.log
 sim/*.raw
 sim/*.db
+
+# generated sheets and private LTspice tests, kept locally
+sim/

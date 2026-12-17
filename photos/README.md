@@ -1,5 +1,7 @@
 # Photos
 
+[← Overview](../README.md)
+
 Thumbnails link to the full-size images. The thumbnails themselves are in `thumbs/`.
 
 ## Module and details

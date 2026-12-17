@@ -36,8 +36,8 @@ Notes on the replacements, in case they are used:
 
 - The 74H series was the fast, power-hungry TTL of the time. 74S comes closest; 74LS is slower and drives less, so 74S is the better choice in the timing path.
 - For IC33 only the 74LS11 is in stock. It sits in the path of both strobes, so its longer delay shifts them; measure strobe A after swapping.
-- The 74LS37 drives considerably less than the 7437 buffer. Where it drives many inputs or the 75325, an old-stock 7437 is the safer choice.
+- The 74LS37 drives considerably less than the 7437 buffer. IC28 drives the strobes of all twelve SN75325 plus IC22 and the six latch enables (*traced*), so an old-stock 7437 is the safer choice.
 - With a 74LS122 the pulse width can differ for the same RC values. The 74122 is the cycle monoflop that holds the address, so measure its pulse after swapping.
-- For the 74H50 a 74S51/74LS51 might do if the expander pins are unused; pinout to be checked against the datasheet.
+- For the 74H50 a 74S51/74LS51 might do: the expander pins (11, 12) are unused (*traced*); pinout to be checked against the datasheet.
 
 The critical parts are the 12 core drivers and the 74H50 on the driver board, and the five SN7524 sense amplifiers and the 74H01 on the core board. If the SN75325 ever runs out, a fallback would be a small adapter board in DIP-16 format with discrete transistors. That needs the drive currents and edges of the original measured first. Let's come back to this if it gets that far.

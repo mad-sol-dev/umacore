@@ -12,7 +12,7 @@ How the board works: [circuit structure](driver_board_circuit.md), [findings and
 <tr>
 <td align="center" valign="top"><a href="../photos/driver_board_top_dirty.jpg"><img src="../photos/thumbs/driver_board_top_dirty.jpg" width="260"></a><br><sub>Component side, as found</sub></td>
 <td align="center" valign="top"><a href="../photos/driver_board_top_cleaned.jpg"><img src="../photos/thumbs/driver_board_top_cleaned.jpg" width="260"></a><br><sub>Component side after cleaning (compressed air, then isopropanol and a brush)</sub></td>
-<td align="center" valign="top"><a href="../scans/driver_board_bottom.png"><img src="../scans/driver_board_bottom_small.jpg" width="260"></a><br><sub>Solder side, flatbed scan (full resolution PNG, 40 MB). Two blue wires, glued down like the rest of the factory work; one joins IC25 pin 10 and IC33 pin 10.</sub></td>
+<td align="center" valign="top"><a href="../scans/driver_board_bottom.png"><img src="../scans/driver_board_bottom_small.jpg" width="260"></a><br><sub>Solder side, flatbed scan (full resolution PNG, 40 MB). Two blue wires, glued down like the rest of the factory work: IC25 pin 10 to IC33 pin 10, and IC28 pin 3 to IC30 pin 5.</sub></td>
 </tr>
 </table>
 
@@ -49,29 +49,29 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC18, IC31, IC36 | not legible, grey plastic, only "73" visible | 74121 monoflop, identified by its wiring | *assumed:* IC31 read pulse, IC36 write pulse, IC18 window on A71/A72 |
 | IC17, IC23–IC26 | Sprague US7404A, U97404A | 7404, hex inverter | inverter delay lines |
 | IC32, IC35 | SN74H04N | 74H04, hex inverter | logic around the delay lines and the control inputs |
-| IC33 | to be read again (first entered as SN74H04N) | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open | enables the strobes, sets the start of strobe A |
+| IC33 | not legible | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open | enables the strobes, sets the start of strobe A |
 | IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | trigger and tap logic |
 | IC28 | SN7437N | quad NAND buffer | driver strobes, latch enable |
 | IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |
 | IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32); purpose not known |
 | CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
 | CR17 | not read | diode | VCC_TIM to GND, *assumed* Zener |
+| CR18 | not read | diode | TR1 → A32 |
+| CR19 | not read | diode | clamps the clear pulse of IC34 (C22/R27) |
 | TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number | driven by IC22, out on A32 through CR18 |
 
-Capacitors, as read by the maintainer on 15 December 2026:
+Capacitors, as read by the maintainer on 15 and 17 December 2026:
 
 | Ref | Marking | Value | Where |
 |---|---|---|---|
-| C2, C3, C13, C15–C20 | .01M 50V X5F | 10 nF ±20 %, ceramic disc | decoupling on +5V, VCC_TIM (C3) and VCC2 (C17); C16 times IC18 |
-| C6 | read as CM05FD103J03 | 10 nF ±5 %, mica; a CM05 that large is unusual, marking to be checked | VCC2 |
-| C21, C23, C24, C25 | 100G | mica; *assumed* 100 pF, a three-digit code would mean 10 pF; to be measured | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
-| C22 | Hi-Q CK60, 471K, 7035 | 470 pF ±10 %, ceramic | edge pulse that clears IC34 |
+| C2, C3, C13, C14, C15, C17–C20, C26, C27 | 0.01M, on the back X5F 50V | 10 nF ±20 %, green ceramic disc | decoupling on +5V (C2, C13, C15, C18–C20, C26), VCC2 (C14, C17) and VCC_TIM (C3, C27) |
+| C16 | CM05FD103J03 | 10 nF ±5 %, mica | timing of IC18, with R33 |
+| C21, C23, C24, C25 | 100G | mica, military style; *assumed* 100 pF, a three-digit code would mean 10 pF; to be measured | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
+| C22 | Hi-Q (read as "111-Q") CK60AX, 471K, 7035 | 470 pF ±10 %, ceramic | edge pulse that clears IC34 |
 | C7, C9, C10, C12 | – | not fitted; entered as 10 nF in the KiCad project | parallel to the source resistor pairs, see [circuit](driver_board_circuit.md#drive-switches-sn75325) |
-| C8, C11 | 15 µ | electrolytic | VCC2 |
-| C4 | 2.8 µF noted | electrolytic | VCC_TIM |
-| C1, C5, C14, C26, C27 | – | not read yet | |
+| C1, C4, C5, C6, C8, C11 | C8, C11: 15 µ; C4: 2.8 µF noted; C1, C5, C6 not read yet | axial electrolytic | +5V (C1, C5), VCC_TIM (C4), VCC2 (C6, C8, C11) |
 
-The electrolytics (C1, C4, C5, C8, C11, C14, C26, C27) are to be taken out and measured.
+The electrolytics (C1, C4, C5, C6, C8, C11) are to be taken out and measured.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
@@ -79,7 +79,7 @@ IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (19
 
 ## Connections to the core board
 
-The driver board is plugged onto stiff, hammer-head shaped pins staked into the core board. The mating spring contacts are soldered one by one into slots milled into the FR4, presumably plated through, without a housing or frame. Two rows, along the top and bottom edge in the photos above, along the left and right edge in KiCad. Both boards are screwed together as one stack, with standoffs (4 mm diameter) between them.
+The driver board is plugged onto stiff, hammer-head shaped pins staked into the core board. The mating spring contacts are soldered one by one into slots milled into the FR4, presumably plated through, without a housing or frame. Two rows, along the top and bottom edge in the photos above, along the left and right edge in KiCad. Both boards are screwed together as one stack, with standoffs (4 mm diameter) between them. A nylon screw in the middle of the board (H5 in KiCad) keeps the two boards from touching, e.g. under vibration. *Assumed:* like the military-style capacitors, a sign that the module was built for a harsher environment than an ordinary core memory.
 
 ### Spring contacts
 
@@ -161,7 +161,7 @@ The contacts were first placed from the scan. The caliper measurements showed th
 
 The contacts are now placed from the measurements above. Board outline and mounting holes were moved as one block so that the contacts had to move as little as possible (0.66 mm on average, 1.26 mm at most). The tracks to the contacts are being adjusted.
 
-Before a replica is ordered, the contact pattern is checked on a printed or milled test plate pushed onto the core board pins. In KiCad the contacts are still placeholder footprints (single pads) and will be replaced once the contact type is settled.
+Before a replica is ordered, the contact pattern is checked on a printed or milled test plate pushed onto the core board pins. In KiCad the contacts are TE 87003-2 receptacles in plated slots (own footprint in `kicad/umacore.pretty`, first written by `tools/make_te87003.py`); slot and pad sizes are estimates, to be checked on the test plate.
 
 ## Replica
 
@@ -173,6 +173,6 @@ The original board stays as it is. Whether the original ICs move to the replica 
 
 ### Desoldering
 
-Kept to a minimum. Rusted leads can break off right at the package when heated and pulled, and the old board should not be stressed more than necessary. The top-side tracks are taken from the backlit images (`stitched/`) and continuity measurements instead of removing parts.
+Kept to a minimum. Rusted leads can break off right at the package when heated and pulled, and the old board should not be stressed more than necessary. The top-side tracks were taken from the backlit images (`stitched/`) and continuity measurements instead of removing parts.
 
 Parts availability for this board: see [parts availability](parts_availability.md).

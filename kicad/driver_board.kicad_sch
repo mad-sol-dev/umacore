@@ -25246,7 +25246,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 690.88 662.94 0)
 			(hide yes)
 			(show_name no)
@@ -32934,7 +32934,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 604.52 662.94 0)
 			(hide yes)
 			(show_name no)
@@ -33359,7 +33359,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 572.77 662.94 0)
 			(hide yes)
 			(show_name no)
@@ -45544,7 +45544,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 622.3 662.94 0)
 			(hide yes)
 			(show_name no)
@@ -45855,7 +45855,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 673.1 662.94 0)
 			(hide yes)
 			(show_name no)
@@ -49274,7 +49274,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 1002.03 396.24 0)
 			(hide yes)
 			(show_name no)
@@ -50358,7 +50358,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 656.59 662.94 0)
 			(hide yes)
 			(show_name no)
@@ -57615,7 +57615,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket_w_IC"
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
 			(at 640.08 662.94 0)
 			(hide yes)
 			(show_name no)
