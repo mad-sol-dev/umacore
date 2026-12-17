@@ -1,14 +1,29 @@
 # UMACORE
 
+[Driver board](docs/driver_board.md) · [Circuit](docs/driver_board_circuit.md) · [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) · [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html) · [Core board](docs/core_board.md) · [Repository on GitHub](https://github.com/mad-sol-dev/umacore)
+
 A magnetic core memory module from the control of an old NC milling machine. The rest of the control did not survive (no backplane, processor boards in bad shape), but the memory module looks salvageable: the core plane was covered by an aluminium shield and a plexiglass lid and still looks clean.
 
 <img src="photos/umacore_module.jpg" width="500" alt="UMACORE memory module, shield over the core plane in place">
 
 *The module with the aluminium shield over the core plane in place.*
 
+<a href="https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html"><img src="docs/net_highlight/driver_board_srccol_ic1_ic7.jpg" width="500" alt="Traced copper of the driver board over the backlit photo, one net lit"></a>
+
+*The traced copper of the driver board over the backlit photo, front red, back blue, one net lit (SRCCOL_IC1_IC7). [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html) lights one net after another.*
+
 The aim is to understand the module well enough to bring it back to life, maybe read out what is still stored in it, and eventually make it visibly do something. One idea is to use it as the frame buffer of an LED matrix: draw a picture, pull the plug, and the picture is still there days later. If that ever gets built, it should be with period-appropriate logic rather than a modern microcontroller.
 
-The driver board is traced. The work now is checking that reading against measurements on the board, measuring the remaining part values and settling the board-to-board contacts; the core board comes next. Help is welcome, especially with identifying parts (the pulse transformer TR1 marked `0514-00`), experience with TE 87003 MOD I receptacles, the card-edge pinout of the core board, and anything known about Fabri-Tek modules for Vickers UMAC controls.
+The driver board is traced. The work now is checking that reading against measurements on the board, measuring the remaining part values and settling the board-to-board contacts; the core board comes next.
+
+Help is welcome, especially with:
+
+- identifying parts, above all the pulse transformer TR1 marked `0514-00`
+- experience with TE 87003 MOD I receptacles
+- the card-edge pinout of the core board
+- anything known about Fabri-Tek modules for Vickers UMAC controls
+
+Hints, questions and corrections are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues).
 
 ## The module
 
@@ -29,12 +44,19 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 
 ## Status
 
-- Driver board: both sides traced in KiCad (`kicad/driver_board.kicad_pcb`), schematic in `kicad/driver_board.kicad_sch`, edited by hand. All ICs identified: IC18, IC31 and IC36 as 74121 by their wiring, IC33 as 7411 from the circuit (series open). Circuit structure, a timing analysis and an interactive model of one cycle are in the [documentation](docs/README.md). Most resistor and capacitor values are still to be measured; open points of the tracing are listed on the [circuit page](docs/driver_board_circuit.md#open-points-in-the-tracing).
-- Driver board, mechanics: the original board-to-board contacts are AMP MODU I, TE 963846-1, now sold only in bulk. Board outline, mounting holes and the 73 contacts were placed in KiCad from caliper measurements on both boards; the scan turned out to be stretched by about 1.2 %. In KiCad the contacts are now TE 87003-2 receptacles in plated slots (own footprint and 3D model), a candidate replacement; whether they grip the core board pins is not checked yet. A test plate is next. See [driver board, connections](docs/driver_board.md#connections-to-the-core-board).
-- Driver board, component side: backlit photos stitched into one image (`stitched/`). The `_max_under_ics` variant takes the brightest pixel across all oblique views, so pads under parts become visible.
-- Connector: the driver board side of the 73 contacts is known: +5 V on A29, the driver supply VCC2 on A73, a separate supply for the timing parts (VCC_TIM) fed through R13 from A31/A68 and present on A35/A69, address on A13–A22, drive lines on A36–A67. Supply voltages and the card-edge pinout of the core board are not known yet. From the traced logic the driver board seems to run the whole read-restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)).
-- Core board: semiconductors listed (see [core board](docs/core_board.md)), not scanned or traced yet. Chipped diodes to be replaced. Sense amplifiers, data register and inhibit drivers are expected there.
-- Later: once the core board is traced, the [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) is to grow into a full core memory simulator: write an image into the core plane, switch off, read it back. As with the driver board, the schematic is to be drawn alongside the tracing, since unconnected pins show where tracks are still missing.
+Done so far:
+
+- Driver board traced on both sides, in KiCad as board and hand-edited schematic; all ICs identified ([parts](docs/driver_board.md#parts)).
+- Its circuit, timing and one memory cycle written up ([documentation](docs/README.md)). From the traced logic the driver board seems to run the whole read/restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)).
+- Board-to-board contacts measured and placed in KiCad, with the TE 87003-2 as candidate replacement for the original contacts ([connections](docs/driver_board.md#connections-to-the-core-board)).
+
+Open:
+
+- Most resistor and capacitor values on the driver board, and the series of IC33 ([open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
+- Whether the TE 87003-2 grips the core board pins; a test plate is next.
+- Supply voltages and the card-edge pinout of the core board. The driver board side of the 73 contacts is known ([connector summary](docs/driver_board_circuit.md#connector-summary)).
+- The core board: semiconductors listed ([core board](docs/core_board.md)), not scanned or traced yet.
+- Later, once the core board is traced: the interactive model is to grow into a full core memory simulator. Write an image into the core plane, switch off, read it back.
 
 ## Documentation
 
@@ -43,6 +65,7 @@ Start at the [documentation index](docs/README.md). The pages:
 - [Driver board](docs/driver_board.md): part numbers, condition, part list, connections, replica plan
 - [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, net names, connector, open points
 - [Driver board, findings and hypotheses](docs/driver_board_findings.md): how the timing works, inputs and outputs of the timing contacts, open questions; with an [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html)
+- [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html): the traced copper over the backlit photo, one net after another
 - [Core board](docs/core_board.md): part numbers, part list, condition, temperature compensation
 - [Parts availability](docs/parts_availability.md): which parts are still made, replacements
 - [Parts sourcing](docs/parts_sourcing.md): old stock bought, search for SN75325 alternatives
@@ -51,14 +74,14 @@ Start at the [documentation index](docs/README.md). The pages:
 
 | Path | Content |
 |---|---|
-| `photos/` | photos of the module, the core plane and the driver board, and a KiCad screenshot; thumbnail gallery in `photos/README.md` |
-| `scans/` | flatbed scan of the driver board solder side |
-| `stitched/` | stitched backlit images of the driver board component side; `_rectified` corrects the barrel distortion of the stitching, `_max_under_ics` shows the pads under the parts |
-| `pcbscan/` | settings and masks for the conversion of the solder side scan into KiCad tracks with [pcbscan](https://github.com/mad-sol-dev/pcbscan) |
-| `kicad/` | KiCad project of the driver board: board, hand-edited schematic, symbol library `umacore.kicad_sym`, footprints `umacore.pretty/` (incl. the TE 87003 receptacle in a plated slot), 3D models `umacore.3dshapes/`, pad/net lists and tool inputs as CSV |
-| `tools/` | scripts: pad/net list and copper check from the board (`board_nets.py`), symbol library (`make_symbols.py`), check of the function model against the schematic netlist (`check_model_nets.py`), timing sketches (`timing_sketch_*.py`), footprint and 3D model of the TE 87003 (`make_te87003.py`), 3D model paths of the through-hole parts (`fix_tht_models.py`) |
-| `docs/` | documentation, the interactive model and the timing figures, see `docs/README.md` |
-| `_includes/` | GitHub Pages include that renders the mermaid diagrams |
+| [`photos/`](https://github.com/mad-sol-dev/umacore/tree/main/photos) | photos of the module, the core plane and the driver board, and a KiCad screenshot; [thumbnail gallery](photos/README.md) |
+| [`scans/`](https://github.com/mad-sol-dev/umacore/tree/main/scans) | flatbed scan of the driver board solder side |
+| [`stitched/`](https://github.com/mad-sol-dev/umacore/tree/main/stitched) | stitched backlit images of the driver board component side; `_rectified` corrects the barrel distortion of the stitching, `_max_under_ics` takes the brightest pixel across all oblique views, so the pads under the parts show |
+| [`pcbscan/`](https://github.com/mad-sol-dev/umacore/tree/main/pcbscan) | settings and masks for the conversion of the solder side scan into KiCad tracks with [pcbscan](https://github.com/mad-sol-dev/pcbscan) |
+| [`kicad/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad) | KiCad project of the driver board: [board](https://github.com/mad-sol-dev/umacore/blob/main/kicad/driver_board.kicad_pcb), [hand-edited schematic](https://github.com/mad-sol-dev/umacore/blob/main/kicad/driver_board.kicad_sch), symbol library [`umacore.kicad_sym`](https://github.com/mad-sol-dev/umacore/blob/main/kicad/umacore.kicad_sym), footprints [`umacore.pretty/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad/umacore.pretty) (incl. the TE 87003 receptacle in a plated slot), 3D models [`umacore.3dshapes/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad/umacore.3dshapes), pad/net lists and tool inputs as CSV |
+| [`tools/`](https://github.com/mad-sol-dev/umacore/tree/main/tools) | scripts: pad/net list and copper check from the board (`board_nets.py`), symbol library (`make_symbols.py`), check of the function model against the schematic netlist (`check_model_nets.py`), net highlight page and poster (`net_highlight.py`), timing sketches (`timing_sketch_*.py`), footprint and 3D model of the TE 87003 (`make_te87003.py`), 3D model paths of the through-hole parts (`fix_tht_models.py`) |
+| [`docs/`](https://github.com/mad-sol-dev/umacore/tree/main/docs) | documentation, the interactive model, the nets page and the timing figures, see the [documentation index](docs/README.md) |
+| [`_config.yml`](https://github.com/mad-sol-dev/umacore/blob/main/_config.yml), [`_includes/`](https://github.com/mad-sol-dev/umacore/tree/main/_includes) | GitHub Pages: site title, and an include that renders the mermaid diagrams |
 
 ## References
 
@@ -90,6 +113,6 @@ The functions in the part lists and the availability check (Mouser, December 202
 
 ## License
 
-The photos, scans, documentation and the KiCad files in this repository are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see `LICENSE`.
+The photos, scans, documentation and the KiCad files in this repository are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see [`LICENSE`](https://github.com/mad-sol-dev/umacore/blob/main/LICENSE).
 
 This covers the documentation work only. The circuit and board design of the module itself are Fabri-Tek's original work from the early 1970s and are not licensed by this repository. Linked documents keep the rights of their respective owners.

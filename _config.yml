@@ -1,0 +1,5 @@
+# GitHub Pages, default theme (Primer). The theme prints the site title as a
+# heading above every page whose own title differs from it. Without this line
+# the site title is the repository name "umacore", so the start page showed
+# "umacore" above the README's own "UMACORE".
+title: UMACORE

@@ -44,6 +44,10 @@ The core board carries the card-edge connector to the backplane. The driver boar
 
 Much better than the driver board, but several diodes in the diode matrices are visibly chipped and have to be replaced.
 
+## Tracing
+
+Not scanned or traced yet. As with the driver board, the schematic is to be drawn alongside the tracing, since unconnected pins show where tracks are still missing.
+
 ## Temperature compensation (assumed, not traced)
 
 This section is Claude's reasoning from how such memories usually work. None of it is traced on this module yet.
