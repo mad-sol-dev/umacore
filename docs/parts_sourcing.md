@@ -13,9 +13,9 @@ Old stock (NOS) bought or on order for the driver board and core board replica. 
 | SN75325N | 1 | received | 2026-12 Hamburg | looks new |
 | SN7442AN | 2 | received | 2026-12 Hamburg | leads slightly tarnished (dark), otherwise fresh |
 | SN7437J | 1 | received | 2026-12 Hamburg | looks new; two-part body glued at the middle, probably ceramic DIP (TI suffix J), same build as the 7475J on the driver board; the driver board itself uses an SN7437N |
-| SN75325N | 3 | ordered | 2026-12 eBay | expected by 2026-12-17 |
-| SN7524 | 15 | ordered | 2026-12 Madrid | |
-| SN74122 | 6 | ordered | 2026-12 Madrid | |
+| SN75325N | 3 | received | 2026-12 eBay | |
+| SN7524 | 15 | received | 2026-12 Madrid | |
+| SN74122 | 6 | received | 2026-12 Madrid | |
 
 ## Orders
 
@@ -33,7 +33,7 @@ Received 2026-12-10.
 
 ### 2026-12 eBay — electtrovintage
 
-Ordered 2026-12-06, listed as "New – open box", no returns.
+Ordered 2026-12-06, listed as "New – open box", no returns. Received by 2026-12-18.
 
 | Part | Qty | Unit price | Total |
 |---|---|---|---|
@@ -42,6 +42,8 @@ Ordered 2026-12-06, listed as "New – open box", no returns.
 | **Total** | | | **32.00** |
 
 ### 2026-12 Madrid — Electrónica Embajadores
+
+Received by 2026-12-18.
 
 Prices excl. VAT, VAT 21 % on goods and shipping.
 
@@ -52,6 +54,26 @@ Prices excl. VAT, VAT 21 % on goods and shipping.
 | Shipping | | | 18.69 |
 | VAT | | | 10.46 |
 | **Invoice total** | | | **60.29** |
+
+### 2026-12 Nantes — E44 Électronique
+
+The online shop delivers only to France, Belgium, Switzerland and the French overseas territories (shop FAQ); other countries on request. Quote with shipping to Germany requested on 2026-12-18 through the shop's contact form; no answer yet. Shop prices, shipping not known yet. The SN55325 question sent along: ceramic J package as described, or plastic as in the shop photo, and which date code.
+
+| Part | Qty | Unit price | Total | For |
+|---|---|---|---|---|
+| SN55325 | 15 | 4.90 | 73.50 | SN75325 |
+| 74H11 | 4 | 2.90 | 11.60 | IC33 |
+| SN75453 | 12 | 1.00 | 12.00 | SN75453BP |
+| 74S04 | 6 | 0.55 | 3.30 | 74H04 |
+| 74S74 | 5 | 0.60 | 3.00 | 74H74 |
+| 7442 | 3 | 0.70 | 2.10 | SN7442AN |
+| 7450 | 4 | 0.50 | 2.00 | 74H50 |
+| 7475 | 4 | 0.50 | 2.00 | 7475 |
+| 74S00 | 4 | 0.50 | 2.00 | 74H00 |
+| 74S10 | 2 | 1.00 | 2.00 | 74H10 |
+| 74S03 | 4 | 0.40 | 1.60 | 74H01 |
+| 74LS37 | 2 | 0.50 | 1.00 | 7437 |
+| **Total without shipping** | | | **116.10** | |
 
 ## Search: SN75325 alternatives (2026-12-10)
 
