@@ -17,10 +17,10 @@ Old stock (NOS) bought or on order for the driver board and core board replica. 
 | 7437J | 1 | received | 2026-12 Hamburg | *read:* ITT, 7437J, 7303. Sold as SN7437J; two-part body glued at the middle, probably ceramic DIP, same build as the 7475J on the driver board; the driver board itself uses an SN7437N |
 | SN7524N | 5 | received | 2026-12 Madrid | *read:* TI logo, marking 7349A; *assumed:* date code, 1973 week 49 |
 | SN7524N | 10 | received | 2026-12 Madrid | *read:* TI logo, marking P 7415; *assumed:* date code, 1974 week 15 |
-| SN74122 | 3 | received | 2026-12 Madrid | *read:* date code 7312, all three with the same marking style. *Assumed:* 1973 week 12 |
-| SN74122 | 1 | received | 2026-12 Madrid | *read:* date code 7305; marking style as on the S7402 part below, but a different package build. *Assumed:* 1973 week 5 |
-| SN74122 | 1 | received | 2026-12 Madrid | *read:* marking S7402. *Assumed:* date code 1974 week 2 |
-| SN74122 | 1 | received | 2026-12 Madrid | *read:* date code 7518, clearly different marking from the other five. *Assumed:* 1975 week 18 |
+| SN74122 | 3 | received | 2026-12 Madrid | *read:* TI logo, date code 7312, all three with the same marking style. *Assumed:* 1973 week 12 |
+| SN74122 | 1 | received | 2026-12 Madrid | *read:* TI logo, date code 7305; marking style as on the S7402 part below, but a different package build. *Assumed:* 1973 week 5 |
+| SN74122 | 1 | received | 2026-12 Madrid | *read:* TI logo, marking S7402. *Assumed:* date code 1974 week 2 |
+| SN74122 | 1 | received | 2026-12 Madrid | *read:* TI logo, date code 7518, clearly different marking from the other five. *Assumed:* 1975 week 18 |
 
 The SN75325N from Hamburg and from eBay were not kept apart on arrival, so their rows name both orders.
 
