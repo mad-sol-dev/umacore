@@ -85,10 +85,38 @@ A 326 + 327 pair on an adapter could replace a 325 that only sources or only sin
 | Source | Result |
 |---|---|
 | Segor (Berlin) | no SN75325/SN7524/74H types; SN75326N 0.40 €; 74LS37N 0.35 €, 74LS42N 1.80 €, 74LS122N 0.60 € in stock; 74LS51N and 7451 order-only (min. 10 / 25 pcs) |
-| e44.com (France) | SN55325J, ceramic DIP-16, 4.90 €, 15 pcs in stock (cart limit, 2026-12-10); date code and condition not stated, shop photo shows a plastic DIP |
+| e44.com (France) | SN55325J, ceramic DIP-16, 4.90 €, 15 pcs in stock (cart limit, 2026-12-10); date code and condition not stated, shop photo shows a plastic DIP. Other types: see [the e44 search](#search-e44com-catalogue-2026-12-18) |
 | DigChip broker listings | DS75325 variants with identical stock figures across all part numbers (e.g. 335 200 pcs); treated as unreliable, high risk of remarked parts |
 | radiokomponent.com.ua (Ukraine) | К170АА3, 89 pcs, 10 UAH; shop photo is a generic DIP-14, package not confirmed; no original TI parts |
 | Russian shop (К169АА3, flatpack) | not pursued |
 | eBay | nothing for SN55325 |
 
 Search paused here.
+
+## Search: e44.com catalogue (2026-12-18)
+
+Claude searched e44.com for every type in [parts availability](parts_availability.md), plus the shop's full "série 74" and "autres" TTL categories. Prices incl. VAT. *Assumed:* the stock figure is a number in a hidden field of the search page, not shown to the buyer; for the SN55325 it matches the cart limit of 15 found on 2026-12-10.
+
+| e44 reference | For | Price | Stock |
+|---|---|---|---|
+| 74H11 | IC33, the fast original series | 2.90 | 20 |
+| 7411 | IC33, standard TTL | 1.50 | 34 |
+| 7450 | 74H50 (IC29), same pinout | 0.50 | 184 |
+| 7451 | 74H50, fits as well (see parts availability) | 0.70 | 301 |
+| 7403 | 74H01 (core board), same pinout | 0.50 | 147 |
+| 74S03 | 74H01, same pinout | 0.40 | 25 |
+| 74S00 | 74H00 | 0.50 | 257 |
+| 74S04 | 74H04 | 0.55 | 124 |
+| 74S10 | 74H10 | 1.00 | 68 |
+| 74S74 | 74H74 | 0.60 | 93 |
+| 7400 / 7410 | 74H00 / 74H10, standard TTL | 1.90 / 0.50 | 5 / 167 |
+| 7442 | SN7442AN | 0.70 | 115 |
+| 7475 | 7475 | 0.50 | 152 |
+| 74122 | SN74122N | 0.50 | 73 |
+| SN74121 | 74121 | 6.90 | 7 |
+| SN75453 | SN75453BP | 1.00 | 73 |
+| 74LS37, 74LS42, 74LS75, 74LS122 | LS replacements | 0.50–0.80 | 46–149 |
+| 7401, 74LS01 | not for the 74H01: different pinout | 0.50 / 0.40 | 89 / 425 |
+| 74LS51 | not for the 74H50: different pinout | 0.45 | 862 |
+
+Not found at e44: SN75325 (only the SN55325), SN7524, SN75326/75327, 7437 and 7404 in standard TTL, any 74H type other than 74H11 and 74H61, 2N1132 (only 2N1131 and 2N1136), 1N4150.
