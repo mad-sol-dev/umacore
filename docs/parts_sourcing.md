@@ -14,7 +14,8 @@ Old stock (NOS) bought or on order for the driver board and core board replica. 
 | SN7442AN | 2 | received | 2026-12 Hamburg | leads slightly tarnished (dark), otherwise fresh |
 | SN7437J | 1 | received | 2026-12 Hamburg | looks new; two-part body glued at the middle, probably ceramic DIP (TI suffix J), same build as the 7475J on the driver board; the driver board itself uses an SN7437N |
 | SN75325N | 3 | received | 2026-12 eBay | |
-| SN7524 | 15 | received | 2026-12 Madrid | |
+| SN7524N | 5 | received | 2026-12 Madrid | *read:* marking 7349A; *assumed:* TI date code, 1973 week 49 |
+| SN7524N | 10 | received | 2026-12 Madrid | *read:* marking P 7415; *assumed:* TI date code, 1974 week 15 |
 | SN74122 | 6 | received | 2026-12 Madrid | |
 
 ## Orders
