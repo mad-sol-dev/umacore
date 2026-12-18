@@ -46,7 +46,11 @@ Much better than the driver board, but several diodes in the diode matrices are 
 
 ## Tracing
 
-Not scanned or traced yet. As with the driver board, the schematic is to be drawn alongside the tracing, since unconnected pins show where tracks are still missing.
+Both sides are scanned at 1200 dpi; the scans are kept locally, they are too large for the repository. The outline (152.71 × 152.54 mm, edge connector tab 123.4 × 10.15 mm) is *measured* by the maintainer. The board lay on its pins and parts on the scanner glass, which shrinks it across the scan line and leaves it slightly trapezoidal; `tools/rectify_scan.py` maps a scan to true scale from the four board corners.
+
+The KiCad project is `kicad/core_board/`, drawn from the component side. Outline, connector pins A1–A73 and mounting holes H1–H4 are taken over from the driver board, transposed because the two boards sit back to back; the tab is centred on the outline (*assumed*). The rectified solder-side scan is embedded as reference image for [pcbscan](https://github.com/mad-sol-dev/pcbscan). The ICs are placed from the hole pattern in the scans; the maintainer corrected their positions and numbered them. Resistors and capacitors are placeholders placed from the scans, with positions and pitches still to be checked. The diode matrices, Q3, the 2N1132 and IC31 are not placed yet, and no tracks are traced.
+
+As with the driver board, the schematic is to be drawn alongside the tracing, since unconnected pins show where tracks are still missing.
 
 ## Temperature compensation (assumed, not traced)
 
