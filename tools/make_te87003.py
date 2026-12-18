@@ -18,7 +18,7 @@ flipped to B (opening towards the core board).
 import os, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KICAD = os.path.join(HERE, '..', 'kicad')
+KICAD = os.path.join(HERE, '..', 'kicad', 'driver_board')
 NAME = 'TE_87003_Receptacle_MOD-I_PlatedSlot'
 FP_PATH = os.path.join(KICAD, 'umacore.pretty', NAME + '.kicad_mod')
 STEP_PATH = os.path.join(KICAD, 'umacore.3dshapes', 'TE_87003_Receptacle.step')

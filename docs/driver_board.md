@@ -22,7 +22,7 @@ Click an image for the full-size version.
 
 <a href="net_highlight/driver_board_copper.jpg"><img src="net_highlight/driver_board_copper_small.jpg" width="520" alt="Traced copper of the driver board over the backlit photo"></a>
 
-*The traced copper over the backlit photo: front copper red, back copper blue, pads and vias ochre, the supply nets with a faint glow. Drawn from `kicad/driver_board.kicad_pcb` by `tools/net_highlight.py --stills` (written by Claude), the photo is the reference image the maintainer aligned on layer User.2 of the board. The interactive version, one net at a time: [nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html).*
+*The traced copper over the backlit photo: front copper red, back copper blue, pads and vias ochre, the supply nets with a faint glow. Drawn from `kicad/driver_board/driver_board.kicad_pcb` by `tools/net_highlight.py --stills` (written by Claude), the photo is the reference image the maintainer aligned on layer User.2 of the board. The interactive version, one net at a time: [nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html).*
 
 ## Part numbers
 
@@ -37,7 +37,7 @@ The solder side is in good shape. The component side lay dusty and partly damp: 
 
 ## Parts
 
-Markings as read on the parts by the maintainer and entered in the KiCad project (`kicad/driver_board.kicad_pcb`). Functions from the traced circuit, see [circuit structure](driver_board_circuit.md); *assumed* marks a reading that is not confirmed.
+Markings as read on the parts by the maintainer and entered in the KiCad project (`kicad/driver_board/driver_board.kicad_pcb`). Functions from the traced circuit, see [circuit structure](driver_board_circuit.md); *assumed* marks a reading that is not confirmed.
 
 | Ref | Marking | Part | Function |
 |---|---|---|---|
@@ -161,7 +161,7 @@ The contacts were first placed from the scan. The caliper measurements showed th
 
 The contacts are now placed from the measurements above. Board outline and mounting holes were moved as one block so that the contacts had to move as little as possible (0.66 mm on average, 1.26 mm at most). The tracks to the contacts are being adjusted.
 
-Before a replica is ordered, the contact pattern is checked on a printed or milled test plate pushed onto the core board pins. In KiCad the contacts are TE 87003-2 receptacles in plated slots (own footprint in `kicad/umacore.pretty`, first written by `tools/make_te87003.py`); slot and pad sizes are estimates, to be checked on the test plate.
+Before a replica is ordered, the contact pattern is checked on a printed or milled test plate pushed onto the core board pins. In KiCad the contacts are TE 87003-2 receptacles in plated slots (own footprint in `kicad/driver_board/umacore.pretty`, first written by `tools/make_te87003.py`); slot and pad sizes are estimates, to be checked on the test plate.
 
 ## Replica
 

@@ -1,6 +1,6 @@
 {
   "scan": "../scans/driver_board_bottom.png",
-  "board": "../kicad/driver_board.kicad_pcb",
+  "board": "../kicad/driver_board/driver_board.kicad_pcb",
   "lage": "B.Cu",
   "transformation": null,
   "erkennung": {

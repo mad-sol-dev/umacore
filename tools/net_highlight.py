@@ -16,8 +16,8 @@ needed) and writes:
                       exactly as in the KiCad editor
 
 Usage:
-    python3 tools/net_highlight.py kicad/driver_board.kicad_pcb
-    python3 tools/net_highlight.py kicad/driver_board.kicad_pcb \\
+    python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb
+    python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb \\
         --poster _local/driver_board_poster.svg --hires stitched/driver_board_backlit_rectified.jpg --pdf
 
 Re-run after every change to the board (save it in pcbnew first; the file on disk is read).

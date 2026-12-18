@@ -17,7 +17,7 @@ __pycache__/
 Claude outputs/
 
 # board snapshots kept locally (too large for GitHub)
-kicad/*.zip
+kicad/**/*.zip
 
 # LTspice output
 sim/*.log

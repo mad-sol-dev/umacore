@@ -3,7 +3,7 @@
 relies on against the netlist of the KiCad schematic.
 
 Usage:
-    kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board.kicad_sch
+    kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch
     python3 tools/check_model_nets.py /tmp/sch.net
 
 Each claim lists pins that must sit on one net. The script prints OK or FAIL per claim, the full

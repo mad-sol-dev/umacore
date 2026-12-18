@@ -2,7 +2,7 @@
 
 [← Driver board](driver_board.md)
 
-Written by Claude from the traced KiCad project (`kicad/driver_board.kicad_pcb` and `kicad/driver_board.kicad_sch`, state of 16 December 2026) and the part markings read by the maintainer. Both sides are traced; open points are listed at the end. Statements marked *assumed* are Claude's reading of the circuit, not confirmed. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
+Written by Claude from the traced KiCad project (`kicad/driver_board/driver_board.kicad_pcb` and `kicad/driver_board/driver_board.kicad_sch`, state of 16 December 2026) and the part markings read by the maintainer. Both sides are traced; open points are listed at the end. Statements marked *assumed* are Claude's reading of the circuit, not confirmed. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
 
 Pin functions: SN75325 from the TI Memory Interface Data Book 1977, p. 198. TTL parts from the standard TI pinouts; every IC's supply pins land on the supply nets listed below, which confirms the pin assignments.
 
@@ -75,7 +75,7 @@ How these parts work together in a cycle, with timing sketches and the open ques
 
 ## Net names
 
-The board nets are named after the structure above where it follows from copper and data sheets alone; the renames of 12 December 2026 are listed in `kicad/net_names.csv`. Nets that reach a contact carry the contact number and a short function name; some of these names follow the assumed function (`A24_CYC_START`, `A7_DL1_END`, `A71_DL2_OUT`).
+The board nets are named after the structure above where it follows from copper and data sheets alone; the renames of 12 December 2026 are listed in `kicad/driver_board/net_names.csv`. Nets that reach a contact carry the contact number and a short function name; some of these names follow the assumed function (`A24_CYC_START`, `A7_DL1_END`, `A71_DL2_OUT`).
 
 | Name | Meaning | Connector |
 |---|---|---|
@@ -122,4 +122,4 @@ State of 17 December 2026: board and schematic agree, the board check finds no s
 
 ## Schematics
 
-`kicad/driver_board.kicad_sch` is the project's schematic. It started as a label-only sheet generated from the traced board and is now edited by hand: 74121 symbols for IC18, IC31 and IC36, a 7411 for IC33, TE 87003-2 contacts, power symbols for all supplies. Symbols not in the KiCad libraries are in `kicad/umacore.kicad_sym` (SN75325, SN75453, 7450, passives, contacts; written by `tools/make_symbols.py`). `tools/check_model_nets.py` checks the connections the [interactive model](driver_board_model.html) relies on against the netlist of this schematic.
+`kicad/driver_board/driver_board.kicad_sch` is the project's schematic. It started as a label-only sheet generated from the traced board and is now edited by hand: 74121 symbols for IC18, IC31 and IC36, a 7411 for IC33, TE 87003-2 contacts, power symbols for all supplies. Symbols not in the KiCad libraries are in `kicad/driver_board/umacore.kicad_sym` (SN75325, SN75453, 7450, passives, contacts; written by `tools/make_symbols.py`). `tools/check_model_nets.py` checks the connections the [interactive model](driver_board_model.html) relies on against the netlist of this schematic.

@@ -8,7 +8,7 @@ between are added. Face colours are carried over.
   uv run --no-project --python 3.12 --with cadquery python tools/fix_tht_models.py
 
 Source models: $KICAD10_3DMODEL_DIR (default below), output to
-kicad/umacore.3dshapes/<footprint name>.step.
+kicad/driver_board/umacore.3dshapes/<footprint name>.step.
 """
 import os, sys
 from OCP.STEPCAFControl import STEPCAFControl_Reader, STEPCAFControl_Writer
@@ -33,7 +33,7 @@ from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.GeomAbs import GeomAbs_Torus, GeomAbs_Cylinder
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'kicad', 'umacore.3dshapes')
+OUT = os.path.join(HERE, '..', 'kicad', 'driver_board', 'umacore.3dshapes')
 LIB3D = os.environ.get('KICAD10_3DMODEL_DIR', os.path.expanduser('~/Dokumente/kicad/lib/kicad-packages3D'))
 
 # (source model, output name = footprint name, old pitch, new pitch, kind)
