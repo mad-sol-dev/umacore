@@ -10,13 +10,18 @@ Old stock (NOS) bought or on order for the driver board and core board replica. 
 
 | Part | Qty | Status | Order | Note |
 |---|---|---|---|---|
-| SN75325N | 1 | received | 2026-12 Hamburg | looks new |
-| SN7442AN | 2 | received | 2026-12 Hamburg | leads slightly tarnished (dark), otherwise fresh |
-| SN7437J | 1 | received | 2026-12 Hamburg | looks new; two-part body glued at the middle, probably ceramic DIP (TI suffix J), same build as the 7475J on the driver board; the driver board itself uses an SN7437N |
-| SN75325N | 3 | received | 2026-12 eBay | |
+| SN75325N | 3 | received | 2026-12 Hamburg / eBay | *read:* TI logo, date codes 7329, 7329, 7338 |
+| SN75325N | 1 | received | 2026-12 Hamburg / eBay | *read:* TI logo, top painted silver, code read as "631B" (not certain). *Assumed:* not a date code, the type did not exist in 1963; a painted top is a common sign of a remarked part, so test this one before use |
+| SN7442AN | 1 | received | 2026-12 Hamburg | *read:* TI logo, "X", 7906A |
+| 7442APC | 1 | received | 2026-12 Hamburg | *read:* "F7442APC", 7905, "Indonesia" (not certain). *Assumed:* Fairchild (F logo, PC suffix), sold as SN7442AN |
+| 7437J | 1 | received | 2026-12 Hamburg | *read:* ITT, 7437J, 7303. Sold as SN7437J; two-part body glued at the middle, probably ceramic DIP, same build as the 7475J on the driver board; the driver board itself uses an SN7437N |
 | SN7524N | 5 | received | 2026-12 Madrid | *read:* TI logo, marking 7349A; *assumed:* date code, 1973 week 49 |
 | SN7524N | 10 | received | 2026-12 Madrid | *read:* TI logo, marking P 7415; *assumed:* date code, 1974 week 15 |
 | SN74122 | 6 | received | 2026-12 Madrid | |
+
+The SN75325N from Hamburg and from eBay were not kept apart on arrival, so their rows name both orders.
+
+Condition, as seen by the maintainer on 2026-12-18: all parts new old stock, never soldered, pins clean; the leads of both 7442 slightly tarnished (dark, noted on 2026-12-10). On the SN7524N the leads are straight except slightly bent on two parts; the back carries a second stamp, for example "7524AP" or "75862P" (*read*; meaning not known).
 
 ## Orders
 
