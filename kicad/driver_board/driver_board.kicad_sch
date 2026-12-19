@@ -35175,7 +35175,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 435.864 435.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41927,7 +41927,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "1k8 5%"
 			(at 519.049 669.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43175,7 +43175,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P5.00mm"
+		(property "Value" "100p"
 			(at 343.916 518.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43692,7 +43692,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 173.99 497.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46737,7 +46737,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 528.574 674.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55336,7 +55336,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 329.184 577.85 0)
 			(show_name no)
 			(do_not_autoplace no)
