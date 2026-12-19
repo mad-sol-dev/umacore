@@ -64,7 +64,7 @@ Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all me
 
 | Ref | Marking | Value | Where |
 |---|---|---|---|
-| C2, C3, C13, C14, C15, C17–C20, C26, C27 | 0.01M, on the back X5F 50V | 10 nF ±20 %, green ceramic disc. *Measured* 20 December 2026: 11.43 nF and 346 kΩ at 1 kHz, 12.1 nF at 120 Hz, one reading reported for C2, C3, C13, C14, C15, C17–C20, C27 and "C25"; C25 is a mica part, so C26 is probably meant (to be confirmed) | decoupling on +5V (C2, C13, C15, C18–C20, C26), VCC2 (C14, C17) and VCC_TIM (C3, C27) |
+| C2, C3, C13, C14, C15, C17–C20, C26, C27 | 0.01M, on the back X5F 50V | 10 nF ±20 %, green ceramic disc. *Measured* 20 December 2026: 11.43 nF and 346 kΩ at 1 kHz, 12.1 nF at 120 Hz, one reading reported for C2, C3, C13, C14, C15, C17–C20, C27 and the part the KiCad project calls C26. That part is the green disc beside IC35/IC36: its own silkscreen label is covered by a via and reads only "C2…" (*read*), and the printed "C26" next to it marks an empty position (empty nearby as well: CR20, R32), so the KiCad label C26 is a stand-in | decoupling on +5V (C2, C13, C15, C18–C20, C26), VCC2 (C14, C17) and VCC_TIM (C3, C27) |
 | C16 | CM05FDD 101J03, *read* taken out on 19 December 2026; the earlier reading in circuit, CM05FD103J03, was wrong | 100 pF ±5 % by the marking, 99.3 pF *measured* 19 December 2026, taken out; mica, D = 500 V in the Cornell Dubilier dipped mica code; case clearly larger than the "100G" parts (*seen by the maintainer*) | timing of IC18, with R33 |
 | C21, C23, C24, C25 | 100G | C25: 100 pF, *measured* 19 December 2026 with a Voltcraft LCR 4080 at 1 kHz, taken out. C21, C23, C24: not measured, *assumed* 100 pF like C25 (same type, same marking); mica, military style; the marking is the value in pF plus a tolerance letter, *assumed* G = ±2 % | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
 | C22 | Hi-Q (read as "111-Q") CK60AX, 471K, 7035; read again on 20 December 2026 as CK60AX471K, 7036 | 470 pF ±10 %, ceramic disc; *measured* 452.6 pF at 1 kHz, 459 pF at 120 Hz | edge pulse that clears IC34 |
@@ -73,7 +73,7 @@ Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all me
 | C4 | CS13B, 0336 (or 5) K, Sprague, 7334 | 33 µF ±10 %; *measured* 32.14 µF; the earlier note "2.8 µF" was a misreading | VCC_TIM |
 | C6 | CS13B, 3794, Z or 2, 15 µF, K, 20 V | 15 µF ±10 %, 20 V; *measured* 15.77 µF | VCC2 |
 | C11 | read as WL58020156A, 7326; reading not certain | 15 µF; *measured* 16.88 µF | VCC2 |
-| C5, C8 | C8: 15 µ; C5 not read yet. One more CS13B, 0336K, 33 µF 10 V, was read on 20 December 2026 without a reference | axial | +5V (C5), VCC2 (C8) |
+| C5, C8 | C8: 15 µ; C5 not read yet. One more CS13B, 0336K, 33 µF 10 V, was read on 20 December 2026 without a reference; *assumed* C5, since C8 was read as 15 µ and C1, the other +5V capacitor, is also 33 µF | axial | +5V (C5), VCC2 (C8) |
 
 *Assumed:* CS13 is the MIL style for hermetically sealed solid tantalum capacitors (Sprague), 336K = 33 µF ±10 %; so C1, C4 and C6 are tantalum, not aluminium electrolytics. C5 and C8 are still to be taken out and measured.
 
