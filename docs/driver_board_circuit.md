@@ -70,8 +70,8 @@ How these parts work together in a cycle, with timing sketches and the open ques
 - **Chain**: IC31 starts delay line 1; stage 12 (IC24 pin 8) goes to A7, starts IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is started by IC29 2Y: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q.
 - **IC33 (7411)**: gate 1 (pins 1, 2, 13 → 12) ANDs IC34 Q, A4 (through two inverters of IC35, net `A1_TRIG_B1`) and the divider R25/R26/C25 from +5V; its output enables both strobes. Gate 3 (pins 9, 10, 11 → 8) ANDs IC36 Q with stage 4 of delay line 3 (pins 9 and 10 joined, fed by the factory wire). Gate 2 is not used.
 - **Strobes**: `STROBE_B` (IC28 pin 6) = NAND(IC31 Q, IC33 pin 12) is the sink strobe of all line switches and the source strobe of IC6/IC12; `STROBE_A` (IC28 pin 11) = NAND(IC33 pin 8, IC33 pin 12) is the source strobe of all line switches and the sink strobe of all group switches. Both are active low.
-- **IC22 (75453)** drives TR1, a pulse transformer (4 pins, marked `0514-00` with a logo like a T and date code 7324, type not identified yet), with both outputs in parallel, from strobe B and A4 (inverted by IC35); TR1 reaches A32 through CR18.
-- **VCC_TIM**: IC28, IC31, IC33, IC36 and the timing resistors R22, R28, R29 run on a rail of their own, fed from A31/A68 through R13 (82 Ω), with CR17 to GND and C3, C4, C27; it also reaches A35 and A69. *Assumed:* a Zener shunt regulator.
+- **IC22 (75453)** drives TR1, a pulse transformer (4 pins, marked `0514-00` with a logo like a T and date code 7324, type not identified yet; two windings of about 1.18 mH, *measured*, *assumed* 1:1), with both outputs in parallel, from strobe B and A4 (inverted by IC35); TR1 reaches A32 through CR18.
+- **VCC_TIM**: IC28, IC31, IC33, IC36 and the timing resistors R22, R28, R29 run on a rail of their own, fed from A31/A68 through R13 (80.6 Ω), with CR17 to GND and C3, C4, C27; it also reaches A35 and A69. CR17 is a Zener of about 4.6 V (*measured*). *Assumed:* a shunt regulator, fed from well above 5 V (see [findings](driver_board_findings.md#vcc_tim-the-supply-of-the-timing-parts)).
 
 ## Net names
 
@@ -118,7 +118,7 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 
 State of 17 December 2026: board and schematic agree, the board check finds no shorts and no split nets; the only loose track ends are the two factory cuts (IC26 pin 10, IC34 pin 6) and the end of the first factory wire.
 
-1. Values: the IC33 marking is not legible, its series (7411, 74H11, 74LS11) is open. Without a value in KiCad: R1, R7, R23, R27, C1, C5, C6, CR17–CR19, TR1. Read by the maintainer but not entered yet: C2, C14, C15, C17–C20, C22, C26, C27 and the small resistors R15, R17, R19, R21. C16, C21, C23, C24, C25 (100p; C21, C23, C24 not measured, assumed like C25) and R33 (1k8 5%) are in the schematic, not yet on the board (see [driver board, parts](driver_board.md#parts)).
+1. Values: the IC33 marking is not legible, its series (7411, 74H11, 74LS11) is open. Without a value in KiCad: R1, R7, R23, R27, C5, CR18, CR19. Read by the maintainer but not entered yet: the small resistors R15, R17, R19, R21. Entered in the schematic on 19 and 20 December 2026, not yet on the board: C1, C2, C4, C6, C14–C27, R13, R33, CR17, TR1 (C21, C23, C24 not measured, assumed 100 pF like C25; see [driver board, parts](driver_board.md#parts)).
 
 ## Schematics
 

@@ -10,19 +10,21 @@ Running notes on what the board does and why, kept while the tracing is checked 
 
 ## VCC_TIM, the supply of the timing parts
 
-*Traced:* A31 (joined to A68 on the board) feeds a rail through R13 (82 Ω). CR17 sits between the rail and GND, cathode on the rail. C3 (10n), C4 (2u8) and C27 buffer the rail, which also reaches A35 and A69. It supplies IC28, IC31, IC33 and IC36, and the timing resistors R22 (IC31), R28 (IC34) and R29 (IC36). Named VCC_TIM in schematic and board.
+*Traced:* A31 (joined to A68 on the board) feeds a rail through R13 (80.6 Ω). CR17 sits between the rail and GND, cathode on the rail. C3 (10n), C4 (33 µF) and C27 buffer the rail, which also reaches A35 and A69. It supplies IC28, IC31, IC33 and IC36, and the timing resistors R22 (IC31), R28 (IC34) and R29 (IC36). Named VCC_TIM in schematic and board.
 
-*Read by the maintainer:* R13 is marked "CAL-R" and "SA-30"; *measured* in circuit 82 Ω. A value printed on the underside is to be checked once it is desoldered.
+*Read by the maintainer:* R13 is marked "CAL-R", "SA-30", 2.5 W, 1 %, value read as 80 or 80.6 Ω; *assumed* 80.6 Ω ±1 %, an E96 value. *Measured* taken out (20 December 2026): 80.29 Ω. The 82 Ω measured earlier in circuit is superseded.
 
-*Assumed:* R13 was selected at test (calibration) to set the current into VCC_TIM, and with it the supply of the monoflops and their timing resistors.
+*Assumed:* "CAL-R" is a maker's name, not a sign that the part was selected at test; with a printed 1 % value R13 is a fixed standard part.
 
-*Measured:* CR17 shows 0.74 V forward on the diode range, nothing in reverse (3 V range).
+*Measured:* CR17 shows 0.74 V forward on the diode range in circuit, nothing in reverse (3 V range). Taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown. CR17 is a Zener diode.
 
-*Assumed:* a shunt regulator, 82 Ω plus a Zener diode, so that the monoflops and their timing resistors get a supply that does not follow +5 V. A Zener also reads about 0.7 V forward, and the 3 V diode range does not reach its reverse voltage. To check: CR17 with one leg lifted on the 15 V diode range. Not in circuit: in reverse the meter would put up to 15 V on the VCC pins of four TTL parts. Also open: what the backplane carries on A31/A68 and on A35/A69.
+*Assumed:* a shunt regulator, 80.6 Ω plus a Zener of about 4.6 V, so that the monoflops and their timing resistors get a supply that does not follow +5 V. The breakdown was measured at the tester's current, which is not known; at the working current the rail may sit a little higher. About 4.6 V would be below the 4.75 V minimum of 74-series TTL (4.5 V for the 54 series).
+
+*Assumed:* A31/A68 carries well above 5 V. IC28, IC31, IC33 and IC36 together draw some tens of mA; from +5 V, 80.6 Ω above a 4.6 V Zener would pass only about 5 mA. Something like +12 V or +15 V would give 90–130 mA through R13 and 0.7–1.4 W in it, which fits its 2.5 W rating. Still open: what the backplane carries on A31/A68 and on A35/A69.
 
 ## Decoupling
 
-*Measured:* no capacitor sits directly at an IC; the nearest are 5–10 mm away. The board has disc capacitors spread over the area and axial electrolytics near the edges.
+*Measured:* no capacitor sits directly at an IC; the nearest are 5–10 mm away. The board has disc capacitors spread over the area and axial capacitors near the edges (*assumed* solid tantalum, see [parts](driver_board.md#parts)).
 
 *Assumed:* normal for the time; one capacitor per IC was not common practice yet.
 
@@ -165,9 +167,16 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 *Assumed:* A24 carries the start edge and is a short pulse. Both B inputs could do it, but A4 also enables the strobes and so has to stay high for the whole cycle. A level on A24 that is still high when the clear ends would start IC34 again, since a rising clear triggers a 74122 whose other inputs are active (TI function table). Which edge of the TR1 pulse reaches A32 depends on the winding sense and is not known.
 
+*Measured by the maintainer* (TR1 taken out, 20 December 2026, LCR meter): winding 1–2 has 0.43 Ω DC, and 1184.0 µH with 0.76 Ω series resistance at 1 kHz (Q 9.78, D 0.0994). Winding 3–4 has 0.45 Ω DC, and 1182.6 µH with 0.87 Ω at 1 kHz (Q read as 9.7 or 9.8). At 120 Hz both read about 1.186 mH, 1–2 with 2.09 Ω. Between the two windings: MΩ range. With 1–2 shorted, 3–4 read 1.3 µH and 0.01 Ω at 1 kHz, 0.079 mH and 0.0836 Ω at 120 Hz.
+
+*Assumed:* the two windings have the same number of turns, since their inductance is the same within 0.2 % and inductance grows with the square of the turns; TR1 is a 1:1 pulse transformer of about 1.18 mH per winding. The shorted reading does not hold as it stands: with 1–2 shorted, 3–4 cannot show less series resistance than its own 0.45 Ω DC, so the leakage inductance is small (a few µH at most) but not measured cleanly. At 120 Hz 1.2 mH is under 1 Ω of reactance, so the series resistances read there are near the meter's limit.
+
+*Assumed:* the winding sense decides the edge on A32. IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, pin 4 goes to the cathode of CR18, whose anode is A32, so A32 is pulled down only while pin 4 goes negative. If pins 1 and 3 are the like ends, that happens when IC22 switches off (the flyback), at the end of strobe B; if pins 1 and 4 are, at its start. To check on the part taken out: join pin 2 to pin 3 and measure L between pins 1 and 4 at 1 kHz. About 4.7 mH (series aiding) means 1 and 3 are like ends; a few µH means 1 and 4.
+
 ## Open points
 
 - IC33: marking and series (7411, 74H11 or 74LS11).
-- CR17: Zener or plain diode.
+- What A31/A68 carry; *assumed* well above 5 V (see [VCC_TIM](#vcc_tim-the-supply-of-the-timing-parts)).
+- TR1 winding sense: pin 2 joined to pin 3, L between pins 1 and 4 (see above).
 
 To check once the board can be powered: IC34 pin 8 against IC35 pin 6 (does the clear end the window?), IC28 pins 6 and 11 against IC31 pin 6 and IC36 pin 6, and the voltage on IC33 pin 2.

@@ -26402,7 +26402,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 1128.776 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30783,7 +30783,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P5.00mm"
+		(property "Value" "10n"
 			(at 1109.726 412.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32573,7 +32573,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 1153.414 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35532,7 +35532,7 @@
 				)
 			)
 		)
-		(property "Value" "82"
+		(property "Value" "80R6 1% 2.5W"
 			(at 1078.611 401.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38343,7 +38343,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P5.00mm"
+		(property "Value" "10n"
 			(at 1074.166 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38653,7 +38653,7 @@
 				)
 			)
 		)
-		(property "Value" "xx"
+		(property "Value" "33u"
 			(at 1069.34 313.944 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43452,7 +43452,7 @@
 				)
 			)
 		)
-		(property "Value" "L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin"
+		(property "Value" "0514-00"
 			(at 542.29 567.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43771,7 +43771,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 1157.986 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44006,7 +44006,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 1143.254 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46153,7 +46153,7 @@
 				)
 			)
 		)
-		(property "Value" "D_DO-41_SOD81_P12.70mm_Horizontal"
+		(property "Value" "Z 4V6"
 			(at 1083.31 412.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50463,7 +50463,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "470p"
 			(at 415.29 390.144 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53343,7 +53343,7 @@
 				)
 			)
 		)
-		(property "Value" "xx"
+		(property "Value" "15u"
 			(at 1076.96 344.424 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54593,7 +54593,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 1102.106 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -57913,7 +57913,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 1110.996 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58148,7 +58148,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 1097.534 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59124,7 +59124,7 @@
 				)
 			)
 		)
-		(property "Value" "2u8"
+		(property "Value" "33u"
 			(at 1104.9 415.544 0)
 			(show_name no)
 			(do_not_autoplace no)

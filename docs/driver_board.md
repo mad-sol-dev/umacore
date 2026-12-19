@@ -33,7 +33,7 @@ Click an image for the full-size version.
 
 ## Condition
 
-The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
+The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. *Seen by the maintainer:* taking out CR17 (20 December 2026) lifted one of its pads; repairable, but a new board is probably the better way. Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
 
 ## Parts
 
@@ -55,23 +55,27 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |
 | IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32); purpose not known |
 | CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
-| CR17 | not read | diode | VCC_TIM to GND, *assumed* Zener |
+| CR17 | not read | Zener diode; *measured* taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown | VCC_TIM to GND; with R13 *assumed* a shunt regulator |
 | CR18 | not read | diode | TR1 → A32 |
 | CR19 | not read | diode | clamps the clear pulse of IC34 (C22/R27) |
-| TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number | driven by IC22, out on A32 through CR18 |
+| TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number. *Measured* taken out (20 December 2026): windings 1–2 and 3–4, 0.43 and 0.45 Ω DC, 1184.0 and 1182.6 µH at 1 kHz, MΩ between them; *assumed* 1:1, see [findings](driver_board_findings.md#inputs-and-outputs-of-the-timing) | driven by IC22, out on A32 through CR18 |
 
-Capacitors, as read by the maintainer on 15 and 17 December 2026:
+Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all measured parts were taken out first:
 
 | Ref | Marking | Value | Where |
 |---|---|---|---|
-| C2, C3, C13, C14, C15, C17–C20, C26, C27 | 0.01M, on the back X5F 50V | 10 nF ±20 %, green ceramic disc | decoupling on +5V (C2, C13, C15, C18–C20, C26), VCC2 (C14, C17) and VCC_TIM (C3, C27) |
+| C2, C3, C13, C14, C15, C17–C20, C26, C27 | 0.01M, on the back X5F 50V | 10 nF ±20 %, green ceramic disc. *Measured* 20 December 2026: 11.43 nF and 346 kΩ at 1 kHz, 12.1 nF at 120 Hz, one reading reported for C2, C3, C13, C14, C15, C17–C20, C27 and "C25"; C25 is a mica part, so C26 is probably meant (to be confirmed) | decoupling on +5V (C2, C13, C15, C18–C20, C26), VCC2 (C14, C17) and VCC_TIM (C3, C27) |
 | C16 | CM05FDD 101J03, *read* taken out on 19 December 2026; the earlier reading in circuit, CM05FD103J03, was wrong | 100 pF ±5 % by the marking, 99.3 pF *measured* 19 December 2026, taken out; mica, D = 500 V in the Cornell Dubilier dipped mica code; case clearly larger than the "100G" parts (*seen by the maintainer*) | timing of IC18, with R33 |
 | C21, C23, C24, C25 | 100G | C25: 100 pF, *measured* 19 December 2026 with a Voltcraft LCR 4080 at 1 kHz, taken out. C21, C23, C24: not measured, *assumed* 100 pF like C25 (same type, same marking); mica, military style; the marking is the value in pF plus a tolerance letter, *assumed* G = ±2 % | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
-| C22 | Hi-Q (read as "111-Q") CK60AX, 471K, 7035 | 470 pF ±10 %, ceramic | edge pulse that clears IC34 |
+| C22 | Hi-Q (read as "111-Q") CK60AX, 471K, 7035; read again on 20 December 2026 as CK60AX471K, 7036 | 470 pF ±10 %, ceramic disc; *measured* 452.6 pF at 1 kHz, 459 pF at 120 Hz | edge pulse that clears IC34 |
 | C7, C9, C10, C12 | – | not fitted; entered as 10 nF in the KiCad project | parallel to the source resistor pairs, see [circuit](driver_board_circuit.md#drive-switches-sn75325) |
-| C1, C4, C5, C6, C8, C11 | C8, C11: 15 µ; C4: 2.8 µF noted; C1, C5, C6 not read yet | axial electrolytic | +5V (C1, C5), VCC_TIM (C4), VCC2 (C6, C8, C11) |
+| C1 | CS13B, 336K, Sprague, 7330 | 33 µF ±10 %; *measured* 34.9 µF | +5V |
+| C4 | CS13B, 0336 (or 5) K, Sprague, 7334 | 33 µF ±10 %; *measured* 32.14 µF; the earlier note "2.8 µF" was a misreading | VCC_TIM |
+| C6 | CS13B, 3794, Z or 2, 15 µF, K, 20 V | 15 µF ±10 %, 20 V; *measured* 15.77 µF | VCC2 |
+| C11 | read as WL58020156A, 7326; reading not certain | 15 µF; *measured* 16.88 µF | VCC2 |
+| C5, C8 | C8: 15 µ; C5 not read yet. One more CS13B, 0336K, 33 µF 10 V, was read on 20 December 2026 without a reference | axial | +5V (C5), VCC2 (C8) |
 
-The electrolytics (C1, C4, C5, C6, C8, C11) are to be taken out and measured.
+*Assumed:* CS13 is the MIL style for hermetically sealed solid tantalum capacitors (Sprague), 336K = 33 µF ±10 %; so C1, C4 and C6 are tantalum, not aluminium electrolytics. C5 and C8 are still to be taken out and measured.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
