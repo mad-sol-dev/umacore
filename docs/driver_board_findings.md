@@ -97,9 +97,9 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 IC31 timing: R22 3.0 kΩ + R24 1.2 kΩ, C21 100 pF (measured); same estimate as IC36, about 250–335 ns. IC31 Q̄ is not used.
 
-*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33 (value not known yet) and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026; the earlier reading "103" was wrong), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
+*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33, 1.83 kΩ (*measured*, 19 December 2026; colour bands *read* as brown, black or grey, red, gold, so *assumed* 1.8 kΩ ±5 %), and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026; the earlier reading "103" was wrong), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
 
-*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 low would enable it only in some cycles. C16 fits this: a 74121 takes 1.4–40 kΩ as timing resistor, so with 100 pF the IC18 pulse lies between about 100 ns and 2.8 µs (tw ≈ 0.7 · R · C), and a window inside one cycle is possible. R33 decides where.
+*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 low would enable it only in some cycles. R33 and C16 fit this: with the same K = 0.6–0.8 as for IC31 and IC36, the IC18 pulse is about 110–145 ns (the data sheet formula tw ≈ 0.7 · R · C gives 127 ns). It starts with stage 12 of delay line 1, about 120 ns after IC31, so it lies inside the read pulse of about 290 ns; A71 follows six stages later. That is the shape a strobe for the sense amplifiers would have.
 
 ## Strobes: which monoflop switches which current
 
@@ -131,7 +131,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 ![Cycle sketch](driver_board_timing_cycle.svg)
 
-*Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 width a placeholder.*
+*Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 pulse 13 units (estimate from R33 and C16).*
 
 *Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (measured) the data sheet formula gives about 1.5 µs (tw = 0.32 · R · C · (1 + 0.7/R), R in kΩ, C in pF, tw in ns; given for larger capacitors, so only a rough figure), longer than the cycle, and the clear ends the window.
 
@@ -167,7 +167,6 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 ## Open points
 
-- R33: the IC18 pulse (C16 is 100 pF, measured).
 - IC33: marking and series (7411, 74H11 or 74LS11).
 - CR17: Zener or plain diode.
 
