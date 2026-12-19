@@ -118,7 +118,7 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 
 State of 17 December 2026: board and schematic agree, the board check finds no shorts and no split nets; the only loose track ends are the two factory cuts (IC26 pin 10, IC34 pin 6) and the end of the first factory wire.
 
-1. Values: the IC33 marking is not legible, its series (7411, 74H11, 74LS11) is open. Without a value in KiCad: R1, R7, R23, R27, C1, C5, C6, CR17–CR19, TR1. Read by the maintainer but not entered yet: C2, C14, C15, C17–C20, C22, C26, C27 and the small resistors R15, R17, R19, R21. C16, C21, C23, C24, C25 (100p) and R33 (1k8 5%) are in the schematic, not yet on the board (see [driver board, parts](driver_board.md#parts)).
+1. Values: the IC33 marking is not legible, its series (7411, 74H11, 74LS11) is open. Without a value in KiCad: R1, R7, R23, R27, C1, C5, C6, CR17–CR19, TR1. Read by the maintainer but not entered yet: C2, C14, C15, C17–C20, C22, C26, C27 and the small resistors R15, R17, R19, R21. C16, C21, C23, C24, C25 (100p; C21, C23, C24 not measured, assumed like C25) and R33 (1k8 5%) are in the schematic, not yet on the board (see [driver board, parts](driver_board.md#parts)).
 
 ## Schematics
 

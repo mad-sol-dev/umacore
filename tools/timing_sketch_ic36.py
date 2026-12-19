@@ -58,7 +58,7 @@ def panel(y, title, rows):
     return y + 22
 y = panel(40, "Taps of the delay line (traced; number of inverter stages after IC36 Q in brackets)", taps)
 y = panel(y, "IC33 pin 8 = IC36 Q AND tap; IC28 pin 11 = strobe A, low = on (tap stage in brackets)", gates)
-o.append(f'<text x="10" y="{y + 4}" fill="#555">1 unit = one gate delay (about 10 ns); IC36 pulse T = {T} units (estimate, C24 measured 100 pF).</text>')
+o.append(f'<text x="10" y="{y + 4}" fill="#555">1 unit = one gate delay (about 10 ns); IC36 pulse T = {T} units (estimate, C24 assumed 100 pF like C25).</text>')
 o.append(f'<text x="10" y="{y + 20}" fill="#555">IC33 pin 12 taken as high. Unit-delay sketch by Claude from the traced board, not a measurement.</text>')
 o.append('</svg>')
 open(sys.argv[1], "w").write("\n".join(o))
