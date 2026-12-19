@@ -47,9 +47,9 @@ Running notes on what the board does and why, kept while the tracing is checked 
 | 12 | IC32A (1 → 2) | IC29 1A; IC29 1Y → C22/R27 → IC35 → clear of IC34 |
 | – | IC26D (9 → 8) | input on stage 11, output open |
 
-Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS029). The IC36 pulse is estimated at 250–335 ns (R29 2.975 kΩ + R30 1.2 kΩ measured in circuit, C24 assumed to be 100 pF, K = 0.6–0.8 from the DM74121 test point 100 pF / 10 kΩ → 600–800 ns). The taps therefore sit roughly 0–120 ns into a pulse of about 300 ns.
+Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS029). The IC36 pulse is estimated at 250–335 ns (R29 2.975 kΩ + R30 1.2 kΩ measured in circuit, C24 100 pF measured, K = 0.6–0.8 from the DM74121 test point 100 pF / 10 kΩ → 600–800 ns). The taps therefore sit roughly 0–120 ns into a pulse of about 300 ns.
 
-*Read by the maintainer:* C21, C23, C24 and C25 are mica capacitors marked "100G". As a three-digit code that would mean 10 pF. *Assumed:* 100 pF. With 10 pF, IC31 and IC36 would give pulses of about 30 ns, shorter than the delay lines that work on them, and the IC34 window would close during the read (see the cycle section). To be measured.
+*Read by the maintainer:* C21, C23, C24 and C25 are mica capacitors marked "100G". *Measured by the maintainer* (19 December 2026 with a Voltcraft LCR 4080 at 1 kHz): 100 pF each. So "100G" is the value in pF followed by a tolerance letter, not a three-digit code; *assumed* G = ±2 %. The pulse widths here rest on 100 pF; what is still estimated is the factor K of the 74121 and the resistor values measured in circuit.
 
 *Traced:* IC36 itself is started by IC29 2Y = NOT(2A·2B + 2C·2D) on A1/A2, with B on VCC_TIM. 2A is IC27 pin 8 = NOT(A9·A10), 2C its inverse (IC32F), 2B the IC34 trigger net (A25, IC30 pin 6), 2D the end of delay line 1 (IC24 pin 6).
 
@@ -95,11 +95,11 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 | 12 | IC24D (9 → 8) | A7, IC18 B (start of IC18) |
 | 13 | IC32B (3 → 4) | S1 of IC1/IC7 |
 
-IC31 timing: R22 3.0 kΩ + R24 1.2 kΩ, C21 marked "100G" and assumed 100 pF; same estimate as IC36, about 250–335 ns. IC31 Q̄ is not used.
+IC31 timing: R22 3.0 kΩ + R24 1.2 kΩ, C21 100 pF (measured); same estimate as IC36, about 250–335 ns. IC31 Q̄ is not used.
 
-*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33 (value not known yet) and C16, a mica capacitor marked CM05FD103J03, i.e. 10 nF ±5 %.
+*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33 (value not known yet) and C16, a mica capacitor marked CM05FD103J03, i.e. 10 nF ±5 % (*read*; read again on 19 December 2026 with the fifth character not certain).
 
-*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 low would enable it only in some cycles. This does not fit C16 well: a 74121 needs at least 1.4 kΩ as timing resistor, so with 10 nF the IC18 pulse is at least about 10 µs (tw ≈ 0.7 · R · C), more than ten times one cycle. Either the reading of C16 or this reading of IC18 is wrong; R33 and C16 will tell.
+*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 low would enable it only in some cycles. This does not fit C16 well: a 74121 needs at least 1.4 kΩ as timing resistor, so with 10 nF the IC18 pulse is at least about 10 µs (tw ≈ 0.7 · R · C), more than ten times one cycle. Either the reading of C16 or this reading of IC18 is wrong; R33 and C16 will tell. *Assumed:* the CM05 case of the MIL mica series covers only a few hundred pF, so "CM05" and "103" do not fit together well; one of the two may be misread. Measuring C16 settles it.
 
 ## Strobes: which monoflop switches which current
 
@@ -133,7 +133,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 width a placeholder.*
 
-*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With 100 pF the data sheet formula gives about 1.5 µs (tw = 0.32 · R · C · (1 + 0.7/R), R in kΩ, C in pF, tw in ns; given for larger capacitors, so only a rough figure), longer than the cycle, and the clear ends the window. With 10 pF it would be about 150 ns and cut off the read current. This is one more reason to take "100G" as 100 pF.
+*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (measured) the data sheet formula gives about 1.5 µs (tw = 0.32 · R · C · (1 + 0.7/R), R in kΩ, C in pF, tw in ns; given for larger capacitors, so only a rough figure), longer than the cycle, and the clear ends the window.
 
 ## Inputs and outputs of the timing
 
@@ -167,7 +167,7 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 ## Open points
 
-- C21, C23, C24, C25 ("100G"): 100 pF or 10 pF, to settle the pulse widths of IC31, IC34 and IC36. R33 and C16: the IC18 pulse.
+- R33 and C16: the IC18 pulse. C16 to be measured, since the reading of its marking does not fit its case size well.
 - IC33: marking and series (7411, 74H11 or 74LS11).
 - CR17: Zener or plain diode.
 

@@ -71,7 +71,7 @@ for t in range(T0, T1 + 1):
     if t % 10 == 0:
         o.append(f'<text x="{x(t) - 6}" y="{y + 12}" fill="#777" font-size="10">{t}</text>')
 y += 30
-o.append(f'<text x="10" y="{y}" fill="#555">1 unit = one gate delay (about 10 ns). IC31 and IC36 pulses 29 units each (estimate, C21/C24 assumed 100 pF), IC18 a placeholder.</text>')
+o.append(f'<text x="10" y="{y}" fill="#555">1 unit = one gate delay (about 10 ns). IC31 and IC36 pulses 29 units each (estimate, C21/C24 measured 100 pF), IC18 a placeholder.</text>')
 o.append(f'<text x="10" y="{y + 16}" fill="#555">IC34 pulse taken as longer than the cycle, A4 high, trigger delays left out. Unit-delay sketch by Claude from the traced board, not a measurement.</text>')
 o.append('</svg>')
 open(sys.argv[1], "w").write("\n".join(o))
