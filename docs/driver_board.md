@@ -65,8 +65,8 @@ Capacitors, as read by the maintainer on 15 and 17 December 2026:
 | Ref | Marking | Value | Where |
 |---|---|---|---|
 | C2, C3, C13, C14, C15, C17–C20, C26, C27 | 0.01M, on the back X5F 50V | 10 nF ±20 %, green ceramic disc | decoupling on +5V (C2, C13, C15, C18–C20, C26), VCC2 (C14, C17) and VCC_TIM (C3, C27) |
-| C16 | CM05FD103J03; read again on 19 December 2026 as "CM0?FD 103J03", fifth character not certain | 10 nF ±5 %, mica, from the marking; *assumed:* a CM05 case is small for 10 nF, so one part of the reading may be off; to be measured | timing of IC18, with R33 |
-| C21, C23, C24, C25 | 100G | 100 pF, *measured 19 December 2026 with a Voltcraft LCR 4080 at 1 kHz*; mica, military style; the marking is the value in pF plus a tolerance letter, *assumed* G = ±2 % | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
+| C16 | CM05FD103J03; read again on 19 December 2026 as "CM0?FD 103J03", fifth character not certain | 99.3 pF, *measured* 19 December 2026, taken out; mica; case clearly larger than the "100G" parts (*seen by the maintainer*). *Assumed:* the marking is CM05FD101J03 (100 pF ±5 %, 500 V) and "103" a misread "101": a 10 nF / 500 V dipped mica (Cornell Dubilier CDS30FD103J03) is 18.5 × 20.3 mm with 11.1 mm lead spacing, while the C16 holes are 6.3 mm apart (*traced*); the CDS15 size (10.9 mm long, 5.9 mm spacing) goes up to 510 pF at 500 V | timing of IC18, with R33 |
+| C21, C23, C24, C25 | 100G | 100 pF, *measured 19 December 2026 with a Voltcraft LCR 4080 at 1 kHz* (C25 taken out, C21, C23, C24 in circuit); mica, military style; the marking is the value in pF plus a tolerance letter, *assumed* G = ±2 % | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
 | C22 | Hi-Q (read as "111-Q") CK60AX, 471K, 7035 | 470 pF ±10 %, ceramic | edge pulse that clears IC34 |
 | C7, C9, C10, C12 | – | not fitted; entered as 10 nF in the KiCad project | parallel to the source resistor pairs, see [circuit](driver_board_circuit.md#drive-switches-sn75325) |
 | C1, C4, C5, C6, C8, C11 | C8, C11: 15 µ; C4: 2.8 µF noted; C1, C5, C6 not read yet | axial electrolytic | +5V (C1, C5), VCC_TIM (C4), VCC2 (C6, C8, C11) |
