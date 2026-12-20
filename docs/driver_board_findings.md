@@ -173,10 +173,14 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 *Assumed:* the winding sense decides the edge on A32. IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, pin 4 goes to the cathode of CR18, whose anode is A32, so A32 is pulled down only while pin 4 goes negative. If pins 1 and 3 are the like ends, that happens when IC22 switches off (the flyback), at the end of strobe B; if pins 1 and 4 are, at its start. To check on the part taken out: join pin 2 to pin 3 and measure L between pins 1 and 4 at 1 kHz. About 4.7 mH (series aiding) means 1 and 3 are like ends; a few µH means 1 and 4.
 
+*Measured by the maintainer* (20 December 2026, 1 kHz): with pins 2 and 3 joined, 0.2 and then 0.4 µH between 1 and 4, with 0.0001 and 0.0033 Ω series resistance; with 3–4 shorted, 2.0–2.2 µH and 0.02 Ω between 1 and 2.
+
+*Assumed:* these readings are not valid. A path through both windings cannot show less series resistance than their DC sum, about 0.9 Ω, and one winding with the other shorted not less than its own 0.43 Ω. The low values point at the setup (a jumper or clip that shorts the measuring terminals) or at a zero offset stored in the meter. The winding sense is still open. To sort it out: the same joint 2–3, DC resistance 1–4 on the multimeter (expected about 0.9 Ω); then winding 1–2 alone on the LCR meter (expected about 1184 µH, 0.76 Ω as before).
+
 ## Open points
 
 - IC33: marking and series (7411, 74H11 or 74LS11).
 - What A31/A68 carry; *assumed* well above 5 V (see [VCC_TIM](#vcc_tim-the-supply-of-the-timing-parts)).
-- TR1 winding sense: pin 2 joined to pin 3, L between pins 1 and 4 (see above).
+- TR1 winding sense: pin 2 joined to pin 3, L between pins 1 and 4; the first try gave readings that cannot be right (see above).
 
 To check once the board can be powered: IC34 pin 8 against IC35 pin 6 (does the clear end the window?), IC28 pins 6 and 11 against IC31 pin 6 and IC36 pin 6, and the voltage on IC33 pin 2.

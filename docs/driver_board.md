@@ -73,9 +73,10 @@ Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all me
 | C4 | CS13B, 0336 (or 5) K, Sprague, 7334 | 33 µF ±10 %; *measured* 32.14 µF; the earlier note "2.8 µF" was a misreading | VCC_TIM |
 | C6 | CS13B, 3794, Z or 2, 15 µF, K, 20 V | 15 µF ±10 %, 20 V; *measured* 15.77 µF | VCC2 |
 | C11 | read as WL58020156A, 7326; reading not certain | 15 µF; *measured* 16.88 µF | VCC2 |
-| C5, C8 | C8: 15 µ; C5 not read yet. One more CS13B, 0336K, 33 µF 10 V, was read on 20 December 2026 without a reference; *assumed* C5, since C8 was read as 15 µ and C1, the other +5V capacitor, is also 33 µF | axial | +5V (C5), VCC2 (C8) |
+| C5 | CS13B (one letter not certain), 336K; read on 20 December 2026 as 0336K, 33 µF, 10 V | 33 µF ±10 %, 10 V; not measured | +5V |
+| C8 | 15 µ | 15 µF; taken out, to be measured | VCC2 |
 
-*Assumed:* CS13 is the MIL style for hermetically sealed solid tantalum capacitors (Sprague), 336K = 33 µF ±10 %; so C1, C4 and C6 are tantalum, not aluminium electrolytics. C5 and C8 are still to be taken out and measured.
+*Assumed:* CS13 is the MIL style for hermetically sealed solid tantalum capacitors (Sprague), 336K = 33 µF ±10 %; so C1, C4 and C6 are tantalum, not aluminium electrolytics. C5 and C8 are still to be measured.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
