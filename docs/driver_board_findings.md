@@ -177,10 +177,12 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 *Assumed:* these readings are not valid. A path through both windings cannot show less series resistance than their DC sum, about 0.9 Ω, and one winding with the other shorted not less than its own 0.43 Ω. The low values point at the setup (a jumper or clip that shorts the measuring terminals) or at a zero offset stored in the meter. The winding sense is still open. To sort it out: the same joint 2–3, DC resistance 1–4 on the multimeter (expected about 0.9 Ω); then winding 1–2 alone on the LCR meter (expected about 1184 µH, 0.76 Ω as before).
 
+*Measured by the maintainer* (20 December 2026): pins 2 and 3 joined, multimeter between 1 and 4: 0.9 Ω and a little. The joint and the pins were right, so the low readings come from the LCR meter itself, *assumed* a zero offset or its behaviour on near-shorted inductors. Next: drive winding 1–2 from a function generator and look at both windings on the oscilloscope, probe grounds on pins 2 and 4, channel 1 on pin 1, channel 2 on pin 3. In phase means pins 1 and 3 are like ends; the amplitude ratio checks 1:1, and a square wave shows the flyback.
+
 ## Open points
 
 - IC33: marking and series (7411, 74H11 or 74LS11).
 - What A31/A68 carry; *assumed* well above 5 V (see [VCC_TIM](#vcc_tim-the-supply-of-the-timing-parts)).
-- TR1 winding sense: pin 2 joined to pin 3, L between pins 1 and 4; the first try gave readings that cannot be right (see above).
+- TR1 winding sense: pin 2 joined to pin 3, L between pins 1 and 4; the LCR meter readings cannot be right, the DC check is fine; next a function generator and oscilloscope test (see above).
 
 To check once the board can be powered: IC34 pin 8 against IC35 pin 6 (does the clear end the window?), IC28 pins 6 and 11 against IC31 pin 6 and IC36 pin 6, and the voltage on IC33 pin 2.
