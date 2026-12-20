@@ -78,6 +78,26 @@ Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all me
 
 CS13 is a military style of solid tantalum capacitor; a surplus dealer lists CS13BC336K as 33 µF 10 V ±10 %, CS13BE156K as 15 µF 20 V and CS13BF156K as 15 µF 35 V, each with an M39003 alternate ([Standard Radio](https://www.standardradioelec.com/cs13bc336k), checked 20 December 2026). M39003/01 is the style CSR13, which Vishay describes as hermetically sealed, axial solid tantalum like its Sprague 150D ([Vishay 150D](https://www.vishay.com/en/product/40015/)). So the second letter is the voltage (C 10 V, E 20 V, F 35 V), 336K = 33 µF ±10 %, and C1, C4, C5, C6 are tantalum, not aluminium electrolytics; *assumed* C6 = CS13BE156K from its printed 15 µF 20 V. New old stock is still offered (the same dealer lists over 3000 CS13BC336K from several makers, Sprague among them). *Seen by the maintainer:* round axial metal cases; hermetic solid tantalum parts (Sprague 150D style) look like that too, so the case does not decide it, the CS13 code does. A test that would: the dissipation factor at 120 Hz, a few percent for solid tantalum, clearly more for an old aluminium electrolytic. *Assumed:* all of C1, C4, C5, C6, C8, C11 only buffer supply rails, so their exact values do not matter; what matters is leakage and that none is shorted. C5 does not fit its marking (see the table).
 
+Resistors, state of 20 December 2026. "In circuit" says how a value can be checked without taking the part out: on the unpowered board, measure once, then again with the probes swapped; equal readings mean no semiconductor junction is in parallel. The open-circuit voltage of the ohms range should be below about 0.4 V.
+
+| Ref | Value | Source | Function | In circuit |
+|---|---|---|---|---|
+| R1, R7 | – | not read | base drive of IC1/IC7 (pin 13 to VCC2) | yes; compare with R2–R6, R8–R12 |
+| R2–R6, R8–R12 | 300 Ω | in the KiCad project; source not recorded | base drive of the other drivers | yes |
+| R13 | 80.6 Ω ±1 %, 2.5 W | *read*; 80.29 Ω *measured* taken out | feed of VCC_TIM | done |
+| R14, R16, R18, R20 | 33.2 Ω ±1 % | *read* | source current per switch group, in parallel with the small partner | no, in parallel by design |
+| R15, R17, R19, R21 | 82 Ω, ~150 Ω, 220 Ω, ~130 Ω | colour bands *read* (two hard to read); pairs *measured* in circuit, see [circuit](driver_board_circuit.md#drive-switches-sn75325) | trims the source current per group | no; lift one leg |
+| R22, R24 | 3.0 kΩ ±1 %, 1.2 kΩ ±1 % | in the KiCad project; source per part not recorded (the README says the timing resistors were measured in circuit) | timing of IC31 (read pulse) | yes, with the swap check |
+| R23 | – | not read | pull-up on IC29 1Y ahead of C22 | yes, with the swap check |
+| R25, R26 | 312 Ω, 378.4 Ω | source not recorded; the decimals suggest an in-circuit reading | divider from +5V to IC33 pin 2, enables the strobes above about 3.65 V | no; lift one leg of R25, then both can be measured alone |
+| R27 | – | not read | with C22 the clear pulse of IC34 | yes, positive probe on the node, negative on GND (CR19 and the TTL input clamp then block) |
+| R28 | 47.5 kΩ ±1 % | in the KiCad project; source per part not recorded | timing of IC34 | yes, with the swap check; parallel paths weigh most at this value |
+| R29, R30 | 2.9 kΩ, 1.2 kΩ ±1 % | R29 2.975 kΩ *measured* in circuit; R30 source not recorded | timing of IC36 (write pulse) | yes, with the swap check |
+| R31 | 1.2 kΩ | source not recorded | pull-down on A24 | yes, positive probe on the node |
+| R33 | 1.8 kΩ ±5 % | *read*; 1.83 kΩ *measured* taken out | timing of IC18 | done |
+
+*Assumed:* R29 is 3.0 kΩ ±1 % like R22, since the IC31 and IC36 timing networks are built alike; the 2.975 kΩ in circuit would then be pulled down slightly by a parallel path. Its colour bands would tell. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
+
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
 IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. The timing values are still to be measured; see [findings](driver_board_findings.md).
