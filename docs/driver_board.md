@@ -76,7 +76,7 @@ Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all me
 | C5 | CS13B (one letter not certain), 336K; read on 20 December 2026 as 0336K, 33 µF, 10 V | 33 µF ±10 %, 10 V by the marking; *measured* 22.59 µF, 32 % low, outside the tolerance. *Assumed:* either the value code is 226 (22 µF) and was misread, or the part has lost capacitance; to be read again | +5V |
 | C8 | 15 µF, 10 %, 20 V DC, Sprague (read on 20 December 2026) | 15 µF ±10 %, 20 V; *measured* 16.02 µF | VCC2 |
 
-*Assumed:* CS13 is the MIL style for hermetically sealed solid tantalum capacitors (Sprague), 336K = 33 µF ±10 %; so C1, C4 and C6 are tantalum, not aluminium electrolytics. C5 does not fit its marking (see the table).
+*Assumed:* CS13 is the MIL style for hermetically sealed solid tantalum capacitors (Sprague), 336K = 33 µF ±10 %; so C1, C4 and C6 are tantalum, not aluminium electrolytics. *Seen by the maintainer:* round axial metal cases; hermetic solid tantalum parts (Sprague 150D style) look like that too, so the case does not decide it, the CS13 code does. A test that would: the dissipation factor at 120 Hz, a few percent for solid tantalum, clearly more for an old aluminium electrolytic. *Assumed:* all of C1, C4, C5, C6, C8, C11 only buffer supply rails, so their exact values do not matter; what matters is leakage and that none is shorted. C5 does not fit its marking (see the table).
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
