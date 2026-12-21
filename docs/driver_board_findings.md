@@ -162,27 +162,29 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 | A23 | IC34 Q inverted (IC35D) |
 | A25, A26 | A5 OR IC34 Q, A6 OR IC34 Q |
 | A27 | A9 buffered (IC32E, IC32D) |
-| A32 | TR1 secondary through CR18 (anode at A32); IC22 drives TR1 while strobe B is on and A4 is high |
+| A32 | TR1 secondary through CR18 (anode at A32); pulled down from the start of strobe B, while IC22 drives TR1 (strobe B on and A4 high) |
 | A71, A72 | IC18 Q after six inverters of IC17, IC18 Q̄ |
 
-*Assumed:* A24 carries the start edge and is a short pulse. Both B inputs could do it, but A4 also enables the strobes and so has to stay high for the whole cycle. A level on A24 that is still high when the clear ends would start IC34 again, since a rising clear triggers a 74122 whose other inputs are active (TI function table). Which edge of the TR1 pulse reaches A32 depends on the winding sense and is not known.
+*Assumed:* A24 carries the start edge and is a short pulse. Both B inputs could do it, but A4 also enables the strobes and so has to stay high for the whole cycle. A level on A24 that is still high when the clear ends would start IC34 again, since a rising clear triggers a 74122 whose other inputs are active (TI function table).
 
 *Measured by the maintainer* (TR1 taken out, 20 December 2026, LCR meter): winding 1–2 has 0.43 Ω DC, and 1184.0 µH with 0.76 Ω series resistance at 1 kHz (Q 9.78, D 0.0994). Winding 3–4 has 0.45 Ω DC, and 1182.6 µH with 0.87 Ω at 1 kHz (Q read as 9.7 or 9.8). At 120 Hz both read about 1.186 mH, 1–2 with 2.09 Ω. Between the two windings: MΩ range. With 1–2 shorted, 3–4 read 1.3 µH and 0.01 Ω at 1 kHz, 0.079 mH and 0.0836 Ω at 120 Hz.
 
-*Assumed:* the two windings have the same number of turns, since their inductance is the same within 0.2 % and inductance grows with the square of the turns; TR1 is a 1:1 pulse transformer of about 1.18 mH per winding. The shorted reading does not hold as it stands: with 1–2 shorted, 3–4 cannot show less series resistance than its own 0.45 Ω DC, so the leakage inductance is small (a few µH at most) but not measured cleanly. At 120 Hz 1.2 mH is under 1 Ω of reactance, so the series resistances read there are near the meter's limit.
+*Measured by the maintainer* (20 December 2026, LCR meter at 1 kHz): with pins 2 and 3 joined, 0.2 and then 0.4 µH between 1 and 4; with 3–4 shorted, 2.0–2.2 µH between 1 and 2. The meter showed 0.0001–0.02 Ω series resistance with these readings, less than the windings have (multimeter, pins 2 and 3 joined, 1 to 4: 0.9 Ω and a little), so the shorted readings are only a rough guide. Whether the meter leads are subtracted from the DC resistances is not recorded.
 
-*Assumed:* the winding sense decides the edge on A32. IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, pin 4 goes to the cathode of CR18, whose anode is A32, so A32 is pulled down only while pin 4 goes negative. If pins 1 and 3 are the like ends, that happens when IC22 switches off (the flyback), at the end of strobe B; if pins 1 and 4 are, at its start. To check on the part taken out: join pin 2 to pin 3 and measure L between pins 1 and 4 at 1 kHz. About 4.7 mH (series aiding) means 1 and 3 are like ends; a few µH means 1 and 4.
+*Measured by the maintainer* (TR1 taken out, 21 December 2026, function generator HAMEG HM8030-3, oscilloscope Tektronix TDS 1002, no load): generator and channel 1 on pin 1 with ground on pin 2, channel 2 on pin 4 with ground on pin 3. Sine and square wave come out in phase and with nearly the same amplitude. Pins 1 and 4 are like ends, and TR1 is 1:1. The very low inductance with pins 2 and 3 joined fits: the two windings then cancel.
 
-*Measured by the maintainer* (20 December 2026, 1 kHz): with pins 2 and 3 joined, 0.2 and then 0.4 µH between 1 and 4, with 0.0001 and 0.0033 Ω series resistance; with 3–4 shorted, 2.0–2.2 µH and 0.02 Ω between 1 and 2.
+*Measured by the maintainer*, same setup: a sine of about 17 Vpp at 46 kHz (read off the screen photo by Claude) stays clean. That is a peak flux of Vpp / (4π · f), about 29 µVs. On the board TR1 sees about 5 V for the read pulse of about 290 ns (*assumed*), 1.5 µVs, a twentieth of that. At lower frequencies the waveform distorts, but whether the core saturates there is open: the generator has a fault of its own (unloaded, its square wave overshoots and takes about 6 µs to settle) and needs service. The droop of TR1 was not measured for the same reason; from 1.18 mH it would be about 1 % in 290 ns behind 50 Ω (calculated).
 
-*Assumed:* these readings are not valid. A path through both windings cannot show less series resistance than their DC sum, about 0.9 Ω, and one winding with the other shorted not less than its own 0.43 Ω. The low values point at the setup (a jumper or clip that shorts the measuring terminals) or at a zero offset stored in the meter. The winding sense is still open. To sort it out: the same joint 2–3, DC resistance 1–4 on the multimeter (expected about 0.9 Ω); then winding 1–2 alone on the LCR meter (expected about 1184 µH, 0.76 Ω as before).
+*Assumed:* the leakage inductance is about 0.1 µH, test leads included. With 3–4 shorted, a generator step of 6.6 V (open circuit) behind 50 Ω, so about 130 mA, left a spike of about 14 nVs on winding 1–2 (*measured by the maintainer*, area estimated by Claude from the screen photo). Coupling this tight suggests a bifilar winding.
 
-*Measured by the maintainer* (20 December 2026): pins 2 and 3 joined, multimeter between 1 and 4: 0.9 Ω and a little. The joint and the pins were right, so the low readings come from the LCR meter itself, *assumed* a zero offset or its behaviour on near-shorted inductors. Next: drive winding 1–2 from a function generator and look at both windings on the oscilloscope, probe grounds on pins 2 and 4, channel 1 on pin 1, channel 2 on pin 3. In phase means pins 1 and 3 are like ends; the amplitude ratio checks 1:1, and a square wave shows the flyback.
+*Traced* circuit with the *measured* winding sense: IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, so pin 4 goes negative together with pin 1; CR18 (cathode on pin 4, anode on A32) conducts and pulls A32 down from the start of strobe B. When IC22 switches off, pin 4 swings positive and CR18 blocks. What A32 does on the core board is open.
+
+*Assumed*, for a replacement: 1:1, pins 1 and 4 like ends, about 1.2 mH per winding (a few hundred µH should also do, the magnetising current at 1.18 mH only reaches about 1.2 mA), at least 5 µVs, wound bifilar on a small high-permeability ferrite core, up to about 0.5 Ω per winding, four pins on a 6.35 × 6.35 mm grid. The load on A32 is not known yet.
 
 ## Open points
 
 - IC33: marking and series (7411, 74H11 or 74LS11).
 - What A31/A68 carry; *assumed* well above 5 V (see [VCC_TIM](#vcc_tim-the-supply-of-the-timing-parts)).
-- TR1 winding sense: pin 2 joined to pin 3, L between pins 1 and 4; the LCR meter readings cannot be right, the DC check is fine; next a function generator and oscilloscope test (see above).
+- TR1: the point where the core saturates (above about 29 µVs), with a sound generator; not needed for a replacement.
 
 To check once the board can be powered: IC34 pin 8 against IC35 pin 6 (does the clear end the window?), IC28 pins 6 and 11 against IC31 pin 6 and IC36 pin 6, and the voltage on IC33 pin 2.
