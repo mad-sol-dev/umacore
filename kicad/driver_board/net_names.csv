@@ -108,3 +108,7 @@ Net-(IC9-Pad1);SRCCOL_IC3_IC9
 Net-(IC11-Pad1);SRCCOL_IC5_IC11
 Net-(IC12-Pad1);SRCCOL_IC6_IC12
 Net-(A73-Pad1);VCC2
+# renamed by Claude on 2026-12-22, board and schematic together
+Net-(IC20-Pad13);LATCH_EN
+/Net-(IC20-Pad13_cut);/IC34_QN_CUT
+/Scan-offen-030;/DL3_TAP4
