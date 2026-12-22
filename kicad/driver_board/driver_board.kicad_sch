@@ -28121,7 +28121,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 815.34 141.859 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29411,7 +29411,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 815.34 134.239 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31870,7 +31870,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 815.34 85.979 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33542,7 +33542,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 815.34 45.339 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44596,7 +44596,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 510.54 134.239 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48676,7 +48676,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "270 10%"
 			(at 510.54 37.719 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49105,7 +49105,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 510.54 85.979 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52527,7 +52527,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 815.34 93.599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53810,7 +53810,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 510.54 93.599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54122,7 +54122,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 815.34 37.719 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54750,7 +54750,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "270 10%"
 			(at 510.54 45.339 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60018,7 +60018,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 510.54 141.859 0)
 			(show_name no)
 			(do_not_autoplace no)

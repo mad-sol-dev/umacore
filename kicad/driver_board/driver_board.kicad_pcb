@@ -2966,7 +2966,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "c74e7d7c-92b2-42b5-bc13-3efb6d0c7aca")
@@ -3754,7 +3754,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "a8e0c91f-bfe3-4ef0-8da7-75d0caa8f3bb")
@@ -4320,7 +4320,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "0cb62814-f342-4e3e-b228-ebeb7970495d")
@@ -11663,7 +11663,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "d876d718-a9ae-4238-b01c-ac718a41b48c")
@@ -14282,7 +14282,7 @@
 				)
 			)
 		)
-		(property "Value" "1k2 1% 1/4W"
+		(property "Value" "1k21 1% 1/4W"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "f179ff2a-3cf6-4deb-8156-f40c54f988d1")
@@ -16387,7 +16387,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "ec4c0240-7aeb-4ba4-8749-451100e5f8cf")
@@ -16760,7 +16760,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "be2cea44-0ede-4abe-8140-4dedd9fe2c56")
@@ -18100,7 +18100,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "3d5a10d0-2b32-4aef-ab03-7af4eb57dd15")
@@ -19323,7 +19323,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "c32595cc-1bcb-4862-bb22-e8dfa9dbad2f")
@@ -22121,7 +22121,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "023be561-e20c-4cbb-860e-969a520fe2e7")
@@ -26977,7 +26977,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "53dc6f10-5fb8-4292-b2da-67d68c906441")
@@ -32066,7 +32066,7 @@
 				)
 			)
 		)
-		(property "Value" "1k2 1% 1/4W **"
+		(property "Value" "1k24 1% 1/4W **"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "83a8f643-9c15-4702-ae2b-c4f1f6ffc2e9")
@@ -50136,7 +50136,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "e3644a6a-ef8b-4da1-a2ca-4bb16dfdc63c")
@@ -50509,7 +50509,7 @@
 				)
 			)
 		)
-		(property "Value" "300"
+		(property "Value" "270 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "eb4f8f09-1bbf-4cd4-bd29-7bc9b81802d7")

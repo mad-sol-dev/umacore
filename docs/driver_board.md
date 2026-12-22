@@ -82,8 +82,7 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 
 | Ref | Value | Source | Function | In circuit |
 |---|---|---|---|---|
-| R1, R7 | – | not read | base drive of IC1/IC7 (pin 13 to VCC2) | yes; compare with R2–R6, R8–R12 |
-| R2–R6, R8–R12 | 300 Ω | in the KiCad project; source not recorded | base drive of the other drivers | yes |
+| R1–R12 | 270 Ω ±10 % | colour bands *read* (22 December 2026) as red or orange, pink, brown or yellow, grey or silver, alike on all twelve and faded to different degrees; *assumed* red, violet, brown, silver, with the violet faded to pink. R7 *measured* 285.9 Ω in circuit, 6 % above 270 Ω, inside ±10 % | base drive of the SN75325 (pin 13 to VCC2) | yes; R7 done |
 | R13 | 80.6 Ω ±1 %, 2.5 W | *read*; 80.29 Ω *measured* taken out | feed of VCC_TIM | done |
 | R14, R16, R18, R20 | 33.2 Ω ±1 % | *read* | source current per switch group, in parallel with the small partner | no, in parallel by design |
 | R15, R17, R19, R21 | 82 Ω, ~150 Ω, 220 Ω, ~130 Ω | colour bands *read* (two hard to read); pairs *measured* in circuit, see [circuit](driver_board_circuit.md#drive-switches-sn75325) | trims the source current per group | no; lift one leg |
