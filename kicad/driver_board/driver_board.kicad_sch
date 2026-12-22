@@ -35847,7 +35847,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "130"
 			(at 797.941 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41382,7 +41382,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "220"
 			(at 815.34 152.019 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54435,7 +54435,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "150"
 			(at 510.54 61.849 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56670,7 +56670,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "82"
 			(at 510.54 110.109 0)
 			(show_name no)
 			(do_not_autoplace no)
