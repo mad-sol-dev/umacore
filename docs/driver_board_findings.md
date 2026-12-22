@@ -173,7 +173,7 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 *Measured by the maintainer* (TR1 taken out, 21 December 2026, function generator HAMEG HM8030-3, oscilloscope Tektronix TDS 1002, no load): generator and channel 1 on pin 1 with ground on pin 2, channel 2 on pin 4 with ground on pin 3. Sine and square wave come out in phase and with nearly the same amplitude. Pins 1 and 4 are like ends, and TR1 is 1:1. The very low inductance with pins 2 and 3 joined fits: the two windings then cancel.
 
-*Measured by the maintainer*, same setup: a sine of about 17 Vpp at 46 kHz (read off the screen photo by Claude) stays clean. That is a peak flux of Vpp / (4π · f), about 29 µVs. On the board TR1 sees about 5 V for the read pulse of about 290 ns (*assumed*), 1.5 µVs, a twentieth of that. At lower frequencies the waveform distorts, but whether the core saturates there is open: the generator has a fault of its own (unloaded, its square wave overshoots and takes about 6 µs to settle) and needs service. The droop of TR1 was not measured for the same reason; from 1.18 mH it would be about 1 % in 290 ns behind 50 Ω (calculated).
+*Measured by the maintainer* (22 December 2026, same setup, generator offset set to zero and its square-wave compensation re-trimmed): a sine on winding 1–2 stays clean at 20.0 Vpp and 43.1 kHz, a peak flux of 37 µVs (Vpp / (4π · f), calculated). At 19.8 Vpp and 35.9 kHz (44 µVs) a small kink appears at the zero crossings of the voltage, where the flux peaks; at 19.4 Vpp and 31.0 kHz (50 µVs) it is pronounced and rings. With a small DC offset the kink sits on one half-wave only, with the offset at zero on both, as a saturating core does. TR1 saturates at about 40–45 µVs. On the board it sees about 5 V for the read pulse of about 290 ns (*assumed*), 1.5 µVs, roughly a thirtieth of that. The droop was not measured; from 1.18 mH it would be about 1 % in 290 ns behind 50 Ω (calculated).
 
 *Assumed:* the leakage inductance is about 0.1 µH, test leads included. With 3–4 shorted, a generator step of 6.6 V (open circuit) behind 50 Ω, so about 130 mA, left a spike of about 14 nVs on winding 1–2 (*measured by the maintainer*, area estimated by Claude from the screen photo). Coupling this tight suggests a bifilar winding.
 
@@ -185,6 +185,5 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 - IC33: marking and series (7411, 74H11 or 74LS11).
 - What A31/A68 carry; *assumed* well above 5 V (see [VCC_TIM](#vcc_tim-the-supply-of-the-timing-parts)).
-- TR1: the point where the core saturates (above about 29 µVs), with a sound generator; not needed for a replacement.
 
 To check once the board can be powered: IC34 pin 8 against IC35 pin 6 (does the clear end the window?), IC28 pins 6 and 11 against IC31 pin 6 and IC36 pin 6, and the voltage on IC33 pin 2.

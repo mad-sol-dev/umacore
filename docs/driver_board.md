@@ -58,7 +58,7 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | CR17 | not read | Zener diode; *measured* taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown | VCC_TIM to GND; with R13 *assumed* a shunt regulator |
 | CR18 | not read | diode | TR1 → A32 |
 | CR19 | not read | diode | clamps the clear pulse of IC34 (C22/R27) |
-| TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number. *Measured* taken out (20 December 2026): windings 1–2 and 3–4, 0.43 and 0.45 Ω DC, 1184.0 and 1182.6 µH at 1 kHz, MΩ between them; on the oscilloscope (21 December 2026) 1:1, pins 1 and 4 like ends. Replacement data in the [findings](driver_board_findings.md#inputs-and-outputs-of-the-timing) | driven by IC22, out on A32 through CR18 |
+| TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number. *Measured* taken out (20 December 2026): windings 1–2 and 3–4, 0.43 and 0.45 Ω DC, 1184.0 and 1182.6 µH at 1 kHz, MΩ between them; on the oscilloscope (21 and 22 December 2026) 1:1, pins 1 and 4 like ends, saturation from about 40–45 µVs. Replacement data in the [findings](driver_board_findings.md#inputs-and-outputs-of-the-timing) | driven by IC22, out on A32 through CR18 |
 
 Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all measured parts were taken out first:
 
