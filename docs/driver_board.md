@@ -46,7 +46,7 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC19 | SN7475N | 7475, 4-bit latch | address latch |
 | IC20, IC21 | SW7475-J | 7475, 4-bit latch | address latches |
 | IC34 | SN74122N | retriggerable monoflop | cycle monoflop: holds the address, enables the strobes |
-| IC18, IC31, IC36 | not legible, grey plastic, only "73" visible | 74121 monoflop, identified by its wiring | *assumed:* IC31 read pulse, IC36 write pulse, IC18 window on A71/A72 |
+| IC18, IC31, IC36 | not legible, grey plastic, only "73" visible | 74121 monoflop, identified by its wiring | *assumed:* IC31 read pulse, IC36 write pulse, IC18 window on A71/A72; IC36 pin 11 suspect, see the resistor notes |
 | IC17, IC23–IC26 | Sprague US7404A, U97404A | 7404, hex inverter | inverter delay lines |
 | IC32, IC35 | SN74H04N | 74H04, hex inverter | logic around the delay lines and the control inputs |
 | IC33 | not legible | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open | enables the strobes, sets the start of strobe A |
@@ -95,7 +95,7 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 | R31 | 1.2 kΩ | source not recorded | pull-down on A24 | yes, positive probe on the node |
 | R33 | 1.8 kΩ ±5 % | *read*; 1.83 kΩ *measured* taken out | timing of IC18 | done |
 
-*Measured by the maintainer* (22 December 2026): R30 read 859 Ω in circuit, which is 1.21 kΩ in parallel with R29; IC36 pin 11 then conducted to VCC_TIM, *assumed* through a junction of IC36 in one polarity of the meter. A diode test from pin 11 to pin 14 of IC36, compared with IC31, would show whether that is normal for a 74121. Whether R29 is a 3.0 kΩ part just outside 1 % or a 2.94 kΩ part is open. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
+*Measured by the maintainer* (22 December 2026): R30 read 859 Ω in circuit, which is what 1.21 kΩ in parallel with R29 gives. Diode test with R30 lifted: IC31 shows 0.668 V from pin 11 (+) to pin 14 and nothing the other way; IC36 shows nothing from pin 11 in either direction; pin 9 shows about 0.7 V on both. *Assumed:* the internal Rint of the 74121 sits between pin 9 and the pin 11 node (TI TTL Data Book, notes on the '121), so on IC36 pin 11 is cut off from the chip, for example by a lead broken at the package. That does not fit the 859 Ω, which need a path from the pin 11 net to VCC_TIM; open. IC36 is to be checked before it is used again. Whether R29 is a 3.0 kΩ part just outside 1 % or a 2.94 kΩ part is open. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
