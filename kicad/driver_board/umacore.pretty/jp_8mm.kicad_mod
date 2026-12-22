@@ -1,0 +1,119 @@
+(footprint "jp_8mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 2.1 0)
+		(layer "F.SilkS")
+		(uuid "c9b8e407-598e-4dd4-b665-047014f40a1c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "JP"
+		(at 0 -2.1 0)
+		(layer "F.Fab")
+		(uuid "e3c30e74-19e8-4517-a253-ab7a881e3a8f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6b60c8c4-1e91-4dae-bd6f-2ca34ac8712b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "04fd789a-77fa-472b-94cb-c629ebf1678c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.4 0)
+		(end 3.4 0)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f3d97978-cb05-47b1-9f11-2c601631bfdd")
+	)
+	(fp_line
+		(start -4.85 -0.85)
+		(end 4.85 -0.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "38a44178-43fc-4e48-af80-957d47d49838")
+	)
+	(fp_line
+		(start -4.85 0.85)
+		(end -4.85 -0.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "0b6b982f-f665-49af-bab4-b765774859af")
+	)
+	(fp_line
+		(start 4.85 -0.85)
+		(end 4.85 0.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "e54eb612-5502-463c-ba13-4c2480c910b4")
+	)
+	(fp_line
+		(start 4.85 0.85)
+		(end -4.85 0.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "07561962-7c03-4669-bfbd-04a9a08f91f4")
+	)
+	(pad "1" thru_hole circle
+		(at -4 0)
+		(size 1.2 1.2)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e81f8f20-59d2-4e6a-9349-05572c4e5693")
+	)
+	(pad "2" thru_hole circle
+		(at 4 0)
+		(size 1.2 1.2)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6b535fa1-5f8b-4b71-9a51-ade13b07bf33")
+	)
+	(embedded_fonts no)
+)

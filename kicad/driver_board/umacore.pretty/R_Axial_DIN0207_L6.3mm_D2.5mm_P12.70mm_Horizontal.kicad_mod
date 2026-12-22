@@ -164,7 +164,7 @@
 		(uuid "ed90dc7f-c682-4fb6-9ba9-522afe48e22f")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/umacore.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal.step"
+	(model "${KIPRJMOD}/../driver_board/umacore.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal.step"
 		(offset
 			(xyz 0 0 0)
 		)

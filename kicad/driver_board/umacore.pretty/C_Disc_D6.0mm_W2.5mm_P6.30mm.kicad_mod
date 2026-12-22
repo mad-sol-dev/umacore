@@ -173,7 +173,7 @@
 		(uuid "57501838-9db4-4d05-9291-00cf384abbee")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/umacore.3dshapes/C_Disc_D6.0mm_W2.5mm_P6.30mm.step"
+	(model "${KIPRJMOD}/../driver_board/umacore.3dshapes/C_Disc_D6.0mm_W2.5mm_P6.30mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

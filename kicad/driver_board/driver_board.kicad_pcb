@@ -602,7 +602,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR11"
-			(at 5.08 -2.47 0)
+			(at -2.146 0.237365 90)
 			(layer "F.SilkS")
 			(uuid "000f28b6-9c2a-4cfa-9082-b08e74567189")
 			(effects
@@ -2391,7 +2391,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "e80b9320-6bc1-4b70-922e-4d35c5297686")
@@ -4603,7 +4603,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "1k8 5%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "a377c38d-5c25-444a-9645-bf65c6e7693c")
@@ -4783,7 +4783,7 @@
 				)
 			)
 		)
-		(property "Value" "82"
+		(property "Value" "80R6 1% 2.5W"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "5ba06cf7-4779-49fb-bbf6-fe4490fd9f70")
@@ -6317,7 +6317,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR13"
-			(at 5.08 -2.47 0)
+			(at -1.996278 0.090643 90)
 			(layer "F.SilkS")
 			(uuid "f587e870-2338-4ce3-ba45-2c9d0513de00")
 			(effects
@@ -8562,7 +8562,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SO14*")
-		(path "/ae9b86dc-66d4-48dc-96aa-c071d5d24b08")
+		(path "/9fda234d-35f4-409a-bf91-5781b5f6660c")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -10580,7 +10580,7 @@
 				)
 			)
 		)
-		(property "Value" "xx"
+		(property "Value" "33u"
 			(at 15.8 -0.1 90)
 			(layer "F.Fab")
 			(uuid "1da5a1be-cbd3-4a0b-b7fe-1dca037addd7")
@@ -11843,7 +11843,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "48f89bea-8346-4c68-a233-64670bad3b7f")
@@ -12730,7 +12730,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "130"
 			(at 7.62 2.92 90)
 			(layer "F.Fab")
 			(uuid "13328337-3c23-4e6f-8c8d-82231de61255")
@@ -13186,7 +13186,7 @@
 				)
 			)
 		)
-		(property "Value" "xx"
+		(property "Value" "15u"
 			(at 15.8 -0.1 90)
 			(layer "F.Fab")
 			(uuid "de6e3d5f-a771-41e6-b6a4-f559275bdd5b")
@@ -14496,7 +14496,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SSOP?14* TSSOP?14*")
-		(path "/a402f490-4428-4096-ae12-f7aaf3589e3d")
+		(path "/9009fadc-8308-4d0a-b788-b3c7f5b8e832")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -15437,12 +15437,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
 			(net "SRCCOL_IC3_IC9")
 			(pinfunction "SRC_1")
 			(pintype "passive")
@@ -16930,7 +16931,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR15"
-			(at 5.08 -2.47 0)
+			(at -2.146 0.137365 90)
 			(layer "F.SilkS")
 			(uuid "75cbd0ff-d2a8-4e30-a7b5-264b91d00a5e")
 			(effects
@@ -17833,7 +17834,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "150"
 			(at 7.62 2.92 90)
 			(layer "F.Fab")
 			(uuid "6c3c88df-7ba1-437b-a72f-a48e3b84f84e")
@@ -18473,7 +18474,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "41ec6cc2-4bfc-4a95-8fc8-89132c389a55")
@@ -20182,7 +20183,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "220"
 			(at 7.62 2.92 90)
 			(layer "F.Fab")
 			(uuid "58850e07-1375-4652-9516-23e34b2eb0d8")
@@ -20449,7 +20450,7 @@
 				)
 			)
 		)
-		(property "Value" "2u8"
+		(property "Value" "33u"
 			(at 15.8 -0.1 90)
 			(layer "F.Fab")
 			(uuid "a70be385-5210-4fbd-b984-83f5a105c20b")
@@ -22301,7 +22302,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P5.00mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "c121de2c-1572-4dfa-a937-21e8ad817722")
@@ -24342,7 +24343,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR8"
-			(at 5.08 -2.47 0)
+			(at 12.506 0.062635 90)
 			(layer "F.SilkS")
 			(uuid "abac5e5c-7512-4e16-b59d-08863228f715")
 			(effects
@@ -24895,7 +24896,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "83947d72-d596-420c-aaa8-d5973955c652")
@@ -25267,7 +25268,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR7"
-			(at 5.08 -2.47 0)
+			(at -2.126 0.137365 90)
 			(layer "F.SilkS")
 			(uuid "09f60b2d-863d-4afb-9158-761ef56eff75")
 			(effects
@@ -26123,7 +26124,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR14"
-			(at 5.08 -2.47 0)
+			(at 12.256278 -0.090643 90)
 			(layer "F.SilkS")
 			(uuid "6147db24-db2f-4d23-b519-52b957d3edb1")
 			(effects
@@ -26473,7 +26474,7 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC17"
-			(at 3.81 -2.33 90)
+			(at -3.137365 0.114 90)
 			(layer "F.SilkS")
 			(uuid "08d85b98-8cec-4a81-b9a4-99f387549b9e")
 			(effects
@@ -26517,7 +26518,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SSOP?14* TSSOP?14*")
-		(path "/b22f32e9-bb33-4cd7-bd4e-012df4f1ab52")
+		(path "/93455cc2-f96f-4c9f-8bff-bee5c37b52f8")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -28336,12 +28337,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
 			(net "SRCCOL_IC5_IC11")
 			(pinfunction "SRC_1")
 			(pintype "passive")
@@ -30251,12 +30253,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
 			(net "SRCCOL_IC3_IC9")
 			(pinfunction "SRC_1")
 			(pintype "passive")
@@ -30468,7 +30471,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "82"
 			(at 7.62 2.92 90)
 			(layer "F.Fab")
 			(uuid "6b398af3-c743-45d4-93b7-9f1ece2962b1")
@@ -31877,7 +31880,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "470p"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "311b32d6-2ac5-4055-889d-5fbbd40b9535")
@@ -32425,7 +32428,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR10"
-			(at 5.08 -2.47 0)
+			(at 12.356278 0.009357 90)
 			(layer "F.SilkS")
 			(uuid "00e5da6e-d319-4a2e-a567-a0264aea4848")
 			(effects
@@ -33870,7 +33873,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "6c65aceb-7c2b-48c7-848b-dafe0e6597f3")
@@ -34672,7 +34675,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SO14*")
-		(path "/5cbdb5be-abd4-45ee-abbc-5a7e72cc53ad")
+		(path "/c7a912dd-74ad-42cb-bf26-b58d67dc6fa9")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -36985,7 +36988,7 @@
 				)
 			)
 		)
-		(property "Value" "D_DO-41_SOD81_P12.70mm_Horizontal"
+		(property "Value" "Z 4V6"
 			(at 6.35 2.47 0)
 			(layer "F.Fab")
 			(uuid "74f4ab36-e788-45b6-be18-c3551ba74160")
@@ -37238,7 +37241,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR6"
-			(at 5.08 -2.47 0)
+			(at 12.356278 0.009357 90)
 			(layer "F.SilkS")
 			(uuid "1595a081-44bd-4724-b81d-98e605f7c368")
 			(effects
@@ -37598,7 +37601,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100p"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "1283cd05-7bc8-4804-882f-1dc3d70cb4f8")
@@ -37787,7 +37790,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "9e304f8e-5c87-4f1a-aed7-e3a22a6f5441")
@@ -39065,7 +39068,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "55769414-3167-49b7-88b8-e90f78c0a5fe")
@@ -39254,7 +39257,7 @@
 				)
 			)
 		)
-		(property "Value" "L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin"
+		(property "Value" "0514-00"
 			(at 3.175 2.645 0)
 			(layer "F.Fab")
 			(uuid "873e1be8-c90e-46cb-840d-f3f6c31afd6b")
@@ -39686,7 +39689,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR9"
-			(at 5.08 -2.47 0)
+			(at -2.096278 0.090643 90)
 			(layer "F.SilkS")
 			(uuid "2ae67081-3154-42dc-8d8b-753e74d99cc7")
 			(effects
@@ -40695,12 +40698,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
 			(net "A1_TRIG_B1")
 			(pintype "input")
 			(uuid "7d398c51-13e7-427a-920a-a61d6faa9011")
@@ -41061,7 +41065,7 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC24"
-			(at 3.81 -2.33 90)
+			(at -3.245769 0.014 90)
 			(layer "F.SilkS")
 			(uuid "3c105840-49e7-4869-8a76-581a8f601c65")
 			(effects
@@ -41105,7 +41109,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SSOP?14* TSSOP?14*")
-		(path "/9bbf1f17-480d-49d2-a113-639ef1f63abe")
+		(path "/6736d29a-81c8-41b7-99dc-dcb77968c855")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -41555,7 +41559,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR16"
-			(at 5.08 -2.47 0)
+			(at 12.206 0.062635 90)
 			(layer "F.SilkS")
 			(uuid "51c34145-7002-4500-a7a7-5b61240d204e")
 			(effects
@@ -42671,7 +42675,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "18f66555-3b4a-428e-9565-347843bf8456")
@@ -42860,7 +42864,7 @@
 				)
 			)
 		)
-		(property "Value" "xx"
+		(property "Value" "33u"
 			(at 15.8 -0.1 0)
 			(layer "F.Fab")
 			(uuid "9a0dbc01-cd07-41cb-9832-3579322c240b")
@@ -43608,7 +43612,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "aa6502c3-8ae8-4bb7-b91f-b1da21df2f07")
@@ -44170,7 +44174,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P5.00mm"
+		(property "Value" "100p"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "ad45b071-39cb-430b-a2a3-12ee0168702a")
@@ -45514,7 +45518,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P5.00mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "99fe908a-c979-42c8-b09f-a330485d61be")
@@ -46377,12 +46381,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
 			(net "SRCCOL_IC3_IC9")
 			(pinfunction "SRC_1")
 			(pintype "passive")
@@ -47678,7 +47683,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "dd0fcdba-f769-4803-a084-91ac31bf55ad")
@@ -49089,7 +49094,7 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC26"
-			(at 3.81 -2.33 90)
+			(at 10.955769 -0.474682 90)
 			(layer "F.SilkS")
 			(uuid "1c9c1756-a0ec-4c50-a78d-ee5191d86136")
 			(effects
@@ -49133,7 +49138,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SSOP?14* TSSOP?14*")
-		(path "/e09e725f-160a-4b03-9259-4000a949dc84")
+		(path "/b8962c9e-644b-4be2-a3a4-201c490b5f0e")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -49776,7 +49781,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR12"
-			(at 5.08 -2.47 0)
+			(at 12.306 -0.237365 90)
 			(layer "F.SilkS")
 			(uuid "fb00f6ac-59a9-416c-8e74-acb4bda8056a")
 			(effects
@@ -50916,7 +50921,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SSOP?14* TSSOP?14*")
-		(path "/b7ab4341-9220-4d7a-98d4-587ea4b74d9d")
+		(path "/ed32d507-2607-47be-9450-8f8c41c58044")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -51603,7 +51608,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP*W7.62mm* SSOP?14* TSSOP?14*")
-		(path "/e5d0876a-b967-4fdc-9e84-6dcbb09e78a7")
+		(path "/a4809b87-c9b0-41e9-9262-01ffa03aeb35")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
 		(units
@@ -556003,7 +556008,7 @@
 	)
 	(dimension
 		(type orthogonal)
-		(layer "F.Cu")
+		(layer "Dwgs.User")
 		(uuid "37e8ecff-8aaa-4f57-af9a-f408c349f675")
 		(pts
 			(xy 148.094 148.772365) (xy 148.094 6.562365)
@@ -556029,7 +556034,7 @@
 		)
 		(gr_text "142,21"
 			(at 158.965 77.667365 90)
-			(layer "F.Cu")
+			(layer "Dwgs.User")
 			(uuid "37e8ecff-8aaa-4f57-af9a-f408c349f675")
 			(effects
 				(font
@@ -556041,7 +556046,7 @@
 	)
 	(dimension
 		(type orthogonal)
-		(layer "F.Cu")
+		(layer "Dwgs.User")
 		(uuid "7d17aac5-6004-405d-9527-00d73783c565")
 		(pts
 			(xy 5.989 148.772365) (xy 148.094 148.772365)
@@ -556067,7 +556072,7 @@
 		)
 		(gr_text "142,105"
 			(at 77.0415 157.822365 0)
-			(layer "F.Cu")
+			(layer "Dwgs.User")
 			(uuid "7d17aac5-6004-405d-9527-00d73783c565")
 			(effects
 				(font
@@ -560863,14 +560868,6 @@
 		(uuid "aea4cde2-2394-4bec-8c38-3331dbc4f9d1")
 	)
 	(segment
-		(start 82.869856 50.512156)
-		(end 82.883971 46.122365)
-		(width 1)
-		(layer "F.Cu")
-		(net "VCC2")
-		(uuid "00cab285-1a2b-4cbc-b9ad-f12c8e4546bf")
-	)
-	(segment
 		(start 97.665 15.322365)
 		(end 97.72 11.5)
 		(width 1)
@@ -561103,6 +561100,14 @@
 		(uuid "647ff7e7-0a17-4280-b8b0-b5529683da38")
 	)
 	(segment
+		(start 82.869856 50.512156)
+		(end 82.883971 46.122365)
+		(width 1)
+		(layer "F.Cu")
+		(net "VCC2")
+		(uuid "6bb353e5-0ee1-43e9-aae8-27a203c42564")
+	)
+	(segment
 		(start 97.775 8.9)
 		(end 97.72 11.5)
 		(width 1)
@@ -561157,14 +561162,6 @@
 		(layer "F.Cu")
 		(net "VCC2")
 		(uuid "8af52c2b-ed2d-4198-89da-ea2705b3f02b")
-	)
-	(segment
-		(start 83.280163 53.475435)
-		(end 83.279889 53.474475)
-		(width 1)
-		(layer "F.Cu")
-		(net "VCC2")
-		(uuid "8b806900-d4a5-4ce2-9d70-92796175b5d4")
 	)
 	(segment
 		(start 120.218061 95.122365)
@@ -561271,6 +561268,14 @@
 		(uuid "b5b46d4d-52ad-4db4-b490-5af346668502")
 	)
 	(segment
+		(start 83.280214 53.475612)
+		(end 83.279889 53.474475)
+		(width 1)
+		(layer "F.Cu")
+		(net "VCC2")
+		(uuid "cf8b211e-b3e3-45b0-8fda-9e1ab2817c3d")
+	)
+	(segment
 		(start 95.675 95.3)
 		(end 94.923683 94.665978)
 		(width 1)
@@ -561293,14 +561298,6 @@
 		(layer "F.Cu")
 		(net "VCC2")
 		(uuid "d6c169da-8431-4ba6-b087-386b5ad5e59a")
-	)
-	(segment
-		(start 83.975 61.6)
-		(end 84.017194 59.078812)
-		(width 1)
-		(layer "F.Cu")
-		(net "VCC2")
-		(uuid "d8c5d7a2-0124-4dcc-9b0b-2f5f72aa1eaf")
 	)
 	(segment
 		(start 119.939493 44.322365)
@@ -561399,6 +561396,14 @@
 		(uuid "f75d255b-5046-4584-9bd0-bb2025f9a1e9")
 	)
 	(segment
+		(start 83.975 61.6)
+		(end 84.017109 59.083915)
+		(width 1)
+		(layer "F.Cu")
+		(net "VCC2")
+		(uuid "f76c6b74-4c42-4100-946b-8d7035153dd4")
+	)
+	(segment
 		(start 122.2 80.38)
 		(end 120.04413 80.422365)
 		(width 1)
@@ -561421,15 +561426,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "VCC2")
 		(uuid "2c01db92-06f9-4f90-a0e9-8a5c94cfeeb2")
-	)
-	(arc
-		(start 84.017194 59.078812)
-		(mid 83.855702 56.249893)
-		(end 83.280163 53.475435)
-		(width 1)
-		(layer "F.Cu")
-		(net "VCC2")
-		(uuid "0533a41b-078c-4545-abf8-4bbf8e35c73d")
 	)
 	(arc
 		(start 83.320376 89.165923)
@@ -561456,7 +561452,16 @@
 		(width 1)
 		(layer "F.Cu")
 		(net "VCC2")
-		(uuid "a6c7bb02-4790-4087-a00c-b1f09542acbc")
+		(uuid "63a69453-ad4a-4dfc-b71b-40d217dd6194")
+	)
+	(arc
+		(start 84.017109 59.083915)
+		(mid 83.855673 56.252563)
+		(end 83.280214 53.475612)
+		(width 1)
+		(layer "F.Cu")
+		(net "VCC2")
+		(uuid "849a7479-8d7a-40f7-84cd-f4d6e44d9475")
 	)
 	(arc
 		(start 83.97409 78.289267)
@@ -578723,14 +578728,6 @@
 		(uuid "5d405770-450c-4860-8ed3-b2c44c9c1eb7")
 	)
 	(segment
-		(start 113.867825 52.287195)
-		(end 107.52 52.2)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "09095934-a529-4b2b-8abb-e46e13685556")
-	)
-	(segment
 		(start 100.316364 53.778995)
 		(end 100.314968 53.635745)
 		(width 0.4)
@@ -578739,12 +578736,44 @@
 		(uuid "0cfe5016-e797-4c14-8905-d4ad9164b3dd")
 	)
 	(segment
-		(start 120.600001 54.800001)
-		(end 120.239511 54.439511)
+		(start 115.560751 52.838866)
+		(end 115.499027 52.795683)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "1a34b9cf-26c5-4bde-8ea7-9964c503181b")
+		(uuid "0dac942b-6820-4ecb-b161-39303d7addf1")
+	)
+	(segment
+		(start 119.232238 54.000415)
+		(end 119.159978 53.999855)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "127c0511-8022-4eec-a4f2-d693b0b0cfa0")
+	)
+	(segment
+		(start 139.911357 51)
+		(end 134.928035 51)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "128e55ad-5d12-4270-ae4a-c36a5d967d8c")
+	)
+	(segment
+		(start 133.428292 52.527773)
+		(end 133.471708 54.872227)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "2f15bd2c-481f-48dd-84b1-9e0e1bf9534b")
+	)
+	(segment
+		(start 113.867825 52.287195)
+		(end 107.52 52.2)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "403b2495-10ce-47ed-a118-4529c476f4c7")
 	)
 	(segment
 		(start 101.835671 52.12127)
@@ -578755,12 +578784,12 @@
 		(uuid "4bfa7f61-ca1d-43f2-a5da-38d02d28bd05")
 	)
 	(segment
-		(start 123.72739 55.772399)
-		(end 122.52828 55.683576)
+		(start 149.4877 52.5749)
+		(end 143.187931 51.876195)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "587ce038-2066-4019-bbaf-1e24d401ed08")
+		(uuid "4c3b5608-7518-40e7-86a5-80c2daaa3750")
 	)
 	(segment
 		(start 131.971965 56.4)
@@ -578768,23 +578797,15 @@
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "5e73ef3f-5183-4780-897d-acc2614d28df")
+		(uuid "5af56b02-3e44-4cc5-88c2-218080236b57")
 	)
 	(segment
-		(start 115.560751 52.838866)
-		(end 115.499027 52.795683)
+		(start 123.72739 55.772399)
+		(end 122.153581 55.655821)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "607b3132-a878-4b3d-8d00-007a4dfa8d3d")
-	)
-	(segment
-		(start 119.232238 54.000415)
-		(end 119.159978 53.999855)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "61db0860-5ee4-4d1b-a61e-45335b0a4bd0")
+		(uuid "98f393de-2101-477a-8dab-6ef40f2dd6ad")
 	)
 	(segment
 		(start 142.851667 51.798978)
@@ -578792,15 +578813,15 @@
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "9d16f46a-d8c5-4d37-90d2-313e322db9a3")
+		(uuid "c448c9f5-be4f-424f-909f-8cb12410594f")
 	)
 	(segment
-		(start 139.911357 51)
-		(end 134.928035 51)
+		(start 120.865678 55.065678)
+		(end 120.239511 54.439511)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "b14265b6-02a1-4549-a065-63d73aa6b894")
+		(uuid "e2287d75-5ec6-4908-b32d-accf502172b6")
 	)
 	(segment
 		(start 124.454458 55.918153)
@@ -578808,23 +578829,7 @@
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "b17f117b-4e9d-492e-ad9f-2c567957c67c")
-	)
-	(segment
-		(start 143.187931 51.876195)
-		(end 149.4877 52.5749)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "c8b35958-cd57-46a2-b578-4f98794fa26b")
-	)
-	(segment
-		(start 133.428292 52.527773)
-		(end 133.471708 54.872227)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "efa434cb-f4ae-42a7-be40-40bf36a7d661")
+		(uuid "f8c8bc60-125c-48e1-8fcf-16968aa9a5fd")
 	)
 	(arc
 		(start 127.4235 56.4)
@@ -578833,52 +578838,7 @@
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "18203def-ac56-431e-8566-986741e7e21a")
-	)
-	(arc
-		(start 122.52828 55.683576)
-		(mid 121.484723 55.415106)
-		(end 120.600001 54.800001)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "3a8bdaeb-823b-4d78-bf93-7137944681b4")
-	)
-	(arc
-		(start 141.248996 51.230289)
-		(mid 140.590016 51.057993)
-		(end 139.911357 51)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "432cbb72-d80a-4f04-8e24-3e3e0fcd42e2")
-	)
-	(arc
-		(start 134.928035 51)
-		(mid 133.857601 51.449205)
-		(end 133.428292 52.527773)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "496b3d3d-d101-497c-8a96-348762226661")
-	)
-	(arc
-		(start 124.383791 55.895045)
-		(mid 124.059045 55.81516)
-		(end 123.72739 55.772399)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "5b142a62-7f6d-4bca-b8ea-78c5f116b8ca")
-	)
-	(arc
-		(start 120.239511 54.439511)
-		(mid 119.777451 54.124589)
-		(end 119.232238 54.000415)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "6e018283-9a9d-4ea3-a547-52aba03a9b93")
+		(uuid "20ad0634-0e2a-4f9b-9a0a-2ef4808bdce5")
 	)
 	(arc
 		(start 133.471708 54.872227)
@@ -578887,16 +578847,52 @@
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "bc416ee4-e32b-4616-a92c-bbaed6d21b98")
+		(uuid "239fd42b-7a5c-4cd4-be9a-d921247ebb14")
 	)
 	(arc
-		(start 119.159978 53.999855)
-		(mid 117.27136 53.695287)
-		(end 115.560751 52.838866)
+		(start 122.153581 55.655821)
+		(mid 121.456586 55.476509)
+		(end 120.865678 55.065678)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "cd309c3a-10da-4f90-b520-b02fd08bb448")
+		(uuid "677a8d85-4a37-45fa-8294-1aaa4c5435bd")
+	)
+	(arc
+		(start 141.248996 51.230289)
+		(mid 140.590016 51.057993)
+		(end 139.911357 51)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "73751dd5-bf87-4961-9395-01e0662b65ed")
+	)
+	(arc
+		(start 143.187931 51.876195)
+		(mid 143.017572 51.847287)
+		(end 142.851667 51.798978)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "74857f4d-b913-4bc3-bba8-5d55b56b5012")
+	)
+	(arc
+		(start 124.383791 55.895045)
+		(mid 124.059045 55.81516)
+		(end 123.72739 55.772399)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "9d29b4ce-066d-4cc7-b205-543fc697d064")
+	)
+	(arc
+		(start 134.928035 51)
+		(mid 133.857601 51.449205)
+		(end 133.428292 52.527773)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "9d3ab2ac-53fa-4cdd-9826-56df8aecec89")
 	)
 	(arc
 		(start 115.499027 52.795683)
@@ -578905,7 +578901,25 @@
 		(width 0.4)
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
-		(uuid "da1bce57-d765-42c9-b050-9b8182d6105a")
+		(uuid "b7844c45-8950-40aa-922d-6104a2f3776e")
+	)
+	(arc
+		(start 120.239511 54.439511)
+		(mid 119.777451 54.124589)
+		(end 119.232238 54.000415)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "d00d30e5-3678-461d-bc0b-b3f0e7fc485b")
+	)
+	(arc
+		(start 119.159978 53.999855)
+		(mid 117.27136 53.695287)
+		(end 115.560751 52.838866)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "A49_LINE1_2")
+		(uuid "d67f8f7f-ef6f-4697-ac87-104fd613f10d")
 	)
 	(arc
 		(start 101.835671 52.12127)
@@ -578915,15 +578929,6 @@
 		(layer "B.Cu")
 		(net "A49_LINE1_2")
 		(uuid "ebfbe0f7-9e54-4398-b77c-b202326114a0")
-	)
-	(arc
-		(start 142.851667 51.798978)
-		(mid 143.017572 51.847287)
-		(end 143.187931 51.876195)
-		(width 0.4)
-		(layer "B.Cu")
-		(net "A49_LINE1_2")
-		(uuid "fb514786-2750-4535-97cd-f0b2fe1b3b35")
 	)
 	(segment
 		(start 87.616364 46.158995)
@@ -586008,7 +586013,7 @@
 				(xy 19.129492 16.913057) (xy 19.152296 16.944443) (xy 19.18773 17.013986) (xy 19.199718 17.050882)
 				(xy 19.213473 17.137723) (xy 19.215 17.157122) (xy 19.215 17.659961) (xy 19.208931 17.698279) (xy 19.150841 17.877057)
 				(xy 19.150841 17.87706) (xy 19.118818 18.079244) (xy 19.118818 18.283947) (xy 19.15084 18.48613)
-				(xy 19.178243 18.570466) (xy 19.208931 18.664914) (xy 19.215 18.70323) (xy 19.215 19.014239) (xy 19.213939 19.030425)
+				(xy 19.177187 18.567215) (xy 19.208931 18.664914) (xy 19.215 18.70323) (xy 19.215 19.014239) (xy 19.213939 19.030425)
 				(xy 19.200093 19.135589) (xy 19.191715 19.166856) (xy 19.154259 19.257283) (xy 19.138074 19.285316)
 				(xy 19.078491 19.362966) (xy 19.055601 19.385856) (xy 18.977951 19.445439) (xy 18.949918 19.461624)
 				(xy 18.859491 19.49908) (xy 18.828224 19.507458) (xy 18.734398 19.519811) (xy 18.723058 19.521304)
@@ -586018,21 +586023,15 @@
 				(xy 16.488284 19.166856) (xy 16.479906 19.135588) (xy 16.466061 19.030424) (xy 16.465 19.014239)
 				(xy 16.465 17.272365) (xy 15.965 17.272365) (xy 7.465 17.272365) (xy 6.965 17.272365) (xy 6.965 18.264239)
 				(xy 6.963939 18.280425) (xy 6.950093 18.385589) (xy 6.941715 18.416856) (xy 6.904259 18.507283)
-				(xy 6.888074 18.535316) (xy 6.828491 18.612966) (xy 6.805601 18.635856) (xy 6.727951 18.695439)
-				(xy 6.699918 18.711624) (xy 6.609491 18.74908) (xy 6.578224 18.757458) (xy 6.484398 18.769811) (xy 6.473058 18.771304)
-				(xy 6.456874 18.772365) (xy 2.723126 18.772365) (xy 2.706941 18.771304) (xy 2.693917 18.769589)
-				(xy 2.601775 18.757458) (xy 2.570508 18.74908) (xy 2.480081 18.711624) (xy 2.452048 18.695439) (xy 2.374398 18.635856)
-				(xy 2.351508 18.612966) (xy 2.291925 18.535316) (xy 2.27574 18.507283) (xy 2.238284 18.416856) (xy 2.229906 18.385588)
-				(xy 2.216061 18.280424) (xy 2.215 18.264239) (xy 2.215 13.03049) (xy 2.216061 13.014305) (xy 2.229906 12.909141)
-				(xy 2.238284 12.877873) (xy 2.27574 12.787446) (xy 2.291923 12.759415) (xy 2.351513 12.681757) (xy 2.374392 12.658878)
-				(xy 2.45205 12.599288) (xy 2.480079 12.583105) (xy 2.570509 12.545648) (xy 2.601775 12.537271) (xy 2.706941 12.523426)
-				(xy 2.723126 12.522365) (xy 6.702789 12.522365) (xy 6.72698 12.524748) (xy 6.78648 12.536583) (xy 6.831175 12.555095)
-				(xy 6.871272 12.581887) (xy 6.905477 12.616092) (xy 6.932267 12.656187) (xy 6.950781 12.700882)
-				(xy 6.962617 12.760387) (xy 6.965 12.784575) (xy 6.965 13.022365) (xy 13.465 13.022365) (xy 13.965 13.022365)
-				(xy 13.965 3.03049) (xy 13.966061 3.014305) (xy 13.979906 2.909141) (xy 13.988284 2.877873) (xy 14.02574 2.787446)
-				(xy 14.041923 2.759415) (xy 14.101513 2.681757) (xy 14.124392 2.658878) (xy 14.20205 2.599288) (xy 14.230079 2.583105)
-				(xy 14.320509 2.545648) (xy 14.351775 2.537271) (xy 14.456941 2.523426) (xy 14.473126 2.522365)
-				(xy 141.456874 2.522365)
+				(xy 6.8881 18.535282) (xy 6.885746 18.538352) (xy 6.829332 18.579575) (xy 6.787344 18.5869) (xy 2.392656 18.5869)
+				(xy 2.325617 18.567215) (xy 2.294271 18.538374) (xy 2.291913 18.535301) (xy 2.27574 18.507283) (xy 2.238284 18.416856)
+				(xy 2.229906 18.385588) (xy 2.216061 18.280424) (xy 2.215 18.264239) (xy 2.215 13.03049) (xy 2.216061 13.014304)
+				(xy 2.2218 12.970714) (xy 2.250067 12.906818) (xy 2.308392 12.868347) (xy 2.344739 12.8629) (xy 6.841 12.8629)
+				(xy 6.908039 12.882585) (xy 6.953794 12.935389) (xy 6.965 12.9869) (xy 6.965 13.022365) (xy 13.465 13.022365)
+				(xy 13.965 13.022365) (xy 13.965 3.03049) (xy 13.966061 3.014305) (xy 13.979906 2.909141) (xy 13.988284 2.877873)
+				(xy 14.02574 2.787446) (xy 14.041923 2.759415) (xy 14.101513 2.681757) (xy 14.124392 2.658878) (xy 14.20205 2.599288)
+				(xy 14.230079 2.583105) (xy 14.320509 2.545648) (xy 14.351775 2.537271) (xy 14.456941 2.523426)
+				(xy 14.473126 2.522365) (xy 141.456874 2.522365)
 			)
 		)
 	)
@@ -586074,20 +586073,19 @@
 				(xy 74.225387 135.952832) (xy 74.219166 136.035782) (xy 74.219308 136.041862) (xy 74.219089 136.041867)
 				(xy 74.219451 136.049744) (xy 74.217437 136.117909) (xy 74.218512 136.186076) (xy 74.218041 136.193955)
 				(xy 74.218261 136.193964) (xy 74.218035 136.200046) (xy 74.218035 136.200047) (xy 74.221563 136.257732)
-				(xy 74.221874 136.262829) (xy 74.225537 136.322719) (xy 74.264769 136.96421) (xy 74.265 136.971779)
-				(xy 74.265 140.362011) (xy 74.245315 140.42905) (xy 74.225572 140.451675) (xy 74.225935 140.452038)
-				(xy 74.055485 140.622487) (xy 74.055485 140.622488) (xy 74.055483 140.62249) (xy 73.995862 140.70455)
-				(xy 73.916657 140.813566) (xy 73.809433 141.024003) (xy 73.736446 141.248631) (xy 73.6995 141.481902)
-				(xy 73.6995 141.718097) (xy 73.736446 141.951368) (xy 73.809433 142.175996) (xy 73.916657 142.386433)
-				(xy 74.055483 142.57751) (xy 74.055485 142.577512) (xy 74.211938 142.733965) (xy 74.245423 142.795288)
-				(xy 74.240439 142.86498) (xy 74.238703 142.869376) (xy 74.203525 142.953724) (xy 74.187149 142.981878)
+				(xy 74.221874 136.262829) (xy 74.225537 136.322719) (xy 74.264769 136.964209) (xy 74.265 136.971778)
+				(xy 74.265 140.719149) (xy 74.245315 140.786188) (xy 74.241318 140.792035) (xy 74.130476 140.944594)
+				(xy 74.041117 141.11997) (xy 73.98029 141.307173) (xy 73.9495 141.501577) (xy 73.9495 141.698422)
+				(xy 73.98029 141.892826) (xy 74.041117 142.080029) (xy 74.130476 142.255405) (xy 74.241318 142.407966)
+				(xy 74.264798 142.47377) (xy 74.265 142.48085) (xy 74.265 142.709309) (xy 74.263926 142.725594)
+				(xy 74.24991 142.831394) (xy 74.241429 142.86284) (xy 74.203524 142.953725) (xy 74.187149 142.981878)
 				(xy 74.126886 143.05976) (xy 74.103744 143.082678) (xy 74.025281 143.142182) (xy 73.99697 143.158284)
 				(xy 73.905717 143.195306) (xy 73.87419 143.20348) (xy 73.768266 143.216467) (xy 73.751972 143.217383)
 				(xy 68.095092 143.162462) (xy 64.659979 143.129112) (xy 64.643365 143.127831) (xy 64.627061 143.125463)
 				(xy 64.535538 143.112174) (xy 64.503569 143.103026) (xy 64.411505 143.062664) (xy 64.383116 143.04535)
 				(xy 64.305082 142.981969) (xy 64.282314 142.957732) (xy 64.223932 142.875896) (xy 64.208424 142.846482)
-				(xy 64.201893 142.82863) (xy 64.173886 142.752068) (xy 64.166754 142.719593) (xy 64.166582 142.717487)
-				(xy 64.158548 142.619397) (xy 64.160302 142.586196) (xy 64.180587 142.479138) (xy 64.184776 142.463034)
+				(xy 64.173887 142.752071) (xy 64.166754 142.719593) (xy 64.165912 142.709309) (xy 64.158548 142.619397)
+				(xy 64.160302 142.586196) (xy 64.180263 142.48085) (xy 64.180587 142.479138) (xy 64.184776 142.463034)
 				(xy 64.662999 141.028368) (xy 64.664824 141.023006) (xy 64.66528 141.021696) (xy 64.667009 141.016818)
 				(xy 64.667239 141.016172) (xy 66.364872 136.322719) (xy 66.365 136.322365) (xy 66.365128 136.322011)
 				(xy 66.365219 136.321761) (xy 66.917477 134.787704) (xy 67.249357 133.865815) (xy 67.25128 133.860818)

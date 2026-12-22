@@ -165,7 +165,7 @@
 		(uuid "dfde576c-69db-490c-b745-1353176e5d93")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/umacore.3dshapes/TE_87003_Receptacle.stp"
+	(model "${KIPRJMOD}/../driver_board/umacore.3dshapes/TE_87003_Receptacle.stp"
 		(offset
 			(xyz 0 0 -1.6)
 		)
