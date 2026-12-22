@@ -142,6 +142,7 @@
 		(property "Reference" "WR3"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "644caf6e-5c5d-478b-839c-a71b76473a63")
 			(effects
 				(font
@@ -546,6 +547,7 @@
 		(property "Reference" "WL28"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4aaad173-5c68-4184-8672-25ca7e25f74f")
 			(effects
 				(font
@@ -829,6 +831,7 @@
 		(property "Reference" "WR5"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "eaaba032-b949-46c1-9b09-02eb92f9441c")
 			(effects
 				(font
@@ -1658,6 +1661,7 @@
 		(property "Reference" "WB3"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f25cd262-99d9-441c-9f93-3c1e30b13292")
 			(effects
 				(font
@@ -2528,7 +2532,7 @@
 		(at 127.522534 135.03731 90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "REF**"
+		(property "Reference" "CL-Y1"
 			(at 10.16 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "76d2aab4-8d9e-4f39-be7b-273b73d48154")
@@ -3216,6 +3220,7 @@
 		(property "Reference" "WR26"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "015c5c2a-ea42-4031-b3bd-548cf34c96d5")
 			(effects
 				(font
@@ -3769,7 +3774,7 @@
 		(at 132.5 140.05 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-X1"
+		(property "Reference" "CL-Y7"
 			(at 0.458592 10.106996 90)
 			(layer "F.SilkS")
 			(uuid "01abacca-2ecc-45a6-a58f-f3e4f28e4a28")
@@ -4832,7 +4837,7 @@
 		(at 130 135 90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "REF**"
+		(property "Reference" "CL-Y2"
 			(at 10.16 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "87a5544c-38ab-46f0-a8bb-b6ae45d8b301")
@@ -5956,7 +5961,7 @@
 		(at 129.77943 140.076126 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-X2"
+		(property "Reference" "CL-Y6"
 			(at 5.639466 7.386426 90)
 			(layer "F.SilkS")
 			(uuid "eaba6ef3-6513-4a92-92be-96cc8370e2e3")
@@ -6427,6 +6432,7 @@
 		(property "Reference" "WL22"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "c0995766-48c8-4fde-bac0-52c516d6e2ee")
 			(effects
 				(font
@@ -6765,6 +6771,7 @@
 		(property "Reference" "WR6"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "5014fc7b-e547-4aaa-a900-2bfcb60c2788")
 			(effects
 				(font
@@ -7279,6 +7286,7 @@
 		(property "Reference" "WR30"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d4554e25-3877-468d-ad71-f23bd7f93fe7")
 			(effects
 				(font
@@ -8752,6 +8760,7 @@
 		(property "Reference" "WL21"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0a61a0cf-a360-4fe7-9d0b-e1d8d1d57c53")
 			(effects
 				(font
@@ -9814,8 +9823,9 @@
 		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
 		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
 		(property "Reference" "WS9A"
-			(at 1.57 -4.476 0)
+			(at 2.07 -1.976 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "3afe4a8e-98af-417c-8c70-cf97cd151636")
 			(effects
 				(font
@@ -10303,6 +10313,7 @@
 		(property "Reference" "WV6"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "19329ec3-dfdc-469e-8635-7d7f951e3ecf")
 			(effects
 				(font
@@ -10456,6 +10467,7 @@
 		(property "Reference" "WI5P"
 			(at 0.321801 -5.27394 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "654fdece-07c0-4a5d-863a-80d6dfa630d0")
 			(effects
 				(font
@@ -10737,7 +10749,7 @@
 		(at 19.450509 118.784222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y4"
+		(property "Reference" "CL-X4"
 			(at 15.23637 8.221505 90)
 			(layer "F.SilkS")
 			(uuid "120024ed-c972-449e-a703-502d3d8df70e")
@@ -11903,6 +11915,7 @@
 		(property "Reference" "WV5"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0d693027-1bb1-4b94-89fb-3a83988347f8")
 			(effects
 				(font
@@ -12164,6 +12177,7 @@
 		(property "Reference" "WB7"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "13804c19-9ace-4435-8f3a-669e693cfe83")
 			(effects
 				(font
@@ -12447,6 +12461,7 @@
 		(property "Reference" "WR9"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "cae705e8-d3cc-4fe5-8573-9df8348b3bdb")
 			(effects
 				(font
@@ -12599,6 +12614,7 @@
 		(property "Reference" "WL11"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "6f01ba5c-0582-4b4f-93df-7d37b14ec491")
 			(effects
 				(font
@@ -12751,6 +12767,7 @@
 		(property "Reference" "WL7"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "018e86b6-0a56-415a-9849-6b3e05ff2e90")
 			(effects
 				(font
@@ -13803,6 +13820,7 @@
 		(property "Reference" "WL19"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "6498ae59-2106-4973-8dc5-b6afda223f47")
 			(effects
 				(font
@@ -14207,6 +14225,7 @@
 		(property "Reference" "WV8"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b740c6d1-1fc9-4c08-9e97-1aac71531e8d")
 			(effects
 				(font
@@ -14360,6 +14379,7 @@
 		(property "Reference" "WL23"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d1566686-4b01-4051-a937-65517ba96bcf")
 			(effects
 				(font
@@ -14950,6 +14970,7 @@
 		(property "Reference" "WV10"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9ebed7a0-4174-4f2f-8b1c-73f2dfe36bea")
 			(effects
 				(font
@@ -15103,6 +15124,7 @@
 		(property "Reference" "WI0N"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f98a87e1-b611-41c8-b471-013a9228720c")
 			(effects
 				(font
@@ -15564,6 +15586,7 @@
 		(property "Reference" "WL3"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "023402ae-0999-47ca-932e-1212e30342c4")
 			(effects
 				(font
@@ -16374,6 +16397,7 @@
 		(property "Reference" "WL10"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "41a4e39c-6215-4b2a-abe8-9c9b27ce573b")
 			(effects
 				(font
@@ -16778,6 +16802,7 @@
 		(property "Reference" "WL26"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "10fbb531-ae5c-4f8b-935f-eb17c461c51f")
 			(effects
 				(font
@@ -17600,7 +17625,7 @@
 		(at 26.950509 119.034222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y0"
+		(property "Reference" "CL-X0"
 			(at 36.23637 15.721505 90)
 			(layer "F.SilkS")
 			(uuid "c9be8014-74bf-4104-9d7d-0fc97d9e9e85")
@@ -17882,7 +17907,7 @@
 		(at 17.450509 117.534222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y5"
+		(property "Reference" "CL-X5"
 			(at 11.48637 6.221505 90)
 			(layer "F.SilkS")
 			(uuid "7931fce0-fd34-4cc8-aca1-3b951674c4c9")
@@ -19090,6 +19115,7 @@
 		(property "Reference" "WI2P"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d9955bb4-7815-436c-a438-64f8e129e0b6")
 			(effects
 				(font
@@ -19505,6 +19531,7 @@
 		(property "Reference" "WR29"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0848211a-2a71-411c-a0ab-d283ac28a1e1")
 			(effects
 				(font
@@ -19909,6 +19936,7 @@
 		(property "Reference" "WR18"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "76c7d2a9-0e41-4772-ba61-43112633daee")
 			(effects
 				(font
@@ -20061,6 +20089,7 @@
 		(property "Reference" "WI4N"
 			(at 0.321801 -5.27394 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "da765c77-37c8-44b7-8223-05509c929bf2")
 			(effects
 				(font
@@ -20214,6 +20243,7 @@
 		(property "Reference" "WV15"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4d5b421e-c4b6-424d-b274-824e145c238b")
 			(effects
 				(font
@@ -23229,6 +23259,7 @@
 		(property "Reference" "WV3"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "30f3b1b4-5448-4072-9239-a3564d07d2b0")
 			(effects
 				(font
@@ -23568,6 +23599,7 @@
 		(property "Reference" "WS1A"
 			(at 1.657 -6.976 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "3f931c6a-b46d-4308-9d7c-be4a44f6a6f3")
 			(effects
 				(font
@@ -24839,6 +24871,7 @@
 		(property "Reference" "WB1"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0dbdd6a7-06d8-48e0-bae6-4bc486b244dc")
 			(effects
 				(font
@@ -24991,6 +25024,7 @@
 		(property "Reference" "WL5"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "24c8a273-44b5-42d2-bc7d-8b9f1e1b7980")
 			(effects
 				(font
@@ -25143,6 +25177,7 @@
 		(property "Reference" "WR12"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d038ffb5-eb6e-472c-92bf-61a54a23678c")
 			(effects
 				(font
@@ -25649,6 +25684,7 @@
 		(property "Reference" "WI1P"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b9c2ecdb-a09a-4f47-b098-aa01563c5780")
 			(effects
 				(font
@@ -26289,6 +26325,7 @@
 		(property "Reference" "WR25"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4210e8aa-7f3b-4ef7-a514-aad3f9977509")
 			(effects
 				(font
@@ -26441,6 +26478,7 @@
 		(property "Reference" "WV2"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "3cbde1d2-3aff-4dfb-beda-0e9c3dcd6d3e")
 			(effects
 				(font
@@ -26591,7 +26629,7 @@
 		(at 23.450509 118.784222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y2"
+		(property "Reference" "CL-X2"
 			(at 25.73637 12.221505 90)
 			(layer "F.SilkS")
 			(uuid "8388d872-4cbe-4037-af2a-3f2eaee95b6d")
@@ -27380,6 +27418,7 @@
 		(property "Reference" "WR27"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "22c94d4e-1c01-4606-87cf-592ad734c43a")
 			(effects
 				(font
@@ -27532,6 +27571,7 @@
 		(property "Reference" "WR7"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a0d46383-ad61-4585-9181-79d7b00d80f3")
 			(effects
 				(font
@@ -28405,6 +28445,7 @@
 		(property "Reference" "WS0B"
 			(at 1.657 -6.976 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b556faf4-b734-4837-8164-6252b403b58b")
 			(effects
 				(font
@@ -28558,6 +28599,7 @@
 		(property "Reference" "WL16"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f952765d-9fb1-4340-803c-272a61972b68")
 			(effects
 				(font
@@ -28710,6 +28752,7 @@
 		(property "Reference" "WS8A"
 			(at 0.57 -4.853 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7d2e2e39-c999-488d-854e-07f645427b99")
 			(effects
 				(font
@@ -28863,6 +28906,7 @@
 		(property "Reference" "WI3P"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "33169aa6-faa3-4f34-81b1-50bff997280f")
 			(effects
 				(font
@@ -29016,6 +29060,7 @@
 		(property "Reference" "WS2B"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "af1f19c4-a10f-4062-8fb5-934dcafd9e24")
 			(effects
 				(font
@@ -29617,6 +29662,7 @@
 		(property "Reference" "WV11"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b31ebf65-f4cb-41d9-8fb4-1a7e7ce925b0")
 			(effects
 				(font
@@ -29901,6 +29947,7 @@
 		(property "Reference" "WR20"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "97a33657-ef92-4f9f-82b2-b63805ba9199")
 			(effects
 				(font
@@ -30567,6 +30614,7 @@
 		(property "Reference" "WR13"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "dcbb2929-7115-4f63-89f1-8b1938610fa1")
 			(effects
 				(font
@@ -30828,7 +30876,8 @@
 		(property "Reference" "WL2"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
-			(uuid "72d04e55-aa1e-4e3b-bc80-9929484599bc")
+			(hide yes)
+			(uuid "884fe227-9947-454e-b8ec-d20ad3ab43eb")
 			(effects
 				(font
 					(size 1 1)
@@ -30839,7 +30888,8 @@
 		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
 			(at 0 2.54 90)
 			(layer "F.Fab")
-			(uuid "3eaed87d-eca7-4a32-8f2f-dbe0fc272f0e")
+			(hide yes)
+			(uuid "26babb45-2b7a-4b91-ac04-a8f38fb4f04a")
 			(effects
 				(font
 					(size 1 1)
@@ -30851,7 +30901,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7e5a4d14-9ea9-432a-84aa-e5de335e823b")
+			(uuid "9dccc611-6e2c-4966-b913-5e7428dd8971")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30862,7 +30912,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bb08c105-b27a-433a-96d5-f03122878891")
+			(uuid "ad98b988-749d-49f8-b593-d0cbadfb3d1e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31615,6 +31665,7 @@
 		(property "Reference" "WR8"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4b32cf6a-cd70-4e83-99da-9bf0baa1298d")
 			(effects
 				(font
@@ -31944,6 +31995,7 @@
 		(property "Reference" "WI1N"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2e380314-0c05-48b7-a95b-d8184d0f9e67")
 			(effects
 				(font
@@ -32735,6 +32787,7 @@
 		(property "Reference" "WI4P"
 			(at -0.662475 -5.540925 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "bcff32e3-c02e-4b33-b1cb-8e17ec1ef435")
 			(effects
 				(font
@@ -33150,6 +33203,7 @@
 		(property "Reference" "WV14"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "3df1a3f5-4909-4ed6-9641-9bbafd2795e0")
 			(effects
 				(font
@@ -33303,6 +33357,7 @@
 		(property "Reference" "WS9B"
 			(at 0.82 -4.976 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2a58620a-fa76-4784-b7ef-36309ef5cf0a")
 			(effects
 				(font
@@ -33456,6 +33511,7 @@
 		(property "Reference" "WS6A"
 			(at 1.27 -4.976 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e89fc6ee-ed81-42d1-a25e-97721375c7c8")
 			(effects
 				(font
@@ -33609,6 +33665,7 @@
 		(property "Reference" "WS2A"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "09dd3a22-a9a0-4afd-a502-8fcdae2bb399")
 			(effects
 				(font
@@ -33762,6 +33819,7 @@
 		(property "Reference" "WR19"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "396b8819-afe5-474c-8dbd-e9d7e08dd26e")
 			(effects
 				(font
@@ -33914,6 +33972,7 @@
 		(property "Reference" "WI9P"
 			(at 0.767272 -4.733106 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "02056165-1121-4f18-ad9e-597697a8160a")
 			(effects
 				(font
@@ -34067,6 +34126,7 @@
 		(property "Reference" "WR31"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b4db398d-2a9b-488b-bc15-f2da86553f76")
 			(effects
 				(font
@@ -34219,6 +34279,7 @@
 		(property "Reference" "WS6B"
 			(at 0.77 -4.726 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7140039b-e21c-47bd-a198-6a66a3207169")
 			(effects
 				(font
@@ -35369,6 +35430,7 @@
 		(property "Reference" "WI9N"
 			(at 2.25 -1.23 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "fec7ef35-37f8-4631-9dfa-d94c1745a92d")
 			(effects
 				(font
@@ -35915,6 +35977,7 @@
 		(property "Reference" "WR28"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f6db026c-76ad-4cb1-b43d-1c9614ae3857")
 			(effects
 				(font
@@ -36067,6 +36130,7 @@
 		(property "Reference" "WR16"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7a12b87d-1cb3-4f54-b763-679ac3296ead")
 			(effects
 				(font
@@ -36219,6 +36283,7 @@
 		(property "Reference" "WS4A"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e7422f0c-2497-424c-b2ff-666e309fc17a")
 			(effects
 				(font
@@ -38330,6 +38395,7 @@
 		(property "Reference" "WR24"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "915eae48-f03a-4801-8d87-4a6ad9eb8edb")
 			(effects
 				(font
@@ -38591,6 +38657,7 @@
 		(property "Reference" "WI8P"
 			(at 0 -4.767077 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "841fcc08-5496-4749-b141-e446c8324e23")
 			(effects
 				(font
@@ -39116,6 +39183,7 @@
 		(property "Reference" "WL4"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "03c661f6-4998-4659-9f2b-9dad8cf43eb6")
 			(effects
 				(font
@@ -39268,6 +39336,7 @@
 		(property "Reference" "WL17"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "c4551a6d-47e3-42b1-90b4-655970cc9481")
 			(effects
 				(font
@@ -40272,6 +40341,7 @@
 		(property "Reference" "WL27"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2516e266-79fb-4a44-862e-59b0bbd12082")
 			(effects
 				(font
@@ -40424,6 +40494,7 @@
 		(property "Reference" "WL6"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "1452be10-cd31-4765-a624-e88fb96560ef")
 			(effects
 				(font
@@ -40707,6 +40778,7 @@
 		(property "Reference" "WB4"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9c4b3a95-7b4d-4cc5-8475-322f961588f4")
 			(effects
 				(font
@@ -40857,8 +40929,9 @@
 		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
 		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
 		(property "Reference" "WL1"
-			(at 0 -2.54 90)
+			(at 0.424408 -2.245996 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7c6eb88b-82dc-4c5c-8d95-165c89a333e9")
 			(effects
 				(font
@@ -40870,6 +40943,7 @@
 		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
 			(at 0 2.54 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "439dd717-47ab-4379-a65c-82edbae95092")
 			(effects
 				(font
@@ -41895,6 +41969,7 @@
 		(property "Reference" "WR15"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2d0f0327-662d-4fe4-92aa-d04c0dcb94df")
 			(effects
 				(font
@@ -42333,6 +42408,7 @@
 		(property "Reference" "WI0P"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9200a5a8-b84b-4311-bc53-519c4adbc45e")
 			(effects
 				(font
@@ -42672,6 +42748,7 @@
 		(property "Reference" "WL12"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "092c6d70-571b-426f-9d77-d8196d8a04fe")
 			(effects
 				(font
@@ -43863,6 +43940,7 @@
 		(property "Reference" "WL8"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f6ff4a10-2dc0-4b93-bbec-4ef3064b47e7")
 			(effects
 				(font
@@ -44146,6 +44224,7 @@
 		(property "Reference" "WI6N"
 			(at 0.321801 -5.27394 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "6dcb8135-f127-4031-b1da-640f2eef4bb6")
 			(effects
 				(font
@@ -44299,6 +44378,7 @@
 		(property "Reference" "WI5N"
 			(at 0.321801 -5.27394 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0e4d53c6-c9b2-48ae-a6a1-e18d6bcca339")
 			(effects
 				(font
@@ -44452,6 +44532,7 @@
 		(property "Reference" "WR10"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ea89a732-3182-422b-8747-c8603ae75fc2")
 			(effects
 				(font
@@ -47165,6 +47246,7 @@
 		(property "Reference" "WB6"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "c7b00eb4-e674-4496-ada6-bd4bef3867cf")
 			(effects
 				(font
@@ -47317,6 +47399,7 @@
 		(property "Reference" "WL25"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "391e8feb-1a37-4330-a730-359171f86915")
 			(effects
 				(font
@@ -47469,6 +47552,7 @@
 		(property "Reference" "WS8B"
 			(at 0.697 -4.853 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "fc3d4c13-327a-4566-9445-7dcdb04c98d1")
 			(effects
 				(font
@@ -47622,6 +47706,7 @@
 		(property "Reference" "WS4B"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2c2a3586-4fdb-4ec7-bbc7-76a3ce730400")
 			(effects
 				(font
@@ -47906,6 +47991,7 @@
 		(property "Reference" "WL13"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "daaef47b-5bfa-406a-bd81-4f4acacece5b")
 			(effects
 				(font
@@ -48186,7 +48272,7 @@
 		(at 21.450509 117.534222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y3"
+		(property "Reference" "CL-X3"
 			(at 21.73637 10.221505 90)
 			(layer "F.SilkS")
 			(uuid "330d8ea0-6d61-4006-b17f-f4ac125b686b")
@@ -49399,6 +49485,7 @@
 		(property "Reference" "WL20"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "009400ce-bc80-4a43-a090-90019356ce1c")
 			(effects
 				(font
@@ -49551,6 +49638,7 @@
 		(property "Reference" "WV13"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "023b0332-b2e7-496e-a377-c76b0094efa5")
 			(effects
 				(font
@@ -49835,6 +49923,7 @@
 		(property "Reference" "WR2"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a2805d9b-f483-40c2-904b-546ca80c1c8d")
 			(effects
 				(font
@@ -50236,7 +50325,7 @@
 		(at 15.700509 118.784222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y6"
+		(property "Reference" "CL-X6"
 			(at 4.98637 4.471505 90)
 			(layer "F.SilkS")
 			(uuid "81a9c842-9dce-4dd0-a6a3-3fcd5a330541")
@@ -50917,6 +51006,7 @@
 		(property "Reference" "WL15"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "441fbeb7-9916-49ca-87d3-c410c3536933")
 			(effects
 				(font
@@ -51069,6 +51159,7 @@
 		(property "Reference" "WL14"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2d7805ee-ecf1-409b-9a5b-53b3f3781055")
 			(effects
 				(font
@@ -51575,6 +51666,7 @@
 		(property "Reference" "WL18"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ba7cac54-bf08-4117-9bf0-b1515fe374a4")
 			(effects
 				(font
@@ -52384,6 +52476,7 @@
 		(property "Reference" "WI2N"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "15541998-1d55-48ee-a190-45245866debe")
 			(effects
 				(font
@@ -52537,6 +52630,7 @@
 		(property "Reference" "WI3N"
 			(at 9.034298 -7.946029 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4473914f-30cd-4d6a-b240-419e61d0db63")
 			(effects
 				(font
@@ -52690,6 +52784,7 @@
 		(property "Reference" "WR14"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "203ba899-b0f4-4d83-8466-989890ea51d6")
 			(effects
 				(font
@@ -53487,6 +53582,7 @@
 		(property "Reference" "WI7P"
 			(at 0.321801 -5.27394 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a8b165a7-f061-4a9a-a08f-7cae4ad4f7d3")
 			(effects
 				(font
@@ -54145,6 +54241,7 @@
 		(property "Reference" "WL9"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "c3b375d9-f76e-4f77-bb5d-c6a428cdbcc9")
 			(effects
 				(font
@@ -55548,6 +55645,7 @@
 		(property "Reference" "WS3A"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9a29da17-81df-4407-906e-cacfd6c2fa20")
 			(effects
 				(font
@@ -55701,6 +55799,7 @@
 		(property "Reference" "WR22"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b6eca0bd-441b-4295-8ed3-5b6a754234b7")
 			(effects
 				(font
@@ -57914,7 +58013,7 @@
 		(at 25.450509 117.534222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y1"
+		(property "Reference" "CL-X1"
 			(at 32.23637 14.221505 90)
 			(layer "F.SilkS")
 			(uuid "1d646579-1a38-4a83-95bd-bf8b71c20dab")
@@ -58199,6 +58298,7 @@
 		(property "Reference" "WV9"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "78ff63ef-12ec-4342-abb3-f466f5e97fb4")
 			(effects
 				(font
@@ -58480,7 +58580,7 @@
 		(at 13.700509 117.284222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-Y7"
+		(property "Reference" "CL-X7"
 			(at 1.23637 2.471505 90)
 			(layer "F.SilkS")
 			(uuid "84331606-44c6-452b-8518-bf06fb026b44")
@@ -59312,6 +59412,7 @@
 		(property "Reference" "WS5A"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "05e07256-ed96-4396-b2fa-6ff00d3f99d6")
 			(effects
 				(font
@@ -61331,6 +61432,7 @@
 		(property "Reference" "WS3B"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a441ce2c-dd76-470d-997b-4e96d195f767")
 			(effects
 				(font
@@ -61481,7 +61583,7 @@
 		(at 127.301964 140.113436 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-X3"
+		(property "Reference" "CL-Y5"
 			(at 11.063156 5.03596 90)
 			(layer "F.SilkS")
 			(uuid "b29d1396-366b-4f7a-ba66-a848a9702770")
@@ -61766,6 +61868,7 @@
 		(property "Reference" "WR23"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "1a65bf51-68ec-495d-ad91-81188d6061b3")
 			(effects
 				(font
@@ -61918,6 +62021,7 @@
 		(property "Reference" "WL29"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "5c4d38ac-acf1-4a0c-a222-1b878335b2de")
 			(effects
 				(font
@@ -62070,6 +62174,7 @@
 		(property "Reference" "WI8N"
 			(at 0.28125 -4.750092 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "09b590f7-849b-4458-bf47-cb986192daa7")
 			(effects
 				(font
@@ -62633,6 +62738,7 @@
 		(property "Reference" "WR21"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ebfaa2f9-b152-4d00-b28b-52cd920fa339")
 			(effects
 				(font
@@ -63310,6 +63416,7 @@
 		(property "Reference" "WV1"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d6c8a3f0-0066-4c73-b845-9821b6dca199")
 			(effects
 				(font
@@ -63463,6 +63570,7 @@
 		(property "Reference" "WB2"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e233739d-a6f9-4d44-a9f4-c64c8a5d5c51")
 			(effects
 				(font
@@ -63615,6 +63723,7 @@
 		(property "Reference" "WR11"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9f331507-e5b8-4976-a2da-0101b91e39d6")
 			(effects
 				(font
@@ -63767,6 +63876,7 @@
 		(property "Reference" "WI7N"
 			(at 0.321801 -5.27394 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b02b8b19-4757-48e7-a5d8-92ea94ce8845")
 			(effects
 				(font
@@ -63920,6 +64030,7 @@
 		(property "Reference" "WV4"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e06ac58f-da1a-4cdc-8e8b-4862e08a2310")
 			(effects
 				(font
@@ -64181,6 +64292,7 @@
 		(property "Reference" "WR4"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "8bae88d7-8cf8-4298-926b-55a40a0f64d8")
 			(effects
 				(font
@@ -64768,6 +64880,7 @@
 		(property "Reference" "WR17"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "3edac707-5aeb-4d46-9c20-87e7592261a6")
 			(effects
 				(font
@@ -65788,6 +65901,7 @@
 		(property "Reference" "WB5"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "c9c2f818-523e-4e0e-a848-d93eb89474bb")
 			(effects
 				(font
@@ -65940,6 +66054,7 @@
 		(property "Reference" "WL24"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "880f6261-98ab-41c0-9d32-6717975edc50")
 			(effects
 				(font
@@ -66710,6 +66825,7 @@
 		(property "Reference" "WR1"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "acb30261-87db-4755-a942-46a76baed178")
 			(effects
 				(font
@@ -67301,6 +67417,7 @@
 		(property "Reference" "WV16"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2646d22d-df1c-4a15-aea8-8734366c982b")
 			(effects
 				(font
@@ -67713,7 +67830,7 @@
 		(at 124.801964 140.113436 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "CL-X4"
+		(property "Reference" "CL-Y4"
 			(at 16.397156 2.53596 90)
 			(layer "F.SilkS")
 			(uuid "d8a6b16a-d9bc-4f8e-9a45-cc7b5f77a5d3")
@@ -68126,7 +68243,7 @@
 		(at 132.5 135 90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "REF**"
+		(property "Reference" "CL-Y3"
 			(at 10.16 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "d94dd6fe-c51c-4478-90fa-7ba563045f16")
@@ -68411,6 +68528,7 @@
 		(property "Reference" "WL31"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b4b6a4cb-7ed7-4bcd-b626-f4d448552ba6")
 			(effects
 				(font
@@ -68694,6 +68812,7 @@
 		(property "Reference" "WR32"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ded7e705-761a-465d-828d-3e558c8b564b")
 			(effects
 				(font
@@ -68846,6 +68965,7 @@
 		(property "Reference" "WV7"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "116fb435-e2f5-4d7a-85fc-6d82010a0450")
 			(effects
 				(font
@@ -68999,6 +69119,7 @@
 		(property "Reference" "WV12"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "8f428105-1daf-4fa6-996d-261dbefc3034")
 			(effects
 				(font
@@ -69152,6 +69273,7 @@
 		(property "Reference" "WL30"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a6bd0c53-9914-4e39-8c7b-03430ef8ba9d")
 			(effects
 				(font
@@ -69304,6 +69426,7 @@
 		(property "Reference" "WL32"
 			(at 0 -2.54 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d3a4b688-776a-4334-932b-ea9755cbaeb7")
 			(effects
 				(font
@@ -69642,6 +69765,7 @@
 		(property "Reference" "WS0A"
 			(at 1.657 -6.976 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "00a98d9c-51ec-4a13-b72f-41c4f85b5c4f")
 			(effects
 				(font
@@ -69795,6 +69919,7 @@
 		(property "Reference" "WB8"
 			(at 0 -2.54 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "35888a5a-2eae-455e-8409-72fa7df486c2")
 			(effects
 				(font
@@ -70133,6 +70258,7 @@
 		(property "Reference" "WS5B"
 			(at 0.375 -5.103 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0c1c497b-0ef6-4988-8529-b45102266ee0")
 			(effects
 				(font
@@ -70286,6 +70412,7 @@
 		(property "Reference" "WS1B"
 			(at 1.657 -6.976 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9da2de82-a1b1-442e-9ba2-6e635f69297e")
 			(effects
 				(font
@@ -70570,6 +70697,7 @@
 		(property "Reference" "WI6P"
 			(at 0.321801 -5.27394 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "2e064293-53ad-4d28-a8e7-76eca024aadf")
 			(effects
 				(font
@@ -70723,6 +70851,7 @@
 		(property "Reference" "WS7A"
 			(at 0.52 -4.726 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "408d0bc1-4b8c-45e5-9cbe-adb946478426")
 			(effects
 				(font
@@ -70876,6 +71005,7 @@
 		(property "Reference" "WS7B"
 			(at 0.27 -4.476 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d6d3c8e3-a51f-478c-9a44-45b44ae8775d")
 			(effects
 				(font
@@ -71851,7 +71981,7 @@
 		(at 124.801964 135.063436 90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
-		(property "Reference" "REF**"
+		(property "Reference" "CL-Y0"
 			(at 10.16 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "4a993fac-fe7f-472a-a831-1850ec123ed0")
@@ -72444,6 +72574,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "5b02fcdb-e82a-4c77-a1ad-0a12ab53e9ac")
 			(effects
 				(font
@@ -72602,6 +72733,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "9fd90dcc-520d-4de3-8ce0-26465f9740ae")
 			(effects
 				(font
@@ -72760,6 +72892,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "be4ddbf0-8732-478e-bea5-67c7763b94aa")
 			(effects
 				(font
@@ -72918,6 +73051,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "6c42a44b-b689-46d3-8752-939b4d8cc039")
 			(effects
 				(font
@@ -73076,6 +73210,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "e90a8105-0623-4713-9d0f-6f93db30221d")
 			(effects
 				(font
@@ -73234,6 +73369,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "3fe7c68d-c2a8-4e6f-b7e9-c62b140b0ff2")
 			(effects
 				(font
@@ -73392,6 +73528,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "e657cac3-a28e-4b46-8530-9d576552e92e")
 			(effects
 				(font
@@ -73550,6 +73687,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "c3782cbd-9022-4837-bd1f-00b45a0380a1")
 			(effects
 				(font
@@ -73708,6 +73846,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "d0ef42a0-3ef6-466c-841b-18d552408613")
 			(effects
 				(font
@@ -73866,6 +74005,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "af562fa4-c1a6-444e-b125-6d11a9512a3b")
 			(effects
 				(font
@@ -74024,6 +74164,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "f7b0df97-75ec-4129-87d0-0cbf9d19b21c")
 			(effects
 				(font
@@ -74182,6 +74323,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "f08c04c9-618a-4c84-87a3-0f70c175c3bf")
 			(effects
 				(font
@@ -74340,6 +74482,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "69d7ed7c-1a00-41b6-b2c2-953701d72075")
 			(effects
 				(font
@@ -74498,6 +74641,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "a793d884-4c8d-4b75-b964-c1ac12557358")
 			(effects
 				(font
@@ -74656,6 +74800,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "42a36edc-ae3b-42d6-9810-e0ba2bfa597e")
 			(effects
 				(font
@@ -74814,6 +74959,7 @@
 		(property "Reference" "REF**"
 			(at 0 2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "b69fd4d7-f381-4403-b1d4-b844944a674a")
 			(effects
 				(font
@@ -674822,6 +674968,78 @@
 		(net "")
 		(uuid "febd00e6-9f68-4d21-b355-1a7e5bd2aec1")
 	)
+	(via
+		(at 114.462928 131.121449)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV6")
+		(uuid "847b3867-43a4-4d4a-934b-4bd44deffd70")
+	)
+	(via
+		(at 65.751004 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I5+")
+		(uuid "aeb57287-104c-40bc-a702-e4f0fa0ae2d7")
+	)
+	(via
+		(at 114.462928 128.621449)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV5")
+		(uuid "1dc0f461-12d8-457d-b81d-fa1c6be09c3b")
+	)
+	(via
+		(at 114.462928 136.121449)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV8")
+		(uuid "0d137e8b-1c0e-4e85-ba9e-e639ca5e7563")
+	)
+	(via
+		(at 114.5 142.128551)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV10")
+		(uuid "3d91c63c-c79e-4209-a5e6-c82cdb355afa")
+	)
+	(via
+		(at 114.254 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I0-")
+		(uuid "0e63d77c-9c8d-42a0-a33a-5d936b48e7d7")
+	)
+	(via
+		(at 108.25 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I2+")
+		(uuid "ce363632-1b50-4bca-8e82-596cb31b4070")
+	)
+	(via
+		(at 67.754 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I4-")
+		(uuid "263aa5fc-af9d-4787-a573-d01811ff6e2f")
+	)
+	(via
+		(at 114.462928 154.75)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV15")
+		(uuid "09bd93f5-8959-400d-b6da-02ae849d91d6")
+	)
 	(segment
 		(start 26.5 19)
 		(end 26.56 14.93)
@@ -674967,140 +675185,12 @@
 		(uuid "d9931f04-5334-466d-b5a4-b77bbad4d523")
 	)
 	(via
-		(at 16.75 109.5)
+		(at 114.5 123.5)
 		(size 1.5)
 		(drill 0.8)
 		(layers "F.Cu" "B.Cu")
-		(net "I9-")
-		(uuid "788c94fc-d792-47cb-8eea-dbed6950392d")
-	)
-	(via
-		(at 18.75 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I9+")
-		(uuid "cca00cc5-5bfd-466e-afb5-26e32b25caa4")
-	)
-	(via
-		(at 20.75 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I8-")
-		(uuid "8b490748-99f9-43a8-8728-d2dd51dcecf2")
-	)
-	(via
-		(at 22.5 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I8+")
-		(uuid "22e30081-f6e4-4a7f-b0eb-28f65e0900fe")
-	)
-	(via
-		(at 56 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I7-")
-		(uuid "4947ecd3-6a58-45fa-9fb7-9bac08bf8277")
-	)
-	(via
-		(at 58 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I7+")
-		(uuid "1cd3a921-d3df-40cd-94ee-f9fd5536fbd9")
-	)
-	(via
-		(at 60.004 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I6-")
-		(uuid "36f5f763-e063-484b-a685-6437e5232c15")
-	)
-	(via
-		(at 61.877 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I6+")
-		(uuid "93855ce4-8c4f-4215-9dea-c44c81c0f5f5")
-	)
-	(via
-		(at 63.75 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I5-")
-		(uuid "7107afe9-91a0-4d34-baba-c4a9f7ba8cf4")
-	)
-	(via
-		(at 65.751004 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I5+")
-		(uuid "aeb57287-104c-40bc-a702-e4f0fa0ae2d7")
-	)
-	(via
-		(at 67.754 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I4-")
-		(uuid "263aa5fc-af9d-4787-a573-d01811ff6e2f")
-	)
-	(via
-		(at 69.504 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I4+")
-		(uuid "d6d54179-e0f5-4be4-afe0-4422cd510701")
-	)
-	(via
-		(at 102.5 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I3-")
-		(uuid "9a912cab-8cee-45b6-90dd-db6a60e3cfa6")
-	)
-	(via
-		(at 104.5 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I3+")
-		(uuid "3ee35c40-42ac-44e2-90bd-3af62174000c")
-	)
-	(via
-		(at 106.504 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I2-")
-		(uuid "a9e8ff02-dbc6-4c57-8d14-2c86870356a9")
-	)
-	(via
-		(at 108.25 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I2+")
-		(uuid "ce363632-1b50-4bca-8e82-596cb31b4070")
-	)
-	(via
-		(at 110.25 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I1-")
-		(uuid "2d93189d-a2f4-48da-a9b4-f59c7e47866d")
+		(net "WV3")
+		(uuid "09e5972e-1a1d-4458-aa06-86d159749afb")
 	)
 	(via
 		(at 112.233004 109.5)
@@ -675111,30 +675201,6 @@
 		(uuid "7af68c13-823a-431a-a3db-09c726864d4b")
 	)
 	(via
-		(at 114.254 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I0-")
-		(uuid "0e63d77c-9c8d-42a0-a33a-5d936b48e7d7")
-	)
-	(via
-		(at 116.004 109.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "I0+")
-		(uuid "4c206f2d-06f8-463c-b6c6-5a51d0dce872")
-	)
-	(via
-		(at 114.5 118.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV1")
-		(uuid "783b0f91-ea54-47b6-9fcb-c375ed54280f")
-	)
-	(via
 		(at 114.5 121)
 		(size 1.5)
 		(drill 0.8)
@@ -675143,68 +675209,12 @@
 		(uuid "91ae8891-7391-436a-9312-e27418f7d5e9")
 	)
 	(via
-		(at 114.5 123.5)
+		(at 104.5 109.5)
 		(size 1.5)
 		(drill 0.8)
 		(layers "F.Cu" "B.Cu")
-		(net "WV3")
-		(uuid "09e5972e-1a1d-4458-aa06-86d159749afb")
-	)
-	(via
-		(at 114.5 126)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV4")
-		(uuid "ea8e6d89-9b22-4e64-bd50-2d3e9ba578c2")
-	)
-	(via
-		(at 114.462928 128.621449)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV5")
-		(uuid "1dc0f461-12d8-457d-b81d-fa1c6be09c3b")
-	)
-	(via
-		(at 114.462928 131.121449)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV6")
-		(uuid "847b3867-43a4-4d4a-934b-4bd44deffd70")
-	)
-	(via
-		(at 114.462928 133.621449)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV7")
-		(uuid "dc7e8537-0ab3-44ea-95dc-060ce5fd3dc6")
-	)
-	(via
-		(at 114.462928 136.121449)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV8")
-		(uuid "0d137e8b-1c0e-4e85-ba9e-e639ca5e7563")
-	)
-	(via
-		(at 114.5 139.628551)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV9")
-		(uuid "7bc54ec5-63b6-44c3-b136-327276386ea0")
-	)
-	(via
-		(at 114.5 142.128551)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "WV10")
-		(uuid "3d91c63c-c79e-4209-a5e6-c82cdb355afa")
+		(net "I3+")
+		(uuid "3ee35c40-42ac-44e2-90bd-3af62174000c")
 	)
 	(via
 		(at 114.5 144.628551)
@@ -675215,20 +675225,20 @@
 		(uuid "31380445-c4aa-42d3-949d-d426757ab467")
 	)
 	(via
-		(at 114.5 147.128551)
+		(at 110.25 109.5)
 		(size 1.5)
 		(drill 0.8)
 		(layers "F.Cu" "B.Cu")
-		(net "WV12")
-		(uuid "20f70a66-2a3c-4edf-a028-3b53a6e5b9fb")
+		(net "I1-")
+		(uuid "2d93189d-a2f4-48da-a9b4-f59c7e47866d")
 	)
 	(via
-		(at 114.462928 149.75)
+		(at 69.504 109.5)
 		(size 1.5)
 		(drill 0.8)
 		(layers "F.Cu" "B.Cu")
-		(net "WV13")
-		(uuid "be2f726c-ed94-477f-af07-45e9e1fb580b")
+		(net "I4+")
+		(uuid "d6d54179-e0f5-4be4-afe0-4422cd510701")
 	)
 	(via
 		(at 114.462928 152.25)
@@ -675239,12 +675249,124 @@
 		(uuid "593ef5e5-334f-4e36-a78c-abd65bb94ebd")
 	)
 	(via
-		(at 114.462928 154.75)
+		(at 18.75 109.5)
 		(size 1.5)
 		(drill 0.8)
 		(layers "F.Cu" "B.Cu")
-		(net "WV15")
-		(uuid "09bd93f5-8959-400d-b6da-02ae849d91d6")
+		(net "I9+")
+		(uuid "cca00cc5-5bfd-466e-afb5-26e32b25caa4")
+	)
+	(via
+		(at 16.75 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I9-")
+		(uuid "788c94fc-d792-47cb-8eea-dbed6950392d")
+	)
+	(via
+		(at 22.5 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I8+")
+		(uuid "22e30081-f6e4-4a7f-b0eb-28f65e0900fe")
+	)
+	(via
+		(at 116.004 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I0+")
+		(uuid "4c206f2d-06f8-463c-b6c6-5a51d0dce872")
+	)
+	(via
+		(at 60.004 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I6-")
+		(uuid "36f5f763-e063-484b-a685-6437e5232c15")
+	)
+	(via
+		(at 63.75 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I5-")
+		(uuid "7107afe9-91a0-4d34-baba-c4a9f7ba8cf4")
+	)
+	(via
+		(at 114.462928 149.75)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV13")
+		(uuid "be2f726c-ed94-477f-af07-45e9e1fb580b")
+	)
+	(via
+		(at 106.504 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I2-")
+		(uuid "a9e8ff02-dbc6-4c57-8d14-2c86870356a9")
+	)
+	(via
+		(at 102.5 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I3-")
+		(uuid "9a912cab-8cee-45b6-90dd-db6a60e3cfa6")
+	)
+	(via
+		(at 58 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I7+")
+		(uuid "1cd3a921-d3df-40cd-94ee-f9fd5536fbd9")
+	)
+	(via
+		(at 114.5 139.628551)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV9")
+		(uuid "7bc54ec5-63b6-44c3-b136-327276386ea0")
+	)
+	(via
+		(at 20.75 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I8-")
+		(uuid "8b490748-99f9-43a8-8728-d2dd51dcecf2")
+	)
+	(via
+		(at 114.5 118.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV1")
+		(uuid "783b0f91-ea54-47b6-9fcb-c375ed54280f")
+	)
+	(via
+		(at 56 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I7-")
+		(uuid "4947ecd3-6a58-45fa-9fb7-9bac08bf8277")
+	)
+	(via
+		(at 114.5 126)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV4")
+		(uuid "ea8e6d89-9b22-4e64-bd50-2d3e9ba578c2")
 	)
 	(via
 		(at 114.462928 157.25)
@@ -675253,6 +675375,30 @@
 		(layers "F.Cu" "B.Cu")
 		(net "WV16")
 		(uuid "fcf16c9f-4e0b-4e08-8c75-980809e4d816")
+	)
+	(via
+		(at 114.462928 133.621449)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV7")
+		(uuid "dc7e8537-0ab3-44ea-95dc-060ce5fd3dc6")
+	)
+	(via
+		(at 114.5 147.128551)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "WV12")
+		(uuid "20f70a66-2a3c-4edf-a028-3b53a6e5b9fb")
+	)
+	(via
+		(at 61.877 109.5)
+		(size 1.5)
+		(drill 0.8)
+		(layers "F.Cu" "B.Cu")
+		(net "I6+")
+		(uuid "93855ce4-8c4f-4215-9dea-c44c81c0f5f5")
 	)
 	(zone
 		(net "Logo")
