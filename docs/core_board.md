@@ -30,7 +30,7 @@ Besides the core plane and the diode matrices the core board carries its own ele
 | IC4 | SN7404N | hex inverter | logic |
 | IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | logic |
 | IC5 | SN74121N (as far as legible) | monoflop | timing, perhaps the sense strobe |
-| IC1 | "9H00/74H00", second line "PC F 73" (Claude's reading of the maintainer's photo, *assumed*) | 74H00, quad NAND | logic |
+| IC1 | "9H00/74H00", second line "PC F 73" (*read* by the maintainer from the photo) | 74H00, quad NAND | logic |
 | IC15 | TI SN74H74N | dual D flip-flop | probably the data register, with IC13, IC14, IC16, IC17 (*assumed*) |
 | IC31 | "LM30?" plus "33…4", partly hidden behind a capacitor; 8-pin round metal can | LM30x, last digit not read | not known yet |
 | — | 2N1132 | PNP transistor, round metal can | not known yet |
