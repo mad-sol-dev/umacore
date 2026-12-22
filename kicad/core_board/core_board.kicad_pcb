@@ -6582,7 +6582,7 @@
 		(at 101.575 56.75)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
-		(property "Reference" "C3"
+		(property "Reference" "C8"
 			(at 2.5 2.2 0)
 			(layer "F.SilkS")
 			(uuid "99f63687-aa74-4022-8bc6-609482e73bb8")
@@ -34565,7 +34565,7 @@
 		(at 79.633885 53.93624)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
-		(property "Reference" "C8"
+		(property "Reference" "C13"
 			(at 8.345119 0.834352 0)
 			(layer "F.SilkS")
 			(uuid "b0532c0e-9fcb-4487-8901-4981ff8fecc2")
@@ -60298,7 +60298,7 @@
 				)
 			)
 		)
-		(property "Value" "47u"
+		(property "Value" "47p"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "cc4b0f7a-3f02-4b81-9999-8c06f40de249")
