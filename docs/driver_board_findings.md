@@ -49,9 +49,9 @@ Running notes on what the board does and why, kept while the tracing is checked 
 | 12 | IC32A (1 → 2) | IC29 1A; IC29 1Y → C22/R27 → IC35 → clear of IC34 |
 | – | IC26D (9 → 8) | input on stage 11, output open |
 
-Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS029). The IC36 pulse is estimated at 250–335 ns (R29 2.975 kΩ + R30 1.2 kΩ measured in circuit, C24 assumed 100 pF like C25, K = 0.6–0.8 from the DM74121 test point 100 pF / 10 kΩ → 600–800 ns). The taps therefore sit roughly 0–120 ns into a pulse of about 300 ns.
+Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS029). The IC36 pulse is estimated at 250–335 ns (R29 2.966 kΩ *measured* + R30 1.21 kΩ *read*, 4.18 kΩ, C24 assumed 100 pF like C25, K = 0.6–0.8 from the DM74121 test point 100 pF / 10 kΩ → 600–800 ns). The taps therefore sit roughly 0–120 ns into a pulse of about 300 ns.
 
-*Read by the maintainer:* C21, C23, C24 and C25 are mica capacitors marked "100G". *Measured by the maintainer* (19 December 2026 with a Voltcraft LCR 4080 at 1 kHz, taken out): C25 is 100 pF. C21, C23 and C24 are the same type with the same marking and were not measured; *assumed* 100 pF each. So "100G" is the value in pF followed by a tolerance letter, not a three-digit code; *assumed* G = ±2 %. The pulse widths here rest on 100 pF; what is still estimated is the factor K of the 74121 and the resistor values measured in circuit.
+*Read by the maintainer:* C21, C23, C24 and C25 are mica capacitors marked "100G". *Measured by the maintainer* (19 December 2026 with a Voltcraft LCR 4080 at 1 kHz, taken out): C25 is 100 pF. C21, C23 and C24 are the same type with the same marking and were not measured; *assumed* 100 pF each. So "100G" is the value in pF followed by a tolerance letter, not a three-digit code; *assumed* G = ±2 %. The pulse widths here rest on 100 pF; what is still estimated is the factor K of the 74121.
 
 *Traced:* IC36 itself is started by IC29 2Y = NOT(2A·2B + 2C·2D) on A1/A2, with B on VCC_TIM. 2A is IC27 pin 8 = NOT(A9·A10), 2C its inverse (IC32F), 2B the IC34 trigger net (A25, IC30 pin 6), 2D the end of delay line 1 (IC24 pin 6).
 
@@ -97,7 +97,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 | 12 | IC24D (9 → 8) | A7, IC18 B (start of IC18) |
 | 13 | IC32B (3 → 4) | S1 of IC1/IC7 |
 
-IC31 timing: R22 3.0 kΩ + R24 1.2 kΩ, C21 100 pF (assumed like C25); same estimate as IC36, about 250–335 ns. IC31 Q̄ is not used.
+IC31 timing: R22 + R24, 2.995 + 1.241 kΩ *measured*, 4.24 kΩ, C21 100 pF (assumed like C25); about 255–340 ns, within 2 % of IC36. IC31 Q̄ is not used.
 
 *Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33, 1.83 kΩ (*measured* taken out, 19 December 2026; colour bands *read* as brown, black or grey, red, gold, so *assumed* 1.8 kΩ ±5 %), and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
 

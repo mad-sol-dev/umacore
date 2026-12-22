@@ -87,20 +87,20 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 | R13 | 80.6 Ω ±1 %, 2.5 W | *read*; 80.29 Ω *measured* taken out | feed of VCC_TIM | done |
 | R14, R16, R18, R20 | 33.2 Ω ±1 % | *read* | source current per switch group, in parallel with the small partner | no, in parallel by design |
 | R15, R17, R19, R21 | 82 Ω, ~150 Ω, 220 Ω, ~130 Ω | colour bands *read* (two hard to read); pairs *measured* in circuit, see [circuit](driver_board_circuit.md#drive-switches-sn75325) | trims the source current per group | no; lift one leg |
-| R22, R24 | 3.0 kΩ ±1 %, 1.2 kΩ ±1 % | in the KiCad project; source per part not recorded (the README says the timing resistors were measured in circuit) | timing of IC31 (read pulse) | yes, with the swap check |
+| R22, R24 | 3.0 kΩ ±1 %, 1.24 kΩ ±1 % | *measured* in circuit (22 December 2026): 2.995 kΩ and 1.241 kΩ, 4.2135 kΩ across both; *read* RN55, maker OMF (R22) and RN55D, CGW (R24), value codes not read; 1.24 kΩ *assumed* as the E96 value nearest the reading | timing of IC31 (read pulse) | done |
 | R23 | – | not read | pull-up on IC29 1Y ahead of C22 | yes, with the swap check |
 | R25, R26 | 312 Ω, 378.4 Ω | source not recorded; the decimals suggest an in-circuit reading | divider from +5V to IC33 pin 2, enables the strobes above about 3.65 V | no; lift one leg of R25, then both can be measured alone |
 | R27 | – | not read | with C22 the clear pulse of IC34 | yes, positive probe on the node, negative on GND (CR19 and the TTL input clamp then block) |
 | R28 | 47.5 kΩ ±1 % | in the KiCad project; source per part not recorded | timing of IC34 | yes, with the swap check; parallel paths weigh most at this value |
-| R29, R30 | 2.9 kΩ, 1.2 kΩ ±1 % | R29 2.975 kΩ *measured* in circuit; R30 source not recorded | timing of IC36 (write pulse) | yes, with the swap check |
+| R29, R30 | 2.97 kΩ, 1.21 kΩ ±1 % | R29 *measured* 2.966 kΩ in circuit with one leg of R30 lifted (22 December 2026), not a CGW part, value code not read; R30 *read* 1211F (1.21 kΩ ±1 %, CGW) | timing of IC36 (write pulse) | R29 done; R30 only with one leg lifted, see below |
 | R31 | 1.2 kΩ | source not recorded | pull-down on A24 | yes, positive probe on the node |
 | R33 | 1.8 kΩ ±5 % | *read*; 1.83 kΩ *measured* taken out | timing of IC18 | done |
 
-*Assumed:* R29 is 3.0 kΩ ±1 % like R22, since the IC31 and IC36 timing networks are built alike; the 2.975 kΩ in circuit would then be pulled down slightly by a parallel path. Its colour bands would tell. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
+*Measured by the maintainer* (22 December 2026): R30 read 859 Ω in circuit, which is 1.21 kΩ in parallel with R29; IC36 pin 11 then conducted to VCC_TIM, *assumed* through a junction of IC36 in one polarity of the meter. A diode test from pin 11 to pin 14 of IC36, compared with IC31, would show whether that is normal for a 74121. Whether R29 is a 3.0 kΩ part just outside 1 % or a 2.94 kΩ part is open. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
-IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R33, C16 and C25 are measured; C21, C23, C24 are not, and for most timing resistors the source of the value is not recorded (see the resistor table above and [findings](driver_board_findings.md)).
+IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R22, R24, R29, R30, R33, C16 and C25 are measured or read; C21, C23, C24 are not (see the resistor table above and [findings](driver_board_findings.md)).
 
 ## Connections to the core board
 

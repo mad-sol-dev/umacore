@@ -35689,8 +35689,8 @@
 				)
 			)
 		)
-		(property "Value" "1k2 1% 1/4W **"
-			(at 311.15 585.47 0)
+		(property "Value" "1k24 1% 1/4W **"
+			(at 321.31 585.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42317,7 +42317,7 @@
 				)
 			)
 		)
-		(property "Value" "1k2 1% 1/4W"
+		(property "Value" "1k21 1% 1/4W"
 			(at 421.64 437.261 0)
 			(show_name no)
 			(do_not_autoplace no)
