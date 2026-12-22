@@ -169,17 +169,19 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 *Measured by the maintainer* (TR1 taken out, 20 December 2026, LCR meter): winding 1–2 has 0.43 Ω DC, and 1184.0 µH with 0.76 Ω series resistance at 1 kHz (Q 9.78, D 0.0994). Winding 3–4 has 0.45 Ω DC, and 1182.6 µH with 0.87 Ω at 1 kHz (Q read as 9.7 or 9.8). At 120 Hz both read about 1.186 mH, 1–2 with 2.09 Ω. Between the two windings: MΩ range. With 1–2 shorted, 3–4 read 1.3 µH and 0.01 Ω at 1 kHz, 0.079 mH and 0.0836 Ω at 120 Hz.
 
-*Measured by the maintainer* (20 December 2026, LCR meter at 1 kHz): with pins 2 and 3 joined, 0.2 and then 0.4 µH between 1 and 4; with 3–4 shorted, 2.0–2.2 µH between 1 and 2. The meter showed 0.0001–0.02 Ω series resistance with these readings, less than the windings have (multimeter, pins 2 and 3 joined, 1 to 4: 0.9 Ω and a little), so the shorted readings are only a rough guide. Whether the meter leads are subtracted from the DC resistances is not recorded.
+*Measured by the maintainer* (20 December 2026, LCR meter at 1 kHz): with pins 2 and 3 joined, 0.2 and then 0.4 µH between 1 and 4; with 3–4 shorted, 2.0–2.2 µH between 1 and 2. The meter showed 0.0001–0.02 Ω series resistance with these readings, less than the windings have, so the shorted readings are only a rough guide.
+
+*Measured by the maintainer* (22 December 2026, EEVblog 121GW with the test leads nulled): about 0.19 Ω DC per winding. The 0.43 and 0.45 Ω above and the 0.9 Ω through both windings (pins 2 and 3 joined) include the test leads.
 
 *Measured by the maintainer* (TR1 taken out, 21 December 2026, function generator HAMEG HM8030-3, oscilloscope Tektronix TDS 1002, no load): generator and channel 1 on pin 1 with ground on pin 2, channel 2 on pin 4 with ground on pin 3. Sine and square wave come out in phase and with nearly the same amplitude. Pins 1 and 4 are like ends, and TR1 is 1:1. The very low inductance with pins 2 and 3 joined fits: the two windings then cancel.
 
 *Measured by the maintainer* (22 December 2026, same setup, generator offset set to zero and its square-wave compensation re-trimmed): a sine on winding 1–2 stays clean at 20.0 Vpp and 43.1 kHz, a peak flux of 37 µVs (Vpp / (4π · f), calculated). At 19.8 Vpp and 35.9 kHz (44 µVs) a small kink appears at the zero crossings of the voltage, where the flux peaks; at 19.4 Vpp and 31.0 kHz (50 µVs) it is pronounced and rings. With a small DC offset the kink sits on one half-wave only, with the offset at zero on both, as a saturating core does. TR1 saturates at about 40–45 µVs. On the board it sees about 5 V for the read pulse of about 290 ns (*assumed*), 1.5 µVs, roughly a thirtieth of that. The droop was not measured; from 1.18 mH it would be about 1 % in 290 ns behind 50 Ω (calculated).
 
-*Assumed:* the leakage inductance is about 0.1 µH, test leads included. With 3–4 shorted, a generator step of 6.6 V (open circuit) behind 50 Ω, so about 130 mA, left a spike of about 14 nVs on winding 1–2 (*measured by the maintainer*, area estimated by Claude from the screen photo). Coupling this tight suggests a bifilar winding.
+*Measured by the maintainer* (22 December 2026): with 3–4 shorted, a square-wave step on 1–2 gives the same spike as with the test leads shorted alone, at the same trigger setting. *Assumed:* the leakage inductance of TR1 is smaller than that of the test setup and was not resolved; coupling this tight suggests a bifilar winding.
 
 *Traced* circuit with the *measured* winding sense: IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, so pin 4 goes negative together with pin 1; CR18 (cathode on pin 4, anode on A32) conducts and pulls A32 down from the start of strobe B. When IC22 switches off, pin 4 swings positive and CR18 blocks. What A32 does on the core board is open.
 
-*Assumed*, for a replacement: 1:1, pins 1 and 4 like ends, about 1.2 mH per winding (a few hundred µH should also do, the magnetising current at 1.18 mH only reaches about 1.2 mA), at least 5 µVs, wound bifilar on a small high-permeability ferrite core, up to about 0.5 Ω per winding, four pins on a 6.35 × 6.35 mm grid. The load on A32 is not known yet.
+*Assumed*, for a replacement: 1:1, pins 1 and 4 like ends, about 1.2 mH per winding (a few hundred µH should also do, the magnetising current at 1.18 mH only reaches about 1.2 mA), at least 5 µVs, wound bifilar on a small high-permeability ferrite core, about 0.2 Ω per winding, four pins on a 6.35 × 6.35 mm grid. The load on A32 is not known yet.
 
 ## Open points
 
