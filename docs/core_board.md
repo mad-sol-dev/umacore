@@ -18,7 +18,7 @@ Written by Claude from the maintainer's photos, notes and part readings. Who did
 
 ## Parts
 
-Besides the core plane and the diode matrices the core board carries its own electronics. Not in KiCad yet; the markings below were read off the parts by the maintainer, the assumed functions are Claude's reading. Resistors and capacitors are not listed yet.
+Besides the core plane and the diode matrices the core board carries its own electronics, placed in KiCad (see [Tracing](#tracing)). The markings below were read off the parts by the maintainer, the assumed functions are Claude's reading. Resistors and capacitors are not listed yet.
 
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
@@ -30,12 +30,14 @@ Besides the core plane and the diode matrices the core board carries its own ele
 | IC4 | SN7404N | hex inverter | logic |
 | IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | logic |
 | IC5 | SN74121N (as far as legible) | monoflop | timing, perhaps the sense strobe |
-| IC1 | 9H00, rest of the marking not clear | 74H00, quad NAND | logic |
-| IC15 | not found yet | | |
+| IC1 | "9H00/74H00", second line "PC F 73" (Claude's reading of the maintainer's photo, *assumed*) | 74H00, quad NAND | logic |
+| IC15 | TI SN74H74N | dual D flip-flop | probably the data register, with IC13, IC14, IC16, IC17 (*assumed*) |
 | IC31 | "LM30?" plus "33…4", partly hidden behind a capacitor; 8-pin round metal can | LM30x, last digit not read | not known yet |
 | — | 2N1132 | PNP transistor, round metal can | not known yet |
 | Q3 | Motorola, "339" (rest of the marking not read), "4919"; plastic package smaller than TO-220, screwed down | power transistor | not known yet |
 | RT1 | no marking found; silkscreen "RT1" | barrel-shaped body with radial leads, lead pitch about 2.5 mm (pitch *measured* by the maintainer), lying at the top edge of the core plane; two tinned tracks run from it to the right, towards IC31 (*read* by the maintainer) | presumably an NTC for temperature compensation (*assumed*) |
+| L2 | silkscreen "L2"; green cylindrical body without colour bands | presumably a 0 Ω link, judged by the shape (the maintainer's assumption, not measured) | link |
+| J1–J20, Jx | — | via jumpers, ring 1.63 mm and drilled-out hole 0.8 mm (*measured* by the maintainer); in some the plating is drilled out, which separates the two sides (*read* by the maintainer): drilled J2, J4, J5, J7, J9, J11, J13, J15, J17, J19; plated J1, J3, J6, J8, J10, J12, J14, J16, J18, J20, Jx | presumably option links, set at the factory (*assumed*) |
 
 ## Connections
 

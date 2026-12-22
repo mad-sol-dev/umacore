@@ -1413,7 +1413,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "03422ee2-ddbe-4d04-8920-eac3832284b1")
 		(at 54.067004 68.573)
@@ -1430,7 +1430,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "ee220f74-3daa-49fd-927b-23709bd4c53b")
@@ -2808,7 +2808,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "061bfa8d-368e-4cd0-a0b0-f9c1c9f979a5")
 		(at 113.884004 65.705592)
@@ -2825,7 +2825,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "c220df35-e3dd-49c3-b280-08c6e01a87c7")
@@ -5408,7 +5408,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "11203df4-f227-4935-ad9e-6d2e284a68e6")
 		(at 67.529004 68.673)
@@ -5425,7 +5425,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "e0cd7f83-b1f6-418b-b89e-3f593318a881")
@@ -10746,7 +10746,7 @@
 	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "28824b43-6125-4d1d-8071-25ee5a2ad116")
-		(at 19.450509 118.784222 -90)
+		(at 19.529004 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X4"
@@ -10940,12 +10940,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "444de7d9-c526-457e-a2de-68686e234757")
 		)
 		(pad "2" thru_hole circle
@@ -11025,7 +11026,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "292780ba-0558-44e7-9e5b-d154dea5e865")
 		(at 113.8 68.3)
@@ -11042,7 +11043,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "7980a28a-78bd-418c-9fe7-0224cdeb8b06")
@@ -12060,7 +12061,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "2cad6115-b241-4ea7-9c8f-df66074eaa32")
 		(at 28.3 68.7)
@@ -12077,7 +12078,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "a61618cb-fa69-41ed-ba56-9fa4dfe730f3")
@@ -13215,7 +13216,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "30da5bd5-e239-4507-ad06-c68991d9a37c")
 		(at 50.392 60.973)
@@ -13232,7 +13233,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "8e711e3a-4a40-41d7-a779-1ca32df60384")
@@ -15407,7 +15408,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "Rxx"
-			(at -2.275 -0.1 90)
+			(at 1.379408 -1.370996 90)
 			(layer "F.SilkS")
 			(uuid "0bcc76c4-5205-4274-aa46-1cd4ec42c673")
 			(effects
@@ -17622,7 +17623,7 @@
 	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "41397840-8e63-434e-8104-fed0c321192e")
-		(at 26.950509 119.034222 -90)
+		(at 27.550509 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X0"
@@ -17816,12 +17817,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "509a64a6-6b87-4c69-a6c9-55b856c0c065")
 		)
 		(pad "2" thru_hole circle
@@ -17904,7 +17906,7 @@
 	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "4158c18d-7925-44a3-8d73-fd086084e726")
-		(at 17.450509 117.534222 -90)
+		(at 17.629004 117.284222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X5"
@@ -18098,12 +18100,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "80a741b2-0bac-4078-a0f6-653915c3e7c9")
 		)
 		(pad "2" thru_hole circle
@@ -24208,7 +24211,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "4f7eb0b4-7495-4580-9d9e-c85f16aa5e92")
 		(at 97.374004 60.879592)
@@ -24225,7 +24228,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "bd4b36ce-cc7d-4b62-a4e7-79895c74ca2c")
@@ -24316,7 +24319,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "5001503f-24fd-4c27-9f5e-bfa0b98a401c")
 		(at 73.371004 61)
@@ -24333,7 +24336,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "30ca5696-e6a3-4ad5-b8cf-3cddbcc46970")
@@ -26626,7 +26629,7 @@
 	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "57397a86-dbf6-4641-9476-1e65407cf30f")
-		(at 23.450509 118.784222 -90)
+		(at 23.500509 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X2"
@@ -26820,12 +26823,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "22afb5e3-16aa-45cf-b076-a8e839c9d25e")
 		)
 		(pad "2" thru_hole circle
@@ -30758,7 +30762,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "6969a1c2-2746-4956-926e-1010e40c9678")
 		(at 80.329004 56.570592)
@@ -30775,7 +30779,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "9cb5db4f-713e-438c-b353-e0748e91b863")
@@ -32140,7 +32144,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "6c6af0cf-5500-4dcf-a8ca-48f5aff18df7")
 		(at 50.392 68.573)
@@ -32157,7 +32161,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "4274f90e-a647-4188-8851-cafcd2ff9a4f")
@@ -35313,7 +35317,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "75e2fe55-5650-4921-ae89-70b4dbe9c3f1")
 		(at 53.813004 60.873)
@@ -35330,7 +35334,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "485261b8-fc18-4a18-9e79-a18512ab3275")
@@ -38539,7 +38543,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "82f99753-3474-4715-9f46-6ae0688405c7")
 		(at 94.919 60.879592)
@@ -38556,7 +38560,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "4f7099c9-3fa7-4824-92ee-c3c8277f134c")
@@ -41721,7 +41725,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "8b559378-f38c-45a4-aa9d-8405d95d308d")
 		(at 134.585004 66.086592)
@@ -41738,7 +41742,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "ffa6f648-bca7-4cbb-b342-49d13b6f068f")
@@ -43296,7 +43300,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "91964e3f-b55e-497b-b962-849eb12b7a72")
 		(at 24.5 68.8)
@@ -43313,7 +43317,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "441657f0-b2e5-41d3-8f6c-60fe896b20e3")
@@ -46302,7 +46306,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "9c182418-b1dd-418a-a931-60b51c881a54")
 		(at 98.719 67.991592)
@@ -46319,7 +46323,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "443e6eee-2fa1-4ab7-9aaf-072ec37882de")
@@ -48269,7 +48273,7 @@
 	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "a10d558f-b8dd-4d2f-9e18-ad3bb2b44bf5")
-		(at 21.450509 117.534222 -90)
+		(at 21.529004 117.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X3"
@@ -48463,12 +48467,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "22d02c93-6114-4f73-a7fd-e0f29baaa598")
 		)
 		(pad "2" thru_hole circle
@@ -49029,7 +49034,7 @@
 				)
 			)
 		)
-		(property "Value" "SH00/74H0j"
+		(property "Value" "9H00/74H00"
 			(at 3.81 17.57 90)
 			(layer "F.Fab")
 			(uuid "6a7eba78-69ce-43e2-ab8b-4559336a50cb")
@@ -50322,7 +50327,7 @@
 	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "a97ab6fd-1499-47f8-a3d8-6e59174d931e")
-		(at 15.700509 118.784222 -90)
+		(at 15.700509 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X6"
@@ -50516,12 +50521,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "70873417-3f74-4489-b8bc-d68620272f5c")
 		)
 		(pad "2" thru_hole circle
@@ -53727,7 +53733,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "b47b8d8d-0772-49c6-98b6-0b9c917e2610")
 		(at 95.088004 67.991592)
@@ -53744,7 +53750,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "cef1096a-5737-4314-9311-758893e55adb")
@@ -55134,7 +55140,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "bd510e49-7479-4008-a9c0-83ed78e184bf")
 		(at 69.519 60.973)
@@ -55151,7 +55157,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "1661a463-3ce6-4a9c-9496-e18bad85590a")
@@ -56326,7 +56332,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "c44e9198-88b4-4032-902a-91f8efb0be62")
 		(at 71.292 68.7)
@@ -56343,7 +56349,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "5ccd40e2-d470-4471-b781-843e7777bd70")
@@ -58010,7 +58016,7 @@
 	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "c9bfcf72-68df-4bf4-a1cb-5b4c0a8eda6b")
-		(at 25.450509 117.534222 -90)
+		(at 25.500509 117.534222 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X1"
@@ -58204,12 +58210,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "8d53bca4-025e-4320-b349-69a8b95027d6")
 		)
 		(pad "2" thru_hole circle
@@ -58771,12 +58778,13 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
+		(pad "1" thru_hole roundrect
 			(at 0 0 270)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.2777777778)
 			(uuid "da985e89-83b2-44d3-9340-b0fcd8a31b3d")
 		)
 		(pad "2" thru_hole circle
@@ -59294,7 +59302,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "ccd8fef8-9a86-4259-8505-13b519de1f06")
 		(at 24.5 61.1)
@@ -59311,7 +59319,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "bc10be4d-a977-4e5f-9624-b64b2234a5b7")
@@ -64175,7 +64183,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "dbf37d34-cc78-44b9-b1ed-d766a61d604e")
 		(at 28.286004 60.973)
@@ -64192,7 +64200,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "e10c2efb-18fc-488d-85da-097eb748633c")
@@ -69577,7 +69585,7 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=3*2mm^2, Capacitor")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 3mm width 2mm Capacitor")
 		(property "Reference" "RT1"
-			(at 1.25 -2.25 0)
+			(at 0.029004 -2.579408 90)
 			(layer "F.SilkS")
 			(uuid "4c2ecf92-8150-4a59-a361-367a6da30f98")
 			(effects
@@ -71614,7 +71622,7 @@
 			)
 		)
 	)
-	(footprint "umacore:JP_Via_Open"
+	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "fb539be5-b7e2-45c7-9590-42ef46173c9e")
 		(at 134.585004 68.626592)
@@ -71631,7 +71639,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_Via_Open"
+		(property "Value" "JP_VIA"
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(uuid "2b2a6a99-499e-4427-bf7c-c132671f2f42")
@@ -72264,7 +72272,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "L2"
-			(at 10.978592 -1.402004 0)
+			(at 9.540592 -2.379004 0)
 			(layer "F.SilkS")
 			(uuid "13188de9-7b01-4ba3-ae0c-098768004f05")
 			(effects
@@ -72274,7 +72282,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "0R?"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "9b077ae0-9fa2-4a7b-9ac0-55e4f13a7d0f")
