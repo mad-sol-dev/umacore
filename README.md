@@ -53,7 +53,7 @@ Done so far:
 
 Open:
 
-- The remaining values on the driver board: C21, C23, C24 not measured; R23, R27, CR18, CR19 not read; several resistors without a recorded source; the series of IC33 ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
+- Values on the driver board that are still uncertain: R28 (source not recorded), R15, R17, R19, R21 (only measured in pairs), R23 and R25 (faded bands); the series of IC33, which has no marking left ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
 - Supply voltages and the card-edge pinout of the core board. The driver board side of the 73 contacts is known ([connector summary](docs/driver_board_circuit.md#connector-summary)).
 - The core board: semiconductors listed, both sides scanned, KiCad project started with outline, connector and placed parts; tracks not traced yet ([core board](docs/core_board.md#tracing)).

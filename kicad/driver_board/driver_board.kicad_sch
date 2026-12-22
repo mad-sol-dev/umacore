@@ -25156,7 +25156,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "330 10%"
 			(at 406.781 381 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27965,7 +27965,7 @@
 				)
 			)
 		)
-		(property "Value" "D_DO-41_SOD81_P12.70mm_Horizontal"
+		(property "Value" "1N4150"
 			(at 440.69 400.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30078,7 +30078,7 @@
 				)
 			)
 		)
-		(property "Value" "312"
+		(property "Value" "330 10%"
 			(at 166.751 485.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30863,7 +30863,7 @@
 				)
 			)
 		)
-		(property "Value" "378,4"
+		(property "Value" "390"
 			(at 171.069 499.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32494,7 +32494,7 @@
 				)
 			)
 		)
-		(property "Value" "D_DO-41_SOD81_P12.70mm_Horizontal"
+		(property "Value" "1N4150"
 			(at 549.91 541.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33039,7 +33039,7 @@
 				)
 			)
 		)
-		(property "Value" "1k2"
+		(property "Value" "1k2 5%"
 			(at 348.869 544.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54514,7 +54514,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "130"
 			(at 432.689 400.05 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -49,15 +49,15 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC18, IC31, IC36 | not legible, grey plastic, only "73" visible | 74121 monoflop, identified by its wiring | *assumed:* IC31 read pulse, IC36 write pulse, IC18 window on A71/A72; IC36: see the diode test in the resistor notes |
 | IC17, IC23–IC26 | Sprague US7404A, U97404A | 7404, hex inverter | inverter delay lines |
 | IC32, IC35 | SN74H04N | 74H04, hex inverter | logic around the delay lines and the control inputs |
-| IC33 | not legible | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open | enables the strobes, sets the start of strobe A |
+| IC33 | none left | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open, see [findings](driver_board_findings.md#open-points) | enables the strobes, sets the start of strobe A |
 | IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | trigger and tap logic |
 | IC28 | SN7437N | quad NAND buffer | driver strobes, latch enable |
 | IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |
 | IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32); purpose not known |
 | CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
 | CR17 | not read | Zener diode; *measured* taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown | VCC_TIM to GND; with R13 *assumed* a shunt regulator |
-| CR18 | not read | diode | TR1 → A32 |
-| CR19 | not read | diode | clamps the clear pulse of IC34 (C22/R27) |
+| CR18 | 1N4150 | switching diode | TR1 → A32 |
+| CR19 | 1N4150 | switching diode | clamps the clear pulse of IC34 (C22/R27) |
 | TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number. *Measured* taken out (20 December 2026): windings 1–2 and 3–4, about 0.19 Ω DC each (22 December 2026, test leads nulled), 1184.0 and 1182.6 µH at 1 kHz, MΩ between them; on the oscilloscope (21 and 22 December 2026) 1:1, pins 1 and 4 like ends, saturation from about 40–45 µVs. Replacement data in the [findings](driver_board_findings.md#inputs-and-outputs-of-the-timing) | driven by IC22, out on A32 through CR18 |
 
 Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all measured parts were taken out first:
@@ -87,19 +87,19 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 | R14, R16, R18, R20 | 33.2 Ω ±1 % | *read* | source current per switch group, in parallel with the small partner | no, in parallel by design |
 | R15, R17, R19, R21 | 82 Ω, ~150 Ω, 220 Ω, ~130 Ω | colour bands *read* (two hard to read); pairs *measured* in circuit, see [circuit](driver_board_circuit.md#drive-switches-sn75325) | trims the source current per group | no; lift one leg |
 | R22, R24 | 3.0 kΩ ±1 %, 1.24 kΩ ±1 % | *measured* in circuit (22 December 2026): 2.995 kΩ and 1.241 kΩ, 4.2135 kΩ across both; *read* RN55, maker OMF (R22) and RN55D, CGW (R24), value codes not read; 1.24 kΩ *assumed* as the E96 value nearest the reading | timing of IC31 (read pulse) | done |
-| R23 | – | not read | pull-up on IC29 1Y ahead of C22 | yes, with the swap check |
-| R25, R26 | 312 Ω, 378.4 Ω | source not recorded; the decimals suggest an in-circuit reading | divider from +5V to IC33 pin 2, enables the strobes above about 3.65 V | no; lift one leg of R25, then both can be measured alone |
-| R27 | – | not read | with C22 the clear pulse of IC34 | yes, positive probe on the node, negative on GND (CR19 and the TTL input clamp then block) |
+| R23 | 330 Ω ±10 % | colour bands *read* (22 December 2026) as yellow, yellow, brown, silver; 440 Ω is not an E12 value, *assumed* orange, orange, brown, silver with the orange faded, i.e. 330 Ω ±10 %; 338 Ω *measured* in circuit | pull-up on IC29 1Y ahead of C22 | done |
+| R25, R26 | 330 Ω ±10 %, 390 Ω | R25: same bands as R23, 440 Ω is not an E12 value, *assumed* orange, orange, brown, silver with the orange faded, i.e. 330 Ω ±10 %; *measured* in circuit 335 Ω or 291.8 Ω depending on the polarity, so a junction lies in parallel in one direction. R26: 396 Ω *measured* in circuit; bands orange, white, brown, read by Claude off the maintainer's photo (*assumed*) | divider from +5V to IC33 pin 2, enables the strobes above about 3.7 V | R25 only with one leg lifted |
+| R27 | 130 Ω | *measured* 130 Ω in circuit (22 December 2026); bands not read | with C22 the clear pulse of IC34 | done |
 | R28 | 47.5 kΩ ±1 % | in the KiCad project; source per part not recorded | timing of IC34 | yes, with the swap check; parallel paths weigh most at this value |
 | R29, R30 | 2.97 kΩ, 1.21 kΩ ±1 % | R29 *measured* 2.966 kΩ in circuit with one leg of R30 lifted (22 December 2026), not a CGW part, value code not read; R30 *read* 1211F (1.21 kΩ ±1 %, CGW) | timing of IC36 (write pulse) | R29 done; R30 only with one leg lifted, see below |
-| R31 | 1.2 kΩ | source not recorded | pull-down on A24 | yes, positive probe on the node |
+| R31 | 1.2 kΩ ±5 % | *measured* 1.24 kΩ in circuit (22 December 2026); gold tolerance band on the maintainer's photo | pull-down on A24 | done |
 | R33 | 1.8 kΩ ±5 % | *read*; 1.83 kΩ *measured* taken out | timing of IC18 | done |
 
 *Measured by the maintainer* (22 December 2026): R30 read 859 Ω in circuit, which is what 1.21 kΩ in parallel with R29 gives. Diode test with R30 lifted: IC31 shows 0.668 V from pin 11 (+) to pin 14 and nothing the other way; IC36 shows nothing from pin 11 in either direction; pin 9 shows about 0.7 V on both. IC36 is to be checked before it is used again. Whether R29 is a 3.0 kΩ part just outside 1 % or a 2.94 kΩ part is open. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
-IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R22, R24, R29, R30, R33, C16 and C25 are measured or read; C21, C23, C24 are not (see the resistor table above and [findings](driver_board_findings.md)).
+IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R22, R24, R29, R30, R33, C16 and C25 are measured or read; C21, C23, C24 are taken as 100 pF like C25, same type and marking (see the resistor table above and [findings](driver_board_findings.md)).
 
 ## Connections to the core board
 

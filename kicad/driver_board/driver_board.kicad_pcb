@@ -2018,7 +2018,7 @@
 				)
 			)
 		)
-		(property "Value" "1k2"
+		(property "Value" "1k2 5%"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "11ee24fe-b153-415f-93e9-1f77dfd613b9")
@@ -10978,7 +10978,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "130"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "0faac6fa-255a-4395-a82b-dcf57798b943")
@@ -15654,7 +15654,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P12.7mm_Horizontal"
+		(property "Value" "330 10%"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "9a8e85ad-7582-46cb-8fc1-049aba671821")
@@ -15834,7 +15834,7 @@
 				)
 			)
 		)
-		(property "Value" "378,4"
+		(property "Value" "390"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "be79f18e-5c2a-4b5d-8ba8-929b1f4c67e1")
@@ -16014,7 +16014,7 @@
 				)
 			)
 		)
-		(property "Value" "312"
+		(property "Value" "330 10%"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "6871c6b4-9850-49c5-aed5-0b39db664176")
@@ -18662,7 +18662,7 @@
 				)
 			)
 		)
-		(property "Value" "D_DO-41_SOD81_P12.70mm_Horizontal"
+		(property "Value" "1N4150"
 			(at 6.35 2.47 90)
 			(layer "F.Fab")
 			(uuid "8dd76e33-4fce-4908-8123-b8316068865c")
@@ -36372,7 +36372,7 @@
 				)
 			)
 		)
-		(property "Value" "D_DO-41_SOD81_P12.70mm_Horizontal"
+		(property "Value" "1N4150"
 			(at 6.35 2.47 90)
 			(layer "F.Fab")
 			(uuid "aefaae75-09b7-4a42-af09-6c5b3be9c187")

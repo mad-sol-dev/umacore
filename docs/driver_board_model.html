@@ -311,7 +311,7 @@ const IN=[
  ['A9','IC27, A27',OPT,`A9 goes through IC32E and IC32D to A27 and IC27 pin 9. A9 and A10 both high: IC36 starts at the end of delay line 1 (after the read), and the cycle ends after delay line 3. Otherwise IC36 starts with the cycle unless A5 is high. Open: reads as high. <span class="tag t-ab">traced</span>`],
  ['A10','IC27',OPT,`A10 goes to IC27 pin 10, together with A9, see there. Open: reads as high. <span class="tag t-ab">traced</span>`],
  ['A70','IC18 A1/A2',OPT,`A70 goes to A1 and A2 of IC18. A 74121 starts on a rising B only while an A input is low: A70 low lets IC18 start with stage 12 of delay line 1, and A71 and A72 pulse. High or open: IC18 stays off, A71 low, A72 high. The enable is active low, although the net is called A70_IC18_EN. <span class="tag t-ab">traced</span>`],
- ['V5','divider at IC33 pin 2',[['ok','5.0 V'],['low','< 3.65 V']],`+5V goes through R25 (312 Ω) and R26 (378.4 Ω) to IC33 pin 2. At 5.0 V the pin sits at 2.74 V; below about 3.65 V it drops under the 2.0 V input high level, and IC33 blocks both strobes while IC28, IC31, IC33 and IC36 keep running on VCC_TIM. <span class="tag t-ab">calculated</span> A guard against a missing or low +5V. <span class="tag t-ve">assumed</span> The model keeps the other +5V parts running so that only this guard shows; without +5V at all, IC34 and the input inverters stop as well.`]];
+ ['V5','divider at IC33 pin 2',[['ok','5.0 V'],['low','< 3.7 V']],`+5V goes through R25 (330 Ω) and R26 (390 Ω) to IC33 pin 2. At 5.0 V the pin sits at 2.71 V; below about 3.7 V it drops under the 2.0 V input high level, and IC33 blocks both strobes while IC28, IC31, IC33 and IC36 keep running on VCC_TIM. <span class="tag t-ab">calculated</span> A guard against a missing or low +5V. <span class="tag t-ve">assumed</span> The model keeps the other +5V parts running so that only this guard shows; without +5V at all, IC34 and the input inverters stop as well.`]];
 const PRE={rr:{A5:'L',A6:'L',A9:'H',A10:'H'},ro:{A5:'H',A6:'L',A9:'L',A10:'H'},wo:{A5:'L',A6:'H',A9:'L',A10:'H'}};
 /* ---------- block diagram ---------- */
 const bd=$('bd');
@@ -503,7 +503,7 @@ function phaseHTML(i){
   const ix=v('ix'),iy=v('iy');
   if(i<0)L.push('<b>Idle.</b> The address is applied, the latches are transparent, the decoders have already selected their outputs.');
   if(!sim.start&&i>=0){const r=[];if(!lv.A24)r.push('A24 has no start pulse (R31 holds it low)');if(!lv.A4)r.push('A4 is low (B1 of IC34)');if(lv.A5&&lv.A6)r.push('A5 and A6 are both high (A1 and A2 of IC34)');L.push('<b>No cycle:</b> IC34 does not start, '+r.join('; ')+'.')}
-  if(v('q34'))L.push(sim.enOK?'<b>IC34 running:</b> the latches hold the address, both strobes are enabled.':'<b>IC34 running, strobes blocked:</b> IC33 pin 2 is low (+5V below about 3.65 V), no current flows.');
+  if(v('q34'))L.push(sim.enOK?'<b>IC34 running:</b> the latches hold the address, both strobes are enabled.':'<b>IC34 running, strobes blocked:</b> IC33 pin 2 is low (+5V below about 3.7 V), no current flows.');
   else if(i>0&&(v('q31')||v('q36')))L.push('<b>IC34 has dropped out early:</b> both strobes are blocked although a monoflop is still running.');
   if(ix===9||iy===9)L.push('<b>Conflict:</b> source and sink of the same wires are on at the same time; that would be a continuous current through the drivers.');
   else if(ix===1&&iy===1)L.push('<b>Read, full current:</b> both wires carry half the current in the read direction, the core at the crossing switches to 0.');

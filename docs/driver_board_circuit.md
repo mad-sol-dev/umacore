@@ -121,7 +121,7 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 
 State of 22 December 2026: board and schematic agree net for net, the board check finds no shorts and no split nets; the only loose track ends are the two factory cuts (IC26 pin 10, IC34 pin 6) and the end of the first factory wire.
 
-1. Values: the IC33 marking is not legible, its series (7411, 74H11, 74LS11) is open. Without a value in KiCad: R23, R27, CR18, CR19. Read by the maintainer but not entered yet: the small resistors R15, R17, R19, R21. Which resistor values have no recorded source, and how each can be checked: [driver board, parts](driver_board.md#parts). C5 is entered as 33u from its marking (CS13BC336K) but measures 22.59 µF. Entered in the schematic on 19 and 20 December 2026, not yet on the board: C1, C2, C4, C5, C6, C14–C27, R13, R33, CR17, TR1 (C21, C23, C24 not measured, assumed 100 pF like C25; see [driver board, parts](driver_board.md#parts)).
+1. Values: IC33 has no marking left, its series (7411, 74H11, 74LS11) is open. Every part has a value in KiCad. Read by the maintainer but not entered yet: the small resistors R15, R17, R19, R21. Which resistor values have no recorded source, and how each can be checked: [driver board, parts](driver_board.md#parts). C5 is entered as 33u from its marking (CS13BC336K) but measures 22.59 µF. Entered in the schematic on 19 and 20 December 2026, not yet on the board: C1, C2, C4, C5, C6, C14–C27, R13, R33, CR17, TR1 (C21, C23, C24 not measured, assumed 100 pF like C25; see [driver board, parts](driver_board.md#parts)).
 
 ## Schematics
 

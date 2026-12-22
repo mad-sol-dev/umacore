@@ -115,9 +115,9 @@ IC31 timing: R22 + R24, 2.995 + 1.241 kΩ *measured*, 4.24 kΩ, C21 100 pF (assu
 
 A current path needs a group switch and a line switch of the same set (set 1: IC1/IC7 with IC2/IC8, IC3/IC9; set 2: IC6/IC12 with IC4/IC10, IC5/IC11). Strobe B and IC32 pin 4 therefore make one current direction, strobe A the other. IC32 pin 4 is not gated by IC33, but set 1 only carries current together with the line sinks on strobe B.
 
-*Traced:* IC33 pin 12 (gate 1) = AND(IC34 Q, A1_TRIG_B1, divider). A1_TRIG_B1 is A4 through two inverters of IC35; the same net is B1 of IC34 and goes out on A1. The divider is R25 (312 Ω) from +5V and R26 (378.4 Ω) to GND, with C25 to GND, on pin 2. Both strobes can only be on while IC34 Q is high, A4 is high and the divider is high.
+*Traced:* IC33 pin 12 (gate 1) = AND(IC34 Q, A1_TRIG_B1, divider). A1_TRIG_B1 is A4 through two inverters of IC35; the same net is B1 of IC34 and goes out on A1. The divider is R25 (330 Ω, see [parts](driver_board.md#parts)) from +5V and R26 (390 Ω) to GND, with C25 to GND, on pin 2. Both strobes can only be on while IC34 Q is high, A4 is high and the divider is high.
 
-*Assumed:* the divider is a coarse supply check. IC33 runs on VCC_TIM, the divider on +5V. At 5.0 V it puts 2.74 V on pin 2 (calculated); below about 3.65 V on +5V the pin drops under the 2.0 V input high level, and the strobes stay off while +5V is missing or low.
+*Assumed:* the divider is a coarse supply check. IC33 runs on VCC_TIM, the divider on +5V. At 5.0 V it puts 2.71 V on pin 2 (calculated); below about 3.7 V on +5V the pin drops under the 2.0 V input high level, and the strobes stay off while +5V is missing or low.
 
 *Traced:* IC36 is started by IC29 2Y. With A9 and A10 both high, IC27 pin 8 is low and 2Y follows IC24 pin 6 (stage 11): IC36 starts when delay line 1 has passed the end of the IC31 pulse. Otherwise 2Y is NOT(A5 OR IC34 Q) (via IC30B), and IC36 starts with the cycle. IC31 is started by A6 OR IC34 Q (IC30A).
 
@@ -150,7 +150,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 | A5 and A6 | | | both high: IC34 cannot start at all |
 | A9, A10 | IC32E/D → IC27 pin 9 (A27), IC27 pin 10 | high | both high: IC36 after delay line 1, end of cycle after delay line 3 |
 | A70 | IC18 A1/A2 | high | low: IC18 runs; high or open: IC18 blocked |
-| +5V | R25/R26 → IC33 pin 2 | | below about 3.65 V: both strobes blocked |
+| +5V | R25/R26 → IC33 pin 2 | | below about 3.7 V: both strobes blocked |
 
 With every input open nothing happens, since A5 and A6 then block IC34. With A5 and A6 both low and A9/A10 not both high, IC31 and IC36 start together and strobe A and strobe B overlap, source and sink of the same lines on at once; that setting is presumably not used.
 
@@ -185,7 +185,7 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 ## Open points
 
-- IC33: marking and series (7411, 74H11 or 74LS11).
+- IC33: series (7411, 74H11 or 74LS11); no marking is left, so only a test of the part out of circuit would tell. *Assumed:* not critical. Gate 1 enables the strobes long before they switch; gate 3 adds its delay to the start and the end of strobe A alike, and the 7411 (tPLH 27 ns, tPHL 19 ns max, National DM7411) and the 74H11 (7.6/8.8 ns typical, TI TTL Data Book p. 6-11) differ by 10–20 ns against a write pulse of about 250 ns. A replica can use either; the 74H11 matches the H series around it.
 - What A31/A68 carry; *assumed* well above 5 V (see [VCC_TIM](#vcc_tim-the-supply-of-the-timing-parts)).
 
 To check once the board can be powered: IC34 pin 8 against IC35 pin 6 (does the clear end the window?), IC28 pins 6 and 11 against IC31 pin 6 and IC36 pin 6, and the voltage on IC33 pin 2.
