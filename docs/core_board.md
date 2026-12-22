@@ -18,7 +18,7 @@ Written by Claude from the maintainer's photos, notes and part readings. Who did
 
 ## Parts
 
-Besides the core plane and the diode matrices the core board carries its own electronics, placed in KiCad (see [Tracing](#tracing)). The markings below were read off the parts by the maintainer, the assumed functions are Claude's reading. Resistors and capacitors are not listed yet.
+Besides the core plane and the diode matrices the core board carries its own electronics, placed in KiCad (see [Tracing](#tracing)). The markings below were read off the parts by the maintainer, the assumed functions are Claude's reading. Of the resistors and capacitors only C3 and L2 are listed so far.
 
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|

@@ -33,7 +33,7 @@ Click an image for the full-size version.
 
 ## Condition
 
-The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. *Seen by the maintainer:* taking out CR17 (20 December 2026) lifted one of its pads; repairable, but a new board is probably the better way. Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
+The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. *Seen by the maintainer:* taking out CR17 (20 December 2026) lifted a track; repairable, but the board is to be rebuilt anyway (see [Replica](#replica)). Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
 
 ## Parts
 
@@ -65,12 +65,12 @@ Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all me
 | Ref | Marking | Value | Where |
 |---|---|---|---|
 | C2, C3, C13, C14, C15, C17–C20, C26, C27 | 0.01M, on the back X5F 50V | 10 nF ±20 %, green ceramic disc. *Measured* 20 December 2026: 11.43 nF and 346 kΩ at 1 kHz, 12.1 nF at 120 Hz, one reading reported for C2, C3, C13, C14, C15, C17–C20, C27 and the part the KiCad project calls C26. That part is the green disc beside IC35/IC36: its own silkscreen label is covered by a via and reads only "C2…" (*read*), and the printed "C26" next to it marks an empty position (empty nearby as well: CR20, R32), so the KiCad label C26 is a stand-in | decoupling on +5V (C2, C13, C15, C18–C20, C26), VCC2 (C14, C17) and VCC_TIM (C3, C27) |
-| C16 | CM05FDD 101J03, *read* taken out on 19 December 2026; the earlier reading in circuit, CM05FD103J03, was wrong | 100 pF ±5 % by the marking, 99.3 pF *measured* 19 December 2026, taken out; mica, D = 500 V in the Cornell Dubilier dipped mica code ([catalog](../README.md#references)); case clearly larger than the "100G" parts (*seen by the maintainer*) | timing of IC18, with R33 |
+| C16 | CM05FDD 101J03, *read* taken out on 19 December 2026 | 100 pF ±5 % by the marking, 99.3 pF *measured* 19 December 2026, taken out; mica, D = 500 V in the Cornell Dubilier dipped mica code ([catalog](../README.md#references)); case clearly larger than the "100G" parts (*seen by the maintainer*) | timing of IC18, with R33 |
 | C21, C23, C24, C25 | 100G | C25: 100 pF, *measured* 19 December 2026 with a Voltcraft LCR 4080 at 1 kHz, taken out. C21, C23, C24: not measured, *assumed* 100 pF like C25 (same type, same marking); mica, military style; the marking is the value in pF plus a tolerance letter, *assumed* G = ±2 % | timing of IC31, IC34, IC36; C25 on the IC33 pin 2 divider |
 | C22 | Hi-Q (read as "111-Q") CK60AX, 471K, 7035; read again on 20 December 2026 as CK60AX471K, 7036 | 470 pF ±10 %, ceramic disc; *measured* 452.6 pF at 1 kHz, 459 pF at 120 Hz | edge pulse that clears IC34 |
 | C7, C9, C10, C12 | – | not fitted; entered as 10 nF in the KiCad project | parallel to the source resistor pairs, see [circuit](driver_board_circuit.md#drive-switches-sn75325) |
 | C1 | CS13B, 336K, Sprague, 7330 | 33 µF ±10 %; *measured* 34.9 µF | +5V |
-| C4 | CS13B, 0336 (or 5) K, Sprague, 7334 | 33 µF ±10 %; *measured* 32.14 µF; the earlier note "2.8 µF" was a misreading | VCC_TIM |
+| C4 | CS13B, 0336 (or 5) K, Sprague, 7334 | 33 µF ±10 %; *measured* 32.14 µF | VCC_TIM |
 | C6 | CS13B, 3794, Z or 2, 15 µF, K, 20 V | 15 µF ±10 %, 20 V; *measured* 15.77 µF | VCC2 |
 | C11 | read as WL58020156A, 7326; reading not certain | 15 µF; *measured* 16.88 µF | VCC2 |
 | C5 | CS13B (one letter not certain), 336K; read on 20 December 2026 as 0336K, 33 µF, 10 V | 33 µF ±10 %, 10 V by the marking; *measured* 22.59 µF, 32 % low, outside the tolerance. The code CS13BC336K is 33 µF, 10 V (C = 10 V, see below), and "33 µF 10 V" is printed in plain text as well, so a misread value is unlikely; *assumed:* the part has lost capacitance | +5V |
@@ -100,7 +100,7 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
-IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. The timing values are still to be measured; see [findings](driver_board_findings.md).
+IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R33, C16 and C25 are measured; C21, C23, C24 are not, and for most timing resistors the source of the value is not recorded (see the resistor table above and [findings](driver_board_findings.md)).
 
 ## Connections to the core board
 
@@ -184,17 +184,17 @@ The socket opening is about 2.53 mm wide against a pin width of 1.67 mm (maintai
 
 The contacts were first placed from the scan. The caliper measurements showed that the scanned layout is stretched by about 1.2 % along the rows (pitch about 3.2 mm instead of 3.175 mm), which adds up to roughly 1.6 mm over a row.
 
-The contacts are now placed from the measurements above. Board outline and mounting holes were moved as one block so that the contacts had to move as little as possible (0.66 mm on average, 1.26 mm at most). The tracks to the contacts are being adjusted.
+The contacts are now placed from the measurements above. Board outline and mounting holes were moved as one block so that the contacts had to move as little as possible (0.66 mm on average, 1.26 mm at most). The tracks to the contacts are adjusted to these positions.
 
 Before a replica is ordered, the contact pattern is checked on a printed or milled test plate pushed onto the core board pins. In KiCad the contacts are TE 87003-2 receptacles in plated slots (own footprint in `kicad/driver_board/umacore.pretty`, first written by `tools/make_te87003.py`); slot and pad sizes are estimates, to be checked on the test plate.
 
 ## Replica
 
-Undecided whether the driver board should be replicated, but the layout work is done so that both stay possible: a clean KiCad layout, with the wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
+The driver board will be replicated. The original probably still works, but its component side is corroded and taking out CR17 already lifted a track. The KiCad layout is kept clean for that, with the wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
 
 If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Spring contacts](#spring-contacts)).
 
-The original board stays as it is. Whether the original ICs move to the replica or the replica gets old-stock parts is open.
+The original board stays as it is. Old-stock parts for it are being bought ([parts sourcing](parts_sourcing.md)); whether some of the original ICs move over is open.
 
 ### Desoldering
 

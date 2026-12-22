@@ -14,11 +14,11 @@ A magnetic core memory module from the control of an old NC milling machine. The
 
 The aim is to understand the module well enough to bring it back to life, maybe read out what is still stored in it, and eventually make it visibly do something. One idea is to use it as the frame buffer of an LED matrix: draw a picture, pull the plug, and the picture is still there days later. If that ever gets built, it should be with period-appropriate logic rather than a modern microcontroller.
 
-The driver board is traced. The work now is checking that reading against measurements on the board, measuring the remaining part values and settling the board-to-board contacts; the core board comes next.
+The driver board is traced and will be rebuilt as a replica; old-stock parts are being bought ([parts sourcing](docs/parts_sourcing.md)). The work now is checking the tracing against measurements on the board, measuring the remaining part values and settling the board-to-board contacts; the core board is being placed in KiCad.
 
 Help is welcome, especially with:
 
-- identifying parts, above all the pulse transformer TR1 marked `0514-00`
+- the maker or type of the pulse transformer TR1 marked `0514-00`; it is measured well enough to be rewound ([findings](docs/driver_board_findings.md#inputs-and-outputs-of-the-timing))
 - experience with TE 87003 MOD I receptacles
 - the card-edge pinout of the core board
 - anything known about Fabri-Tek modules for Vickers UMAC controls
@@ -48,12 +48,13 @@ Done so far:
 
 - Driver board traced on both sides, in KiCad as board and hand-edited schematic; all ICs identified ([parts](docs/driver_board.md#parts)).
 - Its circuit, timing and one memory cycle written up ([documentation](docs/README.md)). From the traced logic the driver board seems to run the whole read/restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)).
+- Pulse transformer TR1 measured: 1:1, winding sense, saturation; enough to rewind it ([findings](docs/driver_board_findings.md#inputs-and-outputs-of-the-timing)).
 - Board-to-board contacts measured and placed in KiCad, with the TE 87003-2 as candidate replacement for the original contacts ([connections](docs/driver_board.md#connections-to-the-core-board)).
 
 Open:
 
-- Most resistor and capacitor values on the driver board, and the series of IC33 ([open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
-- Whether the TE 87003-2 grips the core board pins; a test plate is next.
+- The remaining values on the driver board: C21, C23, C24 not measured; R1, R7, R23, R27, CR18, CR19 not read; several resistors without a recorded source; the series of IC33 ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
+- Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
 - Supply voltages and the card-edge pinout of the core board. The driver board side of the 73 contacts is known ([connector summary](docs/driver_board_circuit.md#connector-summary)).
 - The core board: semiconductors listed, both sides scanned, KiCad project started with outline, connector and placed parts; tracks not traced yet ([core board](docs/core_board.md#tracing)).
 - Later, once the core board is traced: the interactive model is to grow into a full core memory simulator. Write an image into the core plane, switch off, read it back.
@@ -109,7 +110,7 @@ The photos, the scan and the cleaning of the driver board are the maintainer's w
 
 The board-to-board contacts were identified by the maintainer from the TE drawing; all dimensions of contacts, pins, holes and both boards are the maintainer's caliper measurements. I turned them into centre positions, noticed the stretch of the scan, drew a DXF of the core board pin pattern for checking in CAD, and placed contacts, holes and outline in KiCad; the maintainer corrected the tracks to the moved contacts. Along the way I split a net that had accidentally merged six separate copper groups (the tracks of A1 and A4–A7 plus one loose piece) into one. The maintainer found the TE 87003-2 as the only receptacle of this family available at Mouser; that it could be mounted the other way round came up in a session with me. I wrote its footprint and 3D model.
 
-From the traced board I wrote the tools that produce the pad and net lists, check the copper for tracing errors and generate the first schematic, and I named the nets after the circuit structure. The maintainer corrected the board where the checks found errors and edits the project schematic by hand. The part markings were read by the maintainer, who also made the measurements in circuit (drive resistor pairs, timing resistors, CR17), took out capacitors, R13, R33, CR17 and TR1 and measured them, and identified IC33 as a 7411; I identified IC18, IC31 and IC36 as 74121 from their wiring. From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis), drew the timing sketches and wrote the interactive model page, with a script that checks every connection the model relies on against the schematic netlist.
+From the traced board I wrote the tools that produce the pad and net lists, check the copper for tracing errors and generate the first schematic, and I named the nets after the circuit structure. The maintainer corrected the board where the checks found errors and edits the project schematic by hand. The part markings were read by the maintainer, who also made the measurements in circuit (drive resistor pairs, timing resistors, CR17), took out capacitors, R13, R33, CR17 and TR1 and measured them, tested TR1 with a function generator and oscilloscope, and identified IC33 as a 7411; I identified IC18, IC31 and IC36 as 74121 from their wiring. From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis), read the winding sense and saturation of TR1 off the maintainer's screen photos, drew the timing sketches and wrote the interactive model page, with a script that checks every connection the model relies on against the schematic netlist.
 
 For the core board the maintainer scanned both sides and measured the outline. I rectified the scans to true scale from the board edges (the board lay on its pins, which shrinks it across the scan line), built the KiCad project from the driver board's contact and hole positions, and placed the ICs and placeholders for the passive parts from the scans. The maintainer corrected the IC positions and numbered the ICs. The maintainer placed the diode matrices and the solder pads of the core plane wire ends and found their silkscreen labels I0–I9 and S0–S9; I named the pads and their nets after the labels and placed RT1 from the solder-side scan.
 

@@ -2,7 +2,7 @@
 
 [← Driver board](driver_board.md)
 
-Written by Claude from the traced KiCad project (`kicad/driver_board/driver_board.kicad_pcb` and `kicad/driver_board/driver_board.kicad_sch`, state of 16 December 2026) and the part markings read by the maintainer. Both sides are traced; open points are listed at the end. Statements marked *assumed* are Claude's reading of the circuit, not confirmed. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
+Written by Claude from the traced KiCad project (`kicad/driver_board/driver_board.kicad_pcb` and `kicad/driver_board/driver_board.kicad_sch`, state of 22 December 2026) and the part markings read by the maintainer. Both sides are traced; open points are listed at the end. Statements marked *assumed* are Claude's reading of the circuit, not confirmed. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
 
 Pin functions: SN75325 from the TI Memory Interface Data Book 1977, p. 198. TTL parts from the standard TI pinouts; every IC's supply pins land on the supply nets listed below, which confirms the pin assignments.
 
@@ -25,7 +25,7 @@ flowchart LR
 
 ## Address path
 
-Ten address lines come in on A13–A22 and are held in three 7475 latches (IC19: 2 bits, IC20 and IC21: 4 bits each). All latch enables share one net, driven by IC28 pin 3 (7437 NAND buffer).
+Ten address lines come in on A13–A22 and are held in three 7475 latches (IC19: 2 bits, IC20 and IC21: 4 bits each). All latch enables share one net, `LATCH_EN`, driven by IC28 pin 3 (7437 NAND buffer).
 
 The latched bits feed four 7442 decoders, with the unused high inputs tied to ground:
 
@@ -90,6 +90,9 @@ The board nets are named after the structure above where it follows from copper 
 | LINE1_0…7, LINE2_0…7 | line switch outputs; `_SRC` is the source side before the diode | A51…A44, A59…A52 |
 | GRP1_…, GRP2_…_SRC / _SNK | group switch outputs, source and sink end on neighbouring contacts | A36–A43, A60–A67 |
 | STROBE_A, STROBE_B, S1_IC1_IC7 | driver strobes (IC28 pins 11 and 6, IC32 pin 4) | |
+| LATCH_EN | enable of the address latches, NOT(IC34 Q) from IC28 pin 3; also to IC30 | |
+| DL3_TAP4 | stage 4 of delay line 3, through the factory wire to IC33 pins 9/10 | |
+| IC34_QN_CUT | IC34 Q̄, the stub left by the factory cut | |
 | SRCCOL_… | source collectors of a driver pair | |
 
 Nets that reach a contact carry the contact number in front, followed by the function: `A44_LINE1_7`, `A36_GRP1_3_SNK`, `A1_TRIG_B1`.
@@ -116,7 +119,7 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 
 ## Open points in the tracing
 
-State of 17 December 2026: board and schematic agree, the board check finds no shorts and no split nets; the only loose track ends are the two factory cuts (IC26 pin 10, IC34 pin 6) and the end of the first factory wire.
+State of 22 December 2026: board and schematic agree net for net, the board check finds no shorts and no split nets; the only loose track ends are the two factory cuts (IC26 pin 10, IC34 pin 6) and the end of the first factory wire.
 
 1. Values: the IC33 marking is not legible, its series (7411, 74H11, 74LS11) is open. Without a value in KiCad: R1, R7, R23, R27, CR18, CR19. Read by the maintainer but not entered yet: the small resistors R15, R17, R19, R21. Which resistor values have no recorded source, and how each can be checked: [driver board, parts](driver_board.md#parts). C5 is entered as 33u from its marking (CS13BC336K) but measures 22.59 µF. Entered in the schematic on 19 and 20 December 2026, not yet on the board: C1, C2, C4, C5, C6, C14–C27, R13, R33, CR17, TR1 (C21, C23, C24 not measured, assumed 100 pF like C25; see [driver board, parts](driver_board.md#parts)).
 

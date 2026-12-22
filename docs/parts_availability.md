@@ -23,6 +23,7 @@ As of December 2026, checked at Mouser by Claude. Old stock bought so far, and o
 | 7475 | no | SN74LS75N |
 | SN74122N | no | SN74LS122N |
 | SN74121N (IC18, IC31, IC36; also IC5 on the core board) | yes, in stock | |
+| TR1, pulse transformer `0514-00` | no, type not found, *assumed* a house number | to be wound: 1:1, about 1.2 mH, bifilar; see [replacement data](driver_board_findings.md#inputs-and-outputs-of-the-timing) |
 | **Core board** | | |
 | SN7524N | no, not listed | old stock only |
 | SN74H01N | no | 7403 or 74S03: same pinout as the 74H01 (TTL Data Book pp. 5-6, 5-7); old stock at e44. Not the 7401 or 74LS01: different pinout |

@@ -2,17 +2,17 @@
 
 [← Circuit structure](driver_board_circuit.md)
 
-Running notes on what the board does and why, kept while the tracing is checked and before the board is powered. An interactive model of one cycle, built from these notes, runs on the project's [GitHub Pages](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) (from github.com, download [driver_board_model.html](driver_board_model.html) and open it in a browser). The connections the model relies on are checked against the netlist of the KiCad schematic by `tools/check_model_nets.py` (92 checks, all passing on 16 December 2026). Written by Claude from the traced KiCad board and the maintainer's measurements on the board. Every point says where it comes from:
+Running notes on what the board does and why, kept while the tracing is checked and before the board is powered. An interactive model of one cycle, built from these notes, runs on the project's [GitHub Pages](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) (from github.com, download [driver_board_model.html](driver_board_model.html) and open it in a browser). The connections the model relies on are checked against the netlist of the KiCad schematic by `tools/check_model_nets.py` (92 checks, all passing on 22 December 2026). Written by Claude from the traced KiCad board and the maintainer's measurements on the board. Every point says where it comes from:
 
 - *measured*: by the maintainer, on the board
-- *traced*: from the KiCad project, board and schematic (state of 16 December 2026)
+- *traced*: from the KiCad project, board and schematic (state of 22 December 2026)
 - *assumed*: Claude's reading, not confirmed
 
 ## VCC_TIM, the supply of the timing parts
 
 *Traced:* A31 (joined to A68 on the board) feeds a rail through R13 (80.6 Ω). CR17 sits between the rail and GND, cathode on the rail. C3 (10n), C4 (33 µF) and C27 buffer the rail, which also reaches A35 and A69. It supplies IC28, IC31, IC33 and IC36, and the timing resistors R22 (IC31), R28 (IC34) and R29 (IC36). Named VCC_TIM in schematic and board.
 
-*Read by the maintainer:* R13 is marked "CAL-R", "SA-30", 2.5 W, 1 %, value read as 80 or 80.6 Ω; *assumed* 80.6 Ω ±1 %, an E96 value. *Measured* taken out (20 December 2026): 80.29 Ω. The 82 Ω measured earlier in circuit is superseded.
+*Read by the maintainer:* R13 is marked "CAL-R", "SA-30", 2.5 W, 1 %, value read as 80 or 80.6 Ω; *assumed* 80.6 Ω ±1 %, an E96 value. *Measured* taken out (20 December 2026): 80.29 Ω.
 
 *Assumed:* "CAL-R" is a maker's name, not a sign that the part was selected at test; with a printed 1 % value R13 is a fixed standard part.
 
@@ -38,7 +38,7 @@ Running notes on what the board does and why, kept while the tracing is checked 
 | 1 | IC25A (1 → 2) | |
 | 2 | IC25F (13 → 12) | |
 | 3 | IC25B (3 → 4) | |
-| 4 | IC25E (11 → 10) | factory wire to IC33 pins 9/10, see below |
+| 4 | IC25E (11 → 10) | factory wire to IC33 pins 9/10 (net `DL3_TAP4`), see below |
 | 5 | IC25C (5 → 6) | |
 | 6 | IC25D (9 → 8) | |
 | 7 | IC26A (1 → 2) | IC27 pin 1: IC27A with IC36 Q̄ → IC28C → A12 |
@@ -99,7 +99,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 IC31 timing: R22 3.0 kΩ + R24 1.2 kΩ, C21 100 pF (assumed like C25); same estimate as IC36, about 250–335 ns. IC31 Q̄ is not used.
 
-*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33, 1.83 kΩ (*measured* taken out, 19 December 2026; colour bands *read* as brown, black or grey, red, gold, so *assumed* 1.8 kΩ ±5 %), and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026; the earlier reading "103" was wrong), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
+*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33, 1.83 kΩ (*measured* taken out, 19 December 2026; colour bands *read* as brown, black or grey, red, gold, so *assumed* 1.8 kΩ ±5 %), and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
 
 *Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 low would enable it only in some cycles. R33 and C16 fit this: with the same K = 0.6–0.8 as for IC31 and IC36, the IC18 pulse is about 110–145 ns (the data sheet formula tw ≈ 0.7 · R · C gives 127 ns). It starts with stage 12 of delay line 1, about 120 ns after IC31, so it lies inside the read pulse of about 290 ns; A71 follows six stages later. That is the shape a strobe for the sense amplifiers would have.
 

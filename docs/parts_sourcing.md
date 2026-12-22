@@ -66,7 +66,7 @@ Prices excl. VAT, VAT 21 % on goods and shipping.
 
 ### 2026-12 Nantes — E44 Électronique
 
-The online shop delivers only to France, Belgium, Switzerland and the French overseas territories (shop FAQ); other countries on request. Quote with shipping to Germany requested on 2026-12-18 through the shop's contact form; no answer yet. Shop prices, shipping not known yet. The SN55325 question sent along: ceramic J package as described, or plastic as in the shop photo, and which date code.
+The online shop delivers only to France, Belgium, Switzerland and the French overseas territories (shop FAQ); other countries on request. Quote with shipping to Germany requested on 2026-12-18 through the shop's contact form; no answer by 2026-12-22. Shop prices, shipping not known yet. The SN55325 question sent along: ceramic J package as described, or plastic as in the shop photo, and which date code.
 
 | Part | Qty | Unit price | Total | For |
 |---|---|---|---|---|
