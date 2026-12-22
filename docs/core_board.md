@@ -35,10 +35,28 @@ Besides the core plane and the diode matrices the core board carries its own ele
 | IC31 | "LM30?" plus "33…4", partly hidden behind a capacitor; 8-pin round metal can | LM30x, last digit not read | not known yet |
 | — | 2N1132 | PNP transistor, round metal can | not known yet |
 | Q3 | Motorola, "339" (rest of the marking not read), "4919"; plastic package smaller than TO-220, screwed down | power transistor | not known yet |
+| RT1 | no marking found; silkscreen "RT1" | barrel-shaped body with radial leads, lead pitch about 2.5 mm (pitch *measured* by the maintainer), lying at the top edge of the core plane; two tinned tracks run from it to the right, towards IC31 (*read* by the maintainer) | presumably an NTC for temperature compensation (*assumed*) |
 
 ## Connections
 
 The core board carries the card-edge connector to the backplane. The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
+
+## Core plane wire ends
+
+Along the top edge of the core plane the silkscreen names the wire ends I0–I9 and S0–S9 (*read* by the maintainer). Each label stands under a pair of pads. The I pairs are round pads with a "+" printed over the right pad of each pair (*read* by the maintainer); the S pairs are pads at the resistor rows RN1–RN3. Claude's reading: I = inhibit, S = sense, each label one winding with its two ends (*assumed*).
+
+Which label belongs to which pads was read by Claude from a screenshot of the scan with the labels. Pad positions are KiCad coordinates on the component side, y ≈ 110.8 mm.
+
+| Labels, left to right | Pads | Source |
+|---|---|---|
+| I9, I8 | round pads at x 16.7 + 18.8, 20.8 + 22.5 | *assumed* |
+| S9, S8, S7, S6 | RN3 pins 2+3, 4+5, 7+8, 9+10 | *assumed* |
+| I7, I6, I5, I4 | round pads at x 56.0 + 58.0, 60.1 + 61.8, 63.8 + 65.8, 67.8 + 69.6 | *assumed* |
+| S5, S4, S3, S2 | RN2 pins 2+3, 4+5, 7+8, 9+10 | *assumed* |
+| I3, I2, I1, I0 | round pads at x 102.5 + 104.5, 106.5 + 108.3, 110.3 + 112.3, 114.3 + 116.0 | *assumed* |
+| S1, S0 | RN1 pins 2+3, 4+5 | *assumed* |
+
+In KiCad the solder pads of these wire ends are named after the labels: `WI0N`/`WI0P` … `WI9N`/`WI9P` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WS0A`/`WS0B` … `WS9A`/`WS9B` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. The other wire ends have names by position only, no nets yet: `WL1`–`WL32` next to the CL-Y diodes, `WR1`–`WR32` next to the CL-X diodes, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane (with the net of their via).
 
 ## Condition
 
@@ -48,7 +66,7 @@ Much better than the driver board, but several diodes in the diode matrices are 
 
 Both sides are scanned at 1200 dpi; the scans are kept locally, they are too large for the repository. The outline (152.71 × 152.54 mm, edge connector tab 123.4 × 10.15 mm) is *measured* by the maintainer. The board lay on its pins and parts on the scanner glass, which shrinks it across the scan line and leaves it slightly trapezoidal; `tools/rectify_scan.py` maps a scan to true scale from the four board corners.
 
-The KiCad project is `kicad/core_board/`, drawn from the component side. Outline, connector pins A1–A73 and mounting holes H1–H4 are taken over from the driver board, transposed because the two boards sit back to back; the tab is centred on the outline (*assumed*). The rectified solder-side scan is embedded as reference image for [pcbscan](https://github.com/mad-sol-dev/pcbscan). The ICs are placed from the hole pattern in the scans; the maintainer corrected their positions and numbered them. Resistors and capacitors are placeholders placed from the scans, with positions and pitches still to be checked. The diode matrices, Q3, the 2N1132 and IC31 are not placed yet, and no tracks are traced.
+The KiCad project is `kicad/core_board/`, drawn from the component side. Outline, connector pins A1–A73 and mounting holes H1–H4 are taken over from the driver board, transposed because the two boards sit back to back; the tab is centred on the outline (*assumed*). The rectified solder-side scan is embedded as reference image for [pcbscan](https://github.com/mad-sol-dev/pcbscan). The ICs are placed from the hole pattern in the scans; the maintainer corrected their positions and numbered them. Resistors and capacitors are placeholders placed from the scans, with positions and pitches still to be checked. The maintainer placed the diode matrices (CL-Y0–CL-Y7, CL-X1–CL-X4 and four X arrays still without a reference), IC31, footprints in TO-126 and TO-39 (presumably Q3 and the 2N1132, *assumed*; no references yet) and solder pads for the wire ends of the core plane. RT1 is placed by Claude on the two leads visible in the solder-side scan, as a placeholder footprint with 2.5 mm pitch (*assumed*, position to be checked). Apart from a few contacts of the card-edge connector no tracks are traced, and almost no pad has a net yet.
 
 As with the driver board, the schematic is to be drawn alongside the tracing, since unconnected pins show where tracks are still missing.
 
@@ -60,7 +78,7 @@ The switching threshold of ferrite cores drops as they warm up. In a coincident-
 
 The SN75325 on the driver board only switch; the current follows from the drive voltage VCC2 (A73) and the source resistor pairs R14–R21 on the driver board (*traced*, see [circuit](driver_board_circuit.md#drive-switches-sn75325)). To track the temperature, the drive voltage has to be regulated. The parts on the core board fit this:
 
-- RT1, a can-shaped part with leads at the edge of the core plane, presumably an NTC (not measured).
+- RT1, a barrel-shaped part with radial leads at the top edge of the core plane, presumably an NTC (resistance not measured).
 - IC31 (LM30x), regulator or op-amp providing the set point.
 - Q3, screwed down, as the pass transistor carrying the drive current.
 - The 2N1132 possibly as a driver stage between IC31 and Q3.
@@ -69,6 +87,6 @@ This is the usual pattern for such memories, not something traced on this module
 
 ## Notes on the part list
 
-Two things fit the unverified organisation of 20 bits: ten dual drivers in 8-pin packages give 20 channels, which would be one inhibit driver per bit. The five SN7524 only give 10 channels, though, which does not match 20 bits directly. Whether the sense lines are shared, the organisation is different, or a part is misread, is open.
+The labels I0–I9 and S0–S9 point to 10 inhibit and 10 sense lines (*assumed*, see [core plane wire ends](#core-plane-wire-ends)). The five SN7524 give 10 sense channels, one per S line. The ten SN75453 give 20 driver channels, two per I line; why two is open. Ten bits fit the driver board, which decodes 10 address bits into 32 × 32 drive lines: 1024 words × 10 bit is the same 10 240 cores as the 512 × 20 counted on the photos, with two 32 × 16 blocks per bit (*assumed*). The organisation stays unverified.
 
 Parts availability for this board: see [parts availability](parts_availability.md).

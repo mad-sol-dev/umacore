@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 1.0,
-          "height": 2.0,
-          "width": 2.0
+          "drill": 1.2,
+          "height": 2.4,
+          "width": 2.4
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -50,21 +50,21 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "border_display_style": 2,
+          "border_display_style": 0,
           "border_hatch_pitch": 0.5,
-          "corner_radius": 0.5,
-          "corner_smoothing": 2,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
           "fill_mode": 0,
           "hatch_gap": 1.5,
           "hatch_orientation": 0.0,
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 2,
-          "remove_islands": 0,
+          "remove_islands": 1,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
@@ -701,7 +701,7 @@
       {
         "filename": "core_board.kicad_sch",
         "name": "",
-        "uuid": "fb92dbc2-a8ef-479b-924a-209f932b17a9"
+        "uuid": "886aedab-3562-4f63-8bbd-a8d9095fef48"
       }
     ],
     "used_designators": "",
@@ -709,7 +709,7 @@
   },
   "sheets": [
     [
-      "fb92dbc2-a8ef-479b-924a-209f932b17a9",
+      "886aedab-3562-4f63-8bbd-a8d9095fef48",
       ""
     ]
   ],

@@ -1,0 +1,5 @@
+(version 1)
+(rule "UMACORE via jumper"
+	(constraint hole_clearance)
+	(severity ignore)
+	(condition "A.memberOfFootprint('umacore:JP_Via_*') || B.memberOfFootprint('umacore:JP_Via_*')"))
