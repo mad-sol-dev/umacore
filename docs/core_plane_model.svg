@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="530" viewBox="0 0 680 530" font-family="sans-serif" font-size="12" fill="#444441">
+<title>Model of the core plane</title>
+<rect width="680" height="530" fill="#ffffff"/>
+<rect x="156" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="156" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="194" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="194" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="238" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="238" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="276" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="276" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="320" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="320" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="358" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="358" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="402" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="402" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="440" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="440" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="484" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="484" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="522" y="130" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="522" y="283" width="32" height="133" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="150" y="265" width="406" height="16" rx="2" fill="#d3d1c7" stroke="#888780" stroke-width="0.6"/>
+<rect x="150" y="120" width="406" height="6" rx="1" fill="#d3d1c7" stroke="#888780" stroke-width="0.6"/>
+<rect x="150" y="420" width="324" height="6" rx="1" fill="#d3d1c7" stroke="#888780" stroke-width="0.6"/>
+<rect x="138" y="126" width="6" height="294" rx="1" fill="#d3d1c7" stroke="#888780" stroke-width="0.6"/>
+<rect x="102" y="126" width="4" height="294" rx="1" fill="#d3d1c7" stroke="#888780" stroke-width="0.6"/>
+<polygon points="136,130 127,273 136,416" fill="#d85a30" opacity="0.35"/>
+<path d="M56 134H98M56 143H98M56 152H98M56 161H98M56 170H98M56 179H98M56 188H98M56 197H98M56 206H98M56 215H98M56 224H98M56 233H98M56 242H98M56 251H98M56 260H98M56 269H98M56 278H98M56 287H98M56 296H98M56 305H98M56 314H98M56 323H98M56 332H98M56 341H98M56 350H98M56 359H98M56 368H98M56 377H98M56 386H98M56 395H98M56 404H98M56 413H98" fill="none" stroke="#888780" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<path d="M592 134H630M592 143H630M592 152H630M592 161H630M592 170H630M592 179H630M592 188H630M592 197H630M592 206H630M592 215H630M592 224H630M592 233H630M592 242H630M592 251H630M592 260H630M592 269H630M592 278H630M592 287H630M592 296H630M592 305H630M592 314H630M592 323H630M592 332H630M592 341H630M592 350H630M592 359H630M592 368H630M592 377H630M592 386H630M592 395H630M592 404H630M592 413H630" fill="none" stroke="#888780" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="572" cy="130" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="148" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="166" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="184" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="202" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="220" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="238" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="256" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="274" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="292" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="310" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="328" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="346" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="364" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="382" r="3" fill="none" stroke="#888780"/>
+<circle cx="572" cy="400" r="3" fill="none" stroke="#888780"/>
+<rect x="488" y="440" width="5" height="10" fill="#888780"/>
+<rect x="496" y="440" width="5" height="10" fill="#888780"/>
+<rect x="504" y="440" width="5" height="10" fill="#888780"/>
+<rect x="512" y="440" width="5" height="10" fill="#888780"/>
+<rect x="520" y="440" width="5" height="10" fill="#888780"/>
+<rect x="528" y="440" width="5" height="10" fill="#888780"/>
+<rect x="536" y="440" width="5" height="10" fill="#888780"/>
+<rect x="544" y="440" width="5" height="10" fill="#888780"/>
+<path d="M124 118L98 170M124 118L98 250M124 118L98 404" fill="none" stroke="#2c2c2a" stroke-width="0.8" stroke-linejoin="round" opacity="0.35"/>
+<path d="M538 440L538 123L458 123L458 423L376 423L376 123L294 123L294 423L212 423L212 116L118 116L118 332L98 332" fill="none" stroke="#2c2c2a" stroke-width="1.6" stroke-linejoin="round" opacity="1"/>
+<path d="M592 143L584 139L133 139L133 407L566 407L570 403" fill="none" stroke="#d85a30" stroke-width="1.8" stroke-linejoin="round" opacity="1"/>
+<path d="M231 104L231 206L194 206L188 216L156 216Q151 211 156 206L188 206L194 216L226 216Q232 224 226 232L194 232L188 242L156 242Q151 237 156 232L188 232L194 242L226 242L235 242L235 104" fill="none" stroke="#1d9e75" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M146 104L146 292L226 292Q232 297 226 302L156 302Q151 307 156 312L226 312Q232 317 226 322L156 322Q151 327 156 332L226 332Q232 337 226 342L156 342Q151 347 156 352L226 352Q232 357 226 362L149 362L149 104" fill="none" stroke="#ba7517" stroke-width="1.4" stroke-linejoin="round" opacity="1" stroke-dasharray="4 3"/>
+<text x="186" y="175" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 9</text>
+<text x="186" y="380" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 8</text>
+<text x="268" y="175" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 7</text>
+<text x="268" y="380" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 6</text>
+<text x="350" y="175" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 5</text>
+<text x="350" y="380" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 4</text>
+<text x="432" y="175" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 3</text>
+<text x="432" y="380" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 2</text>
+<text x="514" y="175" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 1</text>
+<text x="514" y="380" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">Bit 0</text>
+<text x="77" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">CL-X00</text>
+<text x="140" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">I9 I8</text>
+<text x="232" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">S9–S6</text>
+<text x="314" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">I7–I4</text>
+<text x="396" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">S5–S2</text>
+<text x="478" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">I3–I0</text>
+<text x="560" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">S1 S0</text>
+<text x="612" y="96" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">CL-Y00</text>
+<text x="77" y="112" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WL</text>
+<text x="572" y="112" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WV</text>
+<text x="612" y="112" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WR</text>
+<text x="210" y="466" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">A44–A51</text>
+<text x="380" y="466" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">A52–A59</text>
+<text x="518" y="466" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WB1–8</text>
+<text x="612" y="466" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">A60–A67</text>
+<path d="M44 500H70" fill="none" stroke="#2c2c2a" stroke-width="1.6" stroke-linejoin="round" opacity="1"/>
+<text x="76" y="500" text-anchor="start" font-size="12" font-weight="normal" dominant-baseline="central">X drive, black</text>
+<path d="M200 500H226" fill="none" stroke="#d85a30" stroke-width="1.6" stroke-linejoin="round" opacity="1"/>
+<text x="232" y="500" text-anchor="start" font-size="12" font-weight="normal" dominant-baseline="central">Y drive, copper</text>
+<path d="M356 500H382" fill="none" stroke="#ba7517" stroke-width="1.6" stroke-linejoin="round" opacity="1" stroke-dasharray="4 3"/>
+<text x="388" y="500" text-anchor="start" font-size="12" font-weight="normal" dominant-baseline="central">I winding, copper</text>
+<path d="M512 500H538" fill="none" stroke="#1d9e75" stroke-width="1.6" stroke-linejoin="round" opacity="1"/>
+<text x="544" y="500" text-anchor="start" font-size="12" font-weight="normal" dominant-baseline="central">S winding, green</text>
+<text x="340" y="30" text-anchor="middle" font-size="14" font-weight="bold" dominant-baseline="central">Core plane, component side, KiCad view (model, assumed)</text>
+<text x="340" y="52" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">pairs 1–5 from the left; one example wire of each kind</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="sans-serif" font-size="12" fill="#444441">
+<title>Details of the core plane wiring</title>
+<rect width="680" height="300" fill="#ffffff"/>
+<text x="130" y="36" text-anchor="middle" font-size="14" font-weight="bold" dominant-baseline="central">Right edge</text>
+<text x="340" y="36" text-anchor="middle" font-size="14" font-weight="bold" dominant-baseline="central">Chandelier, solder side</text>
+<text x="560" y="36" text-anchor="middle" font-size="14" font-weight="bold" dominant-baseline="central">Narrow gap in a pair</text>
+<rect x="40" y="60" width="20" height="176" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<path d="M60 70Q110 70 146 80" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M60 92Q110 92 146 82" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M60 114H180" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M60 136H180" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M60 158Q110 158 146 168" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M60 180Q110 180 146 170" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M60 202H180" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M60 224H180" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<circle cx="150" cy="81" r="4" fill="none" stroke="#888780"/>
+<circle cx="150" cy="169" r="4" fill="none" stroke="#888780"/>
+<path d="M182 114H214" fill="none" stroke="#888780" stroke-width="3" stroke-linejoin="round" opacity="1"/>
+<path d="M182 136H214" fill="none" stroke="#888780" stroke-width="3" stroke-linejoin="round" opacity="1"/>
+<path d="M182 202H214" fill="none" stroke="#888780" stroke-width="3" stroke-linejoin="round" opacity="1"/>
+<path d="M182 224H214" fill="none" stroke="#888780" stroke-width="3" stroke-linejoin="round" opacity="1"/>
+<text x="50" y="256" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">rows 1–8</text>
+<text x="150" y="256" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WV1, WV2</text>
+<text x="198" y="274" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WR1–WR4</text>
+<path d="M262 62H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 74H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 86H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 98H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 110H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 122H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 134H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 146H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 158H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 170H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 182H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 194H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 206H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 218H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 230H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M262 242H276" fill="none" stroke="#888780" stroke-width="4" stroke-linejoin="round" opacity="1"/>
+<path d="M276 62L404 152L276 242" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="404" cy="152" r="3" fill="#444441"/>
+<path d="M276 74L388 152L276 230" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="388" cy="152" r="3" fill="#444441"/>
+<path d="M276 86L372 152L276 218" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="372" cy="152" r="3" fill="#444441"/>
+<path d="M276 98L356 152L276 206" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="356" cy="152" r="3" fill="#444441"/>
+<path d="M276 110L340 152L276 194" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="340" cy="152" r="3" fill="#444441"/>
+<path d="M276 122L324 152L276 182" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="324" cy="152" r="3" fill="#444441"/>
+<path d="M276 134L308 152L276 170" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="308" cy="152" r="3" fill="#444441"/>
+<path d="M276 146L292 152L276 158" fill="none" stroke="#444441" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<circle cx="292" cy="152" r="3" fill="#444441"/>
+<text x="269" y="50" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WV1</text>
+<text x="269" y="256" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">WV16</text>
+<text x="360" y="274" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">8 vias, one contact each (A59 … A52)</text>
+<rect x="470" y="60" width="50" height="176" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<rect x="590" y="60" width="50" height="176" rx="2" fill="#f1efe8" stroke="#888780" stroke-width="0.6"/>
+<path d="M470 84H640" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M470 90H640" fill="none" stroke="#ba7517" stroke-width="1.2" stroke-linejoin="round" opacity="1" stroke-dasharray="4 3"/>
+<path d="M470 114H640" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M470 120H640" fill="none" stroke="#ba7517" stroke-width="1.2" stroke-linejoin="round" opacity="1" stroke-dasharray="4 3"/>
+<path d="M470 166H640" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M470 172H640" fill="none" stroke="#ba7517" stroke-width="1.2" stroke-linejoin="round" opacity="1" stroke-dasharray="4 3"/>
+<path d="M470 196H640" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-linejoin="round" opacity="1"/>
+<path d="M470 202H640" fill="none" stroke="#ba7517" stroke-width="1.2" stroke-linejoin="round" opacity="1" stroke-dasharray="4 3"/>
+<path d="M470 78H520L590 108H640" fill="none" stroke="#1d9e75" stroke-width="1.3" stroke-linejoin="round" opacity="1"/>
+<path d="M470 108H520L590 78H640" fill="none" stroke="#1d9e75" stroke-width="1.3" stroke-linejoin="round" opacity="1"/>
+<path d="M470 160H520L590 190H640" fill="none" stroke="#1d9e75" stroke-width="1.3" stroke-linejoin="round" opacity="1"/>
+<path d="M470 190H520L590 160H640" fill="none" stroke="#1d9e75" stroke-width="1.3" stroke-linejoin="round" opacity="1"/>
+<text x="495" y="256" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">strip A</text>
+<text x="615" y="256" text-anchor="middle" font-size="12" font-weight="normal" dominant-baseline="central">strip B</text>
+</svg>

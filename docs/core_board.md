@@ -84,6 +84,12 @@ The wires differ in colour: black, copper and green (*read* by the maintainer). 
 | Driver board side | A44–A51 are LINE1_7 … LINE1_0 ([circuit](driver_board_circuit.md#net-names)) | *traced* |
 | Collector pad and driver line | `WB`*n* carries LINE1_(*n*−1), from the two lines above | *assumed* |
 
+<table><tr>
+<td align="center" valign="top"><a href="../photos/core_plane/top_comb.jpg"><img src="../photos/core_plane/top_comb.jpg" width="300"></a><br><sub>Top comb: the black wires of each strip bend up into the comb</sub></td>
+<td align="center" valign="top"><a href="../photos/core_plane/wb_pads.jpg"><img src="../photos/core_plane/wb_pads.jpg" width="260"></a><br><sub>Bottom of pair 5: four black wires per collector pad <code>WB1</code>–<code>WB8</code>, next to A60</sub></td>
+<td align="center" valign="top"><a href="../photos/core_plane/top_left_corner.jpg"><img src="../photos/core_plane/top_left_corner.jpg" width="220"></a><br><sub>Top left corner: the black wires leave pair 1 at the top and fan out down the channel; the twisted I9/I8 pair comes in from the left</sub></td>
+</tr></table>
+
 ### Copper wires: CL-Y00 to A52–A59
 
 | Item | Finding | Source |
@@ -114,6 +120,12 @@ The wires differ in colour: black, copper and green (*read* by the maintainer). 
 | A53 | `WR13`, `WR14`, `WR19`, `WR20` | 1.78, 1.86, 1.893, 1.967 | *measured* by the maintainer |
 | A52 | `WR15`, `WR16`, `WR17`, `WR18` | 1.935, 1.856, 1.896, 1.837 | *measured* by the maintainer |
 
+<table><tr>
+<td align="center" valign="top"><a href="../photos/core_plane/right_edge.jpg"><img src="../photos/core_plane/right_edge.jpg" width="220"></a><br><sub>Right edge: two rows to a round pad <code>WV</code>, two rows to two fingers <code>WR</code></sub></td>
+<td align="center" valign="top"><a href="../photos/core_plane/left_edge_bundle.jpg"><img src="../photos/core_plane/left_edge_bundle.jpg" width="330"></a><br><sub>Left edge seen from the left (plane at the top): each row wire runs straight into the inner comb, behind it the copper band, below the black X bundle; the band runs on past the bar between the halves (light gap)</sub></td>
+<td align="center" valign="top"><a href="../scans/core_board_bottom_chandelier.jpg"><img src="../scans/core_board_bottom_chandelier.jpg" width="220"></a><br><sub>Solder side, seen from below: the chandelier joins <code>WV</code><i>k</i> and <code>WV</code>(17 − <i>k</i>) at one via each</sub></td>
+</tr></table>
+
 Wire length (*assumed*): on the mirrored path the wires on A59 run almost the full height of the plane in the bundle and those on A52 hardly at all; with a turn inside one half all wires would have the same length. From the finger-to-finger readings one wire is about 1.66 Ω, so the longest bundle run should add about 0.3 Ω over the shortest. The one-way readings at A59 and A58 lie about 0.2 Ω above those at A54 and A55, as the mirrored path expects, but A52 and A53 read as high as A56, and the offset at A58 shows how much one probe contact can add. The readings lean towards the mirrored path without settling it.
 
 ### Twisted copper pairs from I9 and I8
@@ -134,9 +146,52 @@ Wire length (*assumed*): on the mirrored path the wires on A59 run almost the fu
 | Diode matrix | not connected to the left diode matrix, judging by eye | *read* by the maintainer |
 | Function | sense, one winding per field; see [model of the plane](#model-of-the-plane) | *assumed* (Claude) |
 
+### Diode matrices
+
+Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts through two diodes. The maintainer has started to read which bar goes to which contact; the tracks are not drawn in KiCad yet.
+
+<table><tr>
+<td align="center" valign="top"><a href="../photos/core_plane/diode_matrix_cl_y00.jpg"><img src="../photos/core_plane/diode_matrix_cl_y00.jpg" width="200"></a><br><sub>CL-Y00: two blocks of four bars with standing diodes; the fingers <code>WR</code> come in from the left</sub></td>
+</tr></table>
+
+| Item | Finding | Source |
+|---|---|---|
+| Bars | 8 bars per matrix, 8 standing diodes per bar; in KiCad `CL-X0`–`CL-X7` and `CL-Y0`–`CL-Y7` | *read* by the maintainer (KiCad placement) |
+| Diode pitch, CL-X00 | 5.08 mm along the full height, four wire-end pitches: one bar reaches every fourth `WL` end | *read* by the maintainer (KiCad placement); the "every fourth" *assumed* |
+| Diode pitch, CL-Y00 | two blocks of four bars, upper and lower half, diodes at 2.54 mm: one bar reaches every second `WR` end within one half | *read* by the maintainer (KiCad placement); the "every second" *assumed* |
+| Bars and groups | 8 bars = 4 groups × (source bar, sink bar). The two bars of a group reach the same 8 wire ends, each end has one diode in each | *assumed* |
+| Diode side | at a source contact the diodes have their anode on the bar (current flows from the bar into the wire), at a sink contact the cathode | *assumed* |
+| Four groups per line switch | the four wire ends of one line switch lie in four different groups. CL-X00: neighbouring ends `WL1`–`WL4` (A44), one per position modulo 4. CL-Y00: `WR1`, `WR2`, `WR31`, `WR32` (A59) are odd and even in the upper and in the lower half, so in four different groups | *assumed* |
+| First readings | a bar with the cathodes on it goes to A36; one bar goes to A42, the next to A41, then two contacts are skipped. A35, named once, carries VCC_TIM on the driver board; A37 is expected there | *read* by the maintainer, first look |
+| KiCad footprints | all 16 bars are `D_Array_8_CommonK`; if the source bars carry anodes, those need a common-anode variant in the schematic | *assumed* |
+
+Group contacts and what each bar should carry. Net names from the driver board, set 2 likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
+
+| Contact | Driver board net | Diode side at the bar | Source |
+|---|---|---|---|
+| A36 | `A36_GRP1_3_SNK` | cathode | net *traced*, diode side *assumed* |
+| A37 | `A37_GRP1_3_SRC` | anode | net *traced*, diode side *assumed* |
+| A38 | `A38_GRP1_1_SNK` | cathode | net *traced*, diode side *assumed* |
+| A39 | `A39_GRP1_1_SRC` | anode | net *traced*, diode side *assumed* |
+| A40 | `A40_GRP1_0_SRC` | anode | net *traced*, diode side *assumed* |
+| A41 | `A41_GRP1_0_SNK` | cathode | net *traced*, diode side *assumed* |
+| A42 | `A42_GRP1_2_SRC` | anode | net *traced*, diode side *assumed* |
+| A43 | `A43_GRP1_2_SNK` | cathode | net *traced*, diode side *assumed* |
+
 ### Model of the plane
 
 Claude's reading of the maintainer's close-up photos of 23 December 2026 and of the scans. The maintainer agrees with the layout in principle. Pairs are counted from the left.
+
+<img src="core_plane_model.svg" width="680" alt="Model of the core plane">
+
+<img src="core_plane_details.svg" width="680" alt="Right edge, chandelier and narrow gap">
+
+*Claude's model, drawn by `tools/core_plane_figure.py`; schematic, not to scale.*
+
+<table><tr>
+<td align="center" valign="top"><a href="../photos/core_plane/narrow_gap.jpg"><img src="../photos/core_plane/narrow_gap.jpg" width="420"></a><br><sub>Narrow gap inside pair 1: per row two straight copper wires (drive and I), the green S wires cross between two rows; on the left the loops at the field edge and an I lead running down</sub></td>
+</tr></table>
+
 
 | Item | Finding | Source |
 |---|---|---|
@@ -152,6 +207,14 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 | Leads | I leads come up left of pair 1 and in the gaps between pairs 2/3 and 4/5, S leads in the gaps 1/2 and 3/4 and right of pair 5; this matches the label order I9 I8 · S9–S6 · I7–I4 · S5–S2 · I3–I0 · S1 S0 | *assumed* (Claude, photos) |
 | Drive current direction | along the rows the drive current changes direction every two rows (two rows from fingers, two to a round pad), in either reading. For the I winding to oppose it in every row, its loops must skip a row at one field edge; not checked on the photos | *assumed* (Claude) |
 
+### Notes on measuring the plane
+
+- Readings are raw: test leads 0.28 Ω, and the probe on an oxidised pad or contact can add some 0.15 Ω (A58). To compare wire lengths, measure wire end to wire end, with no contact in the path (*measured* by the maintainer; the 0.15 Ω *assumed*).
+- The chandelier joins a round pad of the upper half with one of the lower half. A reading from a wire end to its contact therefore cannot tell which of the two pads the wire ends on; that came from the photos and the one-bit-per-field logic (*assumed*).
+- Photos taken at a low angle from the side show the wires at the combs far better than views from above; the solder-side scan shows the copper hidden under the plane (*assumed*).
+- Graphic lines in KiCad are sketches for discussion, not tracks; `board_nets.py` sees only tracks (the maintainer).
+- Every probe on the plane risks the thin enamelled wires and the tinning of the pads; measure what decides something, not what only confirms (the maintainer).
+
 ### Open points in the core plane wiring
 
 - The contacts of the even wire ends `WL2` … `WL32`; the first sheet has one-way values for some of them but no contact.
@@ -159,7 +222,7 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 - The copper path inside the plane: the logic and the photos from the left both give the turn into the other half. Still open: the order within a finger pair (nested or crossed in the bundle). An electrical cross-check, not needed: `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path; the mirrored path expects about 0.6 Ω less.
 - Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.
 - I and S: which pair is sense and which inhibit. Following the copper from the I and S pads to the ICs settles it: SN7524 inputs mean sense, SN75453 outputs inhibit. The resistance from `WI9N` to `WI9P` would show whether one pair is one winding.
-- The diode side: the four wires of one contact should go to four different groups, A36–A43 for CL-X00 and A60–A67 for CL-Y00 (*assumed*); a diode test from the wire ends to the group contacts, both polarities, shows it.
+- The diode matrices: draw the bars, diodes and their tracks to A36–A43 and A60–A67 in KiCad (started by the maintainer), then a check in `tools/` of the rules in [diode matrices](#diode-matrices); a diode test from a few wire ends to the group contacts, both polarities, confirms it on the board.
 - The round-trip column of the first measurement sheet: its values lie 0.3–0.5 Ω above the sum of two one-way values. With 0.28 Ω test leads a round trip should read below that sum, as the finger-to-finger values do; the second probe point is not recorded.
 
 ## Condition
