@@ -36,7 +36,7 @@ The latched bits feed four 7442 decoders, with the unused high inputs tied to gr
 | IC15 | IC21 2Q, 1Q, IC20 4Q (3 bit) | 0–7 | IC5 + IC11 (0–3), IC4 + IC10 (4–7) |
 | IC16 | IC21 4Q, 3Q (2 bit) | 0–3 | IC6 + IC12 |
 
-That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. *Assumed:* IC13/IC14 drive one axis (X or Y) and IC15/IC16 the other.
+That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. *Assumed:* IC13/IC14 drive one axis (X or Y) and IC15/IC16 the other. On the core board, the line switch contacts of set 1 (A44–A51) reach the wires of the left diode matrix CL-X00 and those of set 2 (A52–A59) the wires of the right one, CL-Y00 (*measured* by the maintainer, continuity; see [core plane wiring](core_board.md#core-plane-wiring)). The group contacts are not measured yet.
 
 ## Drive switches (SN75325)
 

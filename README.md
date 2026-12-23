@@ -38,7 +38,7 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 
 ## Unverified
 
-- **Organisation:** 20 bit planes, 32 × 16 cores each → 512 words × 20 bit = 10 240 bit. Counted on photos, not confirmed. The driver board decodes 10 address bits into 32 × 32 drive lines, which would be 1024 words; which of the two is right is open. The silkscreen labels I0–I9 and S0–S9 at the core plane (read by the maintainer) point to 10 inhibit and 10 sense lines, which fits 1024 words × 10 bit, the same number of cores (*assumed*, see [core board](docs/core_board.md#notes-on-the-part-list)).
+- **Organisation:** 20 bit planes, 32 × 16 cores each → 512 words × 20 bit = 10 240 bit. Counted on photos, not confirmed. The driver board decodes 10 address bits into 32 × 32 drive lines, which would be 1024 words; which of the two is right is open. The silkscreen labels I0–I9 and S0–S9 at the core plane (read by the maintainer) point to 10 inhibit and 10 sense lines, which fits 1024 words × 10 bit, the same number of cores (*assumed*, see [core board](docs/core_board.md#notes-on-the-part-list)). Which of the two is sense is open: the I pairs are twisted, which the maintainer reads as sense lines.
 - **Target control:** *Computers and Automation*, Sept. 1970, p. 52, lists "UMACORE Memory" by Vickers UMAC Division of Sperry Rand as a planar core memory for N/C systems, for use with UMAC 6 controls. Whether this module belongs to a UMAC 6 or a later control is open.
 - **Core board circuit:** assumed to be a typical early-70s coincident-current design: diode matrices for the X/Y lines, RT1 as thermistor for temperature compensation, one inhibit driver and one sense amplifier per bit. This is what such modules usually look like; the core board is not traced yet. The driver board side is traced: it latches and decodes the address and switches the X/Y drive currents in both directions ([circuit structure](docs/driver_board_circuit.md)).
 
@@ -56,7 +56,7 @@ Open:
 - Values on the driver board that are still uncertain: R23 and R25 (faded bands); the series of IC33, which has no marking left ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
 - Supply voltages and the card-edge pinout of the core board. The driver board side of the 73 contacts is known ([connector summary](docs/driver_board_circuit.md#connector-summary)).
-- The core board: semiconductors listed, both sides scanned, KiCad project started with outline, connector and placed parts; tracks not traced yet ([core board](docs/core_board.md#tracing)).
+- The core board: semiconductors listed, both sides scanned, KiCad project started with outline, connector and placed parts; tracks not traced yet ([core board](docs/core_board.md#tracing)). The core plane wiring is being mapped with continuity measurements: the drive lines of both diode matrices reach the line switch contacts A44–A59 ([core plane wiring](docs/core_board.md#core-plane-wiring)).
 - Later, once the core board is traced: the interactive model is to grow into a full core memory simulator. Write an image into the core plane, switch off, read it back.
 
 ## Documentation
@@ -67,7 +67,7 @@ Start at the [documentation index](docs/README.md). The pages:
 - [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, net names, connector, open points
 - [Driver board, findings and hypotheses](docs/driver_board_findings.md): how the timing works, inputs and outputs of the timing contacts, open questions; with an [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html)
 - [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html): the traced copper over the backlit photo, one net after another
-- [Core board](docs/core_board.md): part numbers, part list, condition, temperature compensation
+- [Core board](docs/core_board.md): part numbers, part list, core plane wiring, condition, temperature compensation
 - [Parts availability](docs/parts_availability.md): which parts are still made, replacements
 - [Parts sourcing](docs/parts_sourcing.md): old stock bought, search for SN75325 alternatives
 
@@ -112,7 +112,7 @@ The board-to-board contacts were identified by the maintainer from the TE drawin
 
 From the traced board I wrote the tools that produce the pad and net lists, check the copper for tracing errors and generate the first schematic, and I named the nets after the circuit structure. The maintainer corrected the board where the checks found errors and edits the project schematic by hand. The part markings were read by the maintainer, who also made the measurements in circuit (drive resistor pairs, timing resistors, CR17), took out capacitors, R13, R33, CR17 and TR1 and measured them, tested TR1 with a function generator and oscilloscope, and identified IC33 as a 7411; I identified IC18, IC31 and IC36 as 74121 from their wiring. From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis), read the winding sense and saturation of TR1 off the maintainer's screen photos, drew the timing sketches and wrote the interactive model page, with a script that checks every connection the model relies on against the schematic netlist.
 
-For the core board the maintainer scanned both sides and measured the outline. I rectified the scans to true scale from the board edges (the board lay on its pins, which shrinks it across the scan line), built the KiCad project from the driver board's contact and hole positions, and placed the ICs and placeholders for the passive parts from the scans. The maintainer corrected the IC positions and numbered the ICs. The maintainer placed the diode matrices and the solder pads of the core plane wire ends and found their silkscreen labels I0–I9 and S0–S9; I named the pads and their nets after the labels and placed RT1 from the solder-side scan.
+For the core board the maintainer scanned both sides and measured the outline. I rectified the scans to true scale from the board edges (the board lay on its pins, which shrinks it across the scan line), built the KiCad project from the driver board's contact and hole positions, and placed the ICs and placeholders for the passive parts from the scans. The maintainer corrected the IC positions and numbered the ICs. The maintainer placed the diode matrices and the solder pads of the core plane wire ends and found their silkscreen labels I0–I9 and S0–S9; I named the pads and their nets after the labels and placed RT1 from the solder-side scan. The maintainer is mapping the core plane wiring with continuity measurements and photo sketches; I tied the measured contacts to the driver board nets, read wire paths and the mat size off the solder-side scan, and wrote it up with what is still open.
 
 The functions in the part lists and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side.
 
