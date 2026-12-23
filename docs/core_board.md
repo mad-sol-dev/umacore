@@ -63,7 +63,7 @@ In KiCad the solder pads of these wire ends are named after the labels: `WI0N`/`
 
 ## Core plane wiring
 
-The maintainer is mapping which wire runs from which pad to which, with continuity measurements and photos. Directions here are in the KiCad view of the component side: card-edge connector at the bottom, CL-X00 on the left, CL-Y00 on the right, I9 top left. Wire ends are counted from the top, like the KiCad pads `WL1`–`WL32` and `WR1`–`WR32`; that the maintainer's measurement sheet counts the same way is *assumed*. Resistances are as read on the meter, one way from a wire end to its connector contact unless stated. The test leads read 0.28 Ω (*measured* by the maintainer); that the values below include them is *assumed*.
+The maintainer is mapping which wire runs from which pad to which, with continuity measurements and photos. Directions here are in the KiCad view of the component side: card-edge connector at the bottom, CL-X00 on the left, CL-Y00 on the right, I9 top left. Wire ends are counted from the top, like the KiCad pads `WL1`–`WL32` and `WR1`–`WR32`; that the maintainer's measurement sheet counts the same way is *assumed*. Resistances are raw meter readings, one way from a wire end to its connector contact unless stated: not corrected for the test leads, which read 0.28 Ω, and with some uncertainty from the probe contact on the partly oxidised tinned pads (*measured* by the maintainer).
 
 The wires differ in colour: black, copper and green (*read* by the maintainer). Four kinds so far:
 
@@ -89,9 +89,10 @@ The wires differ in colour: black, copper and green (*read* by the maintainer). 
 |---|---|---|
 | At the right edge | two copper wires go from neighbouring CL-Y00 fingers into the plane, two come out to a round pad `WV1`–`WV16`; this repeats 16 times | *read* by the maintainer |
 | The same edge in the close-up photos | from the top: rows 1–2 to `WV1`, rows 3–4 to `WR1`, `WR2`, rows 5–6 to `WV2`, and so on over the full height | *assumed* (Claude) |
-| Inside the plane, the maintainer's reading | each wire out along one core row and back along the row two further on (counted from the bottom: wire end 1 out on row 1, back on row 3; wire end 2 on rows 2 and 4; both to the lowest round pad). The maintainer is not sure of the turn | *read* by the maintainer, unsettled |
-| Inside the plane, Claude's reading | each wire out along a row of one half, through the copper bundle left of the inner left comb into the other half, back along the mirrored row: row *r* ↔ row 65 − *r*, counted from the top; see [model of the plane](#model-of-the-plane) | *assumed* |
-| Round pad to contact | round pads → "chandelier" on the solder side → 8 vias on the horizontal centre line of the plane → tracks to A52–A59. The saved board file has no tracks there yet | *read* by the maintainer |
+| Inside the plane, the maintainer's reading | first read as out along one core row and back along the row two further on (counted from the bottom: wire end 1 out on row 1, back on row 3). The maintainer now agrees that the wires come back mirrored in the other half and is unsure of the exact path | *read* by the maintainer |
+| Which round pad, by logic | the wire from `WR`(2*k*−1) or `WR`(2*k*), on rows 4*k*−1 and 4*k* from the top, can only end on `WV`*k* or `WV`(17−*k*), the two round pads of its measured contact. `WV`*k* lies in the same half, `WV`(17−*k*) in the other. A wire that stays in one half would cross a black wire twice in a field of that half and never in the other half ([model of the plane](#model-of-the-plane)); so it ends on `WV`(17−*k*): `WR1`, `WR2` (rows 3, 4) → `WV16` (rows 61, 62); `WR3`, `WR4` → `WV15`; … `WR15`, `WR16` → `WV9`; `WR17`, `WR18` → `WV8`; … `WR31`, `WR32` (rows 63, 64) → `WV1` (rows 1, 2). The wire runs from the half of its finger through the copper bundle left of the inner left comb into the other half | *assumed* (Claude) |
+| Order within a finger pair | nested: `WR1` out on row 3, back on row 62, `WR2` on rows 4 and 61, in general row *r* ↔ row 65 − *r*; or the two wires cross in the bundle. Both end on the same pad, so no resistance reading tells them apart; the order decides only which core of the other half a finger reaches, not the electrics. Nested is the simpler | *assumed* (Claude) |
+| Round pad to contact | round pads → "chandelier" on the solder side → 8 vias on the horizontal centre line of the plane → tracks to A52–A59. In KiCad these are sketched with graphic lines only, not as tracks | *read* by the maintainer |
 | Chandelier | nested arcs join `WV`*k* and `WV`(17 − *k*) at one via each: `WV1` + `WV16` outermost … `WV8` + `WV9` innermost | *assumed* (Claude, solder-side scan) |
 | Round pads per contact | `WV1` + `WV16` on A59, `WV2` + `WV15` on A58, … `WV8` + `WV9` on A52 | *read* by the maintainer (measurement sheet) |
 | Wire ends per contact | `WR`*n* and `WR`(33 − *n*) share a contact: `WR1`, `WR2`, `WR31`, `WR32` on A59 … `WR15`–`WR18` on A52; every end measured, see the table below | *measured* by the maintainer |
@@ -111,7 +112,7 @@ The wires differ in colour: black, copper and green (*read* by the maintainer). 
 | A53 | `WR13`, `WR14`, `WR19`, `WR20` | 1.78, 1.86, 1.893, 1.967 | *measured* by the maintainer |
 | A52 | `WR15`, `WR16`, `WR17`, `WR18` | 1.935, 1.856, 1.896, 1.837 | *measured* by the maintainer |
 
-Wire length and the two readings (*assumed*): in Claude's reading the wires on A59 run almost the full height of the plane in the bundle and those on A52 hardly at all; in the maintainer's reading all wires have the same length. From the finger-to-finger readings one wire is about 1.66 Ω, so the longest bundle run should add about 0.3 Ω over the shortest. The one-way readings at A59 and A58 lie about 0.2 Ω above those at A54 and A55, as Claude's reading expects, but A52 and A53 read as high as A56, and the offset at A58 shows how much one probe contact can add. The readings lean towards Claude's reading without settling it.
+Wire length (*assumed*): on the mirrored path the wires on A59 run almost the full height of the plane in the bundle and those on A52 hardly at all; with a turn inside one half all wires would have the same length. From the finger-to-finger readings one wire is about 1.66 Ω, so the longest bundle run should add about 0.3 Ω over the shortest. The one-way readings at A59 and A58 lie about 0.2 Ω above those at A54 and A55, as the mirrored path expects, but A52 and A53 read as high as A56, and the offset at A58 shows how much one probe contact can add. The readings lean towards the mirrored path without settling it.
 
 ### Twisted copper pairs from I9 and I8
 
@@ -133,7 +134,7 @@ Wire length and the two readings (*assumed*): in Claude's reading the wires on A
 
 ### Model of the plane
 
-Claude's reading of the maintainer's close-up photos of 23 December 2026 and of the scans, drawn up for the maintainer to correct. Pairs are counted from the left.
+Claude's reading of the maintainer's close-up photos of 23 December 2026 and of the scans. The maintainer agrees with the layout in principle. Pairs are counted from the left.
 
 | Item | Finding | Source |
 |---|---|---|
@@ -152,8 +153,9 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 ### Open points in the core plane wiring
 
 - The contacts of the even wire ends `WL2` … `WL32`; the first sheet has one-way values for some of them but no contact.
-- The chandelier and the via tracks in KiCad, saved. Then `board_nets.py` turns the round-pad-to-contact assignment into a *traced* one.
-- The copper path inside the plane: the maintainer's turn or Claude's mirrored rows. Either of two checks settles it: a photo at an angle onto the left side of the inner left comb near the top, showing whether the wire of the top row goes down into the bundle or turns back into row 3; or `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path: Claude's reading expects about 0.6 Ω less, the maintainer's the same value.
+- The chandelier and the via tracks in KiCad as tracks (so far graphic lines only). Then `board_nets.py` turns the round-pad-to-contact assignment into a *traced* one.
+- The copper path inside the plane: the logic above fixes the round pad of every finger, assuming one bit per field. Still open: the order within a finger pair (nested or crossed in the bundle), and a direct check of the mirrored path, either by a photo at an angle onto the left side of the inner left comb near the top, or by `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path: the mirrored path expects about 0.6 Ω less, a turn inside one half the same value.
+- Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.
 - I and S: which pair is sense and which inhibit. Following the copper from the I and S pads to the ICs settles it: SN7524 inputs mean sense, SN75453 outputs inhibit. The resistance from `WI9N` to `WI9P` would show whether one pair is one winding.
 - The diode side: the four wires of one contact should go to four different groups, A36–A43 for CL-X00 and A60–A67 for CL-Y00 (*assumed*); a diode test from the wire ends to the group contacts, both polarities, shows it.
 - The round-trip column of the first measurement sheet: its values lie 0.3–0.5 Ω above the sum of two one-way values. With 0.28 Ω test leads a round trip should read below that sum, as the finger-to-finger values do; the second probe point is not recorded.
