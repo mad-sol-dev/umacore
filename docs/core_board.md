@@ -46,7 +46,7 @@ The core board carries the card-edge connector to the backplane. The driver boar
 
 ## Core plane wire ends
 
-Along the top edge of the core plane the silkscreen names the wire ends I0–I9 and S0–S9 (*read* by the maintainer). Each label stands under a pair of pads. The I pairs are round pads with a "+" printed over the right pad of each pair (*read* by the maintainer); the S pairs are pads at the resistor rows RN1–RN3. Claude's reading: I = inhibit, S = sense, each label one winding with its two ends (*assumed*). The maintainer suspects the I pairs are the sense lines instead, since they are twisted pairs; open, see [core plane wiring](#core-plane-wiring).
+Along the top edge of the core plane the silkscreen names the wire ends I0–I9 and S0–S9 (*read* by the maintainer). Each label stands under a pair of pads. The I pairs are round pads with a "+" printed over the right pad of each pair (*read* by the maintainer); the S pairs are pads at the resistor rows RN1–RN3. Claude's reading: I = inhibit, S = sense, each label one winding with its two ends (*assumed*). The maintainer suspects the I pairs are the sense lines instead, since they are twisted pairs; Claude's reading of the close-up photos keeps I = inhibit (see [model of the plane](#model-of-the-plane)). Open.
 
 Which label belongs to which pads was read by Claude from a screenshot of the scan with the labels. Pad positions are KiCad coordinates on the component side, y ≈ 110.8 mm.
 
@@ -63,7 +63,7 @@ In KiCad the solder pads of these wire ends are named after the labels: `WI0N`/`
 
 ## Core plane wiring
 
-The maintainer is mapping which wire runs from which pad to which, with continuity measurements and photos. Directions here are in the KiCad view of the component side: card-edge connector at the bottom, CL-X00 on the left, CL-Y00 on the right, I9 top left. Wire ends are counted from the top, like the KiCad pads `WL1`–`WL32` and `WR1`–`WR32`; that the maintainer's measurement sheet counts the same way is *assumed*. Resistances are one way, from a wire end to its connector contact; whether the lead resistance was subtracted is not recorded.
+The maintainer is mapping which wire runs from which pad to which, with continuity measurements and photos. Directions here are in the KiCad view of the component side: card-edge connector at the bottom, CL-X00 on the left, CL-Y00 on the right, I9 top left. Wire ends are counted from the top, like the KiCad pads `WL1`–`WL32` and `WR1`–`WR32`; that the maintainer's measurement sheet counts the same way is *assumed*. Resistances are as read on the meter, one way from a wire end to its connector contact unless stated. The test leads read 0.28 Ω (*measured* by the maintainer); that the values below include them is *assumed*.
 
 The wires differ in colour: black, copper and green (*read* by the maintainer). Four kinds so far:
 
@@ -72,12 +72,14 @@ The wires differ in colour: black, copper and green (*read* by the maintainer). 
 | Item | Finding | Source |
 |---|---|---|
 | Path | contact A44–A51 → board track → collector pad `WB1`–`WB8` at the bottom edge → four black wires per pad → up and down through the mat columns in a zigzag → out at the top of the last column, down in the channel between the two combs on the left → CL-X00 wire ends | *read* by the maintainer from photos |
-| Contact to collector pad | A44 → `WB8`, A51 → `WB1` | *read* by the maintainer |
+| Contact to collector pad | A51 → `WB1`: 0.255 Ω, no more than the test leads, so the track adds next to nothing | *measured* by the maintainer |
+| Contact to collector pad, other end | A44 → `WB8` | *read* by the maintainer |
 | Contacts in between | A45 → `WB7` … A50 → `WB2`, in order | *assumed* |
 | Wire ends per contact, odd | `WL1`, `WL3` on A44; `WL5`, `WL7` on A45; … `WL29`, `WL31` on A51 | *measured* by the maintainer |
 | Four wires per collector pad | four black wires leave each `WB` pad | *read* by the maintainer |
 | Four neighbouring wire ends per contact | `WL1`–`WL4` on A44 … `WL29`–`WL32` on A51; follows from the line above and the odd ends, the even ends are not measured yet | *assumed* |
-| Resistance | 2.16–2.44 Ω | *measured* by the maintainer |
+| Resistance | 2.16–2.44 Ω; `WL2`–`WL8` read 2.16–2.28 Ω, `WL25`–`WL32` 2.24–2.36 Ω | *measured* by the maintainer |
+| Higher at the bottom | the wires leave the plane at the top left and run down to their ends, so the lower ends have the longer wire | *assumed* |
 | Driver board side | A44–A51 are LINE1_7 … LINE1_0 ([circuit](driver_board_circuit.md#net-names)) | *traced* |
 | Collector pad and driver line | `WB`*n* carries LINE1_(*n*−1), from the two lines above | *assumed* |
 
@@ -86,14 +88,30 @@ The wires differ in colour: black, copper and green (*read* by the maintainer). 
 | Item | Finding | Source |
 |---|---|---|
 | At the right edge | two copper wires go from neighbouring CL-Y00 fingers into the plane, two come out to a round pad `WV1`–`WV16`; this repeats 16 times | *read* by the maintainer |
-| Inside the plane | each wire out along one core row and back along the row two further on (counted from the bottom: wire end 1 out on row 1, back on row 3; wire end 2 on rows 2 and 4; both to the lowest round pad). The maintainer is not sure of the turn | *read* by the maintainer, unsettled |
-| Round pad to contact | round pads → "chandelier" tracks on the solder side → 8 vias → tracks to A52–A59. The maintainer has drawn the tracks from the vias to the contacts in KiCad; the chandelier is not drawn yet | *read* by the maintainer |
-| Wire ends per contact | `WR1`, `WR3` on A59; `WR29`, `WR31` on A52 | *measured* by the maintainer |
-| Pairing of round pads | `WV1` + `WV2` on A59 … `WV15` + `WV16` on A52, so neighbouring pads share a contact; fits the measured ends at both ends of the row only | *assumed* |
-| Resistance | 1.28–1.35 Ω | *measured* by the maintainer |
+| The same edge in the close-up photos | from the top: rows 1–2 to `WV1`, rows 3–4 to `WR1`, `WR2`, rows 5–6 to `WV2`, and so on over the full height | *assumed* (Claude) |
+| Inside the plane, the maintainer's reading | each wire out along one core row and back along the row two further on (counted from the bottom: wire end 1 out on row 1, back on row 3; wire end 2 on rows 2 and 4; both to the lowest round pad). The maintainer is not sure of the turn | *read* by the maintainer, unsettled |
+| Inside the plane, Claude's reading | each wire out along a row of one half, through the copper bundle left of the inner left comb into the other half, back along the mirrored row: row *r* ↔ row 65 − *r*, counted from the top; see [model of the plane](#model-of-the-plane) | *assumed* |
+| Round pad to contact | round pads → "chandelier" on the solder side → 8 vias on the horizontal centre line of the plane → tracks to A52–A59. The saved board file has no tracks there yet | *read* by the maintainer |
+| Chandelier | nested arcs join `WV`*k* and `WV`(17 − *k*) at one via each: `WV1` + `WV16` outermost … `WV8` + `WV9` innermost | *assumed* (Claude, solder-side scan) |
+| Round pads per contact | `WV1` + `WV16` on A59, `WV2` + `WV15` on A58, … `WV8` + `WV9` on A52 | *read* by the maintainer (measurement sheet) |
+| Wire ends per contact | `WR`*n* and `WR`(33 − *n*) share a contact: `WR1`, `WR2`, `WR31`, `WR32` on A59 … `WR15`–`WR18` on A52; every end measured, see the table below | *measured* by the maintainer |
+| Resistance, one way | 1.775–2.17 Ω, see the table below. Replaces an earlier reading of 1.28–1.35 Ω at `WR1`, `WR2`, `WR31`, `WR32`, whose second probe point is not recorded | *measured* by the maintainer |
+| Finger to finger | `WR1`–`WR2` 3.605 Ω, `WR3`–`WR4` 3.55 Ω, `WR29`–`WR30` 3.598 Ω, `WR31`–`WR32` 3.661 Ω; through the chandelier `WR1`–`WR32` 3.695 Ω, `WR2`–`WR31` 3.655 Ω, `WR3`–`WR30` 3.605 Ω, `WR4`–`WR29` about 3.8 Ω | *measured* by the maintainer |
+| Contact offset at A58 | for pairs with an end on A58 the sum of the two one-way readings lies about 0.7 Ω above the finger-to-finger reading, for the others 0.4–0.5 Ω; so the one-way readings at A58 carry about 0.15 Ω extra, likely at the probe on the contact | *assumed* |
 | Driver board side | A52–A59 are LINE2_7 … LINE2_0 | *traced* |
 
-The black wires are longer than the copper ones but read higher, so the resistance does not tell the wire length across the two kinds (*assumed*).
+| Contact | Wire ends | One way (Ω) | Source |
+|---|---|---|---|
+| A59 | `WR1`, `WR2`, `WR31`, `WR32` | 2.03, 2.00, 2.13, 2.05 | *measured* by the maintainer |
+| A58 | `WR3`, `WR4`, `WR29`, `WR30` | 2.14, 2.135, 2.15, 2.17 | *measured* by the maintainer |
+| A57 | `WR5`, `WR6`, `WR27`, `WR28` | 1.895, 1.91, 1.92, 1.945 | *measured* by the maintainer |
+| A56 | `WR7`, `WR8`, `WR25`, `WR26` | 1.852, 1.84, 1.908, 1.915 | *measured* by the maintainer |
+| A55 | `WR9`, `WR10`, `WR23`, `WR24` | 1.842, 1.795, 1.825, 1.821 | *measured* by the maintainer |
+| A54 | `WR11`, `WR12`, `WR21`, `WR22` | 1.782, 1.775, 1.81, 1.789 | *measured* by the maintainer |
+| A53 | `WR13`, `WR14`, `WR19`, `WR20` | 1.78, 1.86, 1.893, 1.967 | *measured* by the maintainer |
+| A52 | `WR15`, `WR16`, `WR17`, `WR18` | 1.935, 1.856, 1.896, 1.837 | *measured* by the maintainer |
+
+Wire length and the two readings (*assumed*): in Claude's reading the wires on A59 run almost the full height of the plane in the bundle and those on A52 hardly at all; in the maintainer's reading all wires have the same length. From the finger-to-finger readings one wire is about 1.66 Ω, so the longest bundle run should add about 0.3 Ω over the shortest. The one-way readings at A59 and A58 lie about 0.2 Ω above those at A54 and A55, as Claude's reading expects, but A52 and A53 read as high as A56, and the offset at A58 shows how much one probe contact can add. The readings lean towards Claude's reading without settling it.
 
 ### Twisted copper pairs from I9 and I8
 
@@ -102,7 +120,8 @@ The black wires are longer than the copper ones but read higher, so the resistan
 | Path | from the I9 and I8 pads a twisted copper pair runs along the top edge to the top left corner of the plane | *read* by the maintainer |
 | Inside the plane | one wire crosses down over the row ends and enters the cores in the middle of the plane; the other goes down along the left edge of the left mat column and threads into the last row at the bottom | *read* by the maintainer |
 | Same pair in the solder-side scan | the first wire enters at the top row of the lower left mat, the second runs down along the edge of the left mat column and enters its bottom row | *assumed* (Claude's reading of the scan) |
-| Function | the maintainer suspects sense lines (twisted, woven through a mat); the label I suggested inhibit | open |
+| Function, the maintainer's reading | sense lines (twisted, woven through a mat) | open |
+| Function, Claude's reading | inhibit, one winding per field; see [model of the plane](#model-of-the-plane) | *assumed* |
 
 ### Green wires to S0–S9
 
@@ -110,24 +129,34 @@ The black wires are longer than the copper ones but read higher, so the resistan
 |---|---|---|
 | Path | green wires from the S pads at the resistor rows RN1–RN3; on the side of the mats opposite the twisted pairs they run up vertically to the pads | *read* by the maintainer |
 | Diode matrix | not connected to the left diode matrix, judging by eye | *read* by the maintainer |
-| Function | open | |
+| Function | sense, one winding per field; see [model of the plane](#model-of-the-plane) | *assumed* (Claude) |
 
-### Mats, from the scan
+### Model of the plane
+
+Claude's reading of the maintainer's close-up photos of 23 December 2026 and of the scans, drawn up for the maintainer to correct. Pairs are counted from the left.
 
 | Item | Finding | Source |
 |---|---|---|
-| Size | about 32 rows × 16 cores per mat, seen on the right-most column | *assumed* (Claude, from the scan) |
-| Black wires between the mats | they pass straight through the gap between the upper and lower mat, one wire per core column (the spacing in the gap equals the core spacing) | *assumed* (Claude, from the scan) |
-| Mat edges | at the edge of each mat the copper row wires form small Z-shaped loops between neighbouring rows | *assumed* (Claude, from the scan) |
+| Fields | 10 strips of 16 cores per row, grouped in 5 pairs (narrow gap inside a pair, wide gap between pairs) and split by a bar into an upper and a lower half of 32 rows each: 10 fields of 32 × 32 cores | *assumed* (Claude, photos) |
+| One bit per field | 10 fields × 1024 cores = 1024 words × 10 bits. Pair 1 holds bits 9 (upper) and 8 (lower), pair 2 bits 7 and 6, … pair 5 bits 1 and 0; the bit numbers are a guess from the label order | *assumed* (Claude) |
+| Black wire path | from its `WB` pad up one column of pair 5, over the top comb into pair 4, down one column, under the bottom comb into pair 3, and so on; up pair 1, out at the top, round the top left corner and down between the two left combs to its `WL` end. Each wire passes one column of every pair. Forced by the count: all 32 columns of pair 5 end on the `WB` pads, so no wire can turn back within pair 5; the bottom comb stops short of pair 5 | *assumed* (Claude, photos) |
+| Copper wire path | out along a row of one half through all five pairs, into the bundle left of the inner left comb, back along the mirrored row of the other half. The bundle is thin at the top and bottom and thickest at the middle: in one photo about 7, 23 and 9 px wide | *assumed* (Claude, photos) |
+| One core per field | a black wire passes one column of every field, a copper wire one row of every field, so they share exactly one core in each of the 10 fields, as coincident current needs. With the maintainer's turn (rows *r* and *r* + 2 in the same half) this works only if each bit takes every other row pair over the full height of a strip pair; the I8 winding, which starts at the top row of the lower half, speaks against that | *assumed* (Claude) |
+| Narrow gap inside a pair | in every row two straight copper wires (drive and I); between the two rows of each row pair two green wires cross | *assumed* (Claude, photos) |
+| Wide gap between pairs | one straight copper wire per row (drive); small copper and green loops at both strip edges, the turns of the I and S windings | *assumed* (Claude, photos) |
+| I winding | one per field, along the rows beside the drive wire, turning at the field edges, both ends at one side of the field: an inhibit winding | *assumed* (Claude) |
+| S winding | one per field, along the rows, changing rows in the middle of the field so that each row is threaded half one way and half the other, which cancels the noise of half-selected cores: a sense winding | *assumed* (Claude) |
+| Leads | I leads come up left of pair 1 and in the gaps between pairs 2/3 and 4/5, S leads in the gaps 1/2 and 3/4 and right of pair 5; this matches the label order I9 I8 · S9–S6 · I7–I4 · S5–S2 · I3–I0 · S1 S0 | *assumed* (Claude, photos) |
+| Drive current direction | along the rows the drive current changes direction every two rows (two rows from fingers, two to a round pad), in either reading. For the I winding to oppose it in every row, its loops must skip a row at one field edge; not checked on the photos | *assumed* (Claude) |
 
 ### Open points in the core plane wiring
 
-- The even wire ends `WL2` … `WL32` and `WR2` … `WR32` to their contacts.
-- The chandelier on the solder side: which round pads share a via. Once drawn in KiCad, `board_nets.py` turns the pad-to-contact assignment into a *traced* one.
-- The copper wires inside the plane. As described above, a black wire through the full height of a column and a copper wire through two rows would cross at two cores per mat; coincident current needs exactly one core per bit (*assumed*). So one of the two descriptions is off somewhere. Places to look: the left edge of the left mat column, where the copper wires turn; the Z loops at a mat edge.
+- The contacts of the even wire ends `WL2` … `WL32`; the first sheet has one-way values for some of them but no contact.
+- The chandelier and the via tracks in KiCad, saved. Then `board_nets.py` turns the round-pad-to-contact assignment into a *traced* one.
+- The copper path inside the plane: the maintainer's turn or Claude's mirrored rows. Either of two checks settles it: a photo at an angle onto the left side of the inner left comb near the top, showing whether the wire of the top row goes down into the bundle or turns back into row 3; or `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path: Claude's reading expects about 0.6 Ω less, the maintainer's the same value.
 - I and S: which pair is sense and which inhibit. Following the copper from the I and S pads to the ICs settles it: SN7524 inputs mean sense, SN75453 outputs inhibit. The resistance from `WI9N` to `WI9P` would show whether one pair is one winding.
 - The diode side: the four wires of one contact should go to four different groups, A36–A43 for CL-X00 and A60–A67 for CL-Y00 (*assumed*); a diode test from the wire ends to the group contacts, both polarities, shows it.
-- The round-trip column of the measurement sheet: its values lie 0.3–0.5 Ω above the sum of two one-way values; the second probe point is not recorded.
+- The round-trip column of the first measurement sheet: its values lie 0.3–0.5 Ω above the sum of two one-way values. With 0.28 Ω test leads a round trip should read below that sum, as the finger-to-finger values do; the second probe point is not recorded.
 
 ## Condition
 
