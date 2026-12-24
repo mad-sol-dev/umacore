@@ -13118,7 +13118,7 @@
 		(layer "F.Cu")
 		(uuid "309b7826-428d-4b0c-a979-36bcd17f3a8c")
 		(at 128.979004 164.257592 180)
-		(property "Reference" "CL-Y00"
+		(property "Reference" "CL-Y_00"
 			(at 0.15 -1.363 0)
 			(layer "F.SilkS")
 			(uuid "d2f3c06d-e719-48c4-9d86-d6d6bfeba0e5")
@@ -65016,7 +65016,7 @@
 		(layer "F.Cu")
 		(uuid "df27f291-354d-4421-898a-3b487742dd56")
 		(at 14.697004 161.971592 145)
-		(property "Reference" "CL-X00"
+		(property "Reference" "CL-X_00"
 			(at 0.010252 -1.092447 145)
 			(layer "F.SilkS")
 			(uuid "37810a20-bfd3-4f80-934a-439f3e46460b")
