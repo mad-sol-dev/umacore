@@ -97,7 +97,7 @@ None of these documents are in the repository; they are linked instead.
 - Texas Instruments, *Memory Drivers and Sense Amplifiers* (System 74, 1973): <https://corememoryshield.com/ti-core-mem-1973.pdf>
 - Texas Instruments, *Memory Interface Data Book* (1977), includes the SN75325 datasheet: <https://bitsavers.org/components/ti/_dataBooks/1977_TI_Memory_Interface_Data_Book.pdf>
 - Texas Instruments, *The TTL Data Book for Design Engineers*, 2nd ed. (1976); section 5 has the pin assignments of the 54/74 families, used to check the replacement types: <https://bitsavers.org/components/ti/_dataBooks/1976_TI_The_TTL_Data_Book_2ed/05.pdf>
-- Cornell Dubilier, *Miniature Dipped, Mica Capacitors*, types CD5 … CDS30 (catalog pages 4.006–4.010, 2000). Ratings and catalog numbers; the voltage letter follows from the tables (Y 50 V, A 100 V, C 300 V, D 500 V), used for C16 on the driver board and C3 on the core board: <https://www.farnell.com/datasheets/1748989.pdf>
+- Cornell Dubilier, *Miniature Dipped, Mica Capacitors*, types CD5 … CDS30 (catalog pages 4.006–4.010, 2000). Ratings and catalog numbers; the voltage letter follows from the tables (Y 50 V, A 100 V, C 300 V, D 500 V), used for C16 on the driver board and C1 and C3 on the core board: <https://www.farnell.com/datasheets/1748989.pdf>
 
 ## Related projects
 

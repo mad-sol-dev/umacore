@@ -86,8 +86,10 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | Q2 | Motorola 2N4919, also "339" (rest of that line not read); TO-126, screwed down | power transistor | not known yet |
 | CR2 | 1N4003 | rectifier diode | not known yet |
 | RT1 | no marking found; silkscreen "RT1" | barrel-shaped body with radial leads, lead pitch about 2.5 mm (pitch *measured* by the maintainer), lying at the top edge of the core plane; two tinned tracks run from it to the right, towards IC31 (*read* by the maintainer) | presumably an NTC for temperature compensation (*assumed*) |
-| C3 | "47 ±5%", second line partly hidden; dipped mica, 500 V (*read* by the maintainer) | mica capacitor, 47 pF ±5 % (pF from the usual mica marking, *assumed*) | not known yet |
+| C1, C3 | "CM05ED470J03", "47 ±5% 500V" (*read* by the maintainer) | dipped mica capacitor, 47 pF ±5 %, 500 V (pF from the usual mica marking, *assumed*) | not known yet |
+| L1, L3 | green cylindrical body, the same colour bands on both: broad silver, grey, a faint greenish one, red, silver (Claude's reading of the scan, *assumed*; the faint band also seen by the maintainer) | inductor, probably 8.2 µH ±10 %, taking the faint band as gold = decimal point (*assumed*). In circuit at 1 kHz: L1 1 µH, 0.65 Ω; L3 7.1 µH, 0.716 Ω (*measured* by the maintainer); at 1 kHz the reactance is far below the resistance, so the inductances are only a rough check | not known yet |
 | L2 | silkscreen "L2"; green cylindrical body without colour bands | presumably a 0 Ω link, judged by the shape (the maintainer's assumption, not measured) | link |
+| CL-I, CL-X00, CL-Y00 | three white wire links; silkscreen beside them "C?-I" (partly under the wire), "CL-X00", "CL-Y00" (Claude's reading of the scan, *assumed*) | wire links | perhaps "current loop": places to clip a current probe around the inhibit, X and Y current (*assumed*) |
 | J1–J20, Jx | — | via jumpers, ring 1.63 mm and drilled-out hole 0.8 mm (*measured* by the maintainer); in some the plating is drilled out, which separates the two sides (*read* by the maintainer): drilled J2, J4, J5, J7, J9, J11, J13, J15, J17, J19; plated J1, J3, J6, J8, J10, J12, J14, J16, J18, J20, Jx | presumably option links, set at the factory (*assumed*) |
 
 ### Part numbers
@@ -100,7 +102,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 
 ## Connections
 
-The core board carries the card-edge connector to the backplane. The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
+The core board carries the card-edge connector to the backplane, P1 in KiCad (Claude's choice, not printed on the board). The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
 
 ## Temperature compensation
 
@@ -128,4 +130,5 @@ The project is `kicad/core_board/`, drawn from the component side. Apart from a 
 - **Resistors and capacitors:** placed from the scans, with the values the maintainer entered; positions and pitches are still to be checked.
 - **Placed by the maintainer:** the diode matrices, IC31 (LM300), Q1 (2N1132, TO-39), Q2 (2N4919, TO-126), CR2 and the solder pads for the wire ends of the core plane.
 - **RT1:** placed by Claude on the two leads visible in the solder-side scan, a placeholder footprint with 2.5 mm pitch (*assumed*, position to be checked).
-- **Diode arrays:** the silkscreen names the left matrix CL-X00 and the right one CL-Y00 (*read* by the maintainer). In KiCad CL-X0–CL-X7 are on the left, CL-X0 next to the core plane; CL-Y0–CL-Y3 in the upper and CL-Y4–CL-Y7 in the lower row on the right, each row counted from the core plane outwards. This numbering is Claude's choice, not printed on the board.
+- **Diode arrays:** the silkscreen names the left matrix CL-X00 and the right one CL-Y00 (*read* by the maintainer). In KiCad CL-X0–CL-X7 are on the left, CL-X0 next to the core plane; CL-Y0–CL-Y3 in the upper and CL-Y4–CL-Y7 in the lower row on the right, each row counted from the core plane outwards. This numbering is Claude's choice, not printed on the board. The same two labels stand right beside two white wire links, which carry these names in KiCad; whether the print means the matrices or the links is open. In these pages CL-X00 and CL-Y00 stand for the matrices.
+- **Solder pads `WV1`–`WV16`:** the pads on the solder side below them are `WV1B`–`WV16B`, on the same nets.

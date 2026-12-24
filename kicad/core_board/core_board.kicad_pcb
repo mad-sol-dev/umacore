@@ -292,7 +292,7 @@
 		(at 16.354004 48.720592)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
-		(property "Reference" "R39"
+		(property "Reference" "R38"
 			(at 4.058 -1.811 90)
 			(layer "F.SilkS")
 			(uuid "8e0d7c74-f45c-404f-8866-e1d176074aad")
@@ -5122,7 +5122,7 @@
 		(at 46.475 40.45)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
-		(property "Reference" "R36"
+		(property "Reference" "R35"
 			(at -0.408996 1.633592 0)
 			(layer "F.SilkS")
 			(uuid "759ba29b-13da-4a76-b737-e8dd607be774")
@@ -5297,8 +5297,8 @@
 		(layer "F.Cu")
 		(uuid "1089fe2a-ddf8-44bf-810f-8926a3217577")
 		(at 20.539004 90.216592 90)
-		(property "Reference" "C-I"
-			(at 1.27 -1.143 90)
+		(property "Reference" "CL-I"
+			(at 1.896 -1.01 90)
 			(layer "F.SilkS")
 			(uuid "b394a1b7-a475-4f57-af6c-39da6ccb45ff")
 			(effects
@@ -11030,6 +11030,192 @@
 			)
 		)
 	)
+	(footprint "umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(layer "F.Cu")
+		(uuid "28fced55-7865-4067-9beb-b2560bb377a0")
+		(at 37.954004 40.820592)
+		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
+		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
+		(property "Reference" "C16"
+			(at -0.477452 1.970584 0)
+			(layer "F.SilkS")
+			(uuid "fa8812d5-f12d-4b80-8d34-3c63cb5240b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "xx"
+			(at 2.5 2.5 0)
+			(layer "F.Fab")
+			(uuid "592c740b-e550-4d94-946c-a3ec6d99878e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "661054f0-1878-44d3-a30c-7a3d9fbb8592")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c31d1d51-dcb7-431a-9957-87378d64fa38")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "capacitor/THT/other"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c17ddaeb-c2de-4520-b094-36b2cd8ef487")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr through_hole dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.62 -1.37)
+			(end 6.9 -1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "22eb5061-c736-4c2c-a0d4-ea455a0634b8")
+		)
+		(fp_line
+			(start -0.62 -0.835)
+			(end -0.62 -1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0e0173f7-33f8-422d-aad9-ec25481be0e8")
+		)
+		(fp_line
+			(start -0.62 1.37)
+			(end -0.62 0.835)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a9532511-f094-45a7-b89d-5ad42435d6d4")
+		)
+		(fp_line
+			(start 6.9 -1.37)
+			(end 6.9 -0.835)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a70aea97-d9a0-410b-a06f-629455018c44")
+		)
+		(fp_line
+			(start 6.9 0.835)
+			(end 6.9 1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "49f9ee79-35e2-4ad0-8424-6ce201b39ce2")
+		)
+		(fp_line
+			(start 6.9 1.37)
+			(end -0.6 1.37)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "78b3e77f-e9d4-452e-b361-dc7572b2305d")
+		)
+		(fp_rect
+			(start -1.05 -1.5)
+			(end 7.4 1.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "143fe6be-dbfb-462b-a1a7-5d39c3ce465e")
+		)
+		(fp_rect
+			(start -0.4 -1.3)
+			(end 6.7 1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9f16d97e-b512-403d-8667-5e224a798f17")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 2.5 0 0)
+			(layer "F.Fab")
+			(uuid "13c0d359-5b29-424d-a683-2be931102337")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "3a3b8c69-90d3-4ae9-98c2-caf1da5562fa")
+		)
+		(pad "2" thru_hole circle
+			(at 6.3 0)
+			(size 1.6 1.6)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8eed22ee-dd5b-4d38-84af-d01b12e2718f")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../driver_board/umacore.3dshapes/C_Disc_D6.0mm_W2.5mm_P6.30mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "umacore:JP_VIA"
 		(layer "F.Cu")
 		(uuid "292780ba-0558-44e7-9e5b-d154dea5e865")
@@ -11287,7 +11473,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "1k"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "e5617728-9a79-4a35-8c05-5825ae43a749")
@@ -12920,7 +13106,7 @@
 		(layer "F.Cu")
 		(uuid "309b7826-428d-4b0c-a979-36bcd17f3a8c")
 		(at 128.979004 164.257592 180)
-		(property "Reference" "C-I"
+		(property "Reference" "CL-Y00"
 			(at 0.15 -1.363 0)
 			(layer "F.SilkS")
 			(uuid "d2f3c06d-e719-48c4-9d86-d6d6bfeba0e5")
@@ -18505,7 +18691,7 @@
 				)
 			)
 		)
-		(property "Value" "12"
+		(property "Value" "1k"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "58bbe0b9-6474-488f-87a2-894eb86cd075")
@@ -20401,7 +20587,7 @@
 		(at 24.655 9.85)
 		(descr "Card-edge fingers 2x48, 0.100in pitch, pads 0.070x0.390in. Odd pins on B.Cu, even pins on F.Cu, pin 1 directly below pin 2. Origin = top-left corner of the card edge (component side).")
 		(tags "card edge connector 96 0.1in UMACORE")
-		(property "Reference" "REF**"
+		(property "Reference" "P1"
 			(at 61.595 12.76 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -27740,7 +27926,7 @@
 				)
 			)
 		)
-		(property "Value" "10n?"
+		(property "Value" ""
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "04b3cc89-f004-46d8-83b1-4de2dd3d0fab")
@@ -27785,7 +27971,7 @@
 				)
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 6.9 -1.37)
@@ -31035,7 +31221,7 @@
 		(at 136.109004 97.836592 90)
 		(descr "Inductor, Axial series, Axial, Horizontal, pin pitch=12.7mm, , length*diameter=9.5*4mm^2, Fastron, SMCC, http://cdn-reichelt.de/documents/datenblatt/B400/DS_SMCC_NEU.pdf, http://cdn-reichelt.de/documents/datenblatt/B400/LEADEDINDUCTORS.pdf")
 		(tags "Inductor Axial series Axial Horizontal pin pitch 12.7mm  length 9.5mm diameter 4mm Fastron SMCC")
-		(property "Reference" "Lxx"
+		(property "Reference" "L3"
 			(at 13.716 1.524 90)
 			(layer "F.SilkS")
 			(uuid "d7f3f37e-cd14-4d3c-a5bc-7cc717e6dec6")
@@ -31046,7 +31232,7 @@
 				)
 			)
 		)
-		(property "Value" "L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC"
+		(property "Value" "8u2 10% ?"
 			(at 6.35 3.12 90)
 			(layer "F.Fab")
 			(uuid "79cd1568-0099-4e6b-a3e1-8c05d49855c6")
@@ -31298,7 +31484,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 5%"
+		(property "Value" "1 5%"
 			(at 7.62 2.92 0)
 			(layer "F.Fab")
 			(uuid "43692688-eff5-4dd8-b13c-e2ebacd47424")
@@ -41090,7 +41276,7 @@
 		(at 36.52 45.5)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
-		(property "Reference" "R35"
+		(property "Reference" "R34"
 			(at 20.722004 -1.765408 0)
 			(layer "F.SilkS")
 			(uuid "6d922b4e-3862-4f88-85be-f8de670ba9ad")
@@ -42283,7 +42469,7 @@
 				)
 			)
 		)
-		(attr through_hole dnp)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 6.9 -1.37)
@@ -43419,7 +43605,7 @@
 		(at 14.95 55.14 -90)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
-		(property "Reference" "C22"
+		(property "Reference" "C20"
 			(at 4.680592 -3.379004 90)
 			(layer "F.SilkS")
 			(uuid "017587de-80d2-4b56-9415-f19f0155a161")
@@ -43464,7 +43650,7 @@
 			)
 		)
 		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "cec6b4f3-dc44-48f1-9125-1cf912427348")
@@ -43769,7 +43955,7 @@
 			(uuid "e64c696a-1b89-4d4c-8346-f7fa0b1296b3")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 12.6 0 270)
+			(at 12.6 0 90)
 			(layer "F.Fab")
 			(uuid "fa72cab4-9b1b-4939-a2d4-7dd31d7b1cf1")
 			(effects
@@ -45668,7 +45854,7 @@
 		(at 135.605 133.91 90)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
-		(property "Reference" "C38"
+		(property "Reference" "C2"
 			(at 2.9 1.4 90)
 			(layer "F.SilkS")
 			(uuid "58381ed4-4b89-4099-8fe6-2bdb1ca23c30")
@@ -45679,7 +45865,7 @@
 				)
 			)
 		)
-		(property "Value" "C? (0.17)"
+		(property "Value" ""
 			(at 15.8 -0.1 90)
 			(layer "F.Fab")
 			(uuid "2d7a63a7-9696-4d9e-9d26-b2618e05630f")
@@ -46064,7 +46250,7 @@
 		(at 16.404004 42.470592)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
-		(property "Reference" "R38"
+		(property "Reference" "R39"
 			(at 2.738 -1.784 90)
 			(layer "F.SilkS")
 			(uuid "b72399ff-dabc-4403-89bd-815b9f2bd500")
@@ -50079,11 +50265,11 @@
 	(footprint "Inductor_THT:L_Axial_L7.0mm_D3.3mm_P12.70mm_Horizontal_Fastron_MICC"
 		(layer "F.Cu")
 		(uuid "a8c5de48-ab21-47ab-a80b-ec7566c67923")
-		(at 133.823004 26.208592)
+		(at 133.779004 26.908592)
 		(descr "Inductor, Axial series, Axial, Horizontal, pin pitch=12.7mm, , length*diameter=7*3.3mm^2, Fastron, MICC, http://www.fastrongroup.com/image-show/70/MICC.pdf?type=Complete-DataSheet&productType=series")
 		(tags "Inductor Axial series Axial Horizontal pin pitch 12.7mm  length 7mm diameter 3.3mm Fastron MICC")
-		(property "Reference" "REF**"
-			(at 6.35 -2.77 0)
+		(property "Reference" "L1"
+			(at -1.85 -0.388 0)
 			(layer "F.SilkS")
 			(uuid "b026a502-c158-4382-8d21-607183e62939")
 			(effects
@@ -50093,7 +50279,7 @@
 				)
 			)
 		)
-		(property "Value" "L_Axial_L7.0mm_D3.3mm_P12.70mm_Horizontal_Fastron_MICC"
+		(property "Value" "8u2 10% ?"
 			(at 6.35 2.77 0)
 			(layer "F.Fab")
 			(uuid "03f0ca0c-3d26-4ef4-9050-01f2d2d28f27")
@@ -56101,7 +56287,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" ""
 			(at 7.62 2.92 0)
 			(layer "F.Fab")
 			(uuid "0615cd1b-e5b0-4be8-b51e-93f0b903bb78")
@@ -56134,7 +56320,7 @@
 				)
 			)
 		)
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.44 0)
@@ -59137,7 +59323,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "47p"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "2b6f66c4-83ac-4113-a270-8cb6ee1b5eba")
@@ -60881,7 +61067,7 @@
 		(at 16.802 56.434592)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
-		(property "Reference" "R38"
+		(property "Reference" "R36"
 			(at 4.880004 2.921 0)
 			(layer "F.SilkS")
 			(uuid "9a41fc4c-4ad0-4c8f-a60f-10b077aa93d8")
@@ -63174,7 +63360,7 @@
 		(at 36.12 51.9)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
-		(property "Reference" "R34"
+		(property "Reference" "R33"
 			(at 20.614004 -1.307408 0)
 			(layer "F.SilkS")
 			(uuid "da421e3f-e945-4715-b16b-5193dc5246f0")
@@ -64770,7 +64956,7 @@
 		(layer "F.Cu")
 		(uuid "df27f291-354d-4421-898a-3b487742dd56")
 		(at 14.697004 161.971592 145)
-		(property "Reference" "C-I"
+		(property "Reference" "CL-X00"
 			(at 0.010252 -1.092447 145)
 			(layer "F.SilkS")
 			(uuid "37810a20-bfd3-4f80-934a-439f3e46460b")
@@ -70081,7 +70267,7 @@
 	(footprint "umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"
 		(layer "F.Cu")
 		(uuid "f3c74f56-892c-4772-84b6-5eddc443ea21")
-		(at 85.944004 40.432592)
+		(at 85.744004 40.420592)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C14"
@@ -70095,7 +70281,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "xx"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "6359c7a9-b1b7-48c9-98fc-de97b3f9bf03")
@@ -72290,7 +72476,7 @@
 				)
 			)
 		)
-		(property "Value" "0R?"
+		(property "Value" "0R"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "9b077ae0-9fa2-4a7b-9ac0-55e4f13a7d0f")
@@ -72312,7 +72498,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Null-Ohm \"resistor\""
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -72324,7 +72510,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "1247ef50-259e-4110-ad94-b804dde30533")
@@ -72411,7 +72597,7 @@
 			(uuid "e2e17db7-f504-4c5a-ad41-550e3ac8c2a6")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 6.35 0 270)
+			(at 6.35 0 90)
 			(layer "F.Fab")
 			(uuid "a7644755-bebd-4e7b-8c2d-95c3176bbc7f")
 			(effects
@@ -72583,667 +72769,33 @@
 	)
 	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
 		(layer "B.Cu")
-		(uuid "013e94f3-7156-4b46-a1c3-1f7c7044eaa7")
-		(at 113.462928 152.25 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "5b02fcdb-e82a-4c77-a1ad-0a12ab53e9ac")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "f3f04d6c-85b4-41fd-9719-67347704df0c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "13ced246-1d93-45c4-8146-69ebb51d4f72")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "d66ce69a-1889-44df-881e-01fabb8a0edc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "47097817-8837-420d-8c5c-995ef5d7062f")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "a3b89a18-fdff-4740-bb26-9201d1913eb9")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "843fb6f1-bb8f-43c6-81a9-616148c72ff2")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "1cf071b3-b695-45c1-a443-9c7495145691")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "74868144-e827-4df3-b438-95ecefa96c53")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "b8c80d6c-8060-429c-9dff-fd9710ad4be7")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "39bf5359-86da-4349-8dc6-38c96222d2d6")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "688bb03c-0af2-40fc-a6eb-dd11cd442278")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "8aa1b70d-9cf7-454a-b58c-5503e7d23c14")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV14")
-			(uuid "106f0d5e-ea44-4063-92b8-6ac78832a3cc")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "05aa63a0-99d1-4981-baa5-80662e668246")
-		(at 113.5 142.128551 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "9fd90dcc-520d-4de3-8ce0-26465f9740ae")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "d43af29e-613c-4215-b7ff-c1e6c87e97b0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "0df0a92e-162e-4614-bf11-bbdd1d18887a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "ec6a4798-7b07-4d85-96a5-161179c5aeb7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "ad6eda5c-93f2-4bf1-b28d-51655d157a22")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "cb6898b0-cd79-49fa-b1ba-f799ac2de25c")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "14682490-43b5-4354-bb22-729f19f593c0")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "faa881e9-d4f4-489e-9c3d-f492c1ddbbeb")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "69508aa0-e1c1-4bbb-bbac-b3ce1ad89e68")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "042cbf18-43cf-4341-bbec-a2feec39a345")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "a3caf6de-afb0-4f33-ba3f-c4c8bdcd2adf")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "b60eb6d6-639d-42da-a694-b8e67d7af0cf")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "d98f8629-7665-4b9c-bda2-5c924057e6e7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV10")
-			(uuid "1e1bbfc1-c37a-4978-9882-f3953d98dc0e")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "26c7d02b-b198-4895-8985-8f00e2f9bec2")
-		(at 113.5 123.5 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "be4ddbf0-8732-478e-bea5-67c7763b94aa")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at -9.229408 -3.479004 90)
-			(layer "B.Fab")
-			(uuid "a760453e-a531-4381-921d-56133cfaf37c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "4015f841-e8c6-4b19-a8e4-86cefbf9d76d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "d16667cb-4f71-45b9-ba41-5f320595e921")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "dbc209d7-2d92-43f2-9592-414967f55045")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "49872412-16ea-4ef7-aa71-44bab8d7e63e")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "57b2883a-b4a0-421a-bacb-1a2fd4f5307a")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "02334ddd-6454-4a83-b412-0e3f3b4cf837")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "57f5f8d5-ca7c-4c27-b3c3-42917c34d295")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "05f0f630-2546-4507-ac0b-3315214a433e")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "ae5beafc-3712-415c-978b-75acb3a7b0bb")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "263626a2-da63-4c1a-a606-41fdcafde07d")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "5d470700-7177-45d6-b158-aa1d9b8c432e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV3")
-			(uuid "8f11e4e1-e6d5-43f5-8ed9-4964df19895b")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "2d1d1c2f-b959-4d90-89a9-79a8cb4b13df")
-		(at 113.5 126 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "6c42a44b-b689-46d3-8752-939b4d8cc039")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at -11.229408 -3.979004 90)
-			(layer "B.Fab")
-			(uuid "6cbcc373-816d-409a-b7b6-d23c4cb8e6ec")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "789f2f27-7dee-458f-a59b-ab25403d5b3a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "980a76d9-e3bf-4db9-8aaa-3e0cfc806329")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "804513e3-dcca-4ad5-81b7-4231cf64f893")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "15dc5987-1d9d-44f4-8a65-e6ca9bcc4fc1")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "f82da407-a87e-4337-98d1-ca5d8209a94a")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "cdf4ed60-e8a1-4968-87c2-75d0ce769859")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "9f62ea87-63cd-4a4a-9e4a-52d7f831e730")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "cb4da3f9-33bd-4fa8-be14-c7a77fa52af9")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "1c8b8b5c-0769-437d-839f-e093fdd88b2e")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "e283ba7e-448a-4e58-b9c6-5b0373a281a4")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "2830837c-313f-41e6-9e35-85bbe7497f1e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV4")
-			(uuid "2ee0ef43-ab95-491e-87e6-0b939c1c3fc1")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "38bf3aa3-55ad-4d2d-b978-bc015beba40e")
+		(uuid "14e1cbb8-39e7-4b38-af23-94d1ebf38a60")
 		(at 113.462928 149.75 -90)
 		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
 		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
+		(property "Reference" "WV13B"
+			(at 0 1 90)
+			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
-			(uuid "e90a8105-0623-4713-9d0f-6f93db30221d")
+			(uuid "67ef5fc5-6e10-40e3-9f16-2c2422308628")
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(line_spacing 0)
 				)
 				(justify mirror)
 			)
 		)
 		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "30162d56-628c-42fc-b403-88bfa8e86b78")
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "2e4144b8-7918-46b6-8c1a-41ea6de47902")
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(line_spacing 0)
 				)
 				(justify mirror)
 			)
@@ -73252,7 +72804,7 @@
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "9fd4032b-3ad4-4e2d-b864-c920d80722c9")
+			(uuid "b0ddbb0f-6bf0-4d0c-a896-776826dc45e5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -73264,7 +72816,7 @@
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "72062e0b-6d9d-42de-9dc4-639a0c9dbc9e")
+			(uuid "d15d476f-8cd8-43ee-98eb-72f8dbb8d27d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -73282,7 +72834,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "819a9ff1-e7ec-49f2-b7d4-bd05a43a38a0")
+			(uuid "690d369f-e426-4677-b1d1-bdc51f574dce")
 		)
 		(fp_line
 			(start 0.63 1.27)
@@ -73292,7 +72844,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "a5e8a3b3-b5b1-444e-869a-663e0f3bac70")
+			(uuid "867b4fff-1443-4b12-bfc6-38835d3aca0c")
 		)
 		(fp_line
 			(start -0.63 -1.27)
@@ -73302,7 +72854,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "1ca7b6ff-ed94-488a-96d4-0e9739ef87fc")
+			(uuid "5fdb3b87-7fc6-4d5f-8614-24a6ded93b25")
 		)
 		(fp_line
 			(start 0.63 -1.27)
@@ -73312,7 +72864,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "f4baa45f-25b0-49b6-878e-6bb7475fbd03")
+			(uuid "bba486fa-af88-4497-9f49-6e02d0d1931a")
 		)
 		(fp_line
 			(start -0.63 1.27)
@@ -73322,7 +72874,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "213b1161-eb12-40fe-a1cc-d3b04bed2b44")
+			(uuid "0053e6f5-481b-4206-9119-57daf10c1574")
 		)
 		(fp_line
 			(start 0.63 1.27)
@@ -73332,7 +72884,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "cb5bf103-7a48-4d14-941e-78a702fae570")
+			(uuid "8e754fef-b784-4722-a1d9-97d7e85d7fc9")
 		)
 		(fp_line
 			(start -0.63 -1.27)
@@ -73342,7 +72894,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "bea1157b-e736-4139-967c-69480d06ebad")
+			(uuid "cfa9fda7-0e81-44a1-8348-344b284d2f58")
 		)
 		(fp_line
 			(start 0.63 -1.27)
@@ -73352,12 +72904,12 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "5d2638e0-5f4f-4839-a3f6-f8c8abd08a7b")
+			(uuid "88adf708-a4bb-416f-afff-def5af43933a")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 90)
 			(layer "B.Fab")
-			(uuid "23460dc2-6161-4b7e-938e-204309b318ab")
+			(uuid "09c58e8a-69b7-44bb-a431-a126f048e5de")
 			(effects
 				(font
 					(size 1 1)
@@ -73372,1468 +72924,39 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "WV13")
-			(uuid "a849f572-78b9-420b-917e-9f66ecea7cde")
+			(uuid "2d6c3d6c-aa47-431e-bfbd-7d203cb62b5f")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
 		(layer "B.Cu")
-		(uuid "605fceee-5678-4cde-b3f5-d72032cdaf19")
-		(at 113.462928 157.25 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "3fe7c68d-c2a8-4e6f-b7e9-c62b140b0ff2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "24136599-3615-44f0-81f6-1f393d0fb93b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "38489a05-a660-494a-a7f4-cccef01f5a84")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "8f57be5b-91ad-4ee7-8bfb-a2a1863f20e4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "13563d55-ae06-4608-9d78-a765d03bcf34")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "bb95aab5-3934-4dbd-ba8b-9c8a3f45de58")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "447021b8-f188-4d0f-953f-e631520efbce")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "3bf4a3af-624f-4751-bd74-bd9bf35ed341")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "f8acbf7d-6b13-49fe-bf3e-a6ab8dd47bec")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "e721f466-50bf-4c0d-a7d5-42c6807374ca")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "273b7425-9a88-4f67-ac4c-e34ba42c8479")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "7d7c523c-ae23-4c3e-b203-59c01a546432")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "ef871619-5aa2-45d2-a02c-5078158fb4ca")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV16")
-			(uuid "c03a263d-2e9c-4fa1-95fc-1465537319f8")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "63307404-76c0-4850-99a5-28eafc202902")
-		(at 113.462928 133.621449 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "e657cac3-a28e-4b46-8530-9d576552e92e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "851ff80a-e865-4706-8b6a-33c8fceec8cd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "7501a24a-7788-4e5a-b799-c6ec41244301")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "c1a7ef07-6b47-4a58-bbcf-cc4c9c8d33d9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "ccf7cb19-03b3-40ce-a133-72217a7b81ff")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "0ef8ec2c-a185-406d-8ec9-95615fef2bd6")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "8720376c-f463-4f83-83c9-b4533ec6d8a2")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "8671eb89-9af5-4af1-8fb1-85540c1518c5")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "2917c43d-7e5b-4875-8c29-7032646112e5")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "904425e5-cb4a-47d2-a758-30d4595d08f2")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "1c37071b-0136-47a1-9465-c032287ed11c")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "ca89062a-1e99-4839-bf9b-54c1fd556ae9")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "14a56f53-6457-45b6-a085-727857b3c3ba")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV7")
-			(uuid "c7718600-77b7-4dc8-b62d-ba8c936bfdfa")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "6b202608-9177-49ce-b07a-0894b231cb4d")
-		(at 113.462928 154.75 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "c3782cbd-9022-4837-bd1f-00b45a0380a1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "c0ea18be-2625-407b-8142-a0e81f22ad57")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2e017812-b81d-43e4-9fc2-4df445c517f3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "782e4435-ef6f-4ccf-8689-294c88fce41c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "6d1c4690-8cdb-4b23-a192-3c02586c5299")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "1a30e2c2-99dd-4316-8dff-1465bf8e14dc")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "a589c225-be99-40a4-8d45-a3fc5dcc3c9b")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "01a901fe-0344-4a9a-8f11-616aaefd8236")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "a01b9699-363b-44d7-8cf9-3cc8ed8c685b")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "616521fc-c3c0-403b-97be-298353faf51b")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "2b4bcc1a-cb93-4929-a7a1-2d6c1a02db40")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "310dc9f7-dfdc-4e86-93e2-0a077c30bd9a")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "8f83f3d1-0cdc-4d2f-b744-435573096a5d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV15")
-			(uuid "a8b5cf4d-f95b-48a8-bbad-cca508f88cb2")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "74893c5e-40b2-49f1-bc07-63e172355b43")
-		(at 113.5 139.628551 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "d0ef42a0-3ef6-466c-841b-18d552408613")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "629af319-f7df-4e35-ae97-1b95e6179dcf")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "19c43eab-0e75-4c28-82d4-425192d8b68b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "e62a85e9-b64a-44d1-9634-fac74c6dd6c9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "e709c1d3-2f62-4fea-bab2-8390435690fd")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "46642902-d960-4adf-8f12-64fd25768bdb")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "3c5086d1-d3af-485e-9ff1-d778a43518ff")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "862ae072-5bd5-4729-a185-873b5b4b51f9")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "9a9a223b-e997-4b09-b922-81a57b386aef")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "7613b759-f471-4c68-b04c-0054fe0c65df")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "8454d4a9-6fa9-42a9-9619-d2b673c3b256")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "ab911d1c-247b-4525-bc28-50c1e49b1a9e")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "789f118a-ae4e-489b-aeac-8be955251547")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV9")
-			(uuid "ade93813-e5f0-44f4-9b1c-4d609a0c523e")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "79f5171d-0cda-4d53-8648-ab81dffc26ac")
-		(at 113.462928 128.621449 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "af562fa4-c1a6-444e-b125-6d11a9512a3b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "afb17e90-de82-444d-983d-692c8bd0a18f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "43223646-8ea1-4f0c-a278-ce395b2feeac")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "9661d41d-505f-486c-a219-59f4148e2113")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "1d78325a-c46c-44e5-8dfa-387ba7e73739")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "91a7020f-6d8a-4cdc-9edd-301f79e01607")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "fc02e3fc-a6a3-4f8d-9b71-75d40dc28dad")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "e612f10f-7b3e-4566-8e27-edd59d84e07d")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "f8fbe954-cfb5-43a3-a128-2d0812ee48e5")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "8e5ae254-b3f6-446e-8377-2511c20474a0")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "2db43d1d-82ea-4426-bd32-713c580a18b9")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "1511db87-d011-4520-8410-3690ba48e337")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "0c67772f-cec3-4f06-a51c-1010747e8934")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV5")
-			(uuid "ccbb5008-f597-4c6d-90e3-b75c4de8a612")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "a2eed4e6-3d65-4a98-a0f7-c9e71faff525")
-		(at 113.5 144.628551 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "f7b0df97-75ec-4129-87d0-0cbf9d19b21c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "3c56ee42-07f7-4826-843e-9f9cd69255fe")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "c34fccf4-06c8-4047-9c0e-ba4806208dae")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "fe4095c2-b56a-4f0c-9e56-e4327564b674")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "4b884f65-4e97-4b79-bef2-0d18b27e7b59")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "535847f4-4b8b-418e-b075-163dc6e685a7")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "cb0d2df9-26d4-4322-b688-a6b45d935ef8")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "0dd641c1-fbd3-4b24-b5f1-efff0b37aa54")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "982b5937-7494-4988-8426-3c2824948779")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "56ef0b40-abc1-40e3-a60b-056e741de693")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "d08a6c3f-892e-4ab7-9356-4e218f42206a")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "7f38334b-2c47-4232-9ad2-e22113f60c8e")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "db27ef58-957d-46c6-b6f5-2eb316108f04")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV11")
-			(uuid "3f72b2a8-0a03-49cd-a8f5-8e0732a8c129")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "b0043cff-7687-4fdf-9554-1eb5d14ead90")
-		(at 113.462928 131.121449 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "f08c04c9-618a-4c84-87a3-0f70c175c3bf")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "52ac7467-d597-40a7-aa43-27add9f5c716")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "05ca87e8-a847-4b35-9591-4df8bad96632")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "633bfbbf-68c2-490f-9750-4b90a53d9860")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "52c14fef-cc85-47bd-a3c8-002ed69eacae")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "b5b76479-6745-496d-ac7f-17b76ebfd6e9")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "a92ca7de-c1ee-4a7f-9c94-25f3ac999750")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "b111a2ab-35a2-4268-9595-60220c889ff2")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "a42e3340-299f-4338-86f1-1db78ac6d12e")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "499a0402-cef3-4e82-ad58-167832fddd00")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "cffc3352-79d7-4fbb-94ec-2b7951c7d258")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "d4f1aac2-c452-4533-8be9-73a13c3d29d0")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "34c66f30-7319-4144-9e51-2b0f669b89d1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV6")
-			(uuid "161c4e39-e0d7-4eef-b47f-bb095e200261")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "cb3339c4-095b-4250-9a50-a7439969b92f")
-		(at 113.5 147.128551 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "69d7ed7c-1a00-41b6-b2c2-953701d72075")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "7f3d896d-9cf3-48dd-ab8a-c633bbb4181a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2fe2d26c-b5fc-494b-bd7c-75a830a2c8cf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "747f75be-3a55-44f0-b771-222f80d83eb0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "7b81d645-54f0-4764-9a5b-3bf95fe04609")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "7c3c1235-f439-44f1-8bbc-2f63dc508f5e")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "d709aa40-1245-4f48-ae1a-35ed84e3a058")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "70c5e49c-5357-47a0-8cb4-3a797ac4592e")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "952822da-6f19-4af4-953a-80ceeeb3f405")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "eabcc87f-6382-4a37-98d3-c84f07d36a09")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "a29b7336-d00a-4bde-81b2-30675ca43a47")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "411c992b-6321-414b-80a5-98f77ff42a28")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "818e7c94-994d-4918-bdc0-5179e8447be2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV12")
-			(uuid "a8abb46c-2db7-4f57-93f5-d64b444e50dc")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "dafcaaf2-24ea-4502-90d5-248637941fe7")
-		(at 113.5 118.5 -90)
-		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
-		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "a793d884-4c8d-4b75-b964-c1ac12557358")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at -4.229408 -3.729004 90)
-			(layer "B.Fab")
-			(uuid "6feeff2f-0de1-4286-8beb-af0eca2e232e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "29dbb100-eb7d-40e4-8a51-f7b29a908aaa")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "40c6758b-9f8f-47dd-8038-ce6a52535bcc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.63 1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "e057d863-62bc-4a84-ad31-fabfc8feda51")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "17ea09ae-65c2-4828-bb6c-cf9934062470")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "efb00924-397f-4818-8c16-6ec3e9a0a896")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "612f7892-37c8-4369-a062-82203fcebfc8")
-		)
-		(fp_line
-			(start -0.63 1.27)
-			(end 0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "98824dd2-8f92-479a-97eb-a476880d42a4")
-		)
-		(fp_line
-			(start 0.63 1.27)
-			(end 0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "4ca2911b-8edf-45e2-9995-90c5de432408")
-		)
-		(fp_line
-			(start -0.63 -1.27)
-			(end -0.63 1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "81d7c76a-ba8c-4bb7-8c71-23b9f563eb3c")
-		)
-		(fp_line
-			(start 0.63 -1.27)
-			(end -0.63 -1.27)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "4a4b5a5e-2c14-457f-847e-183955bff2d2")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "44ab5239-ea3d-4224-aef9-26cd3d996b01")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at 0 0 270)
-			(size 1 2)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "WV1")
-			(uuid "0c9a8fc5-c5ac-4d53-a33b-723af61c5988")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
-		(layer "B.Cu")
-		(uuid "e67662f3-4a41-45c0-bdf4-8385bbc7d117")
+		(uuid "1838fc14-656a-47e1-8b34-05586f27e945")
 		(at 113.5 121 -90)
 		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
 		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
+		(property "Reference" "WV2B"
+			(at 0 1 90)
+			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
-			(uuid "42a36edc-ae3b-42d6-9810-e0ba2bfa597e")
+			(uuid "f8e725e4-d4e2-450f-9357-533d0c326d6e")
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(line_spacing 0)
 				)
 				(justify mirror)
 			)
 		)
 		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at -6.979408 -3.979004 90)
-			(layer "B.Fab")
-			(uuid "5ef2114d-adbe-46f3-a982-8b1f08c3a93a")
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "23f5e3b5-f156-4ea0-8014-b1dd056e4ad6")
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(line_spacing 0)
 				)
 				(justify mirror)
 			)
@@ -74842,7 +72965,7 @@
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "84431984-b610-4014-8f30-3a96d257462d")
+			(uuid "624cf0a1-67f7-4241-ade0-89cf1ed9ea6a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -74854,7 +72977,7 @@
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "3e48483e-4880-4fb5-9ce2-217f05e359db")
+			(uuid "f79f2be1-0946-4ab8-95e8-1cca2fd88b5f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -74872,7 +72995,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "fe6e0865-4dad-4b17-9d47-21e8178e614b")
+			(uuid "72acab79-335e-4521-9e13-d1eccb0e925f")
 		)
 		(fp_line
 			(start 0.63 1.27)
@@ -74882,7 +73005,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "4030dac8-22eb-4070-abf2-ebf361059aa3")
+			(uuid "adf2fef8-8847-4f50-9ff4-0dc7edde2a58")
 		)
 		(fp_line
 			(start -0.63 -1.27)
@@ -74892,7 +73015,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "d8c94b86-ac11-40c7-97d0-4e375578dce6")
+			(uuid "c33bd7d7-a85b-4b18-93ea-3a8a330b4c78")
 		)
 		(fp_line
 			(start 0.63 -1.27)
@@ -74902,7 +73025,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "d697ebc0-09c4-4dc1-ad6e-789030456403")
+			(uuid "a4be642b-f39b-4c72-90bf-4df2475bbade")
 		)
 		(fp_line
 			(start -0.63 1.27)
@@ -74912,7 +73035,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "e5ac2aa3-d0bf-4555-a2f6-5525eb778868")
+			(uuid "6ead0ab3-9069-493a-ad9c-60370f88312f")
 		)
 		(fp_line
 			(start 0.63 1.27)
@@ -74922,7 +73045,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "4eb02294-12df-4c01-b597-77873a60230e")
+			(uuid "90eb8c2a-f7be-4b2b-b843-8eec0f460364")
 		)
 		(fp_line
 			(start -0.63 -1.27)
@@ -74932,7 +73055,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "5afe90a8-b08c-469c-b7ab-bf8d4fda7dd6")
+			(uuid "a20b8d83-7e00-4c77-83c2-79301d42a848")
 		)
 		(fp_line
 			(start 0.63 -1.27)
@@ -74942,12 +73065,12 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "c089e84d-45cc-4744-b82e-ef5da257fb37")
+			(uuid "701dfbe8-4022-44af-a11c-3d57cee86b64")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 90)
 			(layer "B.Fab")
-			(uuid "38d2b94a-bb27-45b0-aaa6-235b1aaf3a6c")
+			(uuid "d78f043b-cdc0-4e3e-8e3a-69026c46f5c2")
 			(effects
 				(font
 					(size 1 1)
@@ -74962,37 +73085,39 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "WV2")
-			(uuid "8bcb23b0-ca1d-4fe1-8537-7eb694f4f6e3")
+			(uuid "215019d8-ce16-400c-bb90-9466be181995")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
 		(layer "B.Cu")
-		(uuid "f39669f6-3a15-4918-9ca2-fe37d31b44ae")
-		(at 113.462928 136.121449 -90)
+		(uuid "2070bd43-764f-44b8-b150-99a9a0f7c904")
+		(at 113.5 126 -90)
 		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
 		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
-		(property "Reference" "REF**"
-			(at 0 2.54 90)
+		(property "Reference" "WV4B"
+			(at 0 1 90)
+			(unlocked yes)
 			(layer "B.SilkS")
-			(hide yes)
-			(uuid "b69fd4d7-f381-4403-b1d4-b844944a674a")
+			(uuid "8ba03d76-fcb0-4dbc-84c8-05c18eb4d25c")
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(line_spacing 0)
 				)
 				(justify mirror)
 			)
 		)
 		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
-			(at 0 -2.54 90)
-			(layer "B.Fab")
-			(uuid "2777a833-7f2d-4b95-87d3-72c8e357ac3a")
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "6547e571-be97-4576-ac9c-4cb8e506a9ac")
 			(effects
 				(font
 					(size 1 1)
-					(thickness 0.15)
+					(line_spacing 0)
 				)
 				(justify mirror)
 			)
@@ -75001,7 +73126,7 @@
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "6a2eb99f-9dc2-435c-9fe4-5bc6c81f6d91")
+			(uuid "133aa1bb-94d3-4f88-a926-cd9ee54b349a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -75013,7 +73138,7 @@
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "a44b902d-9af9-474f-942f-437ea078f037")
+			(uuid "7b9b1d77-280e-4c63-8612-91c4e7804e5d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -75031,7 +73156,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "86b82c93-c07b-4443-8c9e-b2c9044e9b3b")
+			(uuid "3a34bde5-58f1-4510-813f-c7183d84c43a")
 		)
 		(fp_line
 			(start 0.63 1.27)
@@ -75041,7 +73166,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "e9a04249-fa03-4642-8bca-b3f5a1efa177")
+			(uuid "abd58f14-ddb6-4320-8c77-d0b1a46ddc42")
 		)
 		(fp_line
 			(start -0.63 -1.27)
@@ -75051,7 +73176,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "4ada216d-cdfd-4899-9f2f-4818743bab3f")
+			(uuid "161e668c-4128-4a8e-8a2e-ae7c849a3f6b")
 		)
 		(fp_line
 			(start 0.63 -1.27)
@@ -75061,7 +73186,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "c71d45d1-872e-4774-aa6d-b3e53cb4f5ca")
+			(uuid "b59599ec-9d27-4af0-b8b0-b26fb1e6515f")
 		)
 		(fp_line
 			(start -0.63 1.27)
@@ -75071,7 +73196,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "fe1b47b9-713f-4704-9e73-e0497abe0a2e")
+			(uuid "158762d3-7e96-4791-b08c-2c3bd2098a47")
 		)
 		(fp_line
 			(start 0.63 1.27)
@@ -75081,7 +73206,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "eeb923b5-50b8-4907-8b38-5e8043787fc7")
+			(uuid "b74fcbe2-df35-47f2-86e1-426e3b32f041")
 		)
 		(fp_line
 			(start -0.63 -1.27)
@@ -75091,7 +73216,7 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "4c18c7cf-ac79-41d5-a2c2-94139f61d24b")
+			(uuid "9d149586-d8f9-4fdc-9461-32ef0ec72194")
 		)
 		(fp_line
 			(start 0.63 -1.27)
@@ -75101,12 +73226,2105 @@
 				(type solid)
 			)
 			(layer "B.Fab")
-			(uuid "08756222-8759-4537-a26d-6d4f7ec7429d")
+			(uuid "4a03258f-e7a9-40a4-84a8-04f6c2ec8595")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 90)
 			(layer "B.Fab")
-			(uuid "271b715d-adeb-4e6d-be73-d900f15c1825")
+			(uuid "35d3b61d-1002-4bed-b135-993f0261e9df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV4")
+			(uuid "66890e09-2118-4b9a-9931-9be72fe53a2c")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "23babf7f-9814-42b8-8014-f76b12ec9a53")
+		(at 113.462928 154.75 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV15B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "6e93bac1-61e9-496c-80d4-75623084313a")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ddfce9d7-9631-4544-9b3e-982769ab18f3")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b73dc6f2-af2e-4927-a07a-3de8272bd36d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f31f185f-1d75-4011-b8cb-8513e15d668a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "7fd6f398-709e-468e-b199-c0c5bf8d2126")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "c639eb8a-220c-4c9e-a033-31eb51bfe5a4")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f2ddbd44-9c5e-4f88-871e-ffd3cf3c3038")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "d702ae42-db53-40a9-8d8a-fd41c7117e4e")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "43110ec9-0dd2-4c63-9024-751a88a507c3")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "131f5696-35ab-4a2b-926b-1ef70e3d0abc")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "d91a0a91-d105-4bb3-a9a1-e15c3156d0f8")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "543030e2-8ac6-4f0d-ab8b-172e6776455a")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "adfb1998-6f0f-42ba-84af-24a85ab6f47b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV15")
+			(uuid "005f329e-deb5-4218-99ad-214cc9636d12")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "3e6bfdee-561f-47e1-8481-34454f1d10fc")
+		(at 113.5 118.5 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV1B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "c7c121a0-d220-4333-807a-a77ff0b9d8aa")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "7b873e23-faab-424b-a53e-30df59401443")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "30d8ec02-5750-49ab-9d4d-99279aeb2d61")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "40048ede-3dea-4583-ba52-8541110fea2f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "a73c3daf-3ac1-47a6-9a40-6b97304fc441")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "b4b92215-df2b-45e3-8a40-3c025cfbe8ad")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "3cd54042-1920-4947-b62a-473d30800fd6")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f2a1abb7-45dd-4105-bfd9-fdddbb6a582c")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "4eabf004-4e86-4bf8-a638-af2474d42faa")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "46e0f27d-5cad-41ee-997d-f8b11c6552c2")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "8a9712fc-1ea7-42c4-9bdf-eb7e509f2ab7")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "4b7ee8dc-8801-48d2-919e-9873255f9911")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "6f30c2be-57c0-4fb8-afab-7e60be9d5d9e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV1")
+			(uuid "f3155e89-8ec2-4bb7-89d1-cd10cc2dee01")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "41789313-f592-49c7-b82e-a50b4942e90f")
+		(at 113.462928 157.25 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV16B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "c6f9f63f-8e9c-448c-bed3-d527f911da4c")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "09869b06-3bfd-46c8-a363-b702d8381bdc")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "673168e5-53e7-4568-839b-a9b178fd1c34")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a02a830a-bc12-4d07-963d-0547d78fdffb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "ceedf877-5535-4ae7-a781-f229bb5777a7")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "3cf3412f-a7a0-4db4-a67a-c3ca41bd11ca")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "57a31d32-6524-41b7-9b05-3ab05ca7388e")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f6686c86-9558-40fc-bae1-857086c3c687")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "d6d609e5-342f-4782-9e05-d16938ef93cb")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "f3b12968-e732-4783-9e65-c48da15dbb1a")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "986febd4-f020-4c1c-ab84-b83bb1f1829a")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "0098c4e9-f3cd-4f5f-bc59-9d808a24c9d1")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "a246dbe4-eacb-4987-b1f6-d75b4407f941")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV16")
+			(uuid "43203887-acf2-469f-9ec7-7348ffe3121d")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "68cc3240-b470-4ccc-97bd-c3d5dc94f49b")
+		(at 113.462928 152.25 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV14B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "0e0fac36-9f1a-40fe-ae0e-30fe3ce89430")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "45893e72-6156-4617-ae4a-618e5499ec34")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "649b9050-fe61-490a-856a-928adbae76af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e686bb0c-7290-4e65-8b7c-709f46900ec0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "0fa3bf3b-4966-465c-b1ad-63758fc09764")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "ed0c1a68-0e42-4959-901c-ac6599fe4045")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "26269b4c-cb49-45b3-91d2-4d77e59cef87")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "b21d648d-221b-4b43-a2d2-276442198992")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "ba5bb20b-e539-4316-b9a8-20b91644a746")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "450893ad-d67f-4ead-8381-88c76cec02ce")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "ad7de63d-7f27-4880-9fa3-3442809404a1")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "9ef8b01d-5b68-4764-a845-65e4fe44834b")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "47a568e1-287b-40f3-96bd-1946668ec2de")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV14")
+			(uuid "95ffbb22-5cf5-428f-8670-aca2d1676b5a")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "7a95943d-2889-49aa-bfd9-970954d6a503")
+		(at 113.5 142.128551 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV10B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "9c114748-117b-4542-bc1e-27a6a2d5c0bd")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "b987bd2f-634f-409e-9aff-acc05c43abe2")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a53588c8-c1b1-4433-948b-3558743d949f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "307888c3-c8b6-475b-b46a-92708ef04a07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "98c626fc-dbe5-411b-82a6-b28ac38b4434")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "2c890543-4f0f-4a96-bbb8-e3aa39e42ccf")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "9f8daa42-6485-41c2-a108-1c41372e30da")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "e60d2ca3-e906-4d28-9960-37e6a90827da")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "aa7bd6e7-9dbe-4c0b-b6ed-5ee88adc35df")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "adcb2d6c-ed2b-480a-aa6e-3c89e1bc2eb7")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "82321c54-eaa8-4159-bb9c-6e647d202622")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "04ec07cf-da35-410a-a22b-69851786ffa9")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "4f31b9bc-98d7-488e-b665-9bae87b57727")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV10")
+			(uuid "8a8405f7-b2f2-4796-b2ec-9bcfb12fc798")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "9788df96-e3a4-4916-8174-93e03d0921cd")
+		(at 113.5 139.628551 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV9B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "caf71ade-95b2-49b0-bc96-5bd836de4374")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "f98c3a46-5c88-40c8-ae9d-6dc70608acaa")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ae706cf6-0ef5-475b-8e4e-afb926a0c98f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ab2e3f8a-6bf9-4683-827c-cabb363eb539")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "406787e3-ebb1-4667-8432-c53357564257")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "95dac24f-c9c0-47f1-a5a0-306489677e39")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "787a62b2-2c43-4d5c-98ad-ddbd7397e676")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "975dadf8-c89d-4f7d-8659-dd6466ebd441")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "6452972b-4f51-412f-a136-ae27d0775a0a")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "30b91710-f4cb-4487-8d6d-de8518448300")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "2573b796-3966-4a35-8e37-4bfc8d9faf3e")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "45744a70-cdaa-4f75-93e2-9ed926040586")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "1f362cba-0d30-4599-9feb-ed7fd87cac7d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV9")
+			(uuid "6035b5e1-9b36-46e1-a3d1-c769739cb31f")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "a9e08f2e-6204-4f80-a98c-76f76a8d3cf7")
+		(at 113.462928 128.621449 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV5B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "b12187dc-1689-4c65-a0b3-494a4be8fdaa")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "021e7360-4662-4a69-8994-cc10caaa0654")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "80112cd7-015b-4a98-8ee6-e2aebecfff7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6fb009e8-2514-428e-9913-9112bc0644b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "1e1c532b-8ca3-400f-b085-9cc3fb1230bc")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "e7bf5ec9-c7a9-4f07-ae66-53be6ba33136")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "85c88a7e-855b-4a96-88e3-1513fad56e16")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "1008f6bf-07a1-4a6e-afe8-7e5bd1185b8f")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "28a843a1-9c14-453a-9468-885fb6f2451f")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "0a0f29e2-4e43-4c95-88c5-c0697bcdf1e3")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "e0b98e07-5ca8-410a-8b8c-cdecbd27fa3f")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "122e5126-879f-4e48-9b80-da2ba0a577b3")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "59087f9c-db1c-4a49-b022-bbc348973591")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV5")
+			(uuid "b236b481-e4d9-48cc-98de-e2282cc82a3b")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "ae7139ad-726c-433b-aefc-5e8f22ef3d5f")
+		(at 113.5 123.5 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV3B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "7d395e6f-de1d-4678-a70a-0483a9767d36")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "de619d2b-7059-4443-b067-bd5129ec4d9c")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "678251e8-61f5-4938-b0a7-307b724b492d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "430f5cf3-70c4-4bfd-9020-8dc8662c931f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "d0d1b2a6-4d2b-43b3-a86e-1e95bf8abb23")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "4e6f9ed4-6edd-4e0c-8863-3e29d9483c6a")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "467ada12-ec3c-4b35-b97e-625f0c370ea9")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "b770384c-f58e-4387-8bd8-2ec4a9d1ffbc")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "62d8149b-8aa5-4f9d-889a-cdd829331aab")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "1f542399-9f2c-4507-b524-6b3d896edc84")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "b442ce38-c914-46f4-b76d-47b2e76ea433")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "4157e2f1-f269-48da-b9d1-e3c130e18980")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "da3f7d21-5794-4121-a2ce-59563fb49de9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV3")
+			(uuid "f69ecd61-0d12-41cf-af9a-cbdc980c6c19")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "c859c933-1908-47f1-92f8-7cd3c9aea027")
+		(at 113.5 144.628551 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV11B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "87b05f33-114e-4e94-aabb-f3898bc0f6c6")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "681227f1-8d0e-4afc-a7a2-d61cfe9c83d3")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3935fc47-c10f-4943-8651-b1ac160fd807")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3f799082-d758-4c90-b58c-f802d309b2e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "cfbad428-efb3-48c2-af3e-3abdbd0d5697")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "905c98a0-bc4b-4353-a679-6c0d203912d2")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "6c17014d-30fc-46c1-bdc7-a6ee7040a781")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "b19f595c-9bab-4a5b-935e-44de3b3991d2")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "df3ee6b7-116d-4e6d-9c38-afb0137cd3db")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "c9d60080-d6b3-419c-b549-19e58945e8fb")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "1b272806-9d86-4124-8416-df293b7bc7b8")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "2e5334a3-7fac-4402-a32b-f4241c43f0b0")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "09f3e5d5-8052-4db8-85d1-420f78ddaf80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV11")
+			(uuid "c3eb63c3-ea02-41c1-941a-54413f4ca115")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "d6744a16-17c4-42b1-a333-6ccfcf3b362d")
+		(at 113.5 147.128551 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV12B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "30ac6264-1ae6-4635-8883-1f51fe775e54")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "bd7385cb-a0c9-48c7-8314-79d7233a97ce")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e0f05b07-c045-4c6b-ba37-f2fbd6fdd3f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "02173abf-8924-480e-96d0-085ec08f4300")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "b65dcdbc-9468-4953-9a0e-987cb38033c3")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "962f2634-4824-42a1-8488-f069ff9a68d3")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "5b196aa8-4282-413d-87f2-bd9293e24b80")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "ff9d2ee0-9e68-43b1-9c6f-fbc4a7b12509")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "cf67a8f2-5571-45d3-9843-8980c0c26dae")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "46122651-b553-4e19-a3e3-845d81af1abc")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "20eaadd3-8371-4e62-884c-8527673dc38e")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "0523e90f-7555-490e-9d56-cd9629bf4dfb")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "e0582a42-6699-472f-a885-acf9691bc51f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV12")
+			(uuid "97ed12ee-571f-4eae-bbbf-9fe562f32faf")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "de353924-119f-41c9-b73b-99f376ad8652")
+		(at 113.462928 133.621449 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV7B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "433b65c1-014b-4082-b949-00079016a848")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "988d7fe1-bed9-46c6-ae77-040b9cfd6179")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8a255138-62d1-4f19-a4bf-a8d621576f05")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "eff375aa-03db-4bcc-8695-a0cd2908a17d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "9399d433-6234-493b-9737-8c38ae904a08")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "d4b7be48-3f25-4b70-8d0c-13622f155afc")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "7d68eda8-2d04-4ab1-a20d-357dcd4775a4")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "65ebac7a-7d6c-4c7e-b09c-08b8be3f759b")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "cfe37619-b3fe-4c03-a1e2-194c963046e9")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "1ad37ca2-0e42-4513-ab38-3a1b9510deea")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "827cf284-babf-42aa-ab48-4844d9c14e47")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "23960f2b-c18e-4b4d-ab83-5f1a156c5c4c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "c5cf2e06-f4be-45a0-b0ce-f7a91a64f9f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV7")
+			(uuid "512eb623-0bc5-488c-b1c4-1c3c23c7fa73")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "f3b075a2-9cca-48c0-bfee-6f5c97969415")
+		(at 113.462928 131.121449 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV6B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "13ddc26a-b048-4911-b367-515024986ad8")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "57b6b086-7088-422e-b051-5afe36ec4e4a")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e0e0bd4c-5f50-45d9-9266-fb81ee12d53c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4df2bb4f-c623-49ee-984a-65c3e527762c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "38d7fc90-7816-4773-8e4f-d4834c2c48d0")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "d7f2840c-22e1-453d-835b-510ca4d5d69c")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "ad60f707-4c07-4764-a468-5474bcefcd28")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "1eb6cfdc-8464-400b-9273-13473fa3d55e")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "f3079595-7e49-41f2-8612-ad440a024e48")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "a1235417-80dd-455b-a935-09e528f26b21")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "3516b611-9960-4997-aaf7-6eba62111b72")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "e6c7777f-757c-4f19-929c-e6e3600e3d0b")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "1ca8b6a0-954b-4207-aedb-adfb47607468")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1 2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "WV6")
+			(uuid "5772b49e-3008-4d48-85ae-da671d120cc5")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "B.Cu")
+		(uuid "faef289c-9b1e-4041-939e-a016ac78b582")
+		(at 113.462928 136.121449 -90)
+		(descr "Wire Pad, Square, SMD Pad,  5mm x 10mm,")
+		(tags "MesurementPoint Square SMDPad 5mmx10mm ")
+		(property "Reference" "WV8B"
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(uuid "1b2cf6ad-95f8-4418-8446-c71627900eb4")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SolderWirePad_1x01_SMD_1x2mm"
+			(at 0 -1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "d5161b29-c804-4ca2-8610-58597b994d61")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3aa139c3-9652-4f05-90e1-538b263fe9fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b375588b-9407-47ff-84b5-7188726e9c2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.63 1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "8e9ec1f9-9ba9-4bb1-a999-021b6e1663f1")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "272926a2-eaa0-4085-8f71-327ad6f060e6")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "e4cfd491-d6bf-4b8c-bec5-0280af88ff48")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "67ba5888-2257-422d-a80a-ab0b52ee65c8")
+		)
+		(fp_line
+			(start -0.63 1.27)
+			(end 0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "c19ca970-f731-42e4-8c92-465ef00099a2")
+		)
+		(fp_line
+			(start 0.63 1.27)
+			(end 0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "ee533af3-e45e-457e-8bf5-c036115ed0f0")
+		)
+		(fp_line
+			(start -0.63 -1.27)
+			(end -0.63 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "f60f7215-9e98-4e56-a9a8-497a8edcd2cc")
+		)
+		(fp_line
+			(start 0.63 -1.27)
+			(end -0.63 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "86ff1001-14b0-4c5e-9708-53b249cb4cdb")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "46bc506e-ea33-4214-8f95-c4ceb54ed99f")
 			(effects
 				(font
 					(size 1 1)
@@ -75121,7 +75339,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "WV8")
-			(uuid "e7008c39-1e94-4cd2-bf65-6e23bdd0d845")
+			(uuid "b0cec035-ad76-492c-9e62-8dbdd5bb2b59")
 		)
 		(embedded_fonts no)
 	)
@@ -674377,14 +674595,6 @@
 		(uuid "3277d2dd-41c4-477a-98f0-2ce8b5e64487")
 	)
 	(via
-		(at 44 40.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "")
-		(uuid "336af371-ef6d-4e6e-8d98-26b16759cc86")
-	)
-	(via
 		(at 80.229004 77.220592)
 		(size 1.5)
 		(drill 0.8)
@@ -674447,14 +674657,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "")
 		(uuid "41f00f48-84ff-4b73-b118-3923f244025b")
-	)
-	(via
-		(at 37.75 40.5)
-		(size 1.5)
-		(drill 0.8)
-		(layers "F.Cu" "B.Cu")
-		(net "")
-		(uuid "41f8c9c4-e3a6-417f-bc73-371e20a9485b")
 	)
 	(via
 		(at 141 61)
