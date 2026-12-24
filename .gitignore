@@ -26,3 +26,14 @@ sim/*.db
 
 # generated sheets and private LTspice tests, kept locally
 sim/
+
+# maintainer's raw material kept locally: raw photos and their zips, full-size
+# core board scans (up to 300 MB), GIMP files, measurement sheets (mirrored as
+# CSV in docs/data/) and LibreOffice lock files
+photos/core/
+photos/*.zip
+scans/core_*.png
+scans/339_*.png
+pcbscan/*.xcf
+docs/*.ods
+.~lock.*#

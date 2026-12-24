@@ -18,7 +18,7 @@ Written by Claude from the maintainer's photos, notes and part readings. Who did
 
 ## Parts
 
-Besides the core plane and the diode matrices the core board carries its own electronics, placed in KiCad (see [Tracing](#tracing)). The markings below were read off the parts by the maintainer, the assumed functions are Claude's reading. Of the resistors and capacitors only C3 and L2 are listed so far.
+Besides the core plane and the diode matrices the core board carries its own electronics, placed in KiCad (see [Tracing](#tracing)). The markings below were read off the parts by the maintainer, the assumed functions are Claude's reading. The values of the resistors and capacitors are entered in the KiCad board, most read off the parts, some measured by the maintainer; which ones were measured is not recorded. To understand the circuit, the part type and its rough size are enough for now; the values that set times or currents get checked separately.
 
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
@@ -32,9 +32,10 @@ Besides the core plane and the diode matrices the core board carries its own ele
 | IC5 | SN74121N (as far as legible) | monoflop | timing, perhaps the sense strobe |
 | IC1 | "9H00/74H00", second line "PC F 73" (*read* by the maintainer from the photo) | 74H00, quad NAND | logic |
 | IC15 | TI SN74H74N | dual D flip-flop | probably the data register, with IC13, IC14, IC16, IC17 (*assumed*) |
-| IC31 | "LM30?" plus "33…4", partly hidden behind a capacitor; 8-pin round metal can | LM30x, last digit not read | not known yet |
-| — | 2N1132 | PNP transistor, round metal can | not known yet |
-| Q3 | Motorola, "339" (rest of the marking not read), "4919"; plastic package smaller than TO-220, screwed down | power transistor | not known yet |
+| IC31 | LM300; 8-pin round metal can, partly hidden behind a capacitor | LM300 voltage regulator | set point of the drive voltage (*assumed*, see [temperature compensation](#temperature-compensation-assumed-not-traced)) |
+| Q1 | 2N1132 | PNP transistor, TO-39 metal can | not known yet |
+| Q2 | Motorola 2N4919, also "339" (rest of that line not read); TO-126, screwed down | power transistor | not known yet |
+| CR2 | 1N4003 | rectifier diode | not known yet |
 | RT1 | no marking found; silkscreen "RT1" | barrel-shaped body with radial leads, lead pitch about 2.5 mm (pitch *measured* by the maintainer), lying at the top edge of the core plane; two tinned tracks run from it to the right, towards IC31 (*read* by the maintainer) | presumably an NTC for temperature compensation (*assumed*) |
 | C3 | "47 ±5%", second line partly hidden; dipped mica, 500 V (*read* by the maintainer) | mica capacitor, 47 pF ±5 % (pF from the usual mica marking, *assumed*) | not known yet |
 | L2 | silkscreen "L2"; green cylindrical body without colour bands | presumably a 0 Ω link, judged by the shape (the maintainer's assumption, not measured) | link |
@@ -63,7 +64,7 @@ In KiCad the solder pads of these wire ends are named after the labels: `WI0N`/`
 
 ## Core plane wiring
 
-The maintainer is mapping which wire runs from which pad to which, with continuity measurements and photos. Directions here are in the KiCad view of the component side: card-edge connector at the bottom, CL-X00 on the left, CL-Y00 on the right, I9 top left. Wire ends are counted from the top, like the KiCad pads `WL1`–`WL32` and `WR1`–`WR32`; that the maintainer's measurement sheet counts the same way is *assumed*. Resistances are raw meter readings, one way from a wire end to its connector contact unless stated: not corrected for the test leads, which read 0.28 Ω, and with some uncertainty from the probe contact on the partly oxidised tinned pads (*measured* by the maintainer).
+The maintainer is mapping which wire runs from which pad to which, with continuity measurements and photos. Directions here are in the KiCad view of the component side: card-edge connector at the bottom, CL-X00 on the left, CL-Y00 on the right, I9 top left. Wire ends are counted from the top, like the KiCad pads `WL1`–`WL32` and `WR1`–`WR32`; that the maintainer's measurement sheet counts the same way is *assumed*. The maintainer's measurement sheets, as far as they are filled in, are in [`docs/data/`](data/) as CSV; an empty cell means not measured. Resistances are raw meter readings, one way from a wire end to its connector contact unless stated: not corrected for the test leads, which read 0.28 Ω, and with some uncertainty from the probe contact on the partly oxidised tinned pads (*measured* by the maintainer).
 
 The wires differ in colour: black, copper and green (*read* by the maintainer). Four kinds so far:
 
@@ -163,7 +164,9 @@ Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts thr
 | Diode side | at a source contact the diodes have their anode on the bar (current flows from the bar into the wire), at a sink contact the cathode | *assumed* |
 | Four groups per line switch | the four wire ends of one line switch lie in four different groups. CL-X00: neighbouring ends `WL1`–`WL4` (A44), one per position modulo 4. CL-Y00: `WR1`, `WR2`, `WR31`, `WR32` (A59) are odd and even in the upper and in the lower half, so in four different groups | *assumed* |
 | First readings | a bar with the cathodes on it goes to A36; one bar goes to A42, the next to A41, then two contacts are skipped. A35, named once, carries VCC_TIM on the driver board; A37 is expected there | *read* by the maintainer, first look |
-| KiCad parts | all 16 bars are placed as `D_Array_8_CommonK` so far. The umacore library now has both kinds, each with footprint, symbol and 3D model: `D_Array_8_CommonK` (cathodes on the bar) and `D_Array_8_CommonA` (anodes on the bar), pad and pin 1 the bar, 2–9 the free diode ends. The source bars should become `D_Array_8_CommonA`; the diode bands on the board show which bars those are | *assumed* |
+| Anode and cathode bars | the anodes sit on the bar at CL-X0, CL-X2, CL-X4, CL-X6 and CL-Y1, CL-Y3, CL-Y5, CL-Y7 (`D_Array_8_CommonA` in KiCad), the cathodes at the other eight (`D_Array_8_CommonK`); from the diode bands | *read* by the maintainer |
+| Fits the expectation | four anode and four cathode bars per matrix, alternating; the anode bars should go to the source contacts, the cathode bars to the sink contacts | *assumed* |
+| KiCad parts | both kinds have footprint, symbol and 3D model in the umacore library; pad and pin 1 is the bar, 2–9 the free diode ends | *traced* (KiCad library) |
 
 Group contacts and what each bar should carry. Net names from the driver board, set 2 likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
 
@@ -233,7 +236,7 @@ Much better than the driver board, but several diodes in the diode matrices are 
 
 Both sides are scanned at 1200 dpi; the scans are kept locally, they are too large for the repository. The outline (152.71 × 152.54 mm, edge connector tab 123.4 × 10.15 mm) is *measured* by the maintainer. The board lay on its pins and parts on the scanner glass, which shrinks it across the scan line and leaves it slightly trapezoidal; `tools/rectify_scan.py` maps a scan to true scale from the four board corners.
 
-The KiCad project is `kicad/core_board/`, drawn from the component side. Outline, connector pins A1–A73 and mounting holes H1–H4 are taken over from the driver board, transposed because the two boards sit back to back; the tab is centred on the outline (*assumed*). The rectified solder-side scan is embedded as reference image for [pcbscan](https://github.com/mad-sol-dev/pcbscan). The ICs are placed from the hole pattern in the scans; the maintainer corrected their positions and numbered them. Resistors and capacitors are placeholders placed from the scans, with positions and pitches still to be checked. The maintainer placed the diode matrices, IC31, footprints in TO-126 and TO-39 (presumably Q3 and the 2N1132, *assumed*; no references yet) and solder pads for the wire ends of the core plane. The board silkscreen names the left matrix CL-X00 and the right one CL-Y00 (*read* by the maintainer). The diode arrays in KiCad follow it: CL-X0–CL-X7 on the left, CL-X0 next to the core plane; CL-Y0–CL-Y3 in the upper and CL-Y4–CL-Y7 in the lower row on the right, each row counted from the core plane outwards. This numbering is Claude's choice, not printed on the board. RT1 is placed by Claude on the two leads visible in the solder-side scan, as a placeholder footprint with 2.5 mm pitch (*assumed*, position to be checked). Apart from a few contacts of the card-edge connector no tracks are traced, and almost no pad has a net yet.
+The KiCad project is `kicad/core_board/`, drawn from the component side. Outline, connector pins A1–A73 and mounting holes H1–H4 are taken over from the driver board, transposed because the two boards sit back to back; the tab is centred on the outline (*assumed*). The rectified solder-side scan is embedded as reference image for [pcbscan](https://github.com/mad-sol-dev/pcbscan). The ICs are placed from the hole pattern in the scans; the maintainer corrected their positions and numbered them. Resistors and capacitors are placed from the scans, with the values the maintainer entered (see [parts](#parts)); positions and pitches are still to be checked. The maintainer placed the diode matrices, IC31 (LM300), Q1 (2N1132, TO-39), Q2 (2N4919, TO-126), CR2 and solder pads for the wire ends of the core plane. The board silkscreen names the left matrix CL-X00 and the right one CL-Y00 (*read* by the maintainer). The diode arrays in KiCad follow it: CL-X0–CL-X7 on the left, CL-X0 next to the core plane; CL-Y0–CL-Y3 in the upper and CL-Y4–CL-Y7 in the lower row on the right, each row counted from the core plane outwards. This numbering is Claude's choice, not printed on the board. RT1 is placed by Claude on the two leads visible in the solder-side scan, as a placeholder footprint with 2.5 mm pitch (*assumed*, position to be checked). Apart from a few contacts of the card-edge connector no tracks are traced, and almost no pad has a net yet.
 
 As with the driver board, the schematic is to be drawn alongside the tracing, since unconnected pins show where tracks are still missing.
 
@@ -246,9 +249,9 @@ The switching threshold of ferrite cores drops as they warm up. In a coincident-
 The SN75325 on the driver board only switch; the current follows from the drive voltage VCC2 (A73) and the source resistor pairs R14–R21 on the driver board (*traced*, see [circuit](driver_board_circuit.md#drive-switches-sn75325)). To track the temperature, the drive voltage has to be regulated. The parts on the core board fit this:
 
 - RT1, a barrel-shaped part with radial leads at the top edge of the core plane, presumably an NTC (resistance not measured).
-- IC31 (LM30x), regulator or op-amp providing the set point.
-- Q3, screwed down, as the pass transistor carrying the drive current.
-- The 2N1132 possibly as a driver stage between IC31 and Q3.
+- IC31, an LM300: a voltage regulator of the LM100/LM200/LM300 family, which drives an external pass transistor for larger currents; here the set point and control amplifier.
+- Q2 (2N4919), screwed down, as the pass transistor carrying the drive current.
+- Q1 (2N1132) possibly as a driver stage between IC31 and Q2.
 
 This is the usual pattern for such memories, not something traced on this module. Checks that need no desoldering: measure RT1 at room temperature and while gently warming it; later, in operation, watch the drive voltage while warming RT1.
 

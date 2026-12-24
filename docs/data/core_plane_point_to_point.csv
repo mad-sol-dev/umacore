@@ -1,0 +1,11 @@
+from,to,ohm,note
+test lead,test lead,0.28,leads shorted
+A51,WB1,0.255,
+WR1,WR2,3.605,
+WR3,WR4,3.55,
+WR29,WR30,3.598,
+WR31,WR32,3.661,
+WR1,WR32,3.695,through the chandelier
+WR2,WR31,3.655,through the chandelier
+WR3,WR30,3.605,through the chandelier
+WR4,WR29,3.8,about; through the chandelier

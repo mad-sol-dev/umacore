@@ -139,9 +139,11 @@ workflow, move it to `tools/` first.
 Board snapshots `kicad/*.zip` are local too. Prefer a git tag for a state
 worth returning to.
 
-Untracked working files of the maintainer stay out of commits unless the
-maintainer says otherwise: measurement sheets (`docs/*.ods`, German), raw
-photos (`photos/core/`, `photos/*.zip`), full-size scans, GIMP files in
-`pcbscan/`, and the maintainer's in-progress KiCad edits. A file the
-maintainer made for the task at hand (e.g. a new footprint) goes into the
-task's commit, and the commit message says whose it is.
+Also gitignored, the maintainer's raw material: raw photos (`photos/core/`,
+`photos/*.zip`), full-size core board scans, GIMP files in `pcbscan/`, and
+the measurement sheets `docs/*.ods` (German). What the sheets hold goes into
+`docs/data/*.csv` in English, empty cell = not measured; update the CSV when
+the maintainer reports new readings. The maintainer's in-progress KiCad edits
+stay out of commits until the maintainer says so. A file the maintainer made
+for the task at hand (e.g. a new footprint) goes into the task's commit, and
+the commit message says whose it is.

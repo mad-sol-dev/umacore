@@ -303,7 +303,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.35)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "48020713-a5b0-400a-bce5-f9006b4881ee")
@@ -992,7 +992,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "120p 10% 1kV"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "1d1ff900-27b0-4a9d-a6d7-501b667b667f")
@@ -1178,7 +1178,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Value" "1k118 1%"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "9399f5ec-18cc-4a4f-bb34-35ff9359311e")
@@ -2357,7 +2357,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "120p 10% 1kV"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "93a25d51-b57c-4f9b-92f7-c13b7fabb5df")
@@ -2526,7 +2526,7 @@
 			)
 		)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P2.54mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P2.54mm_Standing"
 		(layer "F.Cu")
 		(uuid "05d276b1-bf3b-49bc-90be-709c089a96e8")
 		(at 127.522534 135.03731 90)
@@ -2543,7 +2543,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P2.54mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P2.54mm_Standing"
 			(at 10.16 2.47 90)
 			(layer "F.Fab")
 			(uuid "11b50677-cc9c-470b-b9c5-1c95bad8b3e1")
@@ -2701,10 +2701,10 @@
 			(layer "F.Fab")
 			(uuid "7df7f7bb-dd65-4363-bc1c-41ca0303c65f")
 		)
-		(fp_text user "K"
-			(at 19.266718 -0.54353 90)
+		(fp_text user "A"
+			(at 22.59 0 90)
 			(layer "F.SilkS")
-			(uuid "254d8f98-1297-422a-95a3-307168f70416")
+			(uuid "dc561462-5f91-4129-8bbc-3b4720a23bd5")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2723,16 +2723,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 90)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "e8224fce-1f0f-4ac5-a017-12ea4c6a4b24")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 90)
+			(at 17.78 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -2740,7 +2741,7 @@
 			(uuid "317501dd-c02e-4fd9-a2f0-399c8ee9f606")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 90)
+			(at 15.24 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -2748,7 +2749,7 @@
 			(uuid "42df9af2-6b20-49a1-9adf-70ec23e9f6db")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 90)
+			(at 12.7 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -2756,7 +2757,7 @@
 			(uuid "296ab47c-366f-449f-8739-231539c3e662")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 90)
+			(at 10.16 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -2764,7 +2765,7 @@
 			(uuid "5bc5bc55-0fb6-4715-9a85-0f3b687c40e4")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 90)
+			(at 7.62 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -2772,7 +2773,7 @@
 			(uuid "a32fd128-45ba-45cd-979d-767604daa486")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 90)
+			(at 5.08 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -2780,7 +2781,7 @@
 			(uuid "0f7757ad-e94d-4a93-8462-666958377eed")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 90)
+			(at 2.54 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -2788,7 +2789,7 @@
 			(uuid "8fc787ad-a425-49f1-b080-c33dcde070d4")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 90)
+			(at 0 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -3768,14 +3769,14 @@
 			)
 		)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P2.54mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P2.54mm_Standing"
 		(layer "F.Cu")
 		(uuid "0aee8092-cc2c-4bec-bdfe-a028a6f7a06d")
 		(at 132.5 140.05 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-Y7"
-			(at 0.458592 10.106996 90)
+			(at 0.570592 10.270996 90)
 			(layer "F.SilkS")
 			(uuid "01abacca-2ecc-45a6-a58f-f3e4f28e4a28")
 			(effects
@@ -3785,7 +3786,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P2.54mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P2.54mm_Standing"
 			(at 10.16 2.47 90)
 			(layer "F.Fab")
 			(uuid "fd1fb0a2-6a4c-4889-b2cf-2e9d9389c127")
@@ -3943,10 +3944,10 @@
 			(layer "F.Fab")
 			(uuid "a00b070c-bc08-4e3f-9326-a39659e6e4e6")
 		)
-		(fp_text user "K"
+		(fp_text user "A"
 			(at 22.59 0 90)
 			(layer "F.SilkS")
-			(uuid "44de9fb8-949a-4f12-8013-9513469f1c04")
+			(uuid "332fcc0f-d851-4626-9400-8c7643c782bf")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -3965,16 +3966,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 270)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "9083295e-578e-4e07-b095-e66e97ce5d10")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 270)
+			(at 17.78 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -3982,7 +3984,7 @@
 			(uuid "b1247641-e9cb-4a3e-96d4-fbc4076dd406")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 270)
+			(at 15.24 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -3990,7 +3992,7 @@
 			(uuid "a7d51bcd-2954-4da1-9246-f2534133412b")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 270)
+			(at 12.7 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -3998,7 +4000,7 @@
 			(uuid "93cbab0a-5d6c-4af0-8a30-b8acf3890cca")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 270)
+			(at 10.16 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -4006,7 +4008,7 @@
 			(uuid "226ab54b-ed40-48a2-9365-af14ecfe150c")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 270)
+			(at 7.62 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -4014,7 +4016,7 @@
 			(uuid "53abd257-70bc-4926-b92f-32428abb4da8")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 270)
+			(at 5.08 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -4022,7 +4024,7 @@
 			(uuid "91128e34-0499-4fdb-ac40-fd89a5452478")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 270)
+			(at 2.54 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -4030,7 +4032,7 @@
 			(uuid "da131296-00fe-4726-bcbd-05b8eb3a6553")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 270)
+			(at 0 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -4652,7 +4654,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C24"
-			(at 6.477 2.2 0)
+			(at -1.479 2.473 0)
 			(layer "F.SilkS")
 			(uuid "16dd429c-9dd8-45b2-a3a8-a9d6bec76d0d")
 			(effects
@@ -4662,7 +4664,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n 50V X5F"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "28a434ef-58d4-47ad-9d51-027ca55f2279")
@@ -5028,16 +5030,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 90)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "11c158fa-0acf-42e6-b2ba-7a9d440c4dac")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 90)
+			(at 17.78 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5045,7 +5048,7 @@
 			(uuid "e2bbaf80-de45-4c79-9523-f9a67dda5693")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 90)
+			(at 15.24 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5053,7 +5056,7 @@
 			(uuid "8797f623-46ca-4b36-91e8-d53eb84ce449")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 90)
+			(at 12.7 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5061,7 +5064,7 @@
 			(uuid "63a702ce-9ad4-4344-b939-429e086c9e30")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 90)
+			(at 10.16 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5069,7 +5072,7 @@
 			(uuid "2cece18a-d4b3-45fe-b386-125577172019")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 90)
+			(at 7.62 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5077,7 +5080,7 @@
 			(uuid "07d8381a-f659-484c-a467-a39d5833b187")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 90)
+			(at 5.08 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5085,7 +5088,7 @@
 			(uuid "9aa89193-e552-4f10-af76-755916126c25")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 90)
+			(at 2.54 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5093,7 +5096,7 @@
 			(uuid "59709a60-354a-4a7c-a65e-79da2b3ba2b9")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 90)
+			(at 0 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5130,7 +5133,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.30)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "498044b1-f2bd-4aef-af44-b64185098187")
@@ -5523,8 +5526,8 @@
 		(at 137.979004 163.520592)
 		(descr "Resistor, Axial_DIN0614 series, Axial, Horizontal, pin pitch=20.32mm, 1.5W, length*diameter=14.3*5.7mm^2")
 		(tags "Resistor Axial_DIN0614 series Axial Horizontal pin pitch 20.32mm 1.5W length 14.3mm diameter 5.7mm")
-		(property "Reference" "REF**"
-			(at 10.16 -3.97 0)
+		(property "Reference" "R1"
+			(at 21.05 -2.9 0)
 			(layer "F.SilkS")
 			(uuid "cf68c260-bafc-406b-b017-9bf1cc32a623")
 			(effects
@@ -5534,7 +5537,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0614_L14.3mm_D5.7mm_P20.32mm_Horizontal"
+		(property "Value" "150 5%"
 			(at 10.16 3.97 0)
 			(layer "F.Fab")
 			(uuid "4148a80a-71d7-46c4-9b12-12662b87ea5e")
@@ -5786,7 +5789,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100n 10V"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "efa126c5-3306-4d73-be69-db103a7c6b58")
@@ -6152,16 +6155,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 270)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "f27bf119-3e6c-4455-ac33-4e05e2646b21")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 270)
+			(at 17.78 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6169,7 +6173,7 @@
 			(uuid "8fb94b08-af69-42c5-ae0e-3d77e843a2af")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 270)
+			(at 15.24 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6177,7 +6181,7 @@
 			(uuid "35d85549-7f80-4699-b2a9-33ae959c1d22")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 270)
+			(at 12.7 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6185,7 +6189,7 @@
 			(uuid "567d214a-10dd-4e30-b471-6c2ab882f4fe")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 270)
+			(at 10.16 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6193,7 +6197,7 @@
 			(uuid "b0c52ebb-7446-4e31-acaf-28e3207d5fc6")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 270)
+			(at 7.62 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6201,7 +6205,7 @@
 			(uuid "9faf3a44-1ca1-4464-a5c5-d9298a923b72")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 270)
+			(at 5.08 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6209,7 +6213,7 @@
 			(uuid "5f3fc4cc-c013-4e36-9e7b-bc0762e134de")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 270)
+			(at 2.54 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6217,7 +6221,7 @@
 			(uuid "f83b3c17-9140-47b6-821d-a4e6a329425b")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 270)
+			(at 0 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6254,7 +6258,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "120p 10% 1kV"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "088b302a-4b12-4512-b443-96ad7d7f6a1e")
@@ -7633,7 +7637,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "100"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "35c5b0ba-ab5d-4353-8504-c92b7bbd10eb")
@@ -8274,7 +8278,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.51)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "e6de9ef1-7666-4579-ab7c-bb14ee9673a7")
@@ -9973,13 +9977,13 @@
 	(footprint "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "2206dbea-f5cb-497d-8ed8-92484e9d8d61")
-		(at 139.538004 126.030592 -90)
+		(at 139.529004 136.190592 90)
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=4*2mm^2, , http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
-		(property "Reference" "REF**"
+		(property "Reference" "CR2"
 			(at 5.08 -2.12 90)
 			(layer "F.SilkS")
-			(uuid "ffb6023f-f0fd-4118-ba63-94bfb6420f78")
+			(uuid "ac39fe23-ecc4-4983-8fe4-bed68778edde")
 			(effects
 				(font
 					(size 1 1)
@@ -9987,10 +9991,10 @@
 				)
 			)
 		)
-		(property "Value" "D_DO-35_SOD27_P10.16mm_Horizontal"
+		(property "Value" "1N4003"
 			(at 5.08 2.12 90)
 			(layer "F.Fab")
-			(uuid "2b3a2562-090c-406f-8d0b-7f07300150a1")
+			(uuid "e6f1c633-b4bf-42b5-b0f3-cba42b05f504")
 			(effects
 				(font
 					(size 1 1)
@@ -10002,7 +10006,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4b1ed758-d5d2-469b-a7d3-bc9bde9bebe6")
+			(uuid "b4dc74bd-5bc1-433f-ad81-2d411ffe994b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10013,7 +10017,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9e418ddd-e9c5-4c66-b56b-40de7d413e1e")
+			(uuid "6c84db72-ae12-49ad-b2ba-3d46c561c7d0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10023,74 +10027,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 2.96 1.12)
-			(end 7.2 1.12)
+			(start 7.2 -1.12)
+			(end 2.96 -1.12)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "85ee9022-233f-43aa-a8a1-c582cb30586c")
-		)
-		(fp_line
-			(start 7.2 1.12)
-			(end 7.2 -1.12)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8f0a248f-2c74-4061-be7d-3523ef302a77")
-		)
-		(fp_line
-			(start 1.04 0)
-			(end 2.96 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a71ff688-6b05-477c-90db-77c835eaff6c")
-		)
-		(fp_line
-			(start 9.12 0)
-			(end 7.2 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "cc886d8f-cb49-4624-be41-7af2776de4d9")
-		)
-		(fp_line
-			(start 2.96 -1.12)
-			(end 2.96 1.12)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "324d8803-113a-40f6-b70e-1170ef708ea8")
-		)
-		(fp_line
-			(start 3.56 -1.12)
-			(end 3.56 1.12)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "af7c518a-9d74-4b15-a82b-05bf4af1a57c")
-		)
-		(fp_line
-			(start 3.68 -1.12)
-			(end 3.68 1.12)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "25e34ce7-2293-4731-863d-05ead8c40d90")
+			(uuid "45bf9828-9568-4d9a-b349-76a3f99d74b4")
 		)
 		(fp_line
 			(start 3.8 -1.12)
@@ -10103,44 +10047,74 @@
 			(uuid "5bfef246-57ad-45e7-ab9b-58f991d449d9")
 		)
 		(fp_line
-			(start 7.2 -1.12)
-			(end 2.96 -1.12)
+			(start 3.68 -1.12)
+			(end 3.68 1.12)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "45bf9828-9568-4d9a-b349-76a3f99d74b4")
+			(uuid "25e34ce7-2293-4731-863d-05ead8c40d90")
 		)
 		(fp_line
-			(start -1.05 1.25)
-			(end 11.21 1.25)
+			(start 3.56 -1.12)
+			(end 3.56 1.12)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "54f63f9c-28b9-47ba-a75a-4469b2c3bad2")
+			(layer "F.SilkS")
+			(uuid "af7c518a-9d74-4b15-a82b-05bf4af1a57c")
 		)
 		(fp_line
-			(start 11.21 1.25)
-			(end 11.21 -1.25)
+			(start 2.96 -1.12)
+			(end 2.96 1.12)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "d8aced9a-b1d7-4e87-ba5f-db2a0f1c4387")
+			(layer "F.SilkS")
+			(uuid "324d8803-113a-40f6-b70e-1170ef708ea8")
 		)
 		(fp_line
-			(start -1.05 -1.25)
-			(end -1.05 1.25)
+			(start 9.12 0)
+			(end 7.2 0)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "85ce60b8-f6bf-4a3e-81bd-8be3782d0a85")
+			(layer "F.SilkS")
+			(uuid "cc886d8f-cb49-4624-be41-7af2776de4d9")
+		)
+		(fp_line
+			(start 1.04 0)
+			(end 2.96 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a71ff688-6b05-477c-90db-77c835eaff6c")
+		)
+		(fp_line
+			(start 7.2 1.12)
+			(end 7.2 -1.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8f0a248f-2c74-4061-be7d-3523ef302a77")
+		)
+		(fp_line
+			(start 2.96 1.12)
+			(end 7.2 1.12)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "85ee9022-233f-43aa-a8a1-c582cb30586c")
 		)
 		(fp_line
 			(start 11.21 -1.25)
@@ -10153,74 +10127,44 @@
 			(uuid "cd1278d9-dc23-47d9-ae81-5a4dbb6b7ec7")
 		)
 		(fp_line
-			(start 3.08 1)
-			(end 7.08 1)
+			(start -1.05 -1.25)
+			(end -1.05 1.25)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "cbdbcf1e-29a9-40a9-83f9-f052b9125003")
+			(layer "F.CrtYd")
+			(uuid "85ce60b8-f6bf-4a3e-81bd-8be3782d0a85")
 		)
 		(fp_line
-			(start 7.08 1)
-			(end 7.08 -1)
+			(start 11.21 1.25)
+			(end 11.21 -1.25)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "b39ce14d-cf72-432d-9bbf-a9bfa322beb0")
+			(layer "F.CrtYd")
+			(uuid "d8aced9a-b1d7-4e87-ba5f-db2a0f1c4387")
 		)
 		(fp_line
-			(start 0 0)
-			(end 3.08 0)
+			(start -1.05 1.25)
+			(end 11.21 1.25)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "fb3c2b36-4e27-4bc9-862c-12d3f5415611")
+			(layer "F.CrtYd")
+			(uuid "54f63f9c-28b9-47ba-a75a-4469b2c3bad2")
 		)
 		(fp_line
-			(start 10.16 0)
-			(end 7.08 0)
+			(start 7.08 -1)
+			(end 3.08 -1)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "013a7b88-3206-4670-a27e-8a10a83dbff7")
-		)
-		(fp_line
-			(start 3.08 -1)
-			(end 3.08 1)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "7da830d6-0361-4b01-b1a4-caed457d53b3")
-		)
-		(fp_line
-			(start 3.58 -1)
-			(end 3.58 1)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "daf2ae56-d73f-4769-a59b-b8e9c13b6698")
-		)
-		(fp_line
-			(start 3.68 -1)
-			(end 3.68 1)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "49e16a2f-c1a6-4370-a5ae-91b40affeb2e")
+			(uuid "b5c2dee0-f315-4010-862f-4dadb2353195")
 		)
 		(fp_line
 			(start 3.78 -1)
@@ -10233,19 +10177,90 @@
 			(uuid "53c154a1-746b-48cd-a477-0f84522cd53b")
 		)
 		(fp_line
-			(start 7.08 -1)
-			(end 3.08 -1)
+			(start 3.68 -1)
+			(end 3.68 1)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "b5c2dee0-f315-4010-862f-4dadb2353195")
+			(uuid "49e16a2f-c1a6-4370-a5ae-91b40affeb2e")
+		)
+		(fp_line
+			(start 3.58 -1)
+			(end 3.58 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "daf2ae56-d73f-4769-a59b-b8e9c13b6698")
+		)
+		(fp_line
+			(start 3.08 -1)
+			(end 3.08 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7da830d6-0361-4b01-b1a4-caed457d53b3")
+		)
+		(fp_line
+			(start 10.16 0)
+			(end 7.08 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "013a7b88-3206-4670-a27e-8a10a83dbff7")
+		)
+		(fp_line
+			(start 0 0)
+			(end 3.08 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "fb3c2b36-4e27-4bc9-862c-12d3f5415611")
+		)
+		(fp_line
+			(start 7.08 1)
+			(end 7.08 -1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b39ce14d-cf72-432d-9bbf-a9bfa322beb0")
+		)
+		(fp_line
+			(start 3.08 1)
+			(end 7.08 1)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "cbdbcf1e-29a9-40a9-83f9-f052b9125003")
 		)
 		(fp_text user "K"
 			(at 0 -1.8 90)
 			(layer "F.SilkS")
 			(uuid "83a79a32-a38d-4c17-b629-45a16cdab970")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "K"
+			(at 0 -1.8 90)
+			(layer "F.Fab")
+			(uuid "ac919c61-9647-4ccc-9292-5973801bb141")
 			(effects
 				(font
 					(size 1 1)
@@ -10264,19 +10279,8 @@
 				)
 			)
 		)
-		(fp_text user "K"
-			(at 0 -1.8 90)
-			(layer "F.Fab")
-			(uuid "ac919c61-9647-4ccc-9292-5973801bb141")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(pad "1" thru_hole rect
-			(at 0 0 270)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10284,7 +10288,7 @@
 			(uuid "ad7ef052-8c3a-47ef-8e7c-4d16386d2efd")
 		)
 		(pad "2" thru_hole oval
-			(at 10.16 0 270)
+			(at 10.16 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10743,14 +10747,14 @@
 			)
 		)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "28824b43-6125-4d1d-8071-25ee5a2ad116")
 		(at 19.529004 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X4"
-			(at 15.23637 8.221505 90)
+			(at 20.32 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "120024ed-c972-449e-a703-502d3d8df70e")
 			(effects
@@ -10760,7 +10764,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P5.08mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P5.08mm_Standing"
 			(at 20.32 2.47 90)
 			(layer "F.Fab")
 			(uuid "5c8ba545-a5b0-4d98-8829-ce5d7be63647")
@@ -10918,10 +10922,10 @@
 			(layer "F.Fab")
 			(uuid "76ce96c7-1c23-457d-b285-5ca6ee6f5069")
 		)
-		(fp_text user "K"
+		(fp_text user "A"
 			(at 43.24 0 90)
 			(layer "F.SilkS")
-			(uuid "816205d9-2209-45aa-8e59-c6e6788aa6d1")
+			(uuid "c404b251-7c44-477e-9bf5-b324b976e672")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -10941,7 +10945,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10950,7 +10954,7 @@
 			(uuid "444de7d9-c526-457e-a2de-68686e234757")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10958,7 +10962,7 @@
 			(uuid "1892b720-3aa6-47ac-80c6-944cea381564")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10966,7 +10970,7 @@
 			(uuid "4865c56f-f49c-4cd8-985c-adba1883bfdb")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10974,7 +10978,7 @@
 			(uuid "1437a6e0-b5b5-446a-97bd-73e48738754b")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10982,7 +10986,7 @@
 			(uuid "f5cc0d37-9d12-4341-adf5-71fc92190de4")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10990,7 +10994,7 @@
 			(uuid "c083faee-02d7-4ce9-88d2-fc1f46dd5fdc")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10998,7 +11002,7 @@
 			(uuid "fb61e740-1274-4125-8de3-dbaf2846e1dd")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -11006,7 +11010,7 @@
 			(uuid "5bc704c6-3a6a-4626-9aef-e58224b83f08")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -12917,7 +12921,7 @@
 		(uuid "309b7826-428d-4b0c-a979-36bcd17f3a8c")
 		(at 128.979004 164.257592 180)
 		(property "Reference" "C-I"
-			(at 0 2.1 0)
+			(at 0.15 -1.363 0)
 			(layer "F.SilkS")
 			(uuid "d2f3c06d-e719-48c4-9d86-d6d6bfeba0e5")
 			(effects
@@ -13047,7 +13051,7 @@
 				)
 			)
 		)
-		(property "Value" "10n?"
+		(property "Value" "100n 10V"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "0234d6e0-ba23-45bd-a79d-a17b5ccf297c")
@@ -13982,7 +13986,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "d7e4d255-42d9-4056-8834-168e99f31f6e")
@@ -14541,7 +14545,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "c88fa112-11c1-42f8-944d-f17c7f4883e0")
@@ -14793,7 +14797,7 @@
 				)
 			)
 		)
-		(property "Value" "10n?"
+		(property "Value" "10n 50V X5F"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "4d089b92-8750-42e9-8d52-e05aa3e9981d")
@@ -15407,7 +15411,7 @@
 		(at 139.8 115.5 90)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
-		(property "Reference" "Rxx"
+		(property "Reference" "J21"
 			(at 1.379408 -1.370996 90)
 			(layer "F.SilkS")
 			(uuid "0bcc76c4-5205-4274-aa46-1cd4ec42c673")
@@ -16559,7 +16563,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "da4ceaf1-29f5-46f2-becc-d8ccc79f5a16")
@@ -16964,7 +16968,7 @@
 				)
 			)
 		)
-		(property "Value" "10n?"
+		(property "Value" "100n 10V"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "6e07c095-1521-440c-a579-171766b73a8b")
@@ -17620,14 +17624,14 @@
 			)
 		)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "41397840-8e63-434e-8104-fed0c321192e")
 		(at 27.550509 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X0"
-			(at 36.23637 15.721505 90)
+			(at 20.32 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "c9be8014-74bf-4104-9d7d-0fc97d9e9e85")
 			(effects
@@ -17637,7 +17641,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P5.08mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P5.08mm_Standing"
 			(at 20.32 2.47 90)
 			(layer "F.Fab")
 			(uuid "fbf1ee4d-d582-4395-a02f-1a2c4f992be5")
@@ -17795,10 +17799,10 @@
 			(layer "F.Fab")
 			(uuid "21e8d03f-95da-42a0-bb0e-ef2301ef97d3")
 		)
-		(fp_text user "K"
+		(fp_text user "A"
 			(at 43.24 0 90)
 			(layer "F.SilkS")
-			(uuid "8aaea6a4-7d9d-4194-a0b7-d440e7938400")
+			(uuid "5dd3d7da-04a8-4984-b438-f0fe6b7f9ca3")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -17818,7 +17822,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17827,7 +17831,7 @@
 			(uuid "509a64a6-6b87-4c69-a6c9-55b856c0c065")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17835,7 +17839,7 @@
 			(uuid "52dc33bc-d022-4ceb-8d9a-d1b5c4e86b5d")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17843,7 +17847,7 @@
 			(uuid "67d5b2c0-9014-4ca3-a3bc-d10b9f071efa")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17851,7 +17855,7 @@
 			(uuid "06cf8ce5-3b36-4803-a43b-a0fb0c3b6856")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17859,7 +17863,7 @@
 			(uuid "b08be404-9bb3-455f-af46-eae41ab8ded0")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17867,7 +17871,7 @@
 			(uuid "7dd74221-f4a8-4614-960e-4858d4bc79a8")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17875,7 +17879,7 @@
 			(uuid "11dd389b-26a3-4b68-8a33-f87fc81488a7")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -17883,7 +17887,7 @@
 			(uuid "5500d7e5-1433-4c99-8b73-975063f6bce3")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18101,7 +18105,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18110,7 +18114,7 @@
 			(uuid "80a741b2-0bac-4078-a0f6-653915c3e7c9")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18118,7 +18122,7 @@
 			(uuid "b4cb53c4-fb6a-4eca-b2a1-d0de0ffd635a")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18126,7 +18130,7 @@
 			(uuid "f330c852-a642-44d3-bd38-1ed3757e195c")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18134,7 +18138,7 @@
 			(uuid "924492a3-2138-4d03-89db-4a29fe81af4a")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18142,7 +18146,7 @@
 			(uuid "e1b85cd4-81e6-4422-b0f3-9df3f8a4481e")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18150,7 +18154,7 @@
 			(uuid "cf10cb74-3588-42f6-a8c8-97d7fccbee28")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18158,7 +18162,7 @@
 			(uuid "cbe7ab53-a8a9-48a0-a8cc-f119da418de5")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18166,7 +18170,7 @@
 			(uuid "fc5c94fe-49e9-4118-996e-bc3113d05814")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -18192,8 +18196,8 @@
 		(at 139.7 118.91 -90)
 		(descr "TO-126-3, Horizontal, RM 2.54mm, see https://www.diodes.com/assets/Package-Files/TO126.pdf")
 		(tags "TO-126-3 Horizontal RM 2.54mm")
-		(property "Reference" "REF**"
-			(at 2.54 -19.12 90)
+		(property "Reference" "Q2"
+			(at 2.610592 -20.229004 90)
 			(layer "F.SilkS")
 			(uuid "22b04b5e-4061-4ab1-a5a3-3da97d8f67ac")
 			(effects
@@ -18203,7 +18207,7 @@
 				)
 			)
 		)
-		(property "Value" "TO-126-3_Horizontal_TabDown_14mm"
+		(property "Value" "2N4919"
 			(at 2.54 1.9 90)
 			(layer "F.Fab")
 			(uuid "2496fb15-bd81-4937-b369-8ce1ccf762bc")
@@ -18501,7 +18505,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "12"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "58bbe0b9-6474-488f-87a2-894eb86cd075")
@@ -19695,7 +19699,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Value" "0"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "a7e1f3c7-a259-49a9-a266-c6e628273f85")
@@ -22943,7 +22947,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C22"
-			(at 2.286 3.048 180)
+			(at 3.882408 2.904004 180)
 			(layer "F.SilkS")
 			(uuid "ee0dec69-c2ff-4ae9-9bd8-39e5c81583b6")
 			(effects
@@ -24444,7 +24448,7 @@
 				)
 			)
 		)
-		(property "Value" "10n?"
+		(property "Value" "120p 10% 1kV"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "5af31a5c-9e13-42df-a28f-426e651d4ed4")
@@ -24630,7 +24634,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Value" "9k174 1%"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "585d3af4-e1d3-47b4-bb02-d61b8810155c")
@@ -26626,14 +26630,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "57397a86-dbf6-4641-9476-1e65407cf30f")
 		(at 23.500509 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X2"
-			(at 25.73637 12.221505 90)
+			(at 20.32 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "8388d872-4cbe-4037-af2a-3f2eaee95b6d")
 			(effects
@@ -26643,7 +26647,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P5.08mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P5.08mm_Standing"
 			(at 20.32 2.47 90)
 			(layer "F.Fab")
 			(uuid "be4d2112-7853-4bbb-a92b-a8afa78391b2")
@@ -26801,10 +26805,10 @@
 			(layer "F.Fab")
 			(uuid "5bcc2ace-6fe2-4898-8705-46d451aa425f")
 		)
-		(fp_text user "K"
+		(fp_text user "A"
 			(at 43.24 0 90)
 			(layer "F.SilkS")
-			(uuid "ccbf587f-dec6-47c2-bf7b-5b37a81c63ac")
+			(uuid "3e6e4393-dd02-4189-adb8-fe1de94dbf17")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -26824,7 +26828,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26833,7 +26837,7 @@
 			(uuid "22afb5e3-16aa-45cf-b076-a8e839c9d25e")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26841,7 +26845,7 @@
 			(uuid "ccfe092b-6976-4ac5-a8c9-f0e79534ef3d")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26849,7 +26853,7 @@
 			(uuid "17eda27d-4dcc-4b4e-9c3c-da1bd41e1778")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26857,7 +26861,7 @@
 			(uuid "9599ee61-879f-4f6b-bcec-02773193fdd0")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26865,7 +26869,7 @@
 			(uuid "7a59a995-e1c0-4515-bfda-777666a2b4a6")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26873,7 +26877,7 @@
 			(uuid "6c0557f2-def0-4aaf-b23f-34833f12fd95")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26881,7 +26885,7 @@
 			(uuid "97eb2df3-dbe6-4d9b-a969-ae25bfc3db23")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -26889,7 +26893,7 @@
 			(uuid "21a9c6a7-6548-421c-b5bc-555c6f635a3e")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -29226,7 +29230,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "10n 50V X5F"
 			(at 2.5 2.5 0)
 			(layer "F.Fab")
 			(uuid "0a2993ef-3f9c-45f3-adc4-fd031f931e25")
@@ -30112,7 +30116,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "bb94e444-1b37-40a7-aa33-3d348a4fc0d1")
@@ -31294,7 +31298,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
+		(property "Value" "100k 5%"
 			(at 7.62 2.92 0)
 			(layer "F.Fab")
 			(uuid "43692688-eff5-4dd8-b13c-e2ebacd47424")
@@ -31830,7 +31834,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.51)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "445083ac-3bce-4295-aa00-4cf56dee6f36")
@@ -32270,7 +32274,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "110k"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "d97414be-6e7d-4d2d-b309-4b4dc64277e7")
@@ -32447,7 +32451,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Value" "1k95 1%"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "c4da3bda-5e58-49b7-a401-9881b067d0a8")
@@ -35157,7 +35161,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.30)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "a12cb20f-b427-47d7-8bb1-bd849da63dc7")
@@ -36656,7 +36660,7 @@
 				)
 			)
 		)
-		(property "Value" "C? (0.08)"
+		(property "Value" "Cpol"
 			(at 15.8 -0.1 0)
 			(layer "F.Fab")
 			(uuid "970e5dc0-0861-4ada-aa23-d248a2bb47f2")
@@ -39009,7 +39013,7 @@
 				)
 			)
 		)
-		(property "Value" "10n?"
+		(property "Value" "120p 10% 1kV"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "dd2c55f4-e055-47a2-b312-eeae8959dfd4")
@@ -41097,7 +41101,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "b606ac94-dcd3-42dd-90bf-671d4c2c7ead")
@@ -42234,7 +42238,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100n 10V"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "313bf525-9272-4e83-8874-a5cb5065c4c3")
@@ -42574,7 +42578,7 @@
 				)
 			)
 		)
-		(property "Value" "10n?"
+		(property "Value" "10n 50V X5F"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "c3ed6c8f-cc1c-4cc2-bc77-66d364f3570b")
@@ -43416,7 +43420,7 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
 		(property "Reference" "C22"
-			(at 5.130592 -3.529004 90)
+			(at 4.680592 -3.379004 90)
 			(layer "F.SilkS")
 			(uuid "017587de-80d2-4b56-9415-f19f0155a161")
 			(effects
@@ -45423,7 +45427,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Value" "1k118 1%"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "5f70dd48-e487-4c1c-b2cf-ecf51771bf21")
@@ -46071,7 +46075,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.84)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "81d13119-b410-4d34-a840-1f15455c06fc")
@@ -47081,7 +47085,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.23)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "c93b8379-cbf3-4cae-bdf2-5546f90ccbe5")
@@ -48468,7 +48472,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48477,7 +48481,7 @@
 			(uuid "22d02c93-6114-4f73-a7fd-e0f29baaa598")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48485,7 +48489,7 @@
 			(uuid "c7892f4a-499c-449d-890f-c3ac6bc24519")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48493,7 +48497,7 @@
 			(uuid "a4247a3d-eb86-4aa5-8236-af021668c020")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48501,7 +48505,7 @@
 			(uuid "e84a6427-0272-433c-8f7a-24bc6752c560")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48509,7 +48513,7 @@
 			(uuid "7c93ce24-6385-4856-afbd-fa175af6505f")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48517,7 +48521,7 @@
 			(uuid "920a15e3-2853-4a4d-89a9-f1193868c6e1")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48525,7 +48529,7 @@
 			(uuid "0e8b5afd-2f43-43b1-8ead-c2559c0da399")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48533,7 +48537,7 @@
 			(uuid "99376a07-b0f0-4575-88f1-73a91ce2701c")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50324,14 +50328,14 @@
 			)
 		)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P5.08mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P5.08mm_Standing"
 		(layer "F.Cu")
 		(uuid "a97ab6fd-1499-47f8-a3d8-6e59174d931e")
 		(at 15.700509 118.520592 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.200 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-X6"
-			(at 4.98637 4.471505 90)
+			(at 20.32 -2.47 90)
 			(layer "F.SilkS")
 			(uuid "81a9c842-9dce-4dd0-a6a3-3fcd5a330541")
 			(effects
@@ -50341,7 +50345,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P5.08mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P5.08mm_Standing"
 			(at 20.32 2.47 90)
 			(layer "F.Fab")
 			(uuid "799f5d55-4459-45c8-b657-1c251924111c")
@@ -50499,10 +50503,10 @@
 			(layer "F.Fab")
 			(uuid "b38ba307-6851-4e34-a749-924ef3d2f254")
 		)
-		(fp_text user "K"
+		(fp_text user "A"
 			(at 43.24 0 90)
 			(layer "F.SilkS")
-			(uuid "171d8b24-3c8e-4e40-9e8a-e6633b1a28d9")
+			(uuid "55cd3d6d-f009-4d35-b248-c4071e270ea1")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -50522,7 +50526,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50531,7 +50535,7 @@
 			(uuid "70873417-3f74-4489-b8bc-d68620272f5c")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50539,7 +50543,7 @@
 			(uuid "1ae953e0-c43d-47ad-98f7-9e525501f0f6")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50547,7 +50551,7 @@
 			(uuid "c1293040-7851-427b-87bb-ca5ffbf8dffe")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50555,7 +50559,7 @@
 			(uuid "cf169497-a078-473a-a362-43fd8416c362")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50563,7 +50567,7 @@
 			(uuid "1bf39972-a94e-4d12-838f-1740067de068")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50571,7 +50575,7 @@
 			(uuid "e3575c9b-4c69-4f00-bf2b-337c48677087")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50579,7 +50583,7 @@
 			(uuid "ba329892-f395-47f3-9731-c2b072fa3636")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -50587,7 +50591,7 @@
 			(uuid "ed84c7f5-7e8a-456f-b024-9c343b62d09d")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -51326,7 +51330,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.51)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "03e4c41d-a26e-4156-b164-591ff56112aa")
@@ -51503,7 +51507,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.82)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "394f43d7-bfbe-453c-a740-9123fb2af2be")
@@ -53082,7 +53086,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Value" "4k177 1%"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "a376ffb6-0036-4f8a-bab5-982627b14c4c")
@@ -57516,7 +57520,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "c876ad5d-40b8-4559-9ff5-91451c9fa93a")
@@ -58211,7 +58215,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58220,7 +58224,7 @@
 			(uuid "8d53bca4-025e-4320-b349-69a8b95027d6")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58228,7 +58232,7 @@
 			(uuid "ef0f7495-1d56-4485-9481-f28d2f79216c")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58236,7 +58240,7 @@
 			(uuid "91ca2848-cbbb-42d3-8919-1fb7a964d305")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58244,7 +58248,7 @@
 			(uuid "be86bd07-9821-4a44-b13a-672fd5dfa4fa")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58252,7 +58256,7 @@
 			(uuid "d17867da-3622-4151-8300-490f5afe30f0")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58260,7 +58264,7 @@
 			(uuid "9639aebf-ee92-46fa-91f8-4dde882323c5")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58268,7 +58272,7 @@
 			(uuid "2d2e17b5-dfea-4237-aeb1-807ea6ecb625")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58276,7 +58280,7 @@
 			(uuid "92890cbb-6a85-4e2b-ac8e-b8aa642f26d2")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58779,7 +58783,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 40.64 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58788,7 +58792,7 @@
 			(uuid "da985e89-83b2-44d3-9340-b0fcd8a31b3d")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 270)
+			(at 35.56 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58796,7 +58800,7 @@
 			(uuid "6779aea4-af2f-4943-a7cc-70c8af0337af")
 		)
 		(pad "3" thru_hole circle
-			(at 10.16 0 270)
+			(at 30.48 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58804,7 +58808,7 @@
 			(uuid "c1ff20f8-2efe-49c4-8764-f78ced636606")
 		)
 		(pad "4" thru_hole circle
-			(at 15.24 0 270)
+			(at 25.4 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58812,7 +58816,7 @@
 			(uuid "2c0aa77f-f43a-407b-8a11-9abf2d437644")
 		)
 		(pad "5" thru_hole circle
-			(at 20.32 0 270)
+			(at 20.32 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58820,7 +58824,7 @@
 			(uuid "03ffef5d-2c16-4c1e-af91-a487b07bb089")
 		)
 		(pad "6" thru_hole circle
-			(at 25.4 0 270)
+			(at 15.24 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58828,7 +58832,7 @@
 			(uuid "7ee0fa69-49f8-4a67-8d40-5e76b60e366e")
 		)
 		(pad "7" thru_hole circle
-			(at 30.48 0 270)
+			(at 10.16 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58836,7 +58840,7 @@
 			(uuid "11597bdc-a0b3-4af9-8114-2b2ba44b1b44")
 		)
 		(pad "8" thru_hole circle
-			(at 35.56 0 270)
+			(at 5.08 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58844,7 +58848,7 @@
 			(uuid "e18ecfdb-89f8-4b2d-a409-ac3d9722eab7")
 		)
 		(pad "9" thru_hole circle
-			(at 40.64 0 270)
+			(at 0 0 90)
 			(size 1.8 1.8)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -58881,7 +58885,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Value" "1k118 1%"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "be67924e-1f4f-46f9-a656-edc0a97c1c77")
@@ -59122,7 +59126,7 @@
 		(at 146.396004 147.493592 180)
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
-		(property "Reference" "C24"
+		(property "Reference" "C1"
 			(at 1.016 2.667 0)
 			(layer "F.SilkS")
 			(uuid "631cf3f4-83d4-40b1-972f-7f332537e653")
@@ -59582,7 +59586,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "305c17eb-e8be-4da4-82d9-d09e96ddbc04")
@@ -60888,7 +60892,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (0.23)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "cdb83eca-d7b4-41a1-86aa-d87bc20a6641")
@@ -61585,16 +61589,16 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P2.54mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P2.54mm_Standing"
 		(layer "F.Cu")
 		(uuid "d4af401d-6bf0-499c-b177-83b05ed5f6aa")
 		(at 127.301964 140.113436 -90)
 		(descr "Standing diode array, 8 diodes, cathodes on a common bus wire, bus to pad 9. Pitch 0.100 in. Lead 0.024 in measured; body size and height estimated.")
 		(tags "diode array standing SIP UMACORE")
 		(property "Reference" "CL-Y5"
-			(at 11.063156 5.03596 90)
+			(at 10.807156 4.97296 90)
 			(layer "F.SilkS")
-			(uuid "b29d1396-366b-4f7a-ba66-a848a9702770")
+			(uuid "eeec2106-1229-43af-95ee-753df0394c1c")
 			(effects
 				(font
 					(size 1 1)
@@ -61602,10 +61606,10 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P2.54mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P2.54mm_Standing"
 			(at 10.16 2.47 90)
 			(layer "F.Fab")
-			(uuid "82afbdd4-e46c-4067-9f15-68ac2ec19972")
+			(uuid "80677c43-07ae-40cb-bead-9073d7810936")
 			(effects
 				(font
 					(size 1 1)
@@ -61617,7 +61621,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "87065533-9daf-4aab-840a-4221f3240c20")
+			(uuid "9c96484a-7fc8-4c82-8fe7-ddf54f78369c")
 			(effects
 				(font
 					(size 1 1)
@@ -61629,7 +61633,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e5640280-2783-4aad-9dfb-d23344e5c7b3")
+			(uuid "a054dee7-837e-40df-be98-e3989a9a2690")
 			(effects
 				(font
 					(size 1 1)
@@ -61760,10 +61764,10 @@
 			(layer "F.Fab")
 			(uuid "00b9e5a3-0ce6-4529-8aad-733278e2f2bf")
 		)
-		(fp_text user "K"
+		(fp_text user "A"
 			(at 22.59 0 90)
 			(layer "F.SilkS")
-			(uuid "31963087-a791-4d13-ba39-c6fd18bd7225")
+			(uuid "015c0a07-b378-4e4a-821e-c0e0562c704f")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -61782,16 +61786,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 270)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "be717056-67f0-47af-8498-0fdcf6c1f983")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 270)
+			(at 17.78 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61799,7 +61804,7 @@
 			(uuid "cabc9b8c-7c28-4b3c-a0bb-684c224035a6")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 270)
+			(at 15.24 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61807,7 +61812,7 @@
 			(uuid "5088ff88-2525-4b29-9c9c-06c8f808aba9")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 270)
+			(at 12.7 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61815,7 +61820,7 @@
 			(uuid "076b0c1d-d496-443a-a1d5-e542bed8a649")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 270)
+			(at 10.16 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61823,7 +61828,7 @@
 			(uuid "ca2f7a35-4c89-417e-ae9d-77b0b5d02cc4")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 270)
+			(at 7.62 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61831,7 +61836,7 @@
 			(uuid "b3a864c4-2328-410b-b9ae-43624b7769ce")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 270)
+			(at 5.08 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61839,7 +61844,7 @@
 			(uuid "4bb7075d-26a2-4cf2-890f-246d014eddf8")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 270)
+			(at 2.54 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61847,7 +61852,7 @@
 			(uuid "30514a25-047c-4dfd-8ecf-6cbf58007125")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 270)
+			(at 0 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -62333,7 +62338,7 @@
 		(at 155.5 150.25 -90)
 		(descr "TO-39-3")
 		(tags "TO-39-3")
-		(property "Reference" "REF**"
+		(property "Reference" "Q1"
 			(at 2.54 -5.82 90)
 			(layer "F.SilkS")
 			(uuid "dd04527a-8c5b-4dbe-8954-0ade06c2549d")
@@ -62344,7 +62349,7 @@
 				)
 			)
 		)
-		(property "Value" "TO-39-3"
+		(property "Value" "2N1132"
 			(at 2.54 5.82 90)
 			(layer "F.Fab")
 			(uuid "ee0e89bf-c673-438e-9997-a81b6e547fb5")
@@ -62355,7 +62360,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6815/2N1132"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -62366,7 +62371,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "LOW POWER PNP SILICON TRANSISTOR"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -62577,7 +62582,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "42614221-b0ce-49eb-87f9-ad864a51a797")
@@ -62907,7 +62912,7 @@
 				)
 			)
 		)
-		(property "Value" "TO-99-8"
+		(property "Value" "LM300"
 			(at 2.92 5.82 45)
 			(layer "F.Fab")
 			(uuid "62eb84d8-531e-45e7-aab3-8812873550b6")
@@ -62918,7 +62923,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://elparts.mekweb.eu/ds/LM300.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -62929,7 +62934,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Voltage Regulator"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -63180,7 +63185,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "47 2,5W 1%"
 			(at 10.16 3.62 0)
 			(layer "F.Fab")
 			(uuid "e540170e-9ee0-42e1-972f-1684a97ad86a")
@@ -64461,7 +64466,7 @@
 				)
 			)
 		)
-		(property "Value" "C_Disc_D6.0mm_W2.5mm_P6.30mm"
+		(property "Value" "100n 10V"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
 			(uuid "54820abe-6298-4d71-aa5c-694cb6d77618")
@@ -66994,7 +66999,7 @@
 				)
 			)
 		)
-		(property "Value" "R? (1.00)"
+		(property "Value" "75"
 			(at 7.62 2.37 0)
 			(layer "F.Fab")
 			(uuid "c1af778a-a92a-45c8-b4ff-6f0c9c15bb97")
@@ -68029,16 +68034,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 270)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "e1e692d3-6b4d-42e6-a313-cf5cad5e16e3")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 270)
+			(at 17.78 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68046,7 +68052,7 @@
 			(uuid "6ae27cd2-7494-4501-ad5b-ed56f9c126ef")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 270)
+			(at 15.24 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68054,7 +68060,7 @@
 			(uuid "1be8d3dc-230a-4c34-94c0-6a16ece21457")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 270)
+			(at 12.7 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68062,7 +68068,7 @@
 			(uuid "f48b7c94-c371-4494-852f-8abdf200d9ca")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 270)
+			(at 10.16 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68070,7 +68076,7 @@
 			(uuid "c17170fa-6f85-42fe-b24c-400c8bf5acbf")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 270)
+			(at 7.62 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68078,7 +68084,7 @@
 			(uuid "ac0fd778-90af-41d9-bad1-d8637379a2ff")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 270)
+			(at 5.08 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68086,7 +68092,7 @@
 			(uuid "6fcedc28-a561-4ec8-a142-49a6ee3cc82a")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 270)
+			(at 2.54 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68094,7 +68100,7 @@
 			(uuid "88d8c88d-1fc6-4923-b21f-9559522f7d6a")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 270)
+			(at 0 0 90)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68245,7 +68251,7 @@
 			)
 		)
 	)
-	(footprint "umacore:D_Array_8_CommonK_P2.54mm_Standing"
+	(footprint "umacore:D_Array_8_CommonA_P2.54mm_Standing"
 		(layer "F.Cu")
 		(uuid "ebdf96b3-cb3b-4809-9e22-9abd5634bc97")
 		(at 132.5 135 90)
@@ -68262,7 +68268,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK_P2.54mm_Standing"
+		(property "Value" "D_Array_8_CommonA_P2.54mm_Standing"
 			(at 10.16 2.47 90)
 			(layer "F.Fab")
 			(uuid "b2d0bf88-353b-4be2-b605-b38a7c315529")
@@ -68420,10 +68426,10 @@
 			(layer "F.Fab")
 			(uuid "661ab732-b949-4668-8dd4-28c1677b2a68")
 		)
-		(fp_text user "K"
-			(at 19.229408 -0.520996 90)
+		(fp_text user "A"
+			(at 22.59 0 90)
 			(layer "F.SilkS")
-			(uuid "86b8d924-257f-429d-bc17-af9bf2301390")
+			(uuid "a52ab24d-600b-4352-b5cb-c7ef157eaa93")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -68442,16 +68448,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 90)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "c10e3656-b7e0-4384-a362-a24a952cfb0d")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 90)
+			(at 17.78 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68459,7 +68466,7 @@
 			(uuid "fe2c5085-569d-4f96-99d2-a3430e7bc1b4")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 90)
+			(at 15.24 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68467,7 +68474,7 @@
 			(uuid "a065159d-4a75-45fa-9734-ddd85a20495b")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 90)
+			(at 12.7 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68475,7 +68482,7 @@
 			(uuid "2fa5f649-308c-47cd-894f-5ece7d2b55d7")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 90)
+			(at 10.16 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68483,7 +68490,7 @@
 			(uuid "7a35ac8d-b823-4216-a5e6-33564b94bcdd")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 90)
+			(at 7.62 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68491,7 +68498,7 @@
 			(uuid "3243a378-b916-4ac5-bb15-63361849ecb1")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 90)
+			(at 5.08 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68499,7 +68506,7 @@
 			(uuid "0c971ab8-744b-4827-9322-ca4312fb07ea")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 90)
+			(at 2.54 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -68507,7 +68514,7 @@
 			(uuid "28d7c5b7-4647-41ae-b711-9da47729d924")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 90)
+			(at 0 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72180,16 +72187,17 @@
 				)
 			)
 		)
-		(pad "1" thru_hole rect
-			(at 0 0 90)
+		(pad "1" thru_hole roundrect
+			(at 20.32 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(roundrect_rratio 0.3333333333)
 			(uuid "ab73e035-99db-47c3-9892-f6e408a5399d")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 0 90)
+			(at 17.78 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72197,7 +72205,7 @@
 			(uuid "3b3fa8ca-bb19-4a30-ae52-a94c9cc52dfb")
 		)
 		(pad "3" thru_hole circle
-			(at 5.08 0 90)
+			(at 15.24 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72205,7 +72213,7 @@
 			(uuid "500bdc25-9c16-4192-a4c6-04df35360d6d")
 		)
 		(pad "4" thru_hole circle
-			(at 7.62 0 90)
+			(at 12.7 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72213,7 +72221,7 @@
 			(uuid "42a1f6fc-3f7b-43d3-a43a-4e8a69353868")
 		)
 		(pad "5" thru_hole circle
-			(at 10.16 0 90)
+			(at 10.16 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72221,7 +72229,7 @@
 			(uuid "56833a8a-edf8-46d6-817b-09338a907846")
 		)
 		(pad "6" thru_hole circle
-			(at 12.7 0 90)
+			(at 7.62 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72229,7 +72237,7 @@
 			(uuid "e9c3aa66-5c46-4416-abc5-24ec949b6af3")
 		)
 		(pad "7" thru_hole circle
-			(at 15.24 0 90)
+			(at 5.08 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72237,7 +72245,7 @@
 			(uuid "7cff91a5-e8c7-404e-a86e-4a0d35366e67")
 		)
 		(pad "8" thru_hole circle
-			(at 17.78 0 90)
+			(at 2.54 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -72245,7 +72253,7 @@
 			(uuid "78b3c916-19a0-4dc4-9f02-767267b16e45")
 		)
 		(pad "9" thru_hole circle
-			(at 20.32 0 90)
+			(at 0 0 270)
 			(size 1.5 1.5)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -675475,20 +675483,21 @@
 				(xy 13.476595 29.763726) (xy 13.588052 29.956774) (xy 13.588057 29.95678) (xy 13.588058 29.956782)
 				(xy 13.723751 30.133622) (xy 13.723757 30.133629) (xy 13.88137 30.291242) (xy 13.881377 30.291248)
 				(xy 13.967697 30.357483) (xy 14.058226 30.426948) (xy 14.188001 30.501874) (xy 14.236216 30.55244)
-				(xy 14.25 30.60926) (xy 14.25 50.284767) (xy 14.248939 50.300953) (xy 14.235093 50.406117) (xy 14.226715 50.437384)
-				(xy 14.189259 50.527811) (xy 14.173089 50.555825) (xy 14.170879 50.558705) (xy 14.169143 50.560968)
-				(xy 14.112725 50.602181) (xy 14.070754 50.6095) (xy 14.004984 50.6095) (xy 13.902204 50.62) (xy 13.902203 50.620001)
-				(xy 13.735664 50.675186) (xy 13.735662 50.675187) (xy 13.586348 50.767286) (xy 13.586344 50.767289)
-				(xy 13.462289 50.891344) (xy 13.462286 50.891348) (xy 13.370187 51.040662) (xy 13.370186 51.040664)
-				(xy 13.315001 51.207203) (xy 13.315 51.207204) (xy 13.3045 51.309984) (xy 13.3045 53.310015) (xy 13.315 53.412795)
-				(xy 13.370185 53.579331) (xy 13.370189 53.57934) (xy 13.392382 53.61532) (xy 13.410822 53.682712)
-				(xy 13.392381 53.745513) (xy 13.315187 53.870662) (xy 13.315186 53.870664) (xy 13.260001 54.037203)
-				(xy 13.26 54.037204) (xy 13.2495 54.139984) (xy 13.2495 56.140015) (xy 13.26 56.242795) (xy 13.260001 56.242797)
-				(xy 13.269007 56.269975) (xy 13.315186 56.409335) (xy 13.315187 56.409337) (xy 13.407286 56.558651)
-				(xy 13.407289 56.558655) (xy 13.463681 56.615047) (xy 13.497166 56.67637) (xy 13.5 56.702728) (xy 13.5 56.75)
-				(xy 14.097801 57.347801) (xy 14.108496 57.359996) (xy 14.173075 57.444157) (xy 14.18926 57.472191)
-				(xy 14.226715 57.562616) (xy 14.235093 57.593882) (xy 14.248939 57.699046) (xy 14.25 57.715232)
-				(xy 14.25 76.808984) (xy 14.230315 76.876023) (xy 14.188001 76.916371) (xy 14.003226 77.023052)
+				(xy 14.25 30.60926) (xy 14.25 50.284767) (xy 14.248939 50.300953) (xy 14.235093 50.406117) (xy 14.226715 50.437383)
+				(xy 14.18926 50.527808) (xy 14.173075 50.555842) (xy 14.108496 50.640003) (xy 14.097801 50.652198)
+				(xy 13.5 51.249999) (xy 13.5 51.482509) (xy 13.483389 51.544506) (xy 13.476595 51.556272) (xy 13.476592 51.55628)
+				(xy 13.391293 51.762209) (xy 13.39129 51.762219) (xy 13.333597 51.977534) (xy 13.333594 51.977547)
+				(xy 13.304501 52.198533) (xy 13.3045 52.198549) (xy 13.3045 52.42145) (xy 13.304501 52.421466) (xy 13.333594 52.642452)
+				(xy 13.333595 52.642457) (xy 13.333596 52.642463) (xy 13.382226 52.823953) (xy 13.39129 52.85778)
+				(xy 13.391293 52.85779) (xy 13.476593 53.063722) (xy 13.476595 53.063727) (xy 13.483385 53.075486)
+				(xy 13.5 53.13749) (xy 13.5 54.217247) (xy 13.483387 54.279247) (xy 13.421598 54.386266) (xy 13.421593 54.386277)
+				(xy 13.336293 54.592209) (xy 13.33629 54.592219) (xy 13.308156 54.697219) (xy 13.278597 54.807534)
+				(xy 13.278594 54.807547) (xy 13.249501 55.028533) (xy 13.2495 55.028549) (xy 13.2495 55.25145) (xy 13.249501 55.251466)
+				(xy 13.278594 55.472452) (xy 13.278595 55.472457) (xy 13.278596 55.472463) (xy 13.33564 55.685354)
+				(xy 13.33629 55.68778) (xy 13.336293 55.68779) (xy 13.421593 55.893722) (xy 13.4216 55.893737) (xy 13.483386 56.00075)
+				(xy 13.5 56.062751) (xy 13.5 56.75) (xy 14.097801 57.347801) (xy 14.108496 57.359996) (xy 14.173075 57.444157)
+				(xy 14.18926 57.472191) (xy 14.226715 57.562616) (xy 14.235093 57.593882) (xy 14.248939 57.699046)
+				(xy 14.25 57.715232) (xy 14.25 76.808984) (xy 14.230315 76.876023) (xy 14.188001 76.916371) (xy 14.003226 77.023052)
 				(xy 14.003217 77.023058) (xy 13.826377 77.158751) (xy 13.82637 77.158757) (xy 13.668757 77.31637)
 				(xy 13.668751 77.316377) (xy 13.533058 77.493217) (xy 13.533052 77.493226) (xy 13.421595 77.686273)
 				(xy 13.421593 77.686277) (xy 13.336293 77.892209) (xy 13.33629 77.892219) (xy 13.278597 78.107534)
@@ -675497,53 +675506,87 @@
 				(xy 13.336293 78.98779) (xy 13.418127 79.185354) (xy 13.421595 79.193726) (xy 13.533052 79.386774)
 				(xy 13.533057 79.38678) (xy 13.533058 79.386782) (xy 13.668751 79.563622) (xy 13.668757 79.563629)
 				(xy 13.82637 79.721242) (xy 13.826377 79.721248) (xy 13.896534 79.775081) (xy 14.003226 79.856948)
-				(xy 14.188002 79.963629) (xy 14.236216 80.014194) (xy 14.25 80.071014) (xy 14.25 82.7155) (xy 14.230315 82.782539)
-				(xy 14.177511 82.828294) (xy 14.126 82.8395) (xy 13.844984 82.8395) (xy 13.742204 82.85) (xy 13.742203 82.850001)
-				(xy 13.575664 82.905186) (xy 13.575662 82.905187) (xy 13.426348 82.997286) (xy 13.426344 82.997289)
-				(xy 13.302289 83.121344) (xy 13.302286 83.121348) (xy 13.210187 83.270662) (xy 13.210186 83.270664)
-				(xy 13.155001 83.437203) (xy 13.155 83.437204) (xy 13.1445 83.539984) (xy 13.1445 85.540015) (xy 13.155 85.642795)
-				(xy 13.155001 85.642797) (xy 13.210186 85.809334) (xy 13.230041 85.841523) (xy 13.231538 85.84395)
-				(xy 13.25 85.909048) (xy 13.25 86) (xy 14.097801 86.847801) (xy 14.108496 86.859996) (xy 14.173075 86.944157)
-				(xy 14.18926 86.972191) (xy 14.226715 87.062616) (xy 14.235093 87.093882) (xy 14.248939 87.199046)
-				(xy 14.25 87.215232) (xy 14.25 106.162994) (xy 14.230315 106.230033) (xy 14.177511 106.275788) (xy 14.173454 106.277555)
-				(xy 14.091267 106.311598) (xy 13.898226 106.423052) (xy 13.898217 106.423058) (xy 13.721377 106.558751)
-				(xy 13.72137 106.558757) (xy 13.563757 106.71637) (xy 13.563751 106.716377) (xy 13.428058 106.893217)
-				(xy 13.428052 106.893226) (xy 13.316595 107.086273) (xy 13.316593 107.086277) (xy 13.231293 107.292209)
-				(xy 13.23129 107.292219) (xy 13.173597 107.507534) (xy 13.173594 107.507547) (xy 13.144501 107.728533)
-				(xy 13.1445 107.728549) (xy 13.1445 107.95145) (xy 13.144501 107.951466) (xy 13.173594 108.172452)
-				(xy 13.173595 108.172457) (xy 13.173596 108.172463) (xy 13.23129 108.38778) (xy 13.231293 108.38779)
-				(xy 13.30657 108.569524) (xy 13.316595 108.593726) (xy 13.428052 108.786774) (xy 13.428057 108.78678)
-				(xy 13.428058 108.786782) (xy 13.563751 108.963622) (xy 13.563757 108.963629) (xy 13.72137 109.121242)
-				(xy 13.721376 109.121247) (xy 13.898226 109.256948) (xy 14.091274 109.368405) (xy 14.297219 109.45371)
-				(xy 14.512537 109.511404) (xy 14.733543 109.5405) (xy 14.73355 109.5405) (xy 14.95645 109.5405)
-				(xy 14.956457 109.5405) (xy 15.177463 109.511404) (xy 15.343409 109.466939) (xy 15.413256 109.468602)
-				(xy 15.471119 109.507765) (xy 15.498623 109.571993) (xy 15.4995 109.586714) (xy 15.4995 109.598422)
-				(xy 15.53029 109.792826) (xy 15.591117 109.980029) (xy 15.64333 110.082502) (xy 15.680476 110.155405)
-				(xy 15.726318 110.218501) (xy 15.749798 110.284306) (xy 15.75 110.291386) (xy 15.75 111) (xy 133.853864 111)
-				(xy 133.920903 111.019685) (xy 133.966658 111.072489) (xy 133.973639 111.091906) (xy 133.991291 111.157783)
-				(xy 133.991293 111.15779) (xy 134.076593 111.363722) (xy 134.076595 111.363726) (xy 134.188052 111.556774)
-				(xy 134.188057 111.55678) (xy 134.188058 111.556782) (xy 134.323751 111.733622) (xy 134.323757 111.733629)
-				(xy 134.48137 111.891242) (xy 134.481376 111.891247) (xy 134.658226 112.026948) (xy 134.851274 112.138405)
-				(xy 135.057219 112.22371) (xy 135.17857 112.256225) (xy 135.23823 112.29259) (xy 135.268759 112.355437)
-				(xy 135.260464 112.424812) (xy 135.215979 112.47869) (xy 135.149427 112.499965) (xy 135.146476 112.5)
-				(xy 117.249999 112.5) (xy 116 113.749999) (xy 116 114.390354) (xy 115.999618 114.400077) (xy 115.9995 114.401577)
-				(xy 115.9995 114.59842) (xy 115.999617 114.599906) (xy 116 114.60964) (xy 116 115.565097) (xy 115.998939 115.581283)
-				(xy 115.987588 115.667497) (xy 115.97921 115.698763) (xy 115.949071 115.771526) (xy 115.932885 115.799561)
-				(xy 115.884936 115.862048) (xy 115.862048 115.884936) (xy 115.799561 115.932885) (xy 115.771526 115.949071)
-				(xy 115.698763 115.97921) (xy 115.667497 115.987588) (xy 115.594079 115.997254) (xy 115.581281 115.998939)
-				(xy 115.565097 116) (xy 109.749999 116) (xy 109.603553 116.146447) (xy 108.152198 117.597801) (xy 108.140003 117.608496)
-				(xy 108.055842 117.673075) (xy 108.027808 117.68926) (xy 107.937383 117.726715) (xy 107.906117 117.735093)
-				(xy 107.812291 117.747446) (xy 107.800951 117.748939) (xy 107.784767 117.75) (xy 38.465233 117.75)
-				(xy 38.449048 117.748939) (xy 38.436024 117.747224) (xy 38.343882 117.735093) (xy 38.312616 117.726715)
-				(xy 38.222191 117.68926) (xy 38.194157 117.673075) (xy 38.109996 117.608496) (xy 38.097801 117.597801)
-				(xy 34.5 114) (xy 34.292893 114) (xy 13.008126 114) (xy 12.991941 113.998939) (xy 12.978917 113.997224)
-				(xy 12.886775 113.985093) (xy 12.855508 113.976715) (xy 12.765081 113.939259) (xy 12.737048 113.923074)
-				(xy 12.659398 113.863491) (xy 12.636508 113.840601) (xy 12.576925 113.762951) (xy 12.56074 113.734918)
-				(xy 12.523284 113.644491) (xy 12.514906 113.613223) (xy 12.501061 113.508059) (xy 12.5 113.491874)
-				(xy 12.5 29.008125) (xy 12.501061 28.99194) (xy 12.514906 28.886776) (xy 12.523284 28.855508) (xy 12.56074 28.765081)
-				(xy 12.576923 28.73705) (xy 12.636513 28.659392) (xy 12.659392 28.636513) (xy 12.73705 28.576923)
-				(xy 12.765079 28.56074) (xy 12.855509 28.523283) (xy 12.886775 28.514906) (xy 12.991941 28.501061)
-				(xy 13.008126 28.5) (xy 13.219567 28.5)
+				(xy 14.188002 79.963629) (xy 14.236216 80.014194) (xy 14.25 80.071014) (xy 14.25 81.042775) (xy 14.230315 81.109814)
+				(xy 14.182297 81.153259) (xy 14.17239 81.158306) (xy 14.00679 81.27862) (xy 13.862032 81.423378)
+				(xy 13.741719 81.588978) (xy 13.648785 81.771368) (xy 13.585526 81.966057) (xy 13.553504 82.16824)
+				(xy 13.553504 82.372943) (xy 13.585527 82.575127) (xy 13.585527 82.57513) (xy 13.64346 82.753427)
+				(xy 13.645455 82.823268) (xy 13.609375 82.883101) (xy 13.577944 82.904122) (xy 13.575673 82.905181)
+				(xy 13.426345 82.997288) (xy 13.302289 83.121344) (xy 13.302286 83.121348) (xy 13.210187 83.270662)
+				(xy 13.210186 83.270664) (xy 13.155001 83.437203) (xy 13.155 83.437204) (xy 13.1445 83.539984) (xy 13.1445 85.540015)
+				(xy 13.155 85.642795) (xy 13.155001 85.642797) (xy 13.210186 85.809334) (xy 13.229331 85.840372)
+				(xy 13.231538 85.84395) (xy 13.25 85.909048) (xy 13.25 86) (xy 14.097801 86.847801) (xy 14.108496 86.859996)
+				(xy 14.173075 86.944157) (xy 14.18926 86.972191) (xy 14.226715 87.062616) (xy 14.235093 87.093882)
+				(xy 14.248939 87.199046) (xy 14.25 87.215232) (xy 14.25 106.162994) (xy 14.230315 106.230033) (xy 14.177511 106.275788)
+				(xy 14.173453 106.277555) (xy 14.124627 106.29778) (xy 14.091267 106.311598) (xy 13.898226 106.423052)
+				(xy 13.898217 106.423058) (xy 13.721377 106.558751) (xy 13.72137 106.558757) (xy 13.563757 106.71637)
+				(xy 13.563751 106.716377) (xy 13.428058 106.893217) (xy 13.428052 106.893226) (xy 13.316595 107.086273)
+				(xy 13.316593 107.086277) (xy 13.231293 107.292209) (xy 13.23129 107.292219) (xy 13.173597 107.507534)
+				(xy 13.173594 107.507547) (xy 13.144501 107.728533) (xy 13.1445 107.728549) (xy 13.1445 107.95145)
+				(xy 13.144501 107.951466) (xy 13.173594 108.172452) (xy 13.173595 108.172457) (xy 13.173596 108.172463)
+				(xy 13.230609 108.385238) (xy 13.23129 108.38778) (xy 13.231293 108.38779) (xy 13.316593 108.593722)
+				(xy 13.316595 108.593726) (xy 13.428052 108.786774) (xy 13.428057 108.78678) (xy 13.428058 108.786782)
+				(xy 13.563751 108.963622) (xy 13.563757 108.963629) (xy 13.72137 109.121242) (xy 13.721376 109.121247)
+				(xy 13.898226 109.256948) (xy 14.091274 109.368405) (xy 14.297219 109.45371) (xy 14.512537 109.511404)
+				(xy 14.733543 109.5405) (xy 14.73355 109.5405) (xy 14.95645 109.5405) (xy 14.956457 109.5405) (xy 15.177463 109.511404)
+				(xy 15.343409 109.466939) (xy 15.413256 109.468602) (xy 15.471119 109.507765) (xy 15.498623 109.571993)
+				(xy 15.4995 109.586714) (xy 15.4995 109.598422) (xy 15.53029 109.792826) (xy 15.591117 109.980029)
+				(xy 15.64333 110.082502) (xy 15.680476 110.155405) (xy 15.726318 110.218501) (xy 15.749798 110.284306)
+				(xy 15.75 110.291386) (xy 15.75 111) (xy 133.853864 111) (xy 133.920903 111.019685) (xy 133.966658 111.072489)
+				(xy 133.973639 111.091906) (xy 133.991291 111.157783) (xy 133.991293 111.15779) (xy 134.076593 111.363722)
+				(xy 134.076595 111.363726) (xy 134.188052 111.556774) (xy 134.188057 111.55678) (xy 134.188058 111.556782)
+				(xy 134.323751 111.733622) (xy 134.323757 111.733629) (xy 134.48137 111.891242) (xy 134.481377 111.891248)
+				(xy 134.503253 111.908034) (xy 134.658226 112.026948) (xy 134.851274 112.138405) (xy 134.98114 112.192197)
+				(xy 135.04437 112.218388) (xy 135.057219 112.22371) (xy 135.17857 112.256225) (xy 135.23823 112.29259)
+				(xy 135.268759 112.355437) (xy 135.260464 112.424812) (xy 135.215979 112.47869) (xy 135.149427 112.499965)
+				(xy 135.146476 112.5) (xy 117.249999 112.5) (xy 116 113.749999) (xy 116 114.390354) (xy 115.999618 114.400077)
+				(xy 115.9995 114.401577) (xy 115.9995 114.59842) (xy 115.999617 114.599906) (xy 116 114.60964) (xy 116 115.565097)
+				(xy 115.998939 115.581283) (xy 115.987588 115.667497) (xy 115.97921 115.698763) (xy 115.949071 115.771526)
+				(xy 115.932885 115.799561) (xy 115.884936 115.862048) (xy 115.862048 115.884936) (xy 115.799561 115.932885)
+				(xy 115.771526 115.949071) (xy 115.698763 115.97921) (xy 115.667497 115.987588) (xy 115.594079 115.997254)
+				(xy 115.581281 115.998939) (xy 115.565097 116) (xy 109.749999 116) (xy 109.603553 116.146447) (xy 108.152198 117.597801)
+				(xy 108.140003 117.608496) (xy 108.055842 117.673075) (xy 108.027808 117.68926) (xy 107.937383 117.726715)
+				(xy 107.906117 117.735093) (xy 107.812291 117.747446) (xy 107.800951 117.748939) (xy 107.784767 117.75)
+				(xy 38.465233 117.75) (xy 38.449048 117.748939) (xy 38.436024 117.747224) (xy 38.343882 117.735093)
+				(xy 38.312616 117.726715) (xy 38.222191 117.68926) (xy 38.194157 117.673075) (xy 38.109996 117.608496)
+				(xy 38.097801 117.597801) (xy 34.5 114) (xy 34.292893 114) (xy 13.008126 114) (xy 12.991941 113.998939)
+				(xy 12.978917 113.997224) (xy 12.886775 113.985093) (xy 12.855508 113.976715) (xy 12.765081 113.939259)
+				(xy 12.737048 113.923074) (xy 12.659398 113.863491) (xy 12.636508 113.840601) (xy 12.576925 113.762951)
+				(xy 12.56074 113.734918) (xy 12.523284 113.644491) (xy 12.514906 113.613223) (xy 12.501061 113.508059)
+				(xy 12.5 113.491874) (xy 12.5 112.797648) (xy 69.9995 112.797648) (xy 69.9995 113.002351) (xy 70.031522 113.204534)
+				(xy 70.094781 113.399223) (xy 70.14199 113.491874) (xy 70.169656 113.546172) (xy 70.187715 113.581613)
+				(xy 70.308028 113.747213) (xy 70.452786 113.891971) (xy 70.58096 113.985093) (xy 70.61839 114.012287)
+				(xy 70.706048 114.056951) (xy 70.800776 114.105218) (xy 70.800778 114.105218) (xy 70.800781 114.10522)
+				(xy 70.905137 114.139127) (xy 70.995465 114.168477) (xy 71.096557 114.184488) (xy 71.197648 114.2005)
+				(xy 71.197649 114.2005) (xy 71.402351 114.2005) (xy 71.402352 114.2005) (xy 71.604534 114.168477)
+				(xy 71.799219 114.10522) (xy 71.98161 114.012287) (xy 72.0875 113.935354) (xy 72.147213 113.891971)
+				(xy 72.147215 113.891968) (xy 72.147219 113.891966) (xy 72.291966 113.747219) (xy 72.291968 113.747215)
+				(xy 72.291971 113.747213) (xy 72.359883 113.653738) (xy 72.412287 113.58161) (xy 72.439515 113.528171)
+				(xy 72.48749 113.477376) (xy 72.555311 113.460581) (xy 72.621446 113.483118) (xy 72.660484 113.528171)
+				(xy 72.669656 113.546172) (xy 72.687715 113.581613) (xy 72.808028 113.747213) (xy 72.952786 113.891971)
+				(xy 73.08096 113.985093) (xy 73.11839 114.012287) (xy 73.206048 114.056951) (xy 73.300776 114.105218)
+				(xy 73.300778 114.105218) (xy 73.300781 114.10522) (xy 73.405137 114.139127) (xy 73.495465 114.168477)
+				(xy 73.596557 114.184488) (xy 73.697648 114.2005) (xy 73.697649 114.2005) (xy 73.902351 114.2005)
+				(xy 73.902352 114.2005) (xy 74.104534 114.168477) (xy 74.299219 114.10522) (xy 74.48161 114.012287)
+				(xy 74.5875 113.935354) (xy 74.647213 113.891971) (xy 74.647215 113.891968) (xy 74.647219 113.891966)
+				(xy 74.791966 113.747219) (xy 74.791968 113.747215) (xy 74.791971 113.747213) (xy 74.859883 113.653738)
+				(xy 74.912287 113.58161) (xy 75.00522 113.399219) (xy 75.068477 113.204534) (xy 75.1005 113.002352)
+				(xy 75.1005 112.797648) (xy 75.068477 112.595466) (xy 75.00522 112.400781) (xy 75.005218 112.400778)
+				(xy 75.005218 112.400776) (xy 74.959219 112.3105) (xy 74.912287 112.21839) (xy 74.898027 112.198763)
+				(xy 74.791971 112.052786) (xy 74.647213 111.908028) (xy 74.481613 111.787715) (xy 74.481612 111.787714)
+				(xy 74.48161 111.787713) (xy 74.424653 111.758691) (xy 74.299223 111.694781) (xy 74.104534 111.631522)
+				(xy 73.929995 111.603878) (xy 73.902352 111.5995) (xy 73.697648 111.5995) (xy 73.673329 111.603351)
+				(xy 73.495465 111.631522) (xy 73.300776 111.694781) (xy 73.118386 111.787715) (xy 72.952786 111.908028)
+				(xy 72.808028 112.052786) (xy 72.687713 112.218388) (xy 72.660484 112.271828) (xy 72.61251 112.322623)
+				(xy 72.544688 112.339418) (xy 72.478554 112.31688) (xy 72.439516 112.271828) (xy 72.412286 112.218388)
+				(xy 72.291971 112.052786) (xy 72.147213 111.908028) (xy 71.981613 111.787715) (xy 71.981612 111.787714)
+				(xy 71.98161 111.787713) (xy 71.924653 111.758691) (xy 71.799223 111.694781) (xy 71.604534 111.631522)
+				(xy 71.429995 111.603878) (xy 71.402352 111.5995) (xy 71.197648 111.5995) (xy 71.173329 111.603351)
+				(xy 70.995465 111.631522) (xy 70.800776 111.694781) (xy 70.618386 111.787715) (xy 70.452786 111.908028)
+				(xy 70.308028 112.052786) (xy 70.187715 112.218386) (xy 70.094781 112.400776) (xy 70.031522 112.595465)
+				(xy 69.9995 112.797648) (xy 12.5 112.797648) (xy 12.5 29.008125) (xy 12.501061 28.99194) (xy 12.514906 28.886776)
+				(xy 12.523284 28.855508) (xy 12.56074 28.765081) (xy 12.576923 28.73705) (xy 12.636513 28.659392)
+				(xy 12.659392 28.636513) (xy 12.73705 28.576923) (xy 12.765079 28.56074) (xy 12.855509 28.523283)
+				(xy 12.886775 28.514906) (xy 12.991941 28.501061) (xy 13.008126 28.5) (xy 13.219567 28.5)
 			)
 		)
 		(filled_polygon
