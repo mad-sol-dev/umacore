@@ -2,11 +2,9 @@
 
 [← Circuit structure](driver_board_circuit.md)
 
-Running notes on what the board does and why, kept while the tracing is checked and before the board is powered. An interactive model of one cycle, built from these notes, runs on the project's [GitHub Pages](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) (from github.com, download [driver_board_model.html](driver_board_model.html) and open it in a browser). The connections the model relies on are checked against the netlist of the KiCad schematic by `tools/check_model_nets.py` (92 checks, all passing on 22 December 2026). Written by Claude from the traced KiCad board and the maintainer's measurements on the board. Every point says where it comes from:
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
 
-- *measured*: by the maintainer, on the board
-- *traced*: from the KiCad project, board and schematic (state of 22 December 2026)
-- *assumed*: Claude's reading, not confirmed
+Running notes on what the board does and why, kept while the tracing is checked and before the board is powered. An interactive model of one cycle, built from these notes, runs on the project's [GitHub Pages](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) (from github.com, download [driver_board_model.html](driver_board_model.html) and open it in a browser). The connections the model relies on are checked against the netlist of the KiCad schematic by `tools/check_model_nets.py` (92 checks, all passing on 22 December 2026). *Traced* refers to the state of 22 December 2026.
 
 ## VCC_TIM, the supply of the timing parts
 

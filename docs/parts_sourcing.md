@@ -2,7 +2,7 @@
 
 [← Overview](../README.md) · [Parts availability](parts_availability.md)
 
-Written by Claude from the maintainer's notes. Who did what: see [How this came about](../README.md#how-this-came-about).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
 
 Old stock (NOS) bought or on order for the driver board and core board replica. Prices in EUR incl. VAT.
 

@@ -2,7 +2,7 @@
 
 [← Overview](../README.md)
 
-Written by Claude from the maintainer's photos, notes and part readings. Who did what: see [How this came about](../README.md#how-this-came-about).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
 
 <img src="../photos/module_overview.jpg" width="700" alt="Core plane with the shield removed">
 
@@ -23,7 +23,7 @@ Besides the core plane and the diode matrices the core board carries its own ele
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
 | IC6, IC8, IC9, IC11, IC12 | SN7524N | 5 × dual sense amplifier | reading the cores |
-| IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | probably the inhibit drivers |
+| IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | probably the inhibit drivers, see [core plane wire ends](#core-plane-wire-ends) |
 | IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | probably the data register |
 | IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | logic |
 | IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | logic |
@@ -47,7 +47,14 @@ The core board carries the card-edge connector to the backplane. The driver boar
 
 ## Core plane wire ends
 
-Along the top edge of the core plane the silkscreen names the wire ends I0–I9 and S0–S9 (*read* by the maintainer). Each label stands under a pair of pads. The I pairs are round pads with a "+" printed over the right pad of each pair (*read* by the maintainer); the S pairs are pads at the resistor rows RN1–RN3. Claude's reading: I = inhibit, S = sense, each label one winding with its two ends (*assumed*). The maintainer suspects the I pairs are the sense lines instead, since they are twisted pairs; Claude's reading of the close-up photos keeps I = inhibit (see [model of the plane](#model-of-the-plane)). Open.
+Along the top edge of the core plane the silkscreen names the wire ends I0–I9 and S0–S9 (*read* by the maintainer). Each label stands under a pair of pads. The I pairs are round pads with a "+" printed over the right pad of each pair (*read* by the maintainer); the S pairs are pads at the resistor rows RN1–RN3. I = inhibit, S = sense, each label one winding with its two ends (*assumed*).
+
+The copper in the solder-side scan supports this (*assumed*, Claude's reading of the scan, 24 December 2026; not drawn in KiCad yet):
+
+- All ten S pairs run from RN1–RN3 straight to pins 2/3 and 6/7 of the five SN7524, the differential inputs (TI Memory Interface Data Book 1977, p. 42): RN1 to IC6, RN2 to IC8 and IC9, RN3 to IC11 and IC12.
+- The I pads run in bundles up to the SN75453 row. Four tracks can be followed from driver outputs (pins 3 and 5) into the bundles; the others were not followed one by one.
+
+The I pairs being twisted had first suggested sense lines, but that was only a guess (the maintainer).
 
 Which label belongs to which pads was read by Claude from a screenshot of the scan with the labels. Pad positions are KiCad coordinates on the component side, y ≈ 110.8 mm.
 
@@ -136,8 +143,7 @@ Wire length (*assumed*): on the mirrored path the wires on A59 run almost the fu
 | Path | from the I9 and I8 pads a twisted copper pair runs along the top edge to the top left corner of the plane | *read* by the maintainer |
 | Inside the plane | one wire crosses down over the row ends and enters the cores in the middle of the plane; the other goes down along the left edge of the left mat column and threads into the last row at the bottom | *read* by the maintainer |
 | Same pair in the solder-side scan | the first wire enters at the top row of the lower left mat, the second runs down along the edge of the left mat column and enters its bottom row | *assumed* (Claude's reading of the scan) |
-| Function, the maintainer's reading | sense lines (twisted, woven through a mat) | open |
-| Function, Claude's reading | inhibit, one winding per field; see [model of the plane](#model-of-the-plane) | *assumed* |
+| Function | inhibit, one winding per field; see [core plane wire ends](#core-plane-wire-ends) and [model of the plane](#model-of-the-plane) | *assumed* (Claude) |
 
 ### Green wires to S0–S9
 
@@ -224,7 +230,7 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 - The chandelier and the via tracks in KiCad as tracks (so far graphic lines only). Then `board_nets.py` turns the round-pad-to-contact assignment into a *traced* one.
 - The copper path inside the plane: the logic and the photos from the left both give the turn into the other half. Still open: the order within a finger pair (nested or crossed in the bundle). An electrical cross-check, not needed: `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path; the mirrored path expects about 0.6 Ω less.
 - Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.
-- I and S: which pair is sense and which inhibit. Following the copper from the I and S pads to the ICs settles it: SN7524 inputs mean sense, SN75453 outputs inhibit. The resistance from `WI9N` to `WI9P` would show whether one pair is one winding.
+- I and S: draw the tracks from the I and S pads to the SN75453 and SN7524 in KiCad; that turns the reading from the scan into a *traced* one. The resistance from `WI9N` to `WI9P` would show whether one pair is one winding.
 - The diode matrices: draw the bars, diodes and their tracks to A36–A43 and A60–A67 in KiCad (started by the maintainer), then a check in `tools/` of the rules in [diode matrices](#diode-matrices); a diode test from a few wire ends to the group contacts, both polarities, confirms it on the board.
 - The round-trip column of the first measurement sheet: its values lie 0.3–0.5 Ω above the sum of two one-way values. With 0.28 Ω test leads a round trip should read below that sum, as the finger-to-finger values do; the second probe point is not recorded.
 
@@ -257,6 +263,6 @@ This is the usual pattern for such memories, not something traced on this module
 
 ## Notes on the part list
 
-The labels I0–I9 and S0–S9 point to 10 inhibit and 10 sense lines (*assumed*, see [core plane wire ends](#core-plane-wire-ends); which of the two is sense is open, see [core plane wiring](#core-plane-wiring)). The five SN7524 give 10 sense channels, one per S line. The ten SN75453 give 20 driver channels, two per I line; why two is open. Ten bits fit the driver board, which decodes 10 address bits into 32 × 32 drive lines: 1024 words × 10 bit is the same 10 240 cores as the 512 × 20 counted on the photos, with two 32 × 16 blocks per bit (*assumed*). The organisation stays unverified.
+The labels I0–I9 and S0–S9 point to 10 inhibit and 10 sense lines (*assumed*, see [core plane wire ends](#core-plane-wire-ends)). The five SN7524 give 10 sense channels, one per S line. The ten SN75453 give 20 driver channels, two per I line; why two is open. Ten bits fit the driver board, which decodes 10 address bits into 32 × 32 drive lines: 1024 words × 10 bit is the same 10 240 cores as the 512 × 20 counted on the photos, with two 32 × 16 blocks per bit (*assumed*). The organisation is not confirmed yet.
 
 Parts availability for this board: see [parts availability](parts_availability.md).

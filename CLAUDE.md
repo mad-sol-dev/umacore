@@ -40,8 +40,8 @@
 Reverse engineering of a Fabri-Tek "UMACORE" magnetic core memory module
 (FTI PN 999-3925-00, 1973) from a Vickers UMAC NC control. Two boards: the
 driver board (traced in KiCad) and the core board (not traced yet). Aim: bring
-it back to life, maybe read out what is stored, later use it as a non-volatile
-frame buffer, built with period-appropriate logic. Not an aim: a modern
+it back to life, later use it as a non-volatile frame buffer, built with
+period-appropriate logic. Reading out the old content is secondary. Not an aim: a modern
 microcontroller replacement.
 
 The repository is first the maintainer's working record and second a public
@@ -51,9 +51,9 @@ presentation (GitHub Pages). When the two pull apart, the working record wins.
 
 The maintainer brings photos, scans, caliper and multimeter measurements, part
 markings, and traces with continuity checks. Claude writes tools, docs,
-timing analysis and the models, and names nets. The README section "How this
-came about" records this; extend it when a session adds a new kind of
-contribution.
+timing analysis and the models, and names nets. `docs/how_this_came_about.md`
+records this; extend it when a session adds a new kind of contribution. The README
+keeps only a short summary, the other pages one line with a link.
 
 Ask for a measurement only when it decides something, and batch the asks:
 every probe on the core plane risks its thin enamelled wires and the oxidised
@@ -116,7 +116,8 @@ purpose to see that it can.
   `driver_board_findings.md` (hypotheses), `driver_board_model.html`
   (interactive cycle model), `driver_board_nets.html` (nets on the copper),
   `core_board.md` (parts, core plane wiring, diode matrices, model of the
-  plane), `parts_availability.md`, `parts_sourcing.md`.
+  plane), `parts_availability.md`, `parts_sourcing.md`,
+  `how_this_came_about.md` (who did what).
 - Images in the docs are cropped, downscaled copies (about 1600 px, JPEG):
   photos in `photos/<topic>/` (core plane: `photos/core_plane/`), scan
   excerpts in `scans/`. Raw phone photos and full-size scans are not linked

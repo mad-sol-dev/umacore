@@ -2,7 +2,9 @@
 
 [← Driver board](driver_board.md)
 
-Written by Claude from the traced KiCad project (`kicad/driver_board/driver_board.kicad_pcb` and `kicad/driver_board/driver_board.kicad_sch`, state of 22 December 2026) and the part markings read by the maintainer. Both sides are traced; open points are listed at the end. Statements marked *assumed* are Claude's reading of the circuit, not confirmed. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
+
+Based on the KiCad board and schematic (`kicad/driver_board/`, state of 22 December 2026). Both sides are traced; open points are listed at the end. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
 
 Pin functions: SN75325 from the TI Memory Interface Data Book 1977, p. 198. TTL parts from the standard TI pinouts; every IC's supply pins land on the supply nets listed below, which confirms the pin assignments.
 

@@ -2,7 +2,7 @@
 
 [← Overview](../README.md)
 
-Written by Claude from the maintainer's photos, notes and part readings. Who did what: see [How this came about](../README.md#how-this-came-about).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
 
 How the board works: [circuit structure](driver_board_circuit.md), [findings and hypotheses](driver_board_findings.md), [interactive model of one cycle](driver_board_model.html).
 

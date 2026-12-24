@@ -2,7 +2,7 @@
 
 [← Overview](../README.md)
 
-The module is a stack of two boards: the driver board, which is traced, and the core board, which is not yet. The pages below are written by Claude from the maintainer's photos, measurements and tracing; who did what is in [How this came about](../README.md#how-this-came-about).
+The module is a stack of two boards: the driver board, which is traced, and the core board, which is not yet. The pages are written by Claude with the maintainer, see [How this came about](how_this_came_about.md).
 
 ## Where to start
 
@@ -21,6 +21,7 @@ The module is a stack of two boards: the driver board, which is traced, and the 
 | [Core board](core_board.md) | part numbers, part list, core plane wiring (wire paths, measurements, diode matrices, model of the plane), condition, temperature compensation |
 | [Parts availability](parts_availability.md) | which parts are still made, replacements |
 | [Parts sourcing](parts_sourcing.md) | old stock bought, search for SN75325 alternatives |
+| [How this came about](how_this_came_about.md) | who did what, the maintainer and Claude |
 
 Figures: `driver_board_timing_ic36.svg` and `driver_board_timing_cycle.svg`, made by `tools/timing_sketch_ic36.py` and `tools/timing_sketch_cycle.py`. `core_plane_model.svg` and `core_plane_details.svg`, made by `tools/core_plane_figure.py` (`python3 tools/core_plane_figure.py docs`).
 
@@ -28,7 +29,7 @@ Net highlight: `net_highlight/nets.js` and `net_highlight/backlit.jpg` are gener
 
 ## Markers
 
-The circuit pages say where each statement comes from:
+The pages say where a statement comes from:
 
 - *measured*: by the maintainer, on the board
 - *traced*: from the KiCad project (board and schematic)

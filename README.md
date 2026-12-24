@@ -12,15 +12,15 @@ A magnetic core memory module from the control of an old NC milling machine. The
 
 *The traced copper of the driver board over the backlit photo, front red, back blue, one net lit (SRCCOL_IC1_IC7). [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html) lights one net after another.*
 
-The aim is to understand the module well enough to bring it back to life, maybe read out what is still stored in it, and eventually make it visibly do something. One idea is to use it as the frame buffer of an LED matrix: draw a picture, pull the plug, and the picture is still there days later. If that ever gets built, it should be with period-appropriate logic rather than a modern microcontroller.
+The aim is to understand the module well enough to bring it back to life and eventually make it visibly do something. What is still stored in it is probably just a few numbers from a machine tool, so reading that out is secondary. One idea is to use it as the frame buffer of an LED matrix: draw a picture, pull the plug, and the picture is still there days later. If that ever gets built, it should be with period-appropriate logic rather than a modern microcontroller.
 
 The driver board is traced and will be rebuilt as a replica; old-stock parts are being bought ([parts sourcing](docs/parts_sourcing.md)). The work now is checking the tracing against measurements on the board, measuring the remaining part values and settling the board-to-board contacts; the core board is being placed in KiCad.
 
 Help is welcome, especially with:
 
-- the maker or type of the pulse transformer TR1 marked `0514-00`; it is measured well enough to be rewound ([findings](docs/driver_board_findings.md#inputs-and-outputs-of-the-timing))
+- the maker or type of the pulse transformer TR1, marked `0514-00`: 4 pins on a 6.35 mm grid, 1:1, about 1.2 mH per winding; it is measured well enough to be rewound ([findings](docs/driver_board_findings.md#inputs-and-outputs-of-the-timing))
 - experience with TE 87003 MOD I receptacles
-- the card-edge pinout of the core board
+- the pinout of the card edge of the core board: 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint)
 - anything known about Fabri-Tek modules for Vickers UMAC controls
 
 Hints, questions and corrections are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues).
@@ -38,7 +38,7 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 
 ## Unverified
 
-- **Organisation:** 20 bit planes, 32 × 16 cores each → 512 words × 20 bit = 10 240 bit. Counted on photos, not confirmed. The driver board decodes 10 address bits into 32 × 32 drive lines, which would be 1024 words; which of the two is right is open. The silkscreen labels I0–I9 and S0–S9 at the core plane (read by the maintainer) point to 10 inhibit and 10 sense lines, which fits 1024 words × 10 bit, the same number of cores (*assumed*, see [core board](docs/core_board.md#notes-on-the-part-list)). Which of the two is sense is open: the I pairs are twisted, which the maintainer reads as sense lines.
+- **Organisation:** 1024 words × 10 bit = 10 240 bit (*assumed*). The driver board decodes 10 address bits into 32 × 32 drive lines (*traced*), the silkscreen names ten I and ten S lines (*read*), and the core plane looks like 10 fields of 32 × 32 cores (*assumed*, from photos). An earlier count of 20 fields of 32 × 16 is the same number of cores, two fields per bit. In the scan the S lines go to the sense amplifiers, so I should be inhibit (*assumed*, see [core board](docs/core_board.md#core-plane-wire-ends)).
 - **Target control:** *Computers and Automation*, Sept. 1970, p. 52, lists "UMACORE Memory" by Vickers UMAC Division of Sperry Rand as a planar core memory for N/C systems, for use with UMAC 6 controls. Whether this module belongs to a UMAC 6 or a later control is open.
 - **Core board circuit:** assumed to be a typical early-70s coincident-current design: diode matrices for the X/Y lines, RT1 as thermistor for temperature compensation, one inhibit driver and one sense amplifier per bit. This is what such modules usually look like; the core board is not traced yet. The driver board side is traced: it latches and decodes the address and switches the X/Y drive currents in both directions ([circuit structure](docs/driver_board_circuit.md)).
 
@@ -53,10 +53,10 @@ Done so far:
 
 Open:
 
-- Values on the driver board that are still uncertain: R23 and R25 (faded bands); the series of IC33, which has no marking left ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
+- Values on the driver board that are still uncertain: R25 (faded bands, only measured in circuit) and the TTL family of IC33: it works as a triple 3-input AND, but whether it is a 7411, 74H11 or 74LS11 is open ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
 - Supply voltages and the card-edge pinout of the core board. The driver board side of the 73 contacts is known ([connector summary](docs/driver_board_circuit.md#connector-summary)).
-- The core board: semiconductors listed, both sides scanned, KiCad project started with outline, connector and the parts placed with types and values; tracks not traced yet ([core board](docs/core_board.md#tracing)). The core plane wiring is being mapped with continuity measurements: the drive lines of both diode matrices reach the line switch contacts A44–A59, and all 32 wire ends of CL-Y00 are measured to their contacts ([core plane wiring](docs/core_board.md#core-plane-wiring)). A model of the whole plane from close-up photos (one field per bit, the path of each wire kind), which the maintainer agrees with in principle, fixes the round pad of every CL-Y00 wire ([model of the plane](docs/core_board.md#model-of-the-plane)). Next: the diode matrices, which give each wire its group ([diode matrices](docs/core_board.md#diode-matrices)).
+- The core board: parts are placed in KiCad, tracks are not traced yet. The wiring of the core plane is mostly understood from measurements and photos ([core plane wiring](docs/core_board.md#core-plane-wiring)); next are the diode matrices ([diode matrices](docs/core_board.md#diode-matrices)).
 - Later, once the core board is traced: the interactive model is to grow into a full core memory simulator. Write an image into the core plane, switch off, read it back.
 
 ## Documentation
@@ -70,6 +70,7 @@ Start at the [documentation index](docs/README.md). The pages:
 - [Core board](docs/core_board.md): part numbers, part list, core plane wiring, condition, temperature compensation
 - [Parts availability](docs/parts_availability.md): which parts are still made, replacements
 - [Parts sourcing](docs/parts_sourcing.md): old stock bought, search for SN75325 alternatives
+- [How this came about](docs/how_this_came_about.md): who did what, the maintainer and Claude
 
 ## Repository layout
 
@@ -102,19 +103,7 @@ None of these documents are in the repository; they are linked instead.
 
 ## How this came about
 
-This section is written by Claude (Anthropic's AI assistant), who worked on this project with the maintainer in several sessions.
-
-The maintainer brought the module and the label data. I worked out the Fabri-Tek part number scheme by web search. A search result the maintainer found pointed to the Vickers UMAC 7 control, and I confirmed the Vickers UMAC / Sperry Rand connection from a listing of its manual. The maintainer found the UMACORE listing in *Computers and Automation* while searching for core memory documents. The assumptions about the core board under [Unverified](#unverified) are mine, based on how such memories were usually built; the core board is not traced yet.
-
-The photos, the scan and the cleaning of the driver board are the maintainer's work. I stitched the backlit photos in Python/OpenCV and rectified the barrel-shaped result (the `_rectified` images). The solder side was turned into KiCad tracks with [pcbscan](https://github.com/mad-sol-dev/pcbscan), a tool the maintainer wrote with my help (settings in `pcbscan/`; it has not been tested much beyond this board). The maintainer then reworked the tracks by hand, and a script written with me redrew the chains that were still untouched scanner output. The maintainer traced the component side from the backlit images and with continuity checks on the board, and found the two factory changes (cut tracks and blue wires).
-
-The board-to-board contacts were identified by the maintainer from the TE drawing; all dimensions of contacts, pins, holes and both boards are the maintainer's caliper measurements. I turned them into centre positions, noticed the stretch of the scan, drew a DXF of the core board pin pattern for checking in CAD, and placed contacts, holes and outline in KiCad; the maintainer corrected the tracks to the moved contacts. Along the way I split a net that had accidentally merged six separate copper groups (the tracks of A1 and A4–A7 plus one loose piece) into one. The maintainer found the TE 87003-2 as the only receptacle of this family available at Mouser; that it could be mounted the other way round came up in a session with me. I wrote its footprint and 3D model.
-
-From the traced board I wrote the tools that produce the pad and net lists, check the copper for tracing errors and generate the first schematic, and I named the nets after the circuit structure. The maintainer corrected the board where the checks found errors and edits the project schematic by hand. The part markings were read by the maintainer, who also made the measurements in circuit (drive resistor pairs, timing resistors, CR17), took out capacitors, R13, R33, CR17 and TR1 and measured them, tested TR1 with a function generator and oscilloscope, and identified IC33 as a 7411; I identified IC18, IC31 and IC36 as 74121 from their wiring. From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis), read the winding sense and saturation of TR1 off the maintainer's screen photos, drew the timing sketches and wrote the interactive model page, with a script that checks every connection the model relies on against the schematic netlist.
-
-For the core board the maintainer scanned both sides and measured the outline. I rectified the scans to true scale from the board edges (the board lay on its pins, which shrinks it across the scan line), built the KiCad project from the driver board's contact and hole positions, and placed the ICs and placeholders for the passive parts from the scans. The maintainer corrected the IC positions and numbered the ICs. The maintainer placed the diode matrices and the solder pads of the core plane wire ends and found their silkscreen labels I0–I9 and S0–S9; I named the pads and their nets after the labels and placed RT1 from the solder-side scan. The maintainer is mapping the core plane wiring with continuity measurements and photo sketches; I tied the measured contacts to the driver board nets, read wire paths and the mat size off the solder-side scan, and wrote it up with what is still open. From the maintainer's close-up photos I drew a model of the whole plane for the maintainer to correct, read the chandelier off the solder-side scan, and checked the measured resistances against the two readings of the copper wire path. I picked and cropped the photos of the core plane for the documentation and wrote `tools/core_plane_figure.py`, which draws the model.
-
-The functions in the part lists and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side.
+The maintainer does the hands-on work: photos, scans, measurements, tracing, the KiCad files, and the decisions. Claude (Anthropic's AI assistant) writes the scripts, the timing analysis, the interactive model and most of the text. What is not confirmed is marked *assumed*. The longer version, topic by topic: [How this came about](docs/how_this_came_about.md).
 
 ## License
 
