@@ -15,7 +15,8 @@ The module is a stack of two boards: the driver board, which is traced, and the 
 |---|---|
 | [Driver board](driver_board.md) | photos, part numbers, condition, part list, board-to-board contacts, replica plan |
 | [Driver board, circuit structure](driver_board_circuit.md) | the traced circuit block by block: address path, drive switches, timing, net names, connector, open points in the tracing, schematics |
-| [Driver board, findings and hypotheses](driver_board_findings.md) | running notes on how the timing works: supply of the timing parts, decoupling, delay lines, IC33 and the factory wire, strobes, the cycle hypothesis, inputs and outputs of the timing contacts, open questions |
+| [Driver board, findings and hypotheses](driver_board_findings.md) | one memory cycle in five steps, what else was found, open points |
+| [Driver board, timing in detail](driver_board_timing.md) | the reasoning and measurements behind it: strobes, inputs and outputs, delay lines, factory changes, TR1, VCC_TIM, decoupling |
 | [Interactive model](driver_board_model.html) | one memory cycle animated: block diagram, timing traces; address, cycle type, input contacts, factory wire and pulse widths adjustable |
 | [Nets on the copper](driver_board_nets.html) | the traced copper over the backlit photo, front red and back blue; one net after another lights up with its name and pins (by default the nets that reach across the board), the supply nets glow slowly and flow away from their contacts (GND back to them); with the mouse over the board the tour pauses and the net under the pointer lights up; click a trace to keep its net; brightness and saturation of photo and copper, lit net, supply glow and flow adjustable; also lights the nets of the model signals when the model sends them (not yet wired up in the model) |
 | [Core board](core_board.md) | what is on it, how the core plane works, part list, condition, temperature compensation |

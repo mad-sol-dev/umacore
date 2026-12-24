@@ -18,7 +18,7 @@ The driver board is traced and will be rebuilt as a replica; old-stock parts are
 
 Help is welcome, especially with:
 
-- the maker or type of the pulse transformer TR1, marked `0514-00`: 4 pins on a 6.35 mm grid, 1:1, about 1.2 mH per winding; it is measured well enough to be rewound ([findings](docs/driver_board_findings.md#inputs-and-outputs-of-the-timing))
+- the maker or type of the pulse transformer TR1, marked `0514-00`: 4 pins on a 6.35 mm grid, 1:1, about 1.2 mH per winding; it is measured well enough to be rewound ([timing in detail](docs/driver_board_timing.md#tr1-the-pulse-transformer))
 - experience with TE 87003 MOD I receptacles
 - the pinout of the card edge of the core board: 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint)
 - anything known about Fabri-Tek modules for Vickers UMAC controls
@@ -48,7 +48,7 @@ Done so far:
 
 - Driver board traced on both sides, in KiCad as board and hand-edited schematic; all ICs identified ([parts](docs/driver_board.md#parts)).
 - Its circuit, timing and one memory cycle written up ([documentation](docs/README.md)). From the traced logic the driver board seems to run the whole read/restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)).
-- Pulse transformer TR1 measured: 1:1, winding sense, saturation; enough to rewind it ([findings](docs/driver_board_findings.md#inputs-and-outputs-of-the-timing)).
+- Pulse transformer TR1 measured: 1:1, winding sense, saturation; enough to rewind it ([timing in detail](docs/driver_board_timing.md#tr1-the-pulse-transformer)).
 - Board-to-board contacts measured and placed in KiCad, with the TE 87003-2 as candidate replacement for the original contacts ([connections](docs/driver_board.md#connections-to-the-core-board)).
 
 Open:
@@ -65,7 +65,8 @@ Start at the [documentation index](docs/README.md). The pages:
 
 - [Driver board](docs/driver_board.md): part numbers, condition, part list, connections, replica plan
 - [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, net names, connector, open points
-- [Driver board, findings and hypotheses](docs/driver_board_findings.md): how the timing works, inputs and outputs of the timing contacts, open questions; with an [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html)
+- [Driver board, findings and hypotheses](docs/driver_board_findings.md): what happens in one memory cycle, what else was found, open points; with an [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html)
+- [Driver board, timing in detail](docs/driver_board_timing.md): strobes, delay lines, contacts, factory changes, TR1 measurements, VCC_TIM
 - [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html): the traced copper over the backlit photo, one net after another
 - [Core board](docs/core_board.md): what is on it, how the core plane works, part list, condition, temperature compensation
 - [Core plane](docs/core_plane.md): wiring in detail, measurements, diode matrices, model of the plane

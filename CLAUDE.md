@@ -113,8 +113,10 @@ purpose to see that it can.
 
 - Pages: `docs/README.md` is the index, then `driver_board.md`,
   `driver_board_circuit.md` (traced circuit, open points),
-  `driver_board_findings.md` (hypotheses), `driver_board_model.html`
-  (interactive cycle model), `driver_board_nets.html` (nets on the copper),
+  `driver_board_findings.md` (entry page: one cycle, open points),
+  `driver_board_timing.md` (timing in detail, TR1 measurements),
+  `driver_board_model.html` (interactive cycle model),
+  `driver_board_nets.html` (nets on the copper),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
   plane wiring, measurements, diode matrices, model of the plane),
   `parts_availability.md`, `parts_sourcing.md`,

@@ -66,14 +66,14 @@ Each resistor pair has a capacitor position in parallel, not fitted at the facto
 
 How these parts work together in a cycle, with timing sketches and the open questions, is in [Findings and hypotheses](driver_board_findings.md).
 
-- **IC34 (74122)**: cycle monoflop. B1 comes from A4 through two inverters of IC35 (the same net goes out on A1), B2 from A24 with pull-down R31, A1/A2 from IC30 (A5 or A6, each together with IC34 Q; these nets also go out on A25 and A26). Its Q closes the address latches through IC28A, enables both strobes while it is high (through IC33 gate 1 and IC28) and goes out on A23 through IC35. Q̄ (pin 6) drives nothing: its track is cut at the factory, and a wire runs from IC28 pin 3 to IC30 pin 5 (see [findings](driver_board_findings.md#the-second-factory-change-at-ic34ic30)). Clear comes from IC35 pin 6, an edge pulse formed by C22/R27/CR19 from IC29 pin 8 at the end of delay line 3.
+- **IC34 (74122)**: cycle monoflop. B1 comes from A4 through two inverters of IC35 (the same net goes out on A1), B2 from A24 with pull-down R31, A1/A2 from IC30 (A5 or A6, each together with IC34 Q; these nets also go out on A25 and A26). Its Q closes the address latches through IC28A, enables both strobes while it is high (through IC33 gate 1 and IC28) and goes out on A23 through IC35. Q̄ (pin 6) drives nothing: its track is cut at the factory, and a wire runs from IC28 pin 3 to IC30 pin 5 (see [timing in detail](driver_board_timing.md#the-second-factory-change-at-ic34ic30)). Clear comes from IC35 pin 6, an edge pulse formed by C22/R27/CR19 from IC29 pin 8 at the end of delay line 3.
 - **IC18, IC31, IC36 (74121)**: the markings are not legible; the wiring fits a 74121 pin for pin: timing capacitor between pins 10 and 11, timing resistor on pin 11, Rint (pin 9) open, inputs on 3/4 (A1/A2) and 5 (B), outputs on 6 (Q) and 1 (Q̄), supply on 14/7. *Assumed:* IC31 times the read current, IC36 the write current, IC18 a window on A71/A72 for the core board.
 - **Inverter delay lines**: IC23 → IC24 (12 inverters, started by IC31 Q), IC17 (6 inverters, started by IC18 Q, output to A71), IC25 → IC26 → IC32A (12 inverters, started by IC36 Q; IC26D hangs on stage 11 with its output open). A factory wire joins IC25 pin 10 to IC33 pin 10; the track from IC26 pin 10 to IC33 pin 9 is cut. Taps go to IC27 (74H00), IC29 (74H50), IC32 (74H04) and IC33 (7411).
 - **Chain**: IC31 starts delay line 1; stage 12 (IC24 pin 8) goes to A7, starts IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is started by IC29 2Y: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q.
 - **IC33 (7411)**: gate 1 (pins 1, 2, 13 → 12) ANDs IC34 Q, A4 (through two inverters of IC35, net `A1_TRIG_B1`) and the divider R25/R26/C25 from +5V; its output enables both strobes. Gate 3 (pins 9, 10, 11 → 8) ANDs IC36 Q with stage 4 of delay line 3 (pins 9 and 10 joined, fed by the factory wire). Gate 2 is not used.
 - **Strobes**: `STROBE_B` (IC28 pin 6) = NAND(IC31 Q, IC33 pin 12) is the sink strobe of all line switches and the source strobe of IC6/IC12; `STROBE_A` (IC28 pin 11) = NAND(IC33 pin 8, IC33 pin 12) is the source strobe of all line switches and the sink strobe of all group switches. Both are active low.
 - **IC22 (75453)** drives TR1, a pulse transformer (4 pins, marked `0514-00` with a logo like a T and date code 7324, type not identified yet; two windings of about 1.18 mH, 1:1, pins 1 and 4 like ends, *measured*), with both outputs in parallel, from strobe B and A4 (inverted by IC35); TR1 reaches A32 through CR18 and pulls it down from the start of strobe B.
-- **VCC_TIM**: IC28, IC31, IC33, IC36 and the timing resistors R22, R28, R29 run on a rail of their own, fed from A31/A68 through R13 (80.6 Ω), with CR17 to GND and C3, C4, C27; it also reaches A35 and A69. CR17 is a Zener of about 4.6 V (*measured*). *Assumed:* a shunt regulator, fed from well above 5 V (see [findings](driver_board_findings.md#vcc_tim-the-supply-of-the-timing-parts)).
+- **VCC_TIM**: IC28, IC31, IC33, IC36 and the timing resistors R22, R28, R29 run on a rail of their own, fed from A31/A68 through R13 (80.6 Ω), with CR17 to GND and C3, C4, C27; it also reaches A35 and A69. CR17 is a Zener of about 4.6 V (*measured*). *Assumed:* a shunt regulator, fed from well above 5 V (see [timing in detail](driver_board_timing.md#vcc_tim-the-supply-of-the-timing-parts)).
 
 ## Net names
 
@@ -112,7 +112,7 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 | A35, A69 | VCC_TIM |
 | A13–A22 | address in |
 | A24 | cycle start (IC34 B2) |
-| A4, A5, A6, A9, A10, A70 | control inputs (IC35, IC32, IC27, IC18; A70 enables IC18 when low), see [findings](driver_board_findings.md#inputs-and-outputs-of-the-timing) |
+| A4, A5, A6, A9, A10, A70 | control inputs (IC35, IC32, IC27, IC18; A70 enables IC18 when low), see [timing in detail](driver_board_timing.md#inputs-and-outputs-of-the-timing) |
 | A1, A23, A25, A26, A7, A12, A27, A71, A72 | control and timing outputs |
 | A32 | TR1 through CR18 |
 | A36–A43, A60–A67 | group switch outputs |

@@ -58,7 +58,7 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | CR17 | not read | Zener diode; *measured* taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown | VCC_TIM to GND; with R13 *assumed* a shunt regulator |
 | CR18 | 1N4150 | switching diode | TR1 → A32 |
 | CR19 | 1N4150 | switching diode | clamps the clear pulse of IC34 (C22/R27) |
-| TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number. *Measured* taken out (20 December 2026): windings 1–2 and 3–4, about 0.19 Ω DC each (22 December 2026, test leads nulled), 1184.0 and 1182.6 µH at 1 kHz, MΩ between them; on the oscilloscope (21 and 22 December 2026) 1:1, pins 1 and 4 like ends, saturation from about 40–45 µVs. Replacement data in the [findings](driver_board_findings.md#inputs-and-outputs-of-the-timing) | driven by IC22, out on A32 through CR18 |
+| TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number. *Measured* taken out (20 December 2026): windings 1–2 and 3–4, about 0.19 Ω DC each (22 December 2026, test leads nulled), 1184.0 and 1182.6 µH at 1 kHz, MΩ between them; on the oscilloscope (21 and 22 December 2026) 1:1, pins 1 and 4 like ends, saturation from about 40–45 µVs. Replacement data in [timing in detail](driver_board_timing.md#tr1-the-pulse-transformer) | driven by IC22, out on A32 through CR18 |
 
 Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all measured parts were taken out first:
 
@@ -99,7 +99,7 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
-IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R22, R24, R29, R30, R33, C16 and C25 are measured or read; C21, C23, C24 are taken as 100 pF like C25, same type and marking (see the resistor table above and [findings](driver_board_findings.md)).
+IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R22, R24, R29, R30, R33, C16 and C25 are measured or read; C21, C23, C24 are taken as 100 pF like C25, same type and marking (see the resistor table above and [timing in detail](driver_board_timing.md)).
 
 ## Connections to the core board
 
