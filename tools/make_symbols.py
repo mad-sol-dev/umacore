@@ -139,6 +139,31 @@ def block(name, desc, fp, left, right):
                   ref_at=(-half, top + P + 1.27), val_at=(-half, bot - P - 1.27))
 
 
+def diode_array(common):
+    """Eight diodes on a common bus bar (core board matrices CL-X00, CL-Y00).
+    common = "K" (cathodes on the bus) or "A" (anodes on the bus). Pin 1 is the bus,
+    pins 2-9 the free diode ends, as in the footprints D_Array_8_Common?_P*_Standing."""
+    other = "A" if common == "K" else "K"
+    body = rect(-5.08, 10.16, 5.08, -10.16, "none")
+    pins = pin(1, common, PS, 7.62, 0, 180)
+    for i in range(8):
+        y = 8.89 - i * P
+        if common == "K":    # anode at the free end, cathode bar towards the bus
+            body += poly([(-1.778, y + 0.762), (-1.778, y - 0.762), (-0.254, y), (-1.778, y + 0.762)], "outline")
+            body += poly([(-0.254, y + 0.762), (-0.254, y - 0.762)])
+        else:                # cathode bar at the free end, anode towards the bus
+            body += poly([(-0.254, y + 0.762), (-0.254, y - 0.762), (-1.778, y), (-0.254, y + 0.762)], "outline")
+            body += poly([(-1.778, y + 0.762), (-1.778, y - 0.762)])
+        body += poly([(-5.08, y), (-1.778, y)]) + poly([(-0.254, y), (2.54, y)])
+        pins += pin(i + 2, f"{other}{i + 1}", PS, -7.62, y, 0)
+    body += poly([(2.54, 8.89), (2.54, -8.89)]) + poly([(2.54, 0), (5.08, 0)])
+    word = "cathodes" if common == "K" else "anodes"
+    return symbol(f"D_Array_8_Common{common}", "CL", f"D_Array_8_Common{common}",
+                  f"8 diodes, {word} on a common bus bar (pin 1), free ends pins 2-9; "
+                  f"footprints umacore:D_Array_8_Common{common}_P2.54mm_Standing / _P5.08mm_Standing",
+                  "", body, pins, pin_names=False, ref_at=(0, 11.43), val_at=(0, -11.43))
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "umacore.kicad_sym"
     parts = ['(kicad_symbol_lib\n\t(version 20241209)\n\t(generator "umacore")\n\t(generator_version "1.0")\n']
@@ -166,10 +191,13 @@ def main():
         parts.append(symbol(nm, "A", "contact", "Board-to-board spring contact", "", circ,
                             pin(1, "~", PS, x, 0, ang, 1.905), pin_names=False, pin_numbers=False,
                             ref_at=(-x, 0), val_at=(0, -1.905)))
+    # diode arrays of the core board matrices
+    parts.append(diode_array("K"))
+    parts.append(diode_array("A"))
     parts.append(")\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write("".join(parts))
-    print(f"written: {out} ({len(TYPES) + 5} symbols)")
+    print(f"written: {out} ({len(TYPES) + 7} symbols)")
 
 
 if __name__ == "__main__":

@@ -163,7 +163,7 @@ Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts thr
 | Diode side | at a source contact the diodes have their anode on the bar (current flows from the bar into the wire), at a sink contact the cathode | *assumed* |
 | Four groups per line switch | the four wire ends of one line switch lie in four different groups. CL-X00: neighbouring ends `WL1`–`WL4` (A44), one per position modulo 4. CL-Y00: `WR1`, `WR2`, `WR31`, `WR32` (A59) are odd and even in the upper and in the lower half, so in four different groups | *assumed* |
 | First readings | a bar with the cathodes on it goes to A36; one bar goes to A42, the next to A41, then two contacts are skipped. A35, named once, carries VCC_TIM on the driver board; A37 is expected there | *read* by the maintainer, first look |
-| KiCad footprints | all 16 bars are `D_Array_8_CommonK`; if the source bars carry anodes, those need a common-anode variant in the schematic | *assumed* |
+| KiCad parts | all 16 bars are placed as `D_Array_8_CommonK` so far. The umacore library now has both kinds, each with footprint, symbol and 3D model: `D_Array_8_CommonK` (cathodes on the bar) and `D_Array_8_CommonA` (anodes on the bar), pad and pin 1 the bar, 2–9 the free diode ends. The source bars should become `D_Array_8_CommonA`; the diode bands on the board show which bars those are | *assumed* |
 
 Group contacts and what each bar should carry. Net names from the driver board, set 2 likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
 
