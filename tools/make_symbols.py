@@ -10,6 +10,16 @@ Pin functions: SN75325 from the TI Memory Interface Data Book 1977, p. 198;
 TTL parts from the standard TI pinouts (cross-checked against the supply nets
 of the traced board).
 
+Core board parts, where the pin functions come from:
+  7524      TI Memory Interface Data Book 1977, p. 42 (J or N package)
+  74H01     TI TTL Data Book 1976, pp. 5-6, 5-7: pinout of the 7403, not of the 7401
+  7410/7474 standard TI pinouts, the same for the 74H types in the DIP
+  LM300     National data sheet LM100/LM200/LM300, p. 1-1, metal can package
+  2N4919    onsemi data sheet 2N4918/D, case 77, style 1: E C B
+  2N1132    Central Semiconductor data sheet of the sister type 2N1131, TO-39:
+            E B C; no 2N1132 data sheet seen
+None of these is cross-checked against the core board yet: its copper is not traced.
+
 Usage: python3 make_symbols.py [out.kicad_sym]
 
 Written with Claude (Anthropic).
@@ -58,6 +68,30 @@ TYPES = {
     "75453": ("Dual peripheral positive-OR driver (TI 1981 Interface Circuits Data Book)", "Package_DIP:DIP-8_W7.62mm",
               [(1, "1A", I), (2, "1B", I), (6, "2A", I), (7, "2B", I), None, (8, "VCC", PW), (4, "GND", PW)],
               [(3, "1Y", OC), None, (5, "2Y", OC)]),
+    # core board
+    "7524": ("Dual core memory sense amplifier with strobes (TI 1977 Memory Interface Data Book, p. 42)",
+             "Package_DIP:DIP-16_W7.62mm",
+             [(2, "1A1", I), (3, "1A2", I), (15, "1S", I), None, (6, "2A1", I), (7, "2A2", I), (11, "2S", I), None,
+              (5, "+Vref", I), (4, "-Vref", I), (1, "Cext", PS), None,
+              (16, "VCC+", PW), (8, "VCC-", PW), (9, "GND1", PW), (13, "GND2", PW)],
+             [(14, "1W", O), None, None, None, (12, "2W", O), None, None, None, (10, "NC", NC)]),
+    "74H01": ("Quad 2-input NAND, open collector; pinout of the 7403, not of the 7401", "Package_DIP:DIP-14_W7.62mm",
+              [(1, "1A", I), (2, "1B", I), (4, "2A", I), (5, "2B", I), (9, "3A", I), (10, "3B", I),
+               (12, "4A", I), (13, "4B", I), None, (14, "VCC", PW), (7, "GND", PW)],
+              [(3, "1Y", OC), None, (6, "2Y", OC), None, (8, "3Y", OC), None, (11, "4Y", OC)]),
+    "7410": ("Triple 3-input NAND (7410, 74H10)", "Package_DIP:DIP-14_W7.62mm",
+             [(1, "1A", I), (2, "1B", I), (13, "1C", I), (3, "2A", I), (4, "2B", I), (5, "2C", I),
+              (9, "3A", I), (10, "3B", I), (11, "3C", I), None, (14, "VCC", PW), (7, "GND", PW)],
+             [(12, "1Y", O), None, None, (6, "2Y", O), None, None, (8, "3Y", O)]),
+    "7474": ("Dual D flip-flop with preset and clear (7474, 74H74)", "Package_DIP:DIP-14_W7.62mm",
+             [(4, "~{1PRE}", I), (2, "1D", I), (3, "1CLK", I), (1, "~{1CLR}", I), None,
+              (10, "~{2PRE}", I), (12, "2D", I), (11, "2CLK", I), (13, "~{2CLR}", I), None,
+              (14, "VCC", PW), (7, "GND", PW)],
+             [None, (5, "1Q", O), (6, "~{1Q}", O), None, None, None, (9, "2Q", O), (8, "~{2Q}", O)]),
+    "LM300": ("Voltage regulator, TO-99; pin 4 connected to the case",
+              "Package_TO_SOT_THT:TO-99-8",
+              [(3, "VIN", PW), None, (6, "FB", I), (5, "REF_BYP", PS), None, (4, "GND", PW)],
+              [(2, "BOOST", PS), (1, "ILIM", PS), (8, "VOUT", PS), None, (7, "COMP", PS)]),
 }
 for n in (8, 14, 16):
     h = n // 2
@@ -102,6 +136,19 @@ def poly(pts, fill="none"):
             f'\t\t\t\t(fill\n\t\t\t\t\t(type {fill})\n\t\t\t\t)\n\t\t\t)\n')
 
 
+def arc(start, mid, end):
+    return (f'\t\t\t(arc\n\t\t\t\t(start {fmt(start[0])} {fmt(start[1])})\n\t\t\t\t(mid {fmt(mid[0])} {fmt(mid[1])})\n'
+            f'\t\t\t\t(end {fmt(end[0])} {fmt(end[1])})\n'
+            f'\t\t\t\t(stroke\n\t\t\t\t\t(width 0.254)\n\t\t\t\t\t(type default)\n\t\t\t\t)\n'
+            f'\t\t\t\t(fill\n\t\t\t\t\t(type none)\n\t\t\t\t)\n\t\t\t)\n')
+
+
+def circle(x, y, r):
+    return (f'\t\t\t(circle\n\t\t\t\t(center {fmt(x)} {fmt(y)})\n\t\t\t\t(radius {fmt(r)})\n'
+            f'\t\t\t\t(stroke\n\t\t\t\t\t(width 0.254)\n\t\t\t\t\t(type default)\n\t\t\t\t)\n'
+            f'\t\t\t\t(fill\n\t\t\t\t\t(type none)\n\t\t\t\t)\n\t\t\t)\n')
+
+
 def symbol(name, ref, value, desc, footprint, body, pins, pin_names=True, pin_numbers=True,
            ref_at=(0, 0), val_at=(0, 0)):
     pn = "" if pin_names else "\t\t\t(hide yes)\n"
@@ -119,7 +166,7 @@ def symbol(name, ref, value, desc, footprint, body, pins, pin_names=True, pin_nu
     return s
 
 
-def block(name, desc, fp, left, right):
+def block(name, desc, fp, left, right, ref="IC"):
     rows = max(len(left), len(right))
     def w_of(side):
         return max([len(p[1].replace("~{", "").replace("}", "")) for p in side if p] + [1])
@@ -135,7 +182,7 @@ def block(name, desc, fp, left, right):
         if p:
             pins += pin(p[0], p[1], p[2], half + P, top - i * P, 180)
     body = rect(-half, top + P, half, bot - P)
-    return symbol(name, "IC", name, desc, fp, body, pins,
+    return symbol(name, ref, name, desc, fp, body, pins,
                   ref_at=(-half, top + P + 1.27), val_at=(-half, bot - P - 1.27))
 
 
@@ -162,6 +209,50 @@ def diode_array(common):
                   f"8 diodes, {word} on a common bus bar (pin 1), free ends pins 2-9; "
                   f"footprints umacore:D_Array_8_Common{common}_P2.54mm_Standing / _P5.08mm_Standing",
                   "", body, pins, pin_names=False, ref_at=(0, 11.43), val_at=(0, -11.43))
+
+
+def resistor_array(n):
+    """n resistors on a common bus wire (core board RN1-RN3). Bus on pin 1 and on every
+    fifth pin after it, as in the footprints R_Array_?_Bussed_P2.54mm_Standing."""
+    total = n + n // 4 + 1
+    bus = list(range(1, total + 1, 5))
+    free = [i for i in range(1, total + 1) if i not in bus]
+    top = (n - 1) * P / 2
+    body = rect(-5.08, top + 1.27, 5.08, -top - 1.27, "none")
+    pins = ""
+    for i, num in enumerate(free):
+        y = top - i * P
+        body += rect(-2.54, y + 0.635, 1.27, y - 0.635, "none")
+        body += poly([(-5.08, y), (-2.54, y)]) + poly([(1.27, y), (2.54, y)])
+        pins += pin(num, f"R{i + 1}", PS, -7.62, y, 0)
+    body += poly([(2.54, top), (2.54, -top)])
+    for i, num in enumerate(bus):
+        y = (len(bus) - 1) * P / 2 - i * P
+        body += poly([(2.54, y), (5.08, y)])
+        pins += pin(num, "COM", PS, 7.62, y, 180)
+    return symbol(f"R_Array_{n}_Bussed", "RN", f"R_Array_{n}_Bussed",
+                  f"{n} resistors on a common bus wire, bus on pins {', '.join(map(str, bus))}",
+                  f"umacore:R_Array_{n}_Bussed_P2.54mm_Standing", body, pins, pin_names=False,
+                  ref_at=(0, top + 2.54), val_at=(0, -top - 2.54))
+
+
+def pnp(name, desc, footprint, e, b, c):
+    """PNP transistor, emitter up."""
+    body = (circle(1.27, 0, 2.8194) + poly([(0.635, 1.905), (0.635, -1.905)])
+            + poly([(0.635, 0.635), (2.54, 2.54)]) + poly([(0.635, -0.635), (2.54, -2.54)])
+            + poly([(1.016, 1.016), (1.524, 2.159), (2.159, 1.524), (1.016, 1.016)], "outline"))
+    pins = (pin(b, "B", PS, -5.08, 0, 0, 5.715) + pin(e, "E", PS, 2.54, 5.08, 270)
+            + pin(c, "C", PS, 2.54, -5.08, 90))
+    return symbol(name, "Q", name, desc, footprint, body, pins, pin_names=False,
+                  ref_at=(7.62, 1.27), val_at=(7.62, -1.27))
+
+
+def link(name, ref, desc, footprint, closed):
+    """Two pins with a bridge (closed) or an open contact."""
+    bar = poly([(-1.524, 0), (1.524, 0)]) if closed else poly([(-1.524, 1.27), (1.524, 1.27)])
+    return symbol(name, ref, name, desc, footprint, circle(-2.032, 0, 0.508) + circle(2.032, 0, 0.508) + bar,
+                  pin(1, "1", PS, -5.08, 0, 0) + pin(2, "2", PS, 5.08, 0, 180),
+                  pin_names=False, ref_at=(0, 2.54), val_at=(0, -2.54))
 
 
 def main():
@@ -194,10 +285,45 @@ def main():
     # diode arrays of the core board matrices
     parts.append(diode_array("K"))
     parts.append(diode_array("A"))
+    # core board
+    parts.append(resistor_array(4))
+    parts.append(resistor_array(8))
+    parts.append(pnp("2N1132", "PNP transistor, TO-39; pinout from the data sheet of the sister type 2N1131",
+                     "Package_TO_SOT_THT:TO-39-3", e=1, b=2, c=3))
+    parts.append(pnp("2N4919", "PNP power transistor, TO-126, collector on the tab",
+                     "umacore:TO-126-3_Horizontal_TabDown_14mm", e=1, b=3, c=2))
+    coil = "".join(arc((x, 0), (x + 0.635, 0.635), (x + 1.27, 0)) for x in (-2.54, -1.27, 0, 1.27))
+    parts.append(symbol("L", "L", "L", "Inductor", "", coil,
+                        pin(1, "~", PS, -5.08, 0, 0) + pin(2, "~", PS, 5.08, 0, 180),
+                        pin_names=False, ref_at=(0, 2.032), val_at=(0, -2.032)))
+    parts.append(symbol("RT", "RT", "RT", "Thermistor", "", rect(-2.54, 0.889, 2.54, -0.889, "none")
+                        + poly([(-2.794, -1.524), (-1.778, -1.524), (1.778, 1.524)]),
+                        pin(1, "~", PS, -5.08, 0, 0) + pin(2, "~", PS, 5.08, 0, 180),
+                        pin_names=False, ref_at=(0, 2.794), val_at=(0, -2.794)))
+    # polarised capacitor: pin 1 = plus
+    parts.append(symbol("CP", "C", "CP", "Polarised capacitor, pin 1 plus",
+                        "umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal",
+                        poly([(-0.508, 1.524), (-0.508, -1.524)])
+                        + arc((0.889, 1.524), (0.508, 0), (0.889, -1.524))
+                        + poly([(-1.905, -1.016), (-1.143, -1.016)]) + poly([(-1.524, -0.635), (-1.524, -1.397)]),
+                        pin(1, "+", PS, -3.81, 0, 0, 3.302) + pin(2, "-", PS, 3.81, 0, 180, 3.302),
+                        pin_names=False, ref_at=(0, 2.54), val_at=(0, -2.54)))
+    parts.append(link("JP_VIA_CLOSED", "J", "Via jumper, plating intact: pad 1 (front) and pad 2 (back) connected",
+                      "umacore:JP_VIA", True))
+    parts.append(link("JP_VIA_OPEN", "J", "Via jumper, plating drilled out: pad 1 (front) and pad 2 (back) separate",
+                      "umacore:JP_VIA", False))
+    parts.append(link("WIRE_LINK", "CL-", "Wire link", "umacore:jp_8mm", True))
+    parts.append(symbol("PAD", "W", "PAD", "Solder pad for a wire end of the core plane",
+                        "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm", rect(-0.635, 0.635, 0.635, -0.635, "none"),
+                        pin(1, "~", PS, 2.54, 0, 180, 1.905), pin_names=False, pin_numbers=False,
+                        ref_at=(-3.81, 0), val_at=(0, -1.905)))
+    parts.append(block("CARD_EDGE_96", "Card edge 2x48: odd pins on the back, even pins on the front",
+                       "umacore:con-edge-96", [(i, "~", PS) for i in range(1, 97, 2)],
+                       [(i, "~", PS) for i in range(2, 97, 2)], ref="P"))
     parts.append(")\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write("".join(parts))
-    print(f"written: {out} ({len(TYPES) + 7} symbols)")
+    print(f"written: {out} ({len(parts) - 2} symbols)")
 
 
 if __name__ == "__main__":

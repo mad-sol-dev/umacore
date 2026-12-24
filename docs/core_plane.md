@@ -186,7 +186,7 @@ Which label belongs to which pads was read by Claude from a screenshot of the sc
 | I3, I2, I1, I0 | round pads at x 102.5 + 104.5, 106.5 + 108.3, 110.3 + 112.3, 114.3 + 116.0 | *assumed* |
 | S1, S0 | RN1 pins 2+3, 4+5 | *assumed* |
 
-In KiCad the solder pads of these wire ends are named after the labels: `WI0N`/`WI0P` … `WI9N`/`WI9P` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WS0A`/`WS0B` … `WS9A`/`WS9B` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. The other wire ends have names by position only, no nets yet: `WL1`–`WL32` next to the left diode matrix, `WR1`–`WR32` next to the right one, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane (with the net of their via).
+In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`WIP0` … `WIN9`/`WIP9` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WSA0`/`WSB0` … `WSA9`/`WSB9` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. The other wire ends have names by position only, no nets yet: `WL1`–`WL32` next to the left diode matrix, `WR1`–`WR32` next to the right one, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane (with the net of their via).
 
 ## Notes on measuring the plane
 
@@ -202,6 +202,6 @@ In KiCad the solder pads of these wire ends are named after the labels: `WI0N`/`
 - The chandelier and the via tracks in KiCad as tracks (so far graphic lines only). Then `board_nets.py` turns the round-pad-to-contact assignment into a *traced* one.
 - The copper path inside the plane: the logic and the photos from the left both give the turn into the other half. Still open: the order within a finger pair (nested or crossed in the bundle). An electrical cross-check, not needed: `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path; the mirrored path expects about 0.6 Ω less.
 - Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.
-- I and S: draw the tracks from the I and S pads to the SN75453 and SN7524 in KiCad; that turns the reading from the scan into a *traced* one. The resistance from `WI9N` to `WI9P` would show whether one pair is one winding.
+- I and S: draw the tracks from the I and S pads to the SN75453 and SN7524 in KiCad; that turns the reading from the scan into a *traced* one. The resistance from `WIN9` to `WIP9` would show whether one pair is one winding.
 - The diode matrices: draw the bars, diodes and their tracks to A36–A43 and A60–A67 in KiCad (started by the maintainer), then a check in `tools/` of the rules in [diode matrices](#diode-matrices); a diode test from a few wire ends to the group contacts, both polarities, confirms it on the board.
 - The round-trip column of the first measurement sheet: its values lie 0.3–0.5 Ω above the sum of two one-way values. With 0.28 Ω test leads a round trip should read below that sum, as the finger-to-finger values do; the second probe point is not recorded.
