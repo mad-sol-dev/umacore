@@ -3,7 +3,7 @@
 Raw readings by the maintainer, copied from the measurement sheets (kept locally as
 LibreOffice files). Values are as read on the meter, in ohms, not corrected for the
 test leads (0.28 Ω). **An empty cell means not measured.** The sheets are not
-complete; the write-up with sources is in [core plane wiring](../core_board.md#core-plane-wiring).
+complete; the write-up with sources is in [core plane wiring](../core_plane.md#the-four-kinds-of-wire).
 
 | File | Content |
 |---|---|

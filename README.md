@@ -38,7 +38,7 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 
 ## Unverified
 
-- **Organisation:** 1024 words × 10 bit = 10 240 bit (*assumed*). The driver board decodes 10 address bits into 32 × 32 drive lines (*traced*), the silkscreen names ten I and ten S lines (*read*), and the core plane looks like 10 fields of 32 × 32 cores (*assumed*, from photos). An earlier count of 20 fields of 32 × 16 is the same number of cores, two fields per bit. In the scan the S lines go to the sense amplifiers, so I should be inhibit (*assumed*, see [core board](docs/core_board.md#core-plane-wire-ends)).
+- **Organisation:** 1024 words × 10 bit = 10 240 bit (*assumed*). The driver board decodes 10 address bits into 32 × 32 drive lines (*traced*), the silkscreen names ten I and ten S lines (*read*), and the core plane looks like 10 fields of 32 × 32 cores (*assumed*, from photos). An earlier count of 20 fields of 32 × 16 is the same number of cores, two fields per bit. In the scan the S lines go to the sense amplifiers, so I should be inhibit (*assumed*, see [core plane](docs/core_plane.md#wire-ends-and-pad-names)).
 - **Target control:** *Computers and Automation*, Sept. 1970, p. 52, lists "UMACORE Memory" by Vickers UMAC Division of Sperry Rand as a planar core memory for N/C systems, for use with UMAC 6 controls. Whether this module belongs to a UMAC 6 or a later control is open.
 - **Core board circuit:** assumed to be a typical early-70s coincident-current design: diode matrices for the X/Y lines, RT1 as thermistor for temperature compensation, one inhibit driver and one sense amplifier per bit. This is what such modules usually look like; the core board is not traced yet. The driver board side is traced: it latches and decodes the address and switches the X/Y drive currents in both directions ([circuit structure](docs/driver_board_circuit.md)).
 
@@ -56,7 +56,7 @@ Open:
 - Values on the driver board that are still uncertain: R25 (faded bands, only measured in circuit) and the TTL family of IC33: it works as a triple 3-input AND, but whether it is a 7411, 74H11 or 74LS11 is open ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
 - Supply voltages and the card-edge pinout of the core board. The driver board side of the 73 contacts is known ([connector summary](docs/driver_board_circuit.md#connector-summary)).
-- The core board: parts are placed in KiCad, tracks are not traced yet. The wiring of the core plane is mostly understood from measurements and photos ([core plane wiring](docs/core_board.md#core-plane-wiring)); next are the diode matrices ([diode matrices](docs/core_board.md#diode-matrices)).
+- The core board: parts are placed in KiCad, tracks are not traced yet. The wiring of the core plane is mostly understood from measurements and photos ([core plane](docs/core_plane.md)); next are the [diode matrices](docs/core_plane.md#diode-matrices).
 - Later, once the core board is traced: the interactive model is to grow into a full core memory simulator. Write an image into the core plane, switch off, read it back.
 
 ## Documentation
@@ -67,7 +67,8 @@ Start at the [documentation index](docs/README.md). The pages:
 - [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, net names, connector, open points
 - [Driver board, findings and hypotheses](docs/driver_board_findings.md): how the timing works, inputs and outputs of the timing contacts, open questions; with an [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html)
 - [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html): the traced copper over the backlit photo, one net after another
-- [Core board](docs/core_board.md): part numbers, part list, core plane wiring, condition, temperature compensation
+- [Core board](docs/core_board.md): what is on it, how the core plane works, part list, condition, temperature compensation
+- [Core plane](docs/core_plane.md): wiring in detail, measurements, diode matrices, model of the plane
 - [Parts availability](docs/parts_availability.md): which parts are still made, replacements
 - [Parts sourcing](docs/parts_sourcing.md): old stock bought, search for SN75325 alternatives
 - [How this came about](docs/how_this_came_about.md): who did what, the maintainer and Claude

@@ -9,7 +9,7 @@ Writes two SVG files:
 
 Usage: python3 core_plane_figure.py ../docs
 Schematic, not to scale. The wire paths are Claude's reading of the maintainer's photos
-(assumed, see docs/core_board.md, "Model of the plane"); this script draws them, it does
+(assumed, see docs/core_plane.md, "Model of the plane"); this script draws them, it does
 not check them. Written by Claude.
 """
 import os

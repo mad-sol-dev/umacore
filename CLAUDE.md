@@ -115,8 +115,9 @@ purpose to see that it can.
   `driver_board_circuit.md` (traced circuit, open points),
   `driver_board_findings.md` (hypotheses), `driver_board_model.html`
   (interactive cycle model), `driver_board_nets.html` (nets on the copper),
-  `core_board.md` (parts, core plane wiring, diode matrices, model of the
-  plane), `parts_availability.md`, `parts_sourcing.md`,
+  `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
+  plane wiring, measurements, diode matrices, model of the plane),
+  `parts_availability.md`, `parts_sourcing.md`,
   `how_this_came_about.md` (who did what).
 - Images in the docs are cropped, downscaled copies (about 1600 px, JPEG):
   photos in `photos/<topic>/` (core plane: `photos/core_plane/`), scan

@@ -45,4 +45,4 @@ The assumptions about the core board circuit are mine, based on how such memorie
 
 ## Outside review
 
-In December 2026 the maintainer had Google's Gemini review the start page. It pushed for settling which of the I and S lines are sense; I then followed the copper in the maintainer's solder-side scan ([core plane wire ends](core_board.md#core-plane-wire-ends)). It also found the start page overloaded, which is why this page is separate now.
+In December 2026 the maintainer had Google's Gemini review the start page. It pushed for settling which of the I and S lines are sense; I then followed the copper in the maintainer's solder-side scan ([core plane wire ends](core_plane.md#wire-ends-and-pad-names)). It also found the start page overloaded, which is why this page is separate now.
