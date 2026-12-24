@@ -1,0 +1,147 @@
+<!-- UMACORE-RULES: start. Apply to every session, in every chat, for every model. -->
+
+# Rules for every session on this project
+
+1. **Every statement in the docs says where it comes from:** *measured* (by the
+   maintainer, on the board), *traced* (from the KiCad project), *read* (marking
+   read off the part by the maintainer), *assumed* (Claude's reading, not
+   confirmed). A session never writes *measured* or *read* on its own; only the
+   maintainer measures and reads. Inside a table, the marker goes on the row,
+   not on the table.
+2. **One fact, every place.** When a part type, value, net name or reading
+   changes, it is changed everywhere it appears, in one commit: board,
+   schematic, `docs/*.md`, `docs/driver_board_model.html`,
+   `docs/net_highlight/signal_pins.json`, the checks in `tools/`, and the
+   README status. Find the places with `grep -rn` first. A value that is
+   decided in one file and open in another is the most common fault here
+   (example: IC33 as 7411 vs. "series open").
+3. **Explore with anything, claim only with something versioned.** Throwaway
+   scripts are fine for finding things. A statement marked *traced* or a
+   check that "passes" must come from a script in `tools/` (or the KiCad
+   project itself), not from `_local/`, which is not in the repository.
+4. **The repository is English.** Docs, commit messages, comments, script
+   output, new files. The conversation with the maintainer stays German.
+5. **This file is an operating manual, not a status report.** The state lives
+   in the README (Status) and the open-points sections of the docs. Do not
+   copy it here; a second status goes stale.
+6. **Session end:** re-run what the change touches (see Checks below), then
+   commit. Uncommitted work is lost work.
+7. **Hardware safety.** The supply voltages of the backplane are unknown. Do
+   not suggest powering any part of the module without known rails, a
+   current-limited supply and a stated limit. Measurements on the board are
+   the maintainer's; suggest them, never report them as done.
+
+<!-- UMACORE-RULES: end -->
+
+# CLAUDE.md
+
+## Project
+
+Reverse engineering of a Fabri-Tek "UMACORE" magnetic core memory module
+(FTI PN 999-3925-00, 1973) from a Vickers UMAC NC control. Two boards: the
+driver board (traced in KiCad) and the core board (not traced yet). Aim: bring
+it back to life, maybe read out what is stored, later use it as a non-volatile
+frame buffer, built with period-appropriate logic. Not an aim: a modern
+microcontroller replacement.
+
+The repository is first the maintainer's working record and second a public
+presentation (GitHub Pages). When the two pull apart, the working record wins.
+
+## Who does what
+
+The maintainer brings photos, scans, caliper and multimeter measurements, part
+markings, and traces with continuity checks. Claude writes tools, docs,
+timing analysis and the models, and names nets. The README section "How this
+came about" records this; extend it when a session adds a new kind of
+contribution.
+
+Ask for a measurement only when it decides something, and batch the asks:
+every probe on the core plane risks its thin enamelled wires and the oxidised
+pads. First check whether a reading already taken, a photo or a scan answers
+it. Readings in the maintainer's sheets are raw (not corrected for the test
+leads); comparisons work best wire end to wire end, with no contact in the path.
+
+Commit messages end with one line on who did what, then the co-author line:
+
+```text
+The maintainer's idea; Claude wrote the line.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+```
+
+## KiCad
+
+- `kicad/driver_board/driver_board.kicad_pcb` is the primary record: the traced copper.
+  The schematic `kicad/driver_board/driver_board.kicad_sch` is hand-edited by the
+  maintainer and is the reference for netlist checks.
+- Scripts read the file on disk, not the open editor. Save in KiCad first.
+  Close the schematic editor before a script writes a schematic.
+- `*.lck` files mean KiCad has the project open.
+- Lines the maintainer draws in KiCad to show Claude something are graphics,
+  not tracks: no nets, invisible to `board_nets.py`, no basis for *traced*.
+  Check the saved file for real tracks before claiming anything from it.
+- Own symbols, footprints and 3D models, shared by both boards:
+  `kicad/driver_board/umacore.kicad_sym`, `kicad/driver_board/umacore.pretty/`,
+  `kicad/driver_board/umacore.3dshapes/`. The symbol library is written by
+  `tools/make_symbols.py`; change the script, never the library by hand.
+  Generated 3D models: `tools/fix_tht_models.py` (through-hole parts),
+  `tools/make_common_anode_models.py` (common-anode diode arrays from the
+  common-cathode ones).
+- The Konnect MCP server (KiCad) and the LTspice MCP server may be available
+  as deferred tools: load the schema with ToolSearch before the first call.
+  Test with a cheap call before saying a server is unreachable.
+
+## Checks
+
+Run what the change touches:
+
+| Changed | Run |
+|---|---|
+| board copper or net names | `python3 tools/board_nets.py kicad/driver_board/driver_board.kicad_pcb` (copper vs. stored nets; works on `kicad/core_board/core_board.kicad_pcb` too) |
+| board, anything visible | `python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb` (regenerates `docs/net_highlight/`) |
+| schematic or the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
+| timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
+| own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
+| core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
+| common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
+
+A check that prints nothing or "all OK" proves only as much as its claims
+cover. When adding a claim to `check_model_nets.py`, make it fail once on
+purpose to see that it can.
+
+## Docs and site
+
+- Pages: `docs/README.md` is the index, then `driver_board.md`,
+  `driver_board_circuit.md` (traced circuit, open points),
+  `driver_board_findings.md` (hypotheses), `driver_board_model.html`
+  (interactive cycle model), `driver_board_nets.html` (nets on the copper),
+  `core_board.md` (parts, core plane wiring, diode matrices, model of the
+  plane), `parts_availability.md`, `parts_sourcing.md`.
+- Images in the docs are cropped, downscaled copies (about 1600 px, JPEG):
+  photos in `photos/<topic>/` (core plane: `photos/core_plane/`), scan
+  excerpts in `scans/`. Raw phone photos and full-size scans are not linked
+  from the docs.
+- Where a number in the model or the findings depends on an unknown part
+  value (C16, R33), say which value it assumes.
+- Built by GitHub Pages with Jekyll from `main`. Mermaid via
+  `_includes/head-custom.html`. Local preview of `docs/`:
+  `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`
+  (also in `.claude/launch.json`).
+
+## Local only
+
+`_local/` and `_to_delete/` are gitignored: reference PDFs (linked from the
+README instead), raw video, commit message drafts, one-off update scripts,
+the schematic generator in `_local/schematic_tools/`. Nothing in the
+repository may depend on them. If something there becomes part of the
+workflow, move it to `tools/` first.
+
+Board snapshots `kicad/*.zip` are local too. Prefer a git tag for a state
+worth returning to.
+
+Untracked working files of the maintainer stay out of commits unless the
+maintainer says otherwise: measurement sheets (`docs/*.ods`, German), raw
+photos (`photos/core/`, `photos/*.zip`), full-size scans, GIMP files in
+`pcbscan/`, and the maintainer's in-progress KiCad edits. A file the
+maintainer made for the task at hand (e.g. a new footprint) goes into the
+task's commit, and the commit message says whose it is.
