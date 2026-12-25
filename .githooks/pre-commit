@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# pre-commit - keeps the files generated from KiCad in step with what is being committed.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Skip for one commit:     git commit --no-verify
+#
+#   schematic changed      -> docs/module_equations.md is written again (tools/module_equations.js)
+#   driver board changed   -> the netlist in docs/sim_probe.html is written again (tools/sim_netlist.py),
+#                             then the simulation is checked (tools/check_sim_probe.js)
+#
+# Everything runs on a copy of the staged files. KiCad edits that are not staged are neither
+# read nor committed. A refreshed file is added to the commit and its new lines are shown.
+#
+# Written by Claude (Anthropic) for the maintainer.
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+EQ=docs/module_equations.md PAGE=docs/sim_probe.html PCB=kicad/driver_board/driver_board.kicad_pcb
+SCH=(kicad/driver_board/driver_board.kicad_sch kicad/core_board/core_board.kicad_sch)
+TOOLS=(tools/module_equations.js tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js)
+
+staged() { ! git diff --cached --quiet -- "$@"; }
+do_eq=0 do_page=0
+staged "${SCH[@]}" "$EQ" "$PAGE" tools/module_equations.js && do_eq=1
+staged "$PCB" "$PAGE" tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js && do_page=1
+[ $((do_eq + do_page)) -eq 0 ] && exit 0
+
+for need in kicad-cli node python3; do
+  command -v "$need" >/dev/null || { echo "pre-commit: $need not found, generated files NOT refreshed"; exit 0; }
+done
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+files=("$PAGE" "${SCH[@]}" "${TOOLS[@]}")
+[ $do_page -eq 1 ] && files+=("$PCB")
+git checkout-index --prefix="$tmp/" -- "${files[@]}"
+git cat-file -e ":$EQ" 2>/dev/null && git checkout-index --prefix="$tmp/" -- "$EQ"
+
+# put a refreshed file into the working tree and the commit
+refresh() {
+  local f=$1
+  if git cat-file -e ":$f" 2>/dev/null && git show ":$f" | cmp -s - "$tmp/$f"; then return 0; fi
+  case "${GIT_INDEX_FILE:-}" in *next-index*)      # git commit -- <paths>: additions would not reach the real index
+    echo "pre-commit: $f is out of date. Stage the files with git add and commit without naming paths."; exit 1;; esac
+  if [ -e "$f" ] && ! git diff --quiet -- "$f"; then
+    echo "pre-commit: $f is out of date and has changes that are not staged. Stage or undo them, then commit again."; exit 1
+  fi
+  cp "$tmp/$f" "$f"
+  git add -- "$f"
+  echo "pre-commit: refreshed $f"
+}
+
+if [ $do_page -eq 1 ]; then
+  if ! (cd "$tmp" && python3 tools/sim_netlist.py "$PCB" --check "$PAGE" >/dev/null 2>&1); then
+    (cd "$tmp" && python3 tools/sim_netlist.py "$PCB" --inline "$PAGE" >/dev/null)
+    refresh "$PAGE"
+  fi
+  if ! out=$(cd "$tmp" && node tools/check_sim_probe.js "$PAGE" 2>&1); then
+    echo "$out" | grep -v '^OK' || true
+    echo "pre-commit: tools/check_sim_probe.js fails. If a value was changed on purpose, change the sums in that script too."; exit 1
+  fi
+fi
+
+if [ $do_eq -eq 1 ]; then
+  (cd "$tmp" && node tools/module_equations.js --check 2>&1 | grep '^[-+] ' | cut -c1-220) || true
+  (cd "$tmp" && node tools/module_equations.js >/dev/null) || { echo "pre-commit: tools/module_equations.js reports a problem, see docs/module_equations.md"; (cd "$tmp" && node tools/module_equations.js); exit 1; }
+  refresh "$EQ"
+fi

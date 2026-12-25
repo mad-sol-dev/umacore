@@ -34,6 +34,19 @@ Transistors inside the ICs, wiring delays and the real load of each output are n
 
 This agrees with the estimate of about 250 ns for the write strobe in [timing in detail](driver_board_timing.md#ic33-and-the-factory-wire). With a 74H11 as IC33, `STROBE_A` starts 19 ns earlier and is 9 ns longer. The 7411 has only maximum delays on file, so the real difference is probably smaller.
 
+## Equations of the joined boards
+
+The maintainer's question was whether the two boards can be put together so that the function of the module follows by itself, instead of being written down by hand. For the logic they can: `tools/module_equations.js` joins the schematics of both boards at the contacts A1–A73, replaces each gate by its function from the same part library as the simulation page, and works backwards from every point where the gates end. The result is [what follows from joining the two boards](module_equations.md), one equation per point, with nothing selected by hand.
+
+The equations follow from *traced* connections. What they mean is *assumed*:
+
+- **Read data is only there during the cycle.** The clear of the register is `D:IC34.Q@4 OR P1.11 OR P1.64`, active low. For a read P1.64 and P1.11 are low, so only the cycle window of IC34 keeps the clear off. About three gates after P1.67 has risen at the end of the cycle, the register is cleared again. No schematic shows this alone: the window is made on the driver board, the gate sits on the core board. So far the clear is drawn to IC17 (two of ten bits) only.
+- **The strobe of the sense amplifiers** is `/C:IC5.Q@2 & C:IC5.Q@8`: a pulse of about six gates that starts when the pulse of IC5 on the core board ends. When that is depends on R12 there, whose value is not known yet.
+- **Inhibit** has the same equation for every bit: on where the register holds a 0, from three gates after the IC36 pulse starts until ten gates after it ends. The write switches on strobe A conduct from seven gates after the start until three after the end. So the inhibit current surrounds the write current whatever the pulse width is, as long as the gates are about equally fast. Bit 8 is the one whose driver does not reach its wire yet.
+- **What is missing** falls out as well: the contacts with inputs but no source are A17, A18, A24 and A70.
+
+This is a derivation, not a proof that the module works: a connection drawn wrong gives a correctly derived wrong equation, and time is only counted in gates.
+
 ## Data sheet values
 
 Delays in ns, typical / maximum, at 5 V and 25 °C:
@@ -64,9 +77,13 @@ TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, page
 python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html   # after a change to the board
 python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --check docs/sim_probe.html    # is the page up to date?
 node tools/check_sim_probe.js                                                                        # simulation against sums by hand
+node tools/module_equations.js                                                                       # after a change to a schematic
+node tools/module_equations.js --check                                                               # are the equations up to date?
 ```
 
-The last one compares the simulated times with sums written out from the data sheet values (14 checks, all passing on 25 December 2026). It shows that the simulation adds up correctly, not that the board behaves this way.
+A git hook (`.githooks/pre-commit`) does this by itself at every commit that touches the schematics, the driver board or these files, and shows which equations changed. It has to be switched on once per clone: `git config core.hooksPath .githooks`.
+
+`check_sim_probe.js` compares the simulated times with sums written out from the data sheet values (14 checks, all passing on 25 December 2026). It shows that the simulation adds up correctly, not that the board behaves this way. `module_equations.js` compares every shortened equation with the full truth table of its gates.
 
 ## Why not Verilog
 
@@ -74,4 +91,4 @@ The maintainer suggested a hardware description language such as Verilog. It wou
 
 ## Next
 
-The plan is to add IC34 with its clear path, IC31 with delay line 1 and strobe B, so that a whole cycle runs without inputs set by hand. After that it can replace the hand-written logic of the interactive model. The core board can follow the same way once it is traced.
+The plan is to add IC34 with its clear path, IC31 with delay line 1 and strobe B, so that a whole cycle runs without inputs set by hand. After that it can replace the hand-written logic of the interactive model. The core board can follow the same way once it is traced; the functions of its ICs are already in the part library, their delays are not.

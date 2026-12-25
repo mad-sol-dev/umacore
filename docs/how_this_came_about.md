@@ -35,6 +35,8 @@ From the netlist I worked out the timing (delay lines, strobes, the cycle hypoth
 
 The maintainer asked for a stricter simulation with real component values that is easy to verify, and found the TI data book with the missing delays. I wrote the [simulation from the netlist](netlist_simulation.md), its models and its checks.
 
+The maintainer's idea was also that the function of the module should follow from joining the two boards, not from an explanation of mine, and that nothing of it should go stale. I wrote the script that derives the [equations](module_equations.md) and the git hook that keeps them up to date.
+
 The functions in the part lists and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side.
 
 ## Core board

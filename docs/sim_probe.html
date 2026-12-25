@@ -115,6 +115,8 @@ const SRC = {
   ti7404: {short:'TI SN7404 data sheet SDLS029C (2004)', text:'switching characteristics, VCC 5 V, 25 °C, RL 400 Ω, CL 15 pF', url:'https://ti.com/lit/gpn/sn7404'},
   ns7411: {short:'National DM7411 data sheet (1989)', text:'switching characteristics, VCC 5 V, 25 °C, CL 15 pF, RL 400 Ω; the sheet gives maximum values only', url:'https://www.scribd.com/document/719632566/7411'},
   fs121: {short:'Fairchild DM74121 data sheet DS006538 (1999)', text:'switching characteristics (maximum values) and operating rules', url:'https://faculty-web.msoe.edu/meier/ce3101/74121.pdf'},
+  if77: {short:'TI, Memory Interface Data Book (1977)', text:'function tables and pin assignments'},
+  if81: {short:'TI, The Interface Circuits Data Book for Design Engineers, 2nd ed. (1981)', text:'function tables and pin assignments'},
   ttl: {short:'TTL input levels', text:'VIH min 2.0 V, VIL max 0.8 V (recommended operating conditions, e.g. National DM7437)', url:'https://manualmachine.com/nationalsemiconductor/5437/8381545-technical-data'},
 };
 
@@ -134,9 +136,27 @@ const LIB = {
             t:{typ:{AQ:45,BQ:35,AQn:50,BQn:40}, max:{AQ:70,BQ:55,AQn:80,BQn:65}}, src:'ttl2', page:'6-66', load:'CL 15 pF, RL 400 Ω, Cext 80 pF, Rint to VCC',
             Rint:2000, Rext:[1400,40000],
             check:[{C:80e-12,R:2000,lo:70,hi:150},{C:100e-12,R:10000,lo:600,hi:800}]},
+
+  /* Function only, no delays yet: used by tools/module_equations.js, not by this page.
+     Pin assignments and function tables from the page named in fpage of the source fsrc.
+     oc: open collector, only pulls low. sw: driver switch, listed as "on" when it conducts. */
+  '74H00': {name:'74H00, quad 2-input NAND', fn:'NAND', units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, fsrc:'ttl2', fpage:'5-6'},
+  '74H01': {name:'74H01, quad 2-input NAND, open collector', fn:'NAND', oc:true, units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, fsrc:'ttl2', fpage:'5-6'},
+  '74H10': {name:'74H10, triple 3-input NAND', fn:'NAND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, fsrc:'ttl2', fpage:'5-8'},
+  '74H50': {name:'74H50, dual AND-OR-invert', fn:'AOI', units:{1:[[1,13,9,10],8],2:[[2,3,4,5],6]}, vcc:14, fsrc:'ttl2', fpage:'5-16'},
+  '7442': {name:'7442, BCD to decimal decoder', fn:'DEC', units:Object.fromEntries([1,2,3,4,5,6,7,9,10,11].map((p, n) => [n, [[15,14,13,12], p, n]])), vcc:16, gnd:[8], fsrc:'ttl2', fpage:'5-14'},
+  'SN75453': {name:'SN75453, dual peripheral OR driver', fn:'OR', sw:'sink', units:{1:[[1,2],3],2:[[6,7],5]}, vcc:8, gnd:[4], fsrc:'if81', fpage:'4-57'},
+  'SN75325': {name:'SN75325, memory core driver', fn:'OR', sw:'by unit', units:{W:[[3,4],2,'source'],X:[[14,4],15,'source'],Y:[[6,5],7,'sink'],Z:[[11,5],10,'sink']}, vcc:9, gnd:[8], fsrc:'if77', fpage:'198'},
+  '74122': {name:'74122, retriggerable monoflop with clear', fn:'MONO122', state:[{Q:8, Qn:6, in:{A1:1,A2:2,B1:3,B2:4,clear:5}}], vcc:14, fsrc:'ttl2', fpage:'5-36'},
+  '7475': {name:'7475, quad latch', fn:'LATCH', state:[{Q:16, Qn:1, in:{D:2,enable:13}},{Q:15, Qn:14, in:{D:3,enable:13}},{Q:10, Qn:11, in:{D:6,enable:4}},{Q:9, Qn:8, in:{D:7,enable:4}}], vcc:5, gnd:[12], fsrc:'ttl2', fpage:'5-23'},
+  '74H74': {name:'74H74, dual D flip-flop', fn:'DFF', state:[{Q:5, Qn:6, in:{D:2,clock:3,clear:1,preset:4}},{Q:9, Qn:8, in:{D:12,clock:11,clear:13,preset:10}}], vcc:14, fsrc:'ttl2', fpage:'5-22'},
+  'SN7524': {name:'SN7524, dual sense amplifier', fn:'SENSE', state:[{Q:14, in:{strobe:15}},{Q:12, in:{strobe:11}}], vcc:16, gnd:[9,13], fsrc:'if77', fpage:'42'},
 };
 /* part marking on the board -> model */
-const VALUE_MODEL = {'U97404A':'7404', 'SN74H04N':'74H04', '7411':'7411', 'SN7437N':'7437', '74121':'74121'};
+const VALUE_MODEL = {'U97404A':'7404', 'SPRAGUE US7404A':'7404', 'SN7404N':'7404', 'SN74H04N':'74H04', '74H04N':'74H04',
+  '7411':'7411', 'SN7437N':'7437', '74121':'74121', 'SN74121':'74121', '74H00':'74H00', '9H00 / 74H00*':'74H00', '9H00/74H00':'74H00',
+  'SN74H01N':'74H01', 'SN74H10N':'74H10', 'SN74H50N':'74H50', 'SN7442AN':'7442', 'SN7475N':'7475', 'SW7475-J':'7475', 'SN74122N':'74122',
+  'SN74H74N':'74H74', 'SN75325N':'SN75325', 'SN75453BP':'SN75453', 'SN7524N':'SN7524'};
 const TTL = {VIH:2.0, VIL:0.8};
 const FNLABEL = {NOT:'inverter', AND:'AND', NAND:'NAND'};
 
@@ -324,11 +344,14 @@ function build(NL, S) {
 }
 
 /* ---------------------------------------------------------------- simulate */
-function gateFn(fn, vs) {
+function gateFn(fn, vs, n) {                    // n: output number of a decoder
   if (fn === 'NOT') return vs[0] === 'X' ? 'X' : 1 - vs[0];
   const and = vs.includes(0) ? 0 : vs.includes('X') ? 'X' : 1;
   if (fn === 'AND') return and;
   if (fn === 'NAND') return and === 'X' ? 'X' : 1 - and;
+  if (fn === 'OR') return vs.includes(1) ? 1 : vs.includes('X') ? 'X' : 0;
+  if (fn === 'AOI') { const o = gateFn('OR', [gateFn('AND', vs.slice(0, 2)), gateFn('AND', vs.slice(2))]); return o === 'X' ? 'X' : 1 - o; }
+  if (fn === 'DEC') return vs.includes('X') ? 'X' : vs[0] + 2 * vs[1] + 4 * vs[2] + 8 * vs[3] === n ? 0 : 1;
   return 'X';
 }
 function simulate(C, tEnd) {

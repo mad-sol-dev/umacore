@@ -108,8 +108,17 @@ Run what the change touches:
 | driver board copper, values or net names; `docs/sim_probe.html` | `python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html` (rewrites the netlist in the page), then `node tools/check_sim_probe.js` (simulation against sums by hand; expected values change with R29, R30, C24) |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
+| either schematic; `LIB` or `VALUE_MODEL` in `docs/sim_probe.html` | `node tools/module_equations.js` (writes `docs/module_equations.md`, never edit that page by hand; read the diff, it shows what the change does to the logic; new findings go into `docs/netlist_simulation.md`) |
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
 | common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
+
+The hook `.githooks/pre-commit` runs `sim_netlist.py`, `check_sim_probe.js` and
+`module_equations.js` on the staged files and adds what it refreshed (once per
+clone: `git config core.hooksPath .githooks`). Commit with `git add` and
+`git commit`, without naming paths. The other checks are still run by hand.
+
+Each IC is described once, in `LIB` in `docs/sim_probe.html`: no second part
+library and no second simulator.
 
 A check that prints nothing or "all OK" proves only as much as its claims
 cover. When adding a claim to `check_model_nets.py`, make it fail once on
@@ -123,7 +132,8 @@ purpose to see that it can.
   `driver_board_timing.md` (timing in detail, TR1 measurements),
   `driver_board_model.html` (interactive cycle model),
   `netlist_simulation.md` and `sim_probe.html` (simulation built from the
-  netlist, first part), `driver_board_nets.html` (nets on the copper),
+  netlist, first part), `module_equations.md` (generated: equations of the
+  joined boards), `driver_board_nets.html` (nets on the copper),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
   plane wiring, measurements, diode matrices, model of the plane),
   `parts_availability.md`, `parts_sourcing.md`,

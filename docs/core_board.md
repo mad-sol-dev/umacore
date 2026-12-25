@@ -60,11 +60,13 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 | Signal | Made from (*traced*) | Job (*assumed*) |
 |---|---|---|
 | Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches IC6 so far | a pulse of about six gate delays that starts when the IC5 pulse ends |
-| Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. Reaches IC17 so far | clears the register at the start of a read |
+| Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches IC17 so far | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
 | IC1 pin 8 | NOT(A25) OR (A70 AND A27 AND NOT A26); the track runs along under the flip-flops and ends open | clock: takes over the data from the card edge at the start of a write |
 | P1.66 | NAND of A71 and IC1 pin 5, whose track ends open | with A72 on pin 5, a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
 
-Read this way P1.64 low means read and restore, P1.64 high means write new data. A70 has to agree with it: with P1.64 low and A70 high, a full cycle would clear and clock the register at the same time.
+The equations of all signals that cross the two boards are derived by a script, see [what follows from joining the two boards](module_equations.md); the list there also shows which contacts have no source yet.
+
+Read this way P1.64 low means read and restore, P1.64 high means write new data. A70 has to agree with it: with P1.64 low and A70 high, a full cycle would clear and clock the register at the same time. Whoever reads has to take the word from the card edge before the cycle ends; P1.66 may be the pulse for that.
 
 ## Open
 
