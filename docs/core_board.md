@@ -53,7 +53,23 @@ The diode matrices save switches: with 8 line switches and 4 groups per axis, 12
 
 Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 
+## Control logic
+
+IC1 to IC5 turn the timing signals of the driver board into strobe, clear and clock for the data register. The equations are *traced*, what they are for is *assumed*.
+
+| Signal | Made from (*traced*) | Job (*assumed*) |
+|---|---|---|
+| Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches IC6 so far | a pulse of about six gate delays that starts when the IC5 pulse ends |
+| Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. Reaches IC17 so far | clears the register at the start of a read |
+| IC1 pin 8 | NOT(A25) OR (A70 AND A27 AND NOT A26); the track runs along under the flip-flops and ends open | clock: takes over the data from the card edge at the start of a write |
+| P1.66 | NAND of A71 and IC1 pin 5, whose track ends open | with A72 on pin 5, a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
+
+Read this way P1.64 low means read and restore, P1.64 high means write new data. A70 has to agree with it: with P1.64 low and A70 high, a full cycle would clear and clock the register at the same time.
+
 ## Open
+
+- Sources not found yet: A70 (an input on both boards), the common enable of the output gates (IC18–IC20), and the inputs A17, A18 and A24 of the driver board. A73 (VCC2) ends at a via.
+- Track ends that probably belong together: A72 and IC1 pin 5 (*assumed*: both run between the tracks of A71 and A73).
 
 - Trace the tracks in KiCad and draw the schematic alongside, since unconnected pins show where tracks are still missing.
 - The diode matrices are traced; one pair of bars, CL-X2 and CL-X3, does not fit its contacts yet ([bars and contacts](core_plane.md#bars-and-contacts)).
@@ -73,13 +89,13 @@ The markings were read off the parts by the maintainer, the functions are Claude
 |---|---|---|---|
 | IC6, IC8, IC9, IC11, IC12 | SN7524N | 5 × dual sense amplifier | reading the cores |
 | IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | probably the inhibit drivers, see [wire ends](core_plane.md#wire-ends-and-pad-names) |
-| IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | probably the data register |
+| IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | data register, see [control logic](#control-logic) |
 | IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | logic |
-| IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | logic |
-| IC4 | SN7404N | hex inverter | logic |
-| IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | logic |
-| IC5 | SN74121N (as far as legible) | monoflop | timing, perhaps the sense strobe |
-| IC1 | "9H00/74H00", second line "PC F 73" (*read* by the maintainer from the photo) | 74H00, quad NAND | logic |
+| IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | IC2: control logic; IC7, IC10: between sense amplifiers and data register |
+| IC4 | SN7404N | hex inverter | all six in a row: delay that sets the length of the sense strobe |
+| IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | control logic: clock gate, sense strobe |
+| IC5 | SN74121N (as far as legible) | monoflop | delay from A7 to the sense strobe |
+| IC1 | "9H00/74H00", second line "PC F 73" (*read* by the maintainer from the photo) | 74H00, quad NAND | control logic: clear, clock, P1.66 |
 | IC15 | TI SN74H74N | dual D flip-flop | probably the data register, with IC13, IC14, IC16, IC17 (*assumed*) |
 | IC31 | LM300; 8-pin round metal can, partly hidden behind a capacitor | LM300 voltage regulator | set point of the drive voltage (*assumed*, see [temperature compensation](#temperature-compensation)) |
 | Q1 | 2N1132 | PNP transistor, TO-39 metal can | not known yet |
@@ -122,7 +138,7 @@ This is the usual pattern for such memories, not something traced on this module
 
 ## KiCad project and scans
 
-The project is `kicad/core_board/`, drawn from the component side. Most tracks are drawn; what is missing lies mainly under the ICs, above all in the control logic around IC1–IC5.
+The project is `kicad/core_board/`, drawn from the component side. Most tracks are drawn; what is missing lies mainly under the ICs, above all the lines that run to all ten bits (strobe, clock, clear), see [control logic](#control-logic).
 
 - **Tracks:** the solder side was converted from the scan with [pcbscan](https://github.com/mad-sol-dev/pcbscan) and is being corrected by hand. `tools/check_core_board.py` compares the copper with the regular structure of the ten data bits and lists the links that are still open.
 - **Schematics:** `core_board.kicad_sch` belongs to the board and holds all parts, not wired yet. `core_board_plan.kicad_sch` is a separate draft generated by Claude from the copper, drawn by function. Solid green lines are joined in copper on the board (*traced*), dashed orange lines are *assumed*.
