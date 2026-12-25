@@ -107922,7 +107922,7 @@
 				)
 			)
 		)
-		(property "Value" "?"
+		(property "Value" "C? (Ta)"
 			(at 627.24 318.8 90)
 			(show_name no)
 			(do_not_autoplace no)
