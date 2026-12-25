@@ -2,7 +2,7 @@
 
 [← Overview](../README.md)
 
-The module is a stack of two boards: the driver board, which is traced, and the core board, which is not yet. The pages are written by Claude with the maintainer, see [How this came about](how_this_came_about.md).
+The module is a stack of two boards: the driver board, which is traced, and the core board, which is partly traced. The pages are written by Claude with the maintainer, see [How this came about](how_this_came_about.md).
 
 ## Where to start
 

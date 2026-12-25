@@ -39,7 +39,7 @@
 
 Reverse engineering of a Fabri-Tek "UMACORE" magnetic core memory module
 (FTI PN 999-3925-00, 1973) from a Vickers UMAC NC control. Two boards: the
-driver board (traced in KiCad) and the core board (not traced yet). Aim: bring
+driver board (traced in KiCad) and the core board (tracing under way). Aim: bring
 it back to life, later use it as a non-volatile frame buffer, built with
 period-appropriate logic. Reading out the old content is secondary. Not an aim: a modern
 microcontroller replacement.
@@ -98,6 +98,7 @@ Run what the change touches:
 | Changed | Run |
 |---|---|
 | board copper or net names | `python3 tools/board_nets.py kicad/driver_board/driver_board.kicad_pcb` (copper vs. stored nets; works on `kicad/core_board/core_board.kicad_pcb` too) |
+| core board copper | `python3 tools/check_core_board.py kicad/core_board/core_board.kicad_pcb` (copper against the assumed structure of the ten bits; must show 0 conflicts, "open" is a place to look at) |
 | board, anything visible | `python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb` (regenerates `docs/net_highlight/`) |
 | schematic or the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |

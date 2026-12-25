@@ -39,6 +39,8 @@ The functions in the part lists and the availability check (Mouser, December 202
 
 The maintainer scanned both sides and measured the outline. I rectified the scans to true scale from the board edges, built the KiCad project from the driver board's contact and hole positions, and placed the ICs, RT1 and placeholders for the passive parts from the scans. The maintainer corrected the IC positions and numbered the ICs, placed the diode matrices and the solder pads of the core plane wire ends, and found their silkscreen labels I0–I9 and S0–S9; I named the pads and nets after the labels.
 
+The solder side of the core board went through pcbscan like that of the driver board; the maintainer draws and corrects the tracks in KiCad. I split and named nets, wrote the check against the ten-bit structure (`tools/check_core_board.py`) and generated the draft schematic `core_board_plan.kicad_sch` from the copper.
+
 The maintainer is mapping the core plane wiring with continuity measurements and photo sketches. I tied the measured contacts to the driver board nets, read wire paths off the scan, drew a model of the whole plane from the maintainer's close-up photos (`tools/core_plane_figure.py`) and checked the measured resistances against it. I also picked and cropped the photos for the documentation.
 
 The assumptions about the core board circuit are mine, based on how such memories were usually built.

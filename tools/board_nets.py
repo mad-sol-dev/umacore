@@ -284,6 +284,8 @@ def load_board(path):
         footprints.append((ref, value, fx, fy))
         for pd in findall(fp, "pad"):
             num, ptype, shape = pd[1], pd[2], pd[3]
+            if ptype == "np_thru_hole":
+                continue                                # bare hole, joins nothing (drilled-out jumpers)
             at = [float(v) for v in find(pd, "at")[1:]]
             px, py = at[0], at[1]
             pang = at[2] if len(at) > 2 else 0.0      # board-absolute in the file
@@ -358,6 +360,19 @@ def build_groups(items):
         elif it.kind == "via":
             for layer in it.layers:
                 connect_point(i, it.c, layer)
+                # a via can also sit on the edge of a pad, off its centre
+                for j in grid.get(cell(it.c), ()):
+                    if items[j].kind == "pad" and items[j].on(layer) and items[j].dist(it.c) < it.size / 2:
+                        dsu.union(i, j)
+
+    # solder pads placed on top of another pad (wire ends of the core plane)
+    for i, it in enumerate(items):
+        if it.kind != "pad":
+            continue
+        for j in grid.get(cell(it.c), ()):
+            o = items[j]
+            if o.kind == "pad" and o.ref != it.ref and it.layers & o.layers and o.dist(it.c) < min(it.w, it.h) / 2:
+                dsu.union(i, j)
 
     # pads touching a zone fill: pad centre inside the fill (solid connection)
     # or a fill vertex on the pad (thermal spoke ends); other-net pads keep the
