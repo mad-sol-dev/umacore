@@ -105,6 +105,7 @@ Run what the change touches:
 | core board copper or schematic | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/core.net kicad/core_board/core_board.kicad_sch` then `python3 tools/check_core_schematic.py /tmp/core.net kicad/core_board/core_board.kicad_pcb` (pin by pin; after new tracks the "COPPER ONLY" lines are what to add to the schematic) |
 | board, anything visible | `python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb` (regenerates `docs/net_highlight/`) |
 | schematic or the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
+| driver board copper, values or net names; `docs/sim_probe.html` | `python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html` (rewrites the netlist in the page), then `node tools/check_sim_probe.js` (simulation against sums by hand; expected values change with R29, R30, C24) |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
@@ -121,7 +122,8 @@ purpose to see that it can.
   `driver_board_findings.md` (entry page: one cycle, open points),
   `driver_board_timing.md` (timing in detail, TR1 measurements),
   `driver_board_model.html` (interactive cycle model),
-  `driver_board_nets.html` (nets on the copper),
+  `netlist_simulation.md` and `sim_probe.html` (simulation built from the
+  netlist, first part), `driver_board_nets.html` (nets on the copper),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
   plane wiring, measurements, diode matrices, model of the plane),
   `parts_availability.md`, `parts_sourcing.md`,

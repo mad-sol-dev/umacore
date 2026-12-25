@@ -33,6 +33,8 @@ The maintainer read the part markings and measured in circuit (drive resistor pa
 
 From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis) and read the winding sense and saturation of TR1 off the maintainer's screen photos. I drew the timing sketches and wrote the interactive model, with a script that checks every connection the model relies on against the schematic netlist.
 
+The maintainer asked for a stricter simulation with real component values that is easy to verify, and found the TI data book with the missing delays. I wrote the [simulation from the netlist](netlist_simulation.md), its models and its checks.
+
 The functions in the part lists and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side.
 
 ## Core board

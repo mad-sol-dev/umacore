@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver board, netlist simulation probe</title>
+<meta name="claude:search" content="Interactive logic simulation of one part of an old core memory driver board, built from the traced board netlist: a delay line of inverters, a monostable and the strobe gates. Shows logic-analyser style traces; clicking an edge explains which gate caused it, which data sheet delay applied and where the number comes from. Component values, supply voltages, delay corners and input waveforms can be changed in collapsible panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);--acc:#ff4f00;--bad:#d11a2a;--off:light-dark(#d6d8dc,#2a2d31);--hi:light-dark(#fff1e8,#2a1a10)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(16px,2.6vw,36px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:clamp(20px,2.2vw,26px);line-height:1.15;font-weight:600;margin:0 0 12px}
+p{max-width:72ch;margin:0 0 12px}
+.lede{color:var(--mut);font-size:17px}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.tag{display:inline-block;font-size:12px;line-height:1.3;padding:1px 6px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.t-ds{color:var(--ink)}.t-bd{color:var(--ink);border-style:double;border-width:3px;padding:0 4px}.t-as{color:var(--mut);border-style:dashed}.t-op{color:var(--bad);border-style:dotted}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:6px}
+button,select,input{font:inherit;color:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.diag{padding:10px 8px 4px;overflow-x:auto}
+#td{display:block;width:100%;min-width:760px;height:auto;user-select:none}
+#td text{font-family:Geist,system-ui,sans-serif;font-size:12px;fill:var(--ink)}
+#td .sub{font-family:'Geist Mono',ui-monospace,monospace;font-size:10px;fill:var(--mut)}
+#td .ax{font-size:11px;fill:var(--mut)}
+#td .grid{stroke:var(--line);stroke-width:1}
+#td .wave{fill:none;stroke:var(--ink);stroke-width:1.5}
+#td .wave.thin{stroke-width:1.1}
+#td .wave.in{stroke:var(--mut)}
+#td .xz{fill:var(--bad);opacity:.35}
+#td .hit{fill:transparent;cursor:pointer}
+#td .hit:hover{fill:var(--acc);opacity:.18}
+#td .lab{cursor:pointer}
+#td .lab:hover text{text-decoration:underline}
+#td .sel{stroke:var(--acc);stroke-width:2}
+#td .chainx{stroke:var(--acc);stroke-width:1;stroke-dasharray:3 3;opacity:.8}
+#td .dot{fill:var(--acc)}
+#td .cur{stroke:var(--mut);stroke-width:1}
+#td .curt{font-size:11px;fill:var(--mut)}
+#td .ana{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;fill:var(--mut)}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:900px){.below{grid-template-columns:1fr}}
+.pad{padding:14px 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:4px 8px 4px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mut)}
+td.num{font-family:'Geist Mono',ui-monospace,monospace;white-space:nowrap;text-align:right}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:var(--hi)}
+#why ol{margin:0;padding-left:20px}
+#why li{margin:0 0 8px}
+#why .t{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500}
+#why .src{font-size:13px;color:var(--mut)}
+#why .sum{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+details{margin-top:12px}
+details>summary{cursor:pointer;font-weight:600;font-size:18px;padding:10px 0;list-style-position:outside}
+details[open]>summary{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+input[type=number],input[type=text],select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;min-height:32px}
+input[type=number]{width:96px;text-align:right;font-family:'Geist Mono',ui-monospace,monospace}
+input[type=text].wave{width:100%;font-family:'Geist Mono',ui-monospace,monospace}
+input.edited,select.edited{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{padding:4px 12px;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg input:checked+span{font-weight:600;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.rst{border:0;background:none;color:var(--acc);cursor:pointer;padding:0 4px;font-size:13px}
+ul.warn{margin:0;padding-left:20px}
+ul.warn li{margin:0 0 6px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>Delay line 3 and strobe A, simulated from the netlist</h1>
+<p><a href="https://mad-sol-dev.github.io/umacore/docs/netlist_simulation.html" style="color:inherit">About this page: method, results, limits</a></p>
+<p class="lede">A probe for the next version of the function model. The circuit is not written into this page: it is built from the netlist of the traced board, every IC follows the numbers in its data sheet, and the resistor and capacitor values set the pulse widths. Click an edge in the traces to see why it happens and where each number comes from.</p>
+<div class="legend"><span><span class="tag t-bd">board</span> from the traced board</span><span><span class="tag t-ds">data sheet</span> with its source</span><span><span class="tag t-as">assumed</span> a reading, not confirmed</span><span><span class="tag t-op">open</span> not known yet, to be measured</span></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="card diag"><svg id="td" aria-label="Simulated traces"></svg></div>
+<p class="note" id="tdnote"></p>
+<div class="below">
+ <div class="card pad"><h2>Measured in the simulation</h2><table id="meas"></table><p class="note" style="margin-top:8px">Times between two edges of the traces above. Click a row to see the second edge explained.</p></div>
+ <div class="card pad" id="why" aria-live="polite"></div>
+</div>
+
+<details id="dvals"><summary>Component values and delays</summary><div class="grid2" id="vals"></div></details>
+<details id="dstim"><summary>Inputs at the edge of the probe</summary><div id="stim"></div></details>
+<details id="dlib"><summary>Models and sources</summary><div id="lib"></div></details>
+<details id="dwarn"><summary id="warnsum">What the probe does not know</summary><ul class="warn" id="warn"></ul></details>
+</div></section>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script id="netlist" type="application/json">{"source":{"file":"kicad/driver_board/driver_board.kicad_pcb","sha1":"9a0ef8fab602","tool":"tools/sim_netlist.py"},"parts":{"A1":{"value":"TE 87003-2","pads":{"1":"A1_TRIG_B1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A2":{"value":"TE 87003-2","pads":{"1":"GND"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A3":{"value":"TE 87003-2","pads":{"1":"GND"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A4":{"value":"TE 87003-2","pads":{"1":"A4_TRIG_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A5":{"value":"TE 87003-2","pads":{"1":"A5_IC36_START_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A6":{"value":"TE 87003-2","pads":{"1":"A6_IC31_START_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A7":{"value":"TE 87003-2","pads":{"1":"A7_DL1_END"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A8":{"value":"TE 87003-2","pads":{"1":"unconnected-(A8-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A9":{"value":"TE 87003-2","pads":{"1":"A9_SEL"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A10":{"value":"TE 87003-2","pads":{"1":"A10_SEL"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A11":{"value":"TE 87003-2","pads":{"1":"unconnected-(A11-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A12":{"value":"TE 87003-2","pads":{"1":"A12_DL3_TAP"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A13":{"value":"TE 87003-2","pads":{"1":"A13_ADR1_L0_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A14":{"value":"TE 87003-2","pads":{"1":"A14_ADR2_L2_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A15":{"value":"TE 87003-2","pads":{"1":"A15_ADR1_L1_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A16":{"value":"TE 87003-2","pads":{"1":"A16_ADR1_L2_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A17":{"value":"TE 87003-2","pads":{"1":"A17_ADR1_G1_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A18":{"value":"TE 87003-2","pads":{"1":"A18_ADR1_G0_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A19":{"value":"TE 87003-2","pads":{"1":"A19_ADR2_L0_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A20":{"value":"TE 87003-2","pads":{"1":"A20_ADR2_L1_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A21":{"value":"TE 87003-2","pads":{"1":"A21_ADR2_G1_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A22":{"value":"TE 87003-2","pads":{"1":"A22_ADR2_G0_IN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A23":{"value":"TE 87003-2","pads":{"1":"A23_CYC_Q_N"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A24":{"value":"TE 87003-2","pads":{"1":"A24_CYC_START"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A25":{"value":"TE 87003-2","pads":{"1":"A25_IC34_A1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A26":{"value":"TE 87003-2","pads":{"1":"A26_IC34_A2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A27":{"value":"TE 87003-2","pads":{"1":"A27_A9_BUF"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A28":{"value":"TE 87003-2","pads":{"1":"unconnected-(A28-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A29":{"value":"TE 87003-2","pads":{"1":"+5V"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A30":{"value":"TE 87003-2","pads":{"1":"unconnected-(A30-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A31":{"value":"TE 87003-2","pads":{"1":"A31_A68_VTIM_FEED"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A32":{"value":"TE 87003-2","pads":{"1":"A32_TR1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A33":{"value":"TE 87003-2","pads":{"1":"unconnected-(A33-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A34":{"value":"TE 87003-2","pads":{"1":"GND"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A35":{"value":"TE 87003-2","pads":{"1":"VCC_TIM"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A36":{"value":"TE 87003-2","pads":{"1":"A36_GRP1_3_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A37":{"value":"TE 87003-2","pads":{"1":"A37_GRP1_3_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A38":{"value":"TE 87003-2","pads":{"1":"A38_GRP1_1_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A39":{"value":"TE 87003-2","pads":{"1":"A39_GRP1_1_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A40":{"value":"TE 87003-2","pads":{"1":"A40_GRP1_0_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A41":{"value":"TE 87003-2","pads":{"1":"A41_GRP1_0_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A42":{"value":"TE 87003-2","pads":{"1":"A42_GRP1_2_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A43":{"value":"TE 87003-2","pads":{"1":"A43_GRP1_2_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A44":{"value":"TE 87003-2","pads":{"1":"A44_LINE1_7"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A45":{"value":"TE 87003-2","pads":{"1":"A45_LINE1_6"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A46":{"value":"TE 87003-2","pads":{"1":"A46_LINE1_5"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A47":{"value":"TE 87003-2","pads":{"1":"A47_LINE1_4"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A48":{"value":"TE 87003-2","pads":{"1":"A48_LINE1_3"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A49":{"value":"TE 87003-2","pads":{"1":"A49_LINE1_2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A50":{"value":"TE 87003-2","pads":{"1":"A50_LINE1_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A51":{"value":"TE 87003-2","pads":{"1":"A51_LINE1_0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A52":{"value":"TE 87003-2","pads":{"1":"A52_LINE2_7"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A53":{"value":"TE 87003-2","pads":{"1":"A53_LINE2_6"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A54":{"value":"TE 87003-2","pads":{"1":"A54_LINE2_5"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A55":{"value":"TE 87003-2","pads":{"1":"A55_LINE2_4"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A56":{"value":"TE 87003-2","pads":{"1":"A56_LINE2_3"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A57":{"value":"TE 87003-2","pads":{"1":"A57_LINE2_2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A58":{"value":"TE 87003-2","pads":{"1":"A58_LINE2_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A59":{"value":"TE 87003-2","pads":{"1":"A59_LINE2_0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A60":{"value":"TE 87003-2","pads":{"1":"A60_GRP2_3_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A61":{"value":"TE 87003-2","pads":{"1":"A61_GRP2_3_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A62":{"value":"TE 87003-2","pads":{"1":"A62_GRP2_2_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A63":{"value":"TE 87003-2","pads":{"1":"A63_GRP2_2_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A64":{"value":"TE 87003-2","pads":{"1":"A64_GRP2_1_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A65":{"value":"TE 87003-2","pads":{"1":"A65_GRP2_1_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A66":{"value":"TE 87003-2","pads":{"1":"A66_GRP2_0_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A67":{"value":"TE 87003-2","pads":{"1":"A67_GRP2_0_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A68":{"value":"TE 87003-2","pads":{"1":"A31_A68_VTIM_FEED"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A69":{"value":"TE 87003-2","pads":{"1":"VCC_TIM"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A70":{"value":"TE 87003-2","pads":{"1":"A70_IC18_EN"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A71":{"value":"TE 87003-2","pads":{"1":"A71_DL2_OUT"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A72":{"value":"TE 87003-2","pads":{"1":"A72_IC18_Q_N"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A73":{"value":"TE 87003-2","pads":{"1":"VCC2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"C1":{"value":"33u","pads":{"1":"+5V","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C2":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P5.00mm"},"C3":{"value":"10n","pads":{"1":"GND","2":"VCC_TIM"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C4":{"value":"33u","pads":{"1":"VCC_TIM","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C5":{"value":"33u","pads":{"1":"+5V","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C6":{"value":"15u","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C7":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC3_IC9"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C8":{"value":"15u","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C9":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC1_IC7"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C10":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC6_IC12"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C11":{"value":"15u","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C12":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC5_IC11"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C13":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C14":{"value":"10n","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C15":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C16":{"value":"100p","pads":{"1":"Net-(IC18-RCext)","2":"/Net-(IC18-Pad10)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C17":{"value":"10n","pads":{"1":"GND","2":"VCC2"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C18":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C19":{"value":"10n","pads":{"1":"GND","2":"+5V"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C20":{"value":"10n","pads":{"1":"GND","2":"+5V"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C21":{"value":"100p","pads":{"1":"/Net-(C21-Pad2)","2":"Net-(IC31-Cext)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C22":{"value":"470p","pads":{"1":"/Net-(R23-Pad2)","2":"/Net-(C22-Pad2)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C23":{"value":"100p","pads":{"1":"/Net-(IC34-Pad13)","2":"Net-(IC34-Cext)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C24":{"value":"100p","pads":{"1":"/Net-(C23-Pad1)","2":"/Net-(IC36-Pad10)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C25":{"value":"100p","pads":{"1":"GND","2":"/Net-(C25-Pad2)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C26":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C27":{"value":"10n","pads":{"1":"VCC_TIM","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P5.00mm"},"CR1":{"value":"TSC 1N4150","pads":{"1":"A44_LINE1_7","2":"LINE1_7_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR2":{"value":"TSC 1N4150","pads":{"1":"A46_LINE1_5","2":"LINE1_5_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR3":{"value":"TSC 1N4150","pads":{"1":"A45_LINE1_6","2":"LINE1_6_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR4":{"value":"TSC 1N4150","pads":{"1":"A47_LINE1_4","2":"LINE1_4_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR5":{"value":"TSC 1N4150","pads":{"1":"A48_LINE1_3","2":"LINE1_3_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR6":{"value":"TSC 1N4150","pads":{"1":"A50_LINE1_1","2":"LINE1_1_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR7":{"value":"TSC 1N4150","pads":{"1":"A49_LINE1_2","2":"LINE1_2_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR8":{"value":"TSC 1N4150","pads":{"1":"A51_LINE1_0","2":"LINE1_0_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR9":{"value":"TSC 1N4150","pads":{"1":"A52_LINE2_7","2":"LINE2_7_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR10":{"value":"TSC 1N4150","pads":{"1":"A54_LINE2_5","2":"LINE2_5_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR11":{"value":"TSC 1N4150","pads":{"1":"A53_LINE2_6","2":"LINE2_6_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR12":{"value":"TSC 1N4150","pads":{"1":"A55_LINE2_4","2":"LINE2_4_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR13":{"value":"TSC 1N4150","pads":{"1":"A56_LINE2_3","2":"LINE2_3_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR14":{"value":"TSC 1N4150","pads":{"1":"A58_LINE2_1","2":"LINE2_1_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR15":{"value":"TSC 1N4150","pads":{"1":"A57_LINE2_2","2":"LINE2_2_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR16":{"value":"TSC 1N4150","pads":{"1":"A59_LINE2_0","2":"LINE2_0_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR17":{"value":"Z 4V6","pads":{"1":"VCC_TIM","2":"GND"},"fp":"umacore:D_DO-41_SOD81_P12.70mm_Horizontal"},"CR18":{"value":"1N4150","pads":{"1":"/Net-(CR18-Pad1)","2":"A32_TR1"},"fp":"umacore:D_DO-41_SOD81_P12.70mm_Horizontal"},"CR19":{"value":"1N4150","pads":{"1":"/Net-(C22-Pad2)","2":"GND"},"fp":"umacore:D_DO-41_SOD81_P12.70mm_Horizontal"},"H1":{"value":"MountingHole","pads":{}},"H2":{"value":"MountingHole","pads":{}},"H3":{"value":"MountingHole","pads":{}},"H4":{"value":"MountingHole","pads":{}},"H5":{"value":"MountingHole","pads":{}},"IC1":{"value":"SN75325N","pads":{"1":"SRCCOL_IC1_IC7","2":"A42_GRP1_2_SRC","3":"SEL1_G2_N","4":"S1_IC1_IC7","5":"STROBE_A","6":"SEL1_G0_N","7":"A41_GRP1_0_SNK","8":"GND","9":"+5V","10":"A38_GRP1_1_SNK","11":"SEL1_G1_N","12":"unconnected-(IC1-Rint-Pad12)","13":"Net-(IC1-Pad13)","14":"SEL1_G3_N","15":"A37_GRP1_3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC2":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"LINE1_6_SRC","3":"SEL1_L6_N","4":"STROBE_A","5":"STROBE_B","6":"SEL1_L4_N","7":"A47_LINE1_4","8":"GND","9":"+5V","10":"A46_LINE1_5","11":"SEL1_L5_N","12":"unconnected-(IC2-Rint-Pad12)","13":"Net-(IC2-Pad13)","14":"SEL1_L7_N","15":"LINE1_7_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC3":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"LINE1_2_SRC","3":"SEL1_L2_N","4":"STROBE_A","5":"STROBE_B","6":"SEL1_L0_N","7":"A51_LINE1_0","8":"GND","9":"+5V","10":"A50_LINE1_1","11":"SEL1_L1_N","12":"unconnected-(IC3-Rint-Pad12)","13":"Net-(IC3-Pad13)","14":"SEL1_L3_N","15":"LINE1_3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC4":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"LINE2_6_SRC","3":"SEL2_L6_N","4":"STROBE_A","5":"STROBE_B","6":"SEL2_L4_N","7":"A55_LINE2_4","8":"GND","9":"+5V","10":"A54_LINE2_5","11":"SEL2_L5_N","12":"unconnected-(IC4-Rint-Pad12)","13":"Net-(IC4-Pad13)","14":"SEL2_L7_N","15":"LINE2_7_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC5":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"LINE2_2_SRC","3":"SEL2_L2_N","4":"STROBE_A","5":"STROBE_B","6":"SEL2_L0_N","7":"A59_LINE2_0","8":"GND","9":"+5V","10":"A58_LINE2_1","11":"SEL2_L1_N","12":"unconnected-(IC5-Rint-Pad12)","13":"Net-(IC5-Pad13)","14":"SEL2_L3_N","15":"LINE2_3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC6":{"value":"SN75325N","pads":{"1":"SRCCOL_IC6_IC12","2":"A63_GRP2_2_SRC","3":"SEL2_G2_N","4":"STROBE_B","5":"STROBE_A","6":"SEL2_G0_N","7":"A66_GRP2_0_SNK","8":"GND","9":"+5V","10":"A64_GRP2_1_SNK","11":"SEL2_G1_N","12":"unconnected-(IC6-Rint-Pad12)","13":"Net-(IC6-Pad13)","14":"SEL2_G3_N","15":"A61_GRP2_3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC7":{"value":"SN75325N","pads":{"1":"SRCCOL_IC1_IC7","2":"A40_GRP1_0_SRC","3":"SEL1_G0_N","4":"S1_IC1_IC7","5":"STROBE_A","6":"SEL1_G2_N","7":"A43_GRP1_2_SNK","8":"GND","9":"+5V","10":"A36_GRP1_3_SNK","11":"SEL1_G3_N","12":"unconnected-(IC7-Rint-Pad12)","13":"Net-(R7-Pad2)","14":"SEL1_G1_N","15":"A39_GRP1_1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC8":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"LINE1_4_SRC","3":"SEL1_L4_N","4":"STROBE_A","5":"STROBE_B","6":"SEL1_L6_N","7":"A45_LINE1_6","8":"GND","9":"+5V","10":"A44_LINE1_7","11":"SEL1_L7_N","12":"unconnected-(IC8-Rint-Pad12)","13":"Net-(IC8-Pad13)","14":"SEL1_L5_N","15":"LINE1_5_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC9":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"LINE1_0_SRC","3":"SEL1_L0_N","4":"STROBE_A","5":"STROBE_B","6":"SEL1_L2_N","7":"A49_LINE1_2","8":"GND","9":"+5V","10":"A48_LINE1_3","11":"SEL1_L3_N","12":"unconnected-(IC9-Rint-Pad12)","13":"Net-(IC9-Pad13)","14":"SEL1_L1_N","15":"LINE1_1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC10":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"LINE2_4_SRC","3":"SEL2_L4_N","4":"STROBE_A","5":"STROBE_B","6":"SEL2_L6_N","7":"A53_LINE2_6","8":"GND","9":"+5V","10":"A52_LINE2_7","11":"SEL2_L7_N","12":"unconnected-(IC10-Rint-Pad12)","13":"Net-(IC10-Pad13)","14":"SEL2_L5_N","15":"LINE2_5_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC11":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"LINE2_0_SRC","3":"SEL2_L0_N","4":"STROBE_A","5":"STROBE_B","6":"SEL2_L2_N","7":"A57_LINE2_2","8":"GND","9":"+5V","10":"A56_LINE2_3","11":"SEL2_L3_N","12":"unconnected-(IC11-Rint-Pad12)","13":"Net-(IC11-Pad13)","14":"SEL2_L1_N","15":"LINE2_1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC12":{"value":"SN75325N","pads":{"1":"SRCCOL_IC6_IC12","2":"A67_GRP2_0_SRC","3":"SEL2_G0_N","4":"STROBE_B","5":"STROBE_A","6":"SEL2_G2_N","7":"A62_GRP2_2_SNK","8":"GND","9":"+5V","10":"A60_GRP2_3_SNK","11":"SEL2_G3_N","12":"unconnected-(IC12-Rint-Pad12)","13":"Net-(R12-Pad2)","14":"SEL2_G1_N","15":"A65_GRP2_1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC13":{"value":"SN7442AN","pads":{"1":"SEL1_G0_N","2":"SEL1_G1_N","3":"SEL1_G2_N","4":"SEL1_G3_N","5":"unconnected-(IC13-4-Pad5)","6":"unconnected-(IC13-5-Pad6)","7":"unconnected-(IC13-6-Pad7)","8":"GND","9":"unconnected-(IC13-7-Pad9)","10":"unconnected-(IC13-8-Pad10)","11":"unconnected-(IC13-9-Pad11)","12":"GND","13":"GND","14":"ADR1_G1","15":"ADR1_G0","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC14":{"value":"SN7442AN","pads":{"1":"SEL1_L0_N","2":"SEL1_L1_N","3":"SEL1_L2_N","4":"SEL1_L3_N","5":"SEL1_L4_N","6":"SEL1_L5_N","7":"SEL1_L6_N","8":"GND","9":"SEL1_L7_N","10":"unconnected-(IC14-8-Pad10)","11":"unconnected-(IC14-9-Pad11)","12":"GND","13":"ADR1_L2","14":"ADR1_L1","15":"ADR1_L0","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC15":{"value":"SN7442AN","pads":{"1":"SEL2_L0_N","2":"SEL2_L1_N","3":"SEL2_L2_N","4":"SEL2_L3_N","5":"SEL2_L4_N","6":"SEL2_L5_N","7":"SEL2_L6_N","8":"GND","9":"SEL2_L7_N","10":"unconnected-(IC15-8-Pad10)","11":"unconnected-(IC15-9-Pad11)","12":"GND","13":"ADR2_L2","14":"ADR2_L1","15":"ADR2_L0","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC16":{"value":"SN7442AN","pads":{"1":"SEL2_G0_N","2":"SEL2_G1_N","3":"SEL2_G2_N","4":"SEL2_G3_N","5":"unconnected-(IC16-4-Pad5)","6":"unconnected-(IC16-5-Pad6)","7":"unconnected-(IC16-6-Pad7)","8":"GND","9":"unconnected-(IC16-7-Pad9)","10":"unconnected-(IC16-8-Pad10)","11":"unconnected-(IC16-9-Pad11)","12":"GND","13":"GND","14":"ADR2_G1","15":"ADR2_G0","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC17":{"value":"SPRAGUE US7404A","pads":{"1":"/Net-(IC17-Pad1)","2":"/Net-(IC17-Pad2)","3":"/Net-(IC17-Pad3)","4":"/Net-(IC17-Pad4)","5":"/Net-(IC17-Pad10)","6":"/Net-(IC17-Pad9)","7":"GND","8":"A71_DL2_OUT","9":"/Net-(IC17-Pad9)","10":"/Net-(IC17-Pad10)","11":"/Net-(IC17-Pad4)","12":"/Net-(IC17-Pad3)","13":"/Net-(IC17-Pad2)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC18":{"value":"74121","pads":{"1":"A72_IC18_Q_N","2":"unconnected-(IC18-NC-Pad2)","3":"A70_IC18_EN","4":"A70_IC18_EN","5":"A7_DL1_END","6":"/Net-(IC17-Pad1)","7":"GND","8":"unconnected-(IC18-NC-Pad8)","9":"unconnected-(IC18-Rint-Pad9)","10":"/Net-(IC18-Pad10)","11":"Net-(IC18-RCext)","12":"unconnected-(IC18-NC-Pad12)","13":"unconnected-(IC18-NC-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC19":{"value":"SN7475N","pads":{"1":"unconnected-(IC19-~{Q0}-Pad1)","2":"A18_ADR1_G0_IN","3":"A17_ADR1_G1_IN","4":"LATCH_EN","5":"+5V","6":"unconnected-(IC19-D2-Pad6)","7":"unconnected-(IC19-D3-Pad7)","8":"unconnected-(IC19-~{Q3}-Pad8)","9":"unconnected-(IC19-Q3-Pad9)","10":"unconnected-(IC19-Q2-Pad10)","11":"unconnected-(IC19-~{Q2}-Pad11)","12":"GND","13":"LATCH_EN","14":"unconnected-(IC19-~{Q1}-Pad14)","15":"ADR1_G1","16":"ADR1_G0"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC20":{"value":"SW7475-J","pads":{"1":"unconnected-(IC20-~{Q0}-Pad1)","2":"A16_ADR1_L2_IN","3":"A15_ADR1_L1_IN","4":"LATCH_EN","5":"+5V","6":"A13_ADR1_L0_IN","7":"A14_ADR2_L2_IN","8":"unconnected-(IC20-~{Q3}-Pad8)","9":"ADR2_L2","10":"ADR1_L0","11":"unconnected-(IC20-~{Q2}-Pad11)","12":"GND","13":"LATCH_EN","14":"unconnected-(IC20-~{Q1}-Pad14)","15":"ADR1_L1","16":"ADR1_L2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC21":{"value":"SW7475-J","pads":{"1":"unconnected-(IC21-~{Q0}-Pad1)","2":"A20_ADR2_L1_IN","3":"A19_ADR2_L0_IN","4":"LATCH_EN","5":"+5V","6":"A21_ADR2_G1_IN","7":"A22_ADR2_G0_IN","8":"unconnected-(IC21-~{Q3}-Pad8)","9":"ADR2_G0","10":"ADR2_G1","11":"unconnected-(IC21-~{Q2}-Pad11)","12":"GND","13":"LATCH_EN","14":"unconnected-(IC21-~{Q1}-Pad14)","15":"ADR2_L0","16":"ADR2_L1"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC22":{"value":"SN75453BP","pads":{"1":"STROBE_B","2":"/Net-(IC22-Pad2)","3":"/Net-(IC22-Pad3)","4":"GND","5":"/Net-(IC22-Pad3)","6":"/Net-(IC22-Pad2)","7":"STROBE_B","8":"+5V"},"fp":"Package_DIP:DIP-8_W7.62mm_Socket_w_IC"},"IC23":{"value":"U97404A","pads":{"1":"/Net-(IC28-Pad5)","2":"/Net-(IC23-Pad2)","3":"/Net-(IC23-Pad12)","4":"/Net-(IC23-Pad4)","5":"/Net-(IC23-Pad5)","6":"/Net-(IC23-Pad6)","7":"GND","8":"/Net-(IC24-Pad1)","9":"/Net-(IC23-Pad6)","10":"/Net-(IC23-Pad5)","11":"/Net-(IC23-Pad4)","12":"/Net-(IC23-Pad12)","13":"/Net-(IC23-Pad2)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC24":{"value":"U97404A","pads":{"1":"/Net-(IC24-Pad1)","2":"/Net-(IC24-Pad2)","3":"/Net-(IC24-Pad3)","4":"/Net-(IC24-Pad4)","5":"/Net-(IC24-Pad5)","6":"/Net-(IC29-Pad5)","7":"GND","8":"A7_DL1_END","9":"/Net-(IC29-Pad5)","10":"/Net-(IC24-Pad5)","11":"/Net-(IC24-Pad4)","12":"/Net-(IC24-Pad3)","13":"/Net-(IC24-Pad2)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC25":{"value":"U97404A","pads":{"1":"Net-(IC33-Pad11)","2":"/Net-(IC25-Pad13)","3":"/Net-(IC25-Pad12)","4":"/Net-(IC25-Pad11)","5":"/DL3_TAP4","6":"/Net-(IC25-Pad9)","7":"GND","8":"/Net-(IC26-Pad1)","9":"/Net-(IC25-Pad9)","10":"/DL3_TAP4","11":"/Net-(IC25-Pad11)","12":"/Net-(IC25-Pad12)","13":"/Net-(IC25-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC26":{"value":"U97404A","pads":{"1":"/Net-(IC26-Pad1)","2":"/Net-(IC27-Pad1)","3":"/Net-(IC26-Pad12)","4":"/Net-(IC26-Pad11)","5":"/Net-(IC26-Pad10)","6":"/Net-(IC27-Pad12)","7":"GND","8":"unconnected-(IC26-Pad8)","9":"/Net-(IC27-Pad12)","10":"/Net-(IC26-Pad10)","11":"/Net-(IC26-Pad11)","12":"/Net-(IC26-Pad12)","13":"/Net-(IC27-Pad1)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC27":{"value":"74H00","pads":{"1":"/Net-(IC27-Pad1)","2":"/Net-(IC27-Pad2)","3":"/Net-(IC27-Pad3)","4":"unconnected-(IC27-Pad4)","5":"unconnected-(IC27-Pad5)","6":"unconnected-(IC27-Pad6)","7":"GND","8":"/Net-(IC32-Pad13)","9":"A27_A9_BUF","10":"A10_SEL","11":"/Net-(IC29-Pad9)","12":"/Net-(IC27-Pad12)","13":"/Net-(IC29-Pad5)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC28":{"value":"SN7437N","pads":{"1":"Net-(IC34-Pad8)","2":"Net-(IC34-Pad8)","3":"LATCH_EN","4":"/Net-(IC33-Pad12)","5":"/Net-(IC28-Pad5)","6":"STROBE_B","7":"GND","8":"A12_DL3_TAP","9":"/Net-(IC27-Pad3)","10":"/Net-(IC27-Pad3)","11":"STROBE_A","12":"/Net-(IC28-Pad12)","13":"/Net-(IC33-Pad12)","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC29":{"value":"SN74H50N","pads":{"1":"/Net-(IC34-Pad6)","2":"/Net-(IC32-Pad13)","3":"A25_IC34_A1","4":"/Net-(IC29-Pad13)","5":"/Net-(IC29-Pad5)","6":"/Net-(IC29-Pad6)","7":"GND","8":"/Net-(R23-Pad2)","9":"/Net-(IC29-Pad9)","10":"/Net-(IC32-Pad13)","11":"unconnected-(IC29-~{1X}-Pad11)","12":"unconnected-(IC29-1X-Pad12)","13":"/Net-(IC29-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC30":{"value":"9H00 / 74H00*","pads":{"1":"/Net-(IC35-Pad2)","2":"LATCH_EN","3":"A26_IC34_A2","4":"/Net-(IC30-Pad4)","5":"LATCH_EN","6":"A25_IC34_A1","7":"GND","8":"unconnected-(IC30-Pad8)","9":"unconnected-(IC30-Pad9)","10":"unconnected-(IC30-Pad10)","11":"unconnected-(IC30-Pad11)","12":"unconnected-(IC30-Pad12)","13":"unconnected-(IC30-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC31":{"value":"74121","pads":{"1":"unconnected-(IC31-~{Q}-Pad1)","2":"unconnected-(IC31-NC-Pad2)","3":"GND","4":"GND","5":"A26_IC34_A2","6":"/Net-(IC28-Pad5)","7":"GND","8":"unconnected-(IC31-NC-Pad8)","9":"unconnected-(IC31-Rint-Pad9)","10":"Net-(IC31-Cext)","11":"/Net-(C21-Pad2)","12":"unconnected-(IC31-NC-Pad12)","13":"unconnected-(IC31-NC-Pad13)","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC32":{"value":"SN74H04N","pads":{"1":"/Net-(IC27-Pad12)","2":"/Net-(IC34-Pad6)","3":"A7_DL1_END","4":"S1_IC1_IC7","5":"unconnected-(IC32-Pad5)","6":"unconnected-(IC32-Pad6)","7":"GND","8":"A27_A9_BUF","9":"/Net-(IC32-Pad10)","10":"/Net-(IC32-Pad10)","11":"A9_SEL","12":"/Net-(IC29-Pad13)","13":"/Net-(IC32-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC33":{"value":"7411","pads":{"1":"A1_TRIG_B1","2":"/Net-(C25-Pad2)","3":"unconnected-(IC33-Pad3)","4":"unconnected-(IC33-Pad4)","5":"unconnected-(IC33-Pad5)","6":"unconnected-(IC33-Pad6)","7":"GND","8":"/Net-(IC28-Pad12)","9":"/DL3_TAP4","10":"/DL3_TAP4","11":"Net-(IC33-Pad11)","12":"/Net-(IC33-Pad12)","13":"Net-(IC34-Pad8)","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC34":{"value":"SN74122N","pads":{"1":"A25_IC34_A1","2":"A26_IC34_A2","3":"A1_TRIG_B1","4":"A24_CYC_START","5":"Net-(IC34-Pad5)","6":"/IC34_QN_CUT","7":"GND","8":"Net-(IC34-Pad8)","9":"unconnected-(IC34-Rint-Pad9)","10":"","11":"Net-(IC34-Cext)","12":"","13":"/Net-(IC34-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC35":{"value":"SN74H04N","pads":{"1":"A6_IC31_START_IN","2":"/Net-(IC35-Pad2)","3":"A4_TRIG_IN","4":"/Net-(IC22-Pad2)","5":"/Net-(C22-Pad2)","6":"Net-(IC34-Pad5)","7":"GND","8":"A23_CYC_Q_N","9":"Net-(IC34-Pad8)","10":"A1_TRIG_B1","11":"/Net-(IC22-Pad2)","12":"/Net-(IC30-Pad4)","13":"A5_IC36_START_IN","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC36":{"value":"74121","pads":{"1":"/Net-(IC27-Pad2)","2":"unconnected-(IC36-NC-Pad2)","3":"/Net-(IC29-Pad6)","4":"/Net-(IC29-Pad6)","5":"VCC_TIM","6":"Net-(IC33-Pad11)","7":"GND","8":"unconnected-(IC36-NC-Pad8)","9":"unconnected-(IC36-Rint-Pad9)","10":"/Net-(IC36-Pad10)","11":"/Net-(C23-Pad1)","12":"unconnected-(IC36-NC-Pad12)","13":"unconnected-(IC36-NC-Pad13)","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"R1":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC1-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R2":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC2-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R3":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC3-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R4":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC4-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R5":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC5-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R6":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC6-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R7":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(R7-Pad2)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R8":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC8-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R9":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC9-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R10":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC10-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R11":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC11-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R12":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(R12-Pad2)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R13":{"value":"80R6 1% 2.5W","pads":{"1":"A31_A68_VTIM_FEED","2":"VCC_TIM"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P20.32mm_Horizontal_board"},"R14":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC3_IC9"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R15":{"value":"82","pads":{"1":"VCC2","2":"SRCCOL_IC3_IC9"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R16":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC1_IC7"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R17":{"value":"150","pads":{"1":"VCC2","2":"SRCCOL_IC1_IC7"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R18":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC6_IC12"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R19":{"value":"220","pads":{"1":"VCC2","2":"SRCCOL_IC6_IC12"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R20":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC5_IC11"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R21":{"value":"130","pads":{"1":"VCC2","2":"SRCCOL_IC5_IC11"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R22":{"value":"3k 1% 1/4W","pads":{"1":"/Net-(R24-Pad1)","2":"VCC_TIM"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R23":{"value":"330 10%","pads":{"1":"+5V","2":"/Net-(R23-Pad2)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R24":{"value":"1k24 1% 1/4W **","pads":{"1":"/Net-(R24-Pad1)","2":"/Net-(C21-Pad2)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R25":{"value":"330 10%","pads":{"1":"/Net-(C25-Pad2)","2":"+5V"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R26":{"value":"390","pads":{"1":"/Net-(C25-Pad2)","2":"GND"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R27":{"value":"130","pads":{"1":"GND","2":"/Net-(C22-Pad2)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R28":{"value":"47k5 1% 1/4W","pads":{"1":"VCC_TIM","2":"/Net-(IC34-Pad13)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R29":{"value":"2k9","pads":{"1":"/Net-(R30-Pad1)","2":"VCC_TIM"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R30":{"value":"1k21 1% 1/4W","pads":{"1":"/Net-(R30-Pad1)","2":"/Net-(C23-Pad1)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R31":{"value":"1k2 5%","pads":{"1":"GND","2":"A24_CYC_START"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R33":{"value":"1k8 5%","pads":{"1":"Net-(IC18-RCext)","2":"+5V"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"TR1":{"value":"0514-00","pads":{"1":"/Net-(IC22-Pad3)","2":"+5V","3":"GND","4":"/Net-(CR18-Pad1)"},"fp":"umacore:L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin_board"}},"nets":{"+5V":["A29.1","A29.1","C1.1","C2.1","C5.1","C13.1","C15.1","C18.1","C19.2","C20.2","C26.1","IC1.9","IC2.9","IC3.9","IC4.9","IC5.9","IC6.9","IC7.9","IC8.9","IC9.9","IC10.9","IC11.9","IC12.9","IC13.16","IC14.16","IC15.16","IC16.16","IC17.14","IC18.14","IC19.5","IC20.5","IC21.5","IC22.8","IC23.14","IC24.14","IC25.14","IC26.14","IC27.14","IC29.14","IC30.14","IC32.14","IC34.14","IC35.14","R23.1","R25.2","R33.2","TR1.2"],"/DL3_TAP4":["IC25.5","IC25.10","IC33.9","IC33.10"],"/IC34_QN_CUT":["IC34.6"],"/Net-(C21-Pad2)":["C21.1","IC31.11","R24.2"],"/Net-(C22-Pad2)":["C22.2","CR19.1","IC35.5","R27.2"],"/Net-(C23-Pad1)":["C24.1","IC36.11","R30.2"],"/Net-(C25-Pad2)":["C25.2","IC33.2","R25.1","R26.1"],"/Net-(CR18-Pad1)":["CR18.1","TR1.4"],"/Net-(IC17-Pad1)":["IC17.1","IC18.6"],"/Net-(IC17-Pad2)":["IC17.2","IC17.13"],"/Net-(IC17-Pad3)":["IC17.3","IC17.12"],"/Net-(IC17-Pad4)":["IC17.4","IC17.11"],"/Net-(IC17-Pad9)":["IC17.6","IC17.9"],"/Net-(IC17-Pad10)":["IC17.5","IC17.10"],"/Net-(IC18-Pad10)":["C16.2","IC18.10"],"/Net-(IC22-Pad2)":["IC22.2","IC22.6","IC35.4","IC35.11"],"/Net-(IC22-Pad3)":["IC22.3","IC22.5","TR1.1"],"/Net-(IC23-Pad2)":["IC23.2","IC23.13"],"/Net-(IC23-Pad4)":["IC23.4","IC23.11"],"/Net-(IC23-Pad5)":["IC23.5","IC23.10"],"/Net-(IC23-Pad6)":["IC23.6","IC23.9"],"/Net-(IC23-Pad12)":["IC23.3","IC23.12"],"/Net-(IC24-Pad1)":["IC23.8","IC24.1"],"/Net-(IC24-Pad2)":["IC24.2","IC24.13"],"/Net-(IC24-Pad3)":["IC24.3","IC24.12"],"/Net-(IC24-Pad4)":["IC24.4","IC24.11"],"/Net-(IC24-Pad5)":["IC24.5","IC24.10"],"/Net-(IC25-Pad9)":["IC25.6","IC25.9"],"/Net-(IC25-Pad11)":["IC25.4","IC25.11"],"/Net-(IC25-Pad12)":["IC25.3","IC25.12"],"/Net-(IC25-Pad13)":["IC25.2","IC25.13"],"/Net-(IC26-Pad1)":["IC25.8","IC26.1"],"/Net-(IC26-Pad10)":["IC26.5","IC26.10"],"/Net-(IC26-Pad11)":["IC26.4","IC26.11"],"/Net-(IC26-Pad12)":["IC26.3","IC26.12"],"/Net-(IC27-Pad1)":["IC26.2","IC26.13","IC27.1"],"/Net-(IC27-Pad2)":["IC27.2","IC36.1"],"/Net-(IC27-Pad3)":["IC27.3","IC28.9","IC28.10"],"/Net-(IC27-Pad12)":["IC26.6","IC26.9","IC27.12","IC32.1"],"/Net-(IC28-Pad5)":["IC23.1","IC28.5","IC31.6"],"/Net-(IC28-Pad12)":["IC28.12","IC33.8"],"/Net-(IC29-Pad5)":["IC24.6","IC24.9","IC27.13","IC29.5"],"/Net-(IC29-Pad6)":["IC29.6","IC36.3","IC36.4"],"/Net-(IC29-Pad9)":["IC27.11","IC29.9"],"/Net-(IC29-Pad13)":["IC29.4","IC29.13","IC32.12"],"/Net-(IC30-Pad4)":["IC30.4","IC35.12"],"/Net-(IC32-Pad10)":["IC32.9","IC32.10"],"/Net-(IC32-Pad13)":["IC27.8","IC29.2","IC29.10","IC32.13"],"/Net-(IC33-Pad12)":["IC28.4","IC28.13","IC33.12"],"/Net-(IC34-Pad6)":["IC29.1","IC32.2"],"/Net-(IC34-Pad13)":["C23.1","IC34.13","R28.2"],"/Net-(IC35-Pad2)":["IC30.1","IC35.2"],"/Net-(IC36-Pad10)":["C24.2","IC36.10"],"/Net-(R23-Pad2)":["C22.1","IC29.8","R23.2"],"/Net-(R24-Pad1)":["R22.1","R24.1"],"/Net-(R30-Pad1)":["R29.1","R30.1"],"A1_TRIG_B1":["A1.1","A1.1","IC33.1","IC34.3","IC35.10"],"A4_TRIG_IN":["A4.1","A4.1","IC35.3"],"A5_IC36_START_IN":["A5.1","A5.1","IC35.13"],"A6_IC31_START_IN":["A6.1","A6.1","IC35.1"],"A7_DL1_END":["A7.1","A7.1","IC18.5","IC24.8","IC32.3"],"A9_SEL":["A9.1","A9.1","IC32.11"],"A10_SEL":["A10.1","A10.1","IC27.10"],"A12_DL3_TAP":["A12.1","A12.1","IC28.8"],"A13_ADR1_L0_IN":["A13.1","A13.1","IC20.6"],"A14_ADR2_L2_IN":["A14.1","A14.1","IC20.7"],"A15_ADR1_L1_IN":["A15.1","A15.1","IC20.3"],"A16_ADR1_L2_IN":["A16.1","A16.1","IC20.2"],"A17_ADR1_G1_IN":["A17.1","A17.1","IC19.3"],"A18_ADR1_G0_IN":["A18.1","A18.1","IC19.2"],"A19_ADR2_L0_IN":["A19.1","A19.1","IC21.3"],"A20_ADR2_L1_IN":["A20.1","A20.1","IC21.2"],"A21_ADR2_G1_IN":["A21.1","A21.1","IC21.6"],"A22_ADR2_G0_IN":["A22.1","A22.1","IC21.7"],"A23_CYC_Q_N":["A23.1","A23.1","IC35.8"],"A24_CYC_START":["A24.1","A24.1","IC34.4","R31.2"],"A25_IC34_A1":["A25.1","A25.1","IC29.3","IC30.6","IC34.1"],"A26_IC34_A2":["A26.1","A26.1","IC30.3","IC31.5","IC34.2"],"A27_A9_BUF":["A27.1","A27.1","IC27.9","IC32.8"],"A31_A68_VTIM_FEED":["A31.1","A31.1","A68.1","A68.1","R13.1"],"A32_TR1":["A32.1","A32.1","CR18.2"],"A36_GRP1_3_SNK":["A36.1","A36.1","IC7.10"],"A37_GRP1_3_SRC":["A37.1","A37.1","IC1.15"],"A38_GRP1_1_SNK":["A38.1","A38.1","IC1.10"],"A39_GRP1_1_SRC":["A39.1","A39.1","IC7.15"],"A40_GRP1_0_SRC":["A40.1","A40.1","IC7.2"],"A41_GRP1_0_SNK":["A41.1","A41.1","IC1.7"],"A42_GRP1_2_SRC":["A42.1","A42.1","IC1.2"],"A43_GRP1_2_SNK":["A43.1","A43.1","IC7.7"],"A44_LINE1_7":["A44.1","A44.1","CR1.1","IC8.10"],"A45_LINE1_6":["A45.1","A45.1","CR3.1","IC8.7"],"A46_LINE1_5":["A46.1","A46.1","CR2.1","IC2.10"],"A47_LINE1_4":["A47.1","A47.1","CR4.1","IC2.7"],"A48_LINE1_3":["A48.1","A48.1","CR5.1","IC9.10"],"A49_LINE1_2":["A49.1","A49.1","CR7.1","IC9.7"],"A50_LINE1_1":["A50.1","A50.1","CR6.1","IC3.10"],"A51_LINE1_0":["A51.1","A51.1","CR8.1","IC3.7"],"A52_LINE2_7":["A52.1","A52.1","CR9.1","IC10.10"],"A53_LINE2_6":["A53.1","A53.1","CR11.1","IC10.7"],"A54_LINE2_5":["A54.1","A54.1","CR10.1","IC4.10"],"A55_LINE2_4":["A55.1","A55.1","CR12.1","IC4.7"],"A56_LINE2_3":["A56.1","A56.1","CR13.1","IC11.10"],"A57_LINE2_2":["A57.1","A57.1","CR15.1","IC11.7"],"A58_LINE2_1":["A58.1","A58.1","CR14.1","IC5.10"],"A59_LINE2_0":["A59.1","A59.1","CR16.1","IC5.7"],"A60_GRP2_3_SNK":["A60.1","A60.1","IC12.10"],"A61_GRP2_3_SRC":["A61.1","A61.1","IC6.15"],"A62_GRP2_2_SNK":["A62.1","A62.1","IC12.7"],"A63_GRP2_2_SRC":["A63.1","A63.1","IC6.2"],"A64_GRP2_1_SNK":["A64.1","A64.1","IC6.10"],"A65_GRP2_1_SRC":["A65.1","A65.1","IC12.15"],"A66_GRP2_0_SNK":["A66.1","A66.1","IC6.7"],"A67_GRP2_0_SRC":["A67.1","A67.1","IC12.2"],"A70_IC18_EN":["A70.1","A70.1","IC18.3","IC18.4"],"A71_DL2_OUT":["A71.1","A71.1","IC17.8"],"A72_IC18_Q_N":["A72.1","A72.1","IC18.1"],"ADR1_G0":["IC13.15","IC19.16"],"ADR1_G1":["IC13.14","IC19.15"],"ADR1_L0":["IC14.15","IC20.10"],"ADR1_L1":["IC14.14","IC20.15"],"ADR1_L2":["IC14.13","IC20.16"],"ADR2_G0":["IC16.15","IC21.9"],"ADR2_G1":["IC16.14","IC21.10"],"ADR2_L0":["IC15.15","IC21.15"],"ADR2_L1":["IC15.14","IC21.16"],"ADR2_L2":["IC15.13","IC20.9"],"GND":["A2.1","A2.1","A3.1","A3.1","A34.1","A34.1","C1.2","C2.2","C3.1","C4.2","C5.2","C6.2","C8.2","C11.2","C13.2","C14.2","C15.2","C17.1","C18.2","C19.1","C20.1","C25.1","C26.2","C27.2","CR17.2","CR19.2","IC1.8","IC2.8","IC3.8","IC4.8","IC5.8","IC6.8","IC7.8","IC8.8","IC9.8","IC10.8","IC11.8","IC12.8","IC13.8","IC13.12","IC13.13","IC14.8","IC14.12","IC15.8","IC15.12","IC16.8","IC16.12","IC16.13","IC17.7","IC18.7","IC19.12","IC20.12","IC21.12","IC22.4","IC23.7","IC24.7","IC25.7","IC26.7","IC27.7","IC28.7","IC29.7","IC30.7","IC31.3","IC31.4","IC31.7","IC32.7","IC33.7","IC34.7","IC35.7","IC36.7","R26.2","R27.1","R31.1","TR1.3"],"LATCH_EN":["IC19.4","IC19.13","IC20.4","IC20.13","IC21.4","IC21.13","IC28.3","IC30.2","IC30.5"],"LINE1_0_SRC":["CR8.2","IC9.2"],"LINE1_1_SRC":["CR6.2","IC9.15"],"LINE1_2_SRC":["CR7.2","IC3.2"],"LINE1_3_SRC":["CR5.2","IC3.15"],"LINE1_4_SRC":["CR4.2","IC8.2"],"LINE1_5_SRC":["CR2.2","IC8.15"],"LINE1_6_SRC":["CR3.2","IC2.2"],"LINE1_7_SRC":["CR1.2","IC2.15"],"LINE2_0_SRC":["CR16.2","IC11.2"],"LINE2_1_SRC":["CR14.2","IC11.15"],"LINE2_2_SRC":["CR15.2","IC5.2"],"LINE2_3_SRC":["CR13.2","IC5.15"],"LINE2_4_SRC":["CR12.2","IC10.2"],"LINE2_5_SRC":["CR10.2","IC10.15"],"LINE2_6_SRC":["CR11.2","IC4.2"],"LINE2_7_SRC":["CR9.2","IC4.15"],"Net-(IC1-Pad13)":["IC1.13","R1.2"],"Net-(IC2-Pad13)":["IC2.13","R2.2"],"Net-(IC3-Pad13)":["IC3.13","R3.2"],"Net-(IC4-Pad13)":["IC4.13","R4.2"],"Net-(IC5-Pad13)":["IC5.13","R5.2"],"Net-(IC6-Pad13)":["IC6.13","R6.2"],"Net-(IC8-Pad13)":["IC8.13","R8.2"],"Net-(IC9-Pad13)":["IC9.13","R9.2"],"Net-(IC10-Pad13)":["IC10.13","R10.2"],"Net-(IC11-Pad13)":["IC11.13","R11.2"],"Net-(IC18-RCext)":["C16.1","IC18.11","R33.1"],"Net-(IC31-Cext)":["C21.2","IC31.10"],"Net-(IC33-Pad11)":["IC25.1","IC33.11","IC36.6"],"Net-(IC34-Cext)":["C23.2","IC34.11"],"Net-(IC34-Pad5)":["IC34.5","IC35.6"],"Net-(IC34-Pad8)":["IC28.1","IC28.2","IC33.13","IC34.8","IC35.9"],"Net-(R7-Pad2)":["IC7.13","R7.2"],"Net-(R12-Pad2)":["IC12.13","R12.2"],"S1_IC1_IC7":["IC1.4","IC7.4","IC32.4"],"SEL1_G0_N":["IC1.6","IC7.3","IC13.1"],"SEL1_G1_N":["IC1.11","IC7.14","IC13.2"],"SEL1_G2_N":["IC1.3","IC7.6","IC13.3"],"SEL1_G3_N":["IC1.14","IC7.11","IC13.4"],"SEL1_L0_N":["IC3.6","IC9.3","IC14.1"],"SEL1_L1_N":["IC3.11","IC9.14","IC14.2"],"SEL1_L2_N":["IC3.3","IC9.6","IC14.3"],"SEL1_L3_N":["IC3.14","IC9.11","IC14.4"],"SEL1_L4_N":["IC2.6","IC8.3","IC14.5"],"SEL1_L5_N":["IC2.11","IC8.14","IC14.6"],"SEL1_L6_N":["IC2.3","IC8.6","IC14.7"],"SEL1_L7_N":["IC2.14","IC8.11","IC14.9"],"SEL2_G0_N":["IC6.6","IC12.3","IC16.1"],"SEL2_G1_N":["IC6.11","IC12.14","IC16.2"],"SEL2_G2_N":["IC6.3","IC12.6","IC16.3"],"SEL2_G3_N":["IC6.14","IC12.11","IC16.4"],"SEL2_L0_N":["IC5.6","IC11.3","IC15.1"],"SEL2_L1_N":["IC5.11","IC11.14","IC15.2"],"SEL2_L2_N":["IC5.3","IC11.6","IC15.3"],"SEL2_L3_N":["IC5.14","IC11.11","IC15.4"],"SEL2_L4_N":["IC4.6","IC10.3","IC15.5"],"SEL2_L5_N":["IC4.11","IC10.14","IC15.6"],"SEL2_L6_N":["IC4.3","IC10.6","IC15.7"],"SEL2_L7_N":["IC4.14","IC10.11","IC15.9"],"SRCCOL_IC1_IC7":["C9.2","IC1.1","IC7.1","R16.2","R17.2"],"SRCCOL_IC3_IC9":["C7.2","IC2.1","IC3.1","IC8.1","IC9.1","R14.2","R15.2"],"SRCCOL_IC5_IC11":["C12.2","IC4.1","IC5.1","IC10.1","IC11.1","R20.2","R21.2"],"SRCCOL_IC6_IC12":["C10.2","IC6.1","IC12.1","R18.2","R19.2"],"STROBE_A":["IC1.5","IC2.4","IC3.4","IC4.4","IC5.4","IC6.5","IC7.5","IC8.4","IC9.4","IC10.4","IC11.4","IC12.5","IC28.11"],"STROBE_B":["IC2.5","IC3.5","IC4.5","IC5.5","IC6.4","IC8.5","IC9.5","IC10.5","IC11.5","IC12.4","IC22.1","IC22.7","IC28.6"],"unconnected-(A8-~-Pad1)":["A8.1"],"unconnected-(A8-~-Pad1)_1":["A8.1"],"unconnected-(A11-~-Pad1)":["A11.1"],"unconnected-(A11-~-Pad1)_1":["A11.1"],"unconnected-(A28-~-Pad1)":["A28.1"],"unconnected-(A28-~-Pad1)_1":["A28.1"],"unconnected-(A30-~-Pad1)":["A30.1"],"unconnected-(A30-~-Pad1)_1":["A30.1"],"unconnected-(A33-~-Pad1)":["A33.1"],"unconnected-(A33-~-Pad1)_1":["A33.1"],"unconnected-(IC1-Rint-Pad12)":["IC1.12"],"unconnected-(IC2-Rint-Pad12)":["IC2.12"],"unconnected-(IC3-Rint-Pad12)":["IC3.12"],"unconnected-(IC4-Rint-Pad12)":["IC4.12"],"unconnected-(IC5-Rint-Pad12)":["IC5.12"],"unconnected-(IC6-Rint-Pad12)":["IC6.12"],"unconnected-(IC7-Rint-Pad12)":["IC7.12"],"unconnected-(IC8-Rint-Pad12)":["IC8.12"],"unconnected-(IC9-Rint-Pad12)":["IC9.12"],"unconnected-(IC10-Rint-Pad12)":["IC10.12"],"unconnected-(IC11-Rint-Pad12)":["IC11.12"],"unconnected-(IC12-Rint-Pad12)":["IC12.12"],"unconnected-(IC13-4-Pad5)":["IC13.5"],"unconnected-(IC13-5-Pad6)":["IC13.6"],"unconnected-(IC13-6-Pad7)":["IC13.7"],"unconnected-(IC13-7-Pad9)":["IC13.9"],"unconnected-(IC13-8-Pad10)":["IC13.10"],"unconnected-(IC13-9-Pad11)":["IC13.11"],"unconnected-(IC14-8-Pad10)":["IC14.10"],"unconnected-(IC14-9-Pad11)":["IC14.11"],"unconnected-(IC15-8-Pad10)":["IC15.10"],"unconnected-(IC15-9-Pad11)":["IC15.11"],"unconnected-(IC16-4-Pad5)":["IC16.5"],"unconnected-(IC16-5-Pad6)":["IC16.6"],"unconnected-(IC16-6-Pad7)":["IC16.7"],"unconnected-(IC16-7-Pad9)":["IC16.9"],"unconnected-(IC16-8-Pad10)":["IC16.10"],"unconnected-(IC16-9-Pad11)":["IC16.11"],"unconnected-(IC18-NC-Pad2)":["IC18.2"],"unconnected-(IC18-NC-Pad8)":["IC18.8"],"unconnected-(IC18-NC-Pad12)":["IC18.12"],"unconnected-(IC18-NC-Pad13)":["IC18.13"],"unconnected-(IC18-Rint-Pad9)":["IC18.9"],"unconnected-(IC19-D2-Pad6)":["IC19.6"],"unconnected-(IC19-D3-Pad7)":["IC19.7"],"unconnected-(IC19-Q2-Pad10)":["IC19.10"],"unconnected-(IC19-Q3-Pad9)":["IC19.9"],"unconnected-(IC19-~{Q0}-Pad1)":["IC19.1"],"unconnected-(IC19-~{Q1}-Pad14)":["IC19.14"],"unconnected-(IC19-~{Q2}-Pad11)":["IC19.11"],"unconnected-(IC19-~{Q3}-Pad8)":["IC19.8"],"unconnected-(IC20-~{Q0}-Pad1)":["IC20.1"],"unconnected-(IC20-~{Q1}-Pad14)":["IC20.14"],"unconnected-(IC20-~{Q2}-Pad11)":["IC20.11"],"unconnected-(IC20-~{Q3}-Pad8)":["IC20.8"],"unconnected-(IC21-~{Q0}-Pad1)":["IC21.1"],"unconnected-(IC21-~{Q1}-Pad14)":["IC21.14"],"unconnected-(IC21-~{Q2}-Pad11)":["IC21.11"],"unconnected-(IC21-~{Q3}-Pad8)":["IC21.8"],"unconnected-(IC26-Pad8)":["IC26.8"],"unconnected-(IC27-Pad4)":["IC27.4"],"unconnected-(IC27-Pad5)":["IC27.5"],"unconnected-(IC27-Pad6)":["IC27.6"],"unconnected-(IC29-1X-Pad12)":["IC29.12"],"unconnected-(IC29-~{1X}-Pad11)":["IC29.11"],"unconnected-(IC30-Pad8)":["IC30.8"],"unconnected-(IC30-Pad9)":["IC30.9"],"unconnected-(IC30-Pad10)":["IC30.10"],"unconnected-(IC30-Pad11)":["IC30.11"],"unconnected-(IC30-Pad12)":["IC30.12"],"unconnected-(IC30-Pad13)":["IC30.13"],"unconnected-(IC31-NC-Pad2)":["IC31.2"],"unconnected-(IC31-NC-Pad8)":["IC31.8"],"unconnected-(IC31-NC-Pad12)":["IC31.12"],"unconnected-(IC31-NC-Pad13)":["IC31.13"],"unconnected-(IC31-Rint-Pad9)":["IC31.9"],"unconnected-(IC31-~{Q}-Pad1)":["IC31.1"],"unconnected-(IC32-Pad5)":["IC32.5"],"unconnected-(IC32-Pad6)":["IC32.6"],"unconnected-(IC33-Pad3)":["IC33.3"],"unconnected-(IC33-Pad4)":["IC33.4"],"unconnected-(IC33-Pad5)":["IC33.5"],"unconnected-(IC33-Pad6)":["IC33.6"],"unconnected-(IC34-Rint-Pad9)":["IC34.9"],"unconnected-(IC36-NC-Pad2)":["IC36.2"],"unconnected-(IC36-NC-Pad8)":["IC36.8"],"unconnected-(IC36-NC-Pad12)":["IC36.12"],"unconnected-(IC36-NC-Pad13)":["IC36.13"],"unconnected-(IC36-Rint-Pad9)":["IC36.9"],"VCC2":["A73.1","A73.1","C6.1","C7.1","C8.1","C9.1","C10.1","C11.1","C12.1","C14.1","C17.2","IC1.16","IC2.16","IC3.16","IC4.16","IC5.16","IC6.16","IC7.16","IC8.16","IC9.16","IC10.16","IC11.16","IC12.16","R1.1","R2.1","R3.1","R4.1","R5.1","R6.1","R7.1","R8.1","R9.1","R10.1","R11.1","R12.1","R14.1","R15.1","R16.1","R17.1","R18.1","R19.1","R20.1","R21.1"],"VCC_TIM":["A35.1","A35.1","A69.1","A69.1","C3.2","C4.1","C27.1","CR17.1","IC28.14","IC31.14","IC33.14","IC36.5","IC36.14","R13.2","R22.2","R28.1","R29.2"]},"checks":[]}</script>
+<script>
+'use strict';
+/*ENGINE-START*/
+/* ============================================================
+   Sources. Every number in LIB points to one of these.
+   ============================================================ */
+const SRC = {
+  ttl2: {short:'TI, The TTL Data Book for Design Engineers, 2nd ed.', text:'switching characteristics at VCC 5 V, 25 °C; pages dated 10/76'},
+  ti7404: {short:'TI SN7404 data sheet SDLS029C (2004)', text:'switching characteristics, VCC 5 V, 25 °C, RL 400 Ω, CL 15 pF', url:'https://ti.com/lit/gpn/sn7404'},
+  ns7411: {short:'National DM7411 data sheet (1989)', text:'switching characteristics, VCC 5 V, 25 °C, CL 15 pF, RL 400 Ω; the sheet gives maximum values only', url:'https://www.scribd.com/document/719632566/7411'},
+  fs121: {short:'Fairchild DM74121 data sheet DS006538 (1999)', text:'switching characteristics (maximum values) and operating rules', url:'https://faculty-web.msoe.edu/meier/ce3101/74121.pdf'},
+  ttl: {short:'TTL input levels', text:'VIH min 2.0 V, VIL max 0.8 V (recommended operating conditions, e.g. National DM7437)', url:'https://manualmachine.com/nationalsemiconductor/5437/8381545-technical-data'},
+};
+
+/* ============================================================
+   Model library. Pin numbers as in the data sheets (DIP-14).
+   units: gate name -> [[input pins], output pin]
+   ============================================================ */
+const INV6 = {A:[[1],2],B:[[3],4],C:[[5],6],D:[[9],8],E:[[11],10],F:[[13],12]};
+const LIB = {
+  '7404': {name:'7404, hex inverter', fn:'NOT', units:INV6, vcc:14, t:{typ:{tPLH:12,tPHL:8}, max:{tPLH:22,tPHL:15}}, src:'ti7404'},
+  '74H04': {name:'74H04, hex inverter (high speed)', fn:'NOT', units:INV6, vcc:14, t:{typ:{tPLH:6,tPHL:6.5}, max:{tPLH:10,tPHL:10}}, src:'ttl2', page:'6-3', load:'CL 25 pF, RL 280 Ω'},
+  '7411': {name:'7411, triple 3-input AND', fn:'AND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, t:{max:{tPLH:27,tPHL:19}}, src:'ns7411'},
+  '74H11': {name:'74H11, triple 3-input AND (high speed)', fn:'AND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, t:{typ:{tPLH:7.6,tPHL:8.8}, max:{tPLH:12,tPHL:12}}, src:'ttl2', page:'6-11', load:'CL 25 pF, RL 280 Ω'},
+  '7437': {name:'7437, quad 2-input NAND buffer', fn:'NAND', units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, t:{typ:{tPLH:13,tPHL:8}, max:{tPLH:22,tPHL:15}}, src:'ttl2', page:'6-21', load:'CL 45 pF, RL 133 Ω'},
+  '74121': {name:'74121, monostable multivibrator', fn:'MONO121', vcc:14,
+            pins:{Qn:1,A1:3,A2:4,B:5,Q:6,Rint:9,Cext:10,RC:11},
+            t:{typ:{AQ:45,BQ:35,AQn:50,BQn:40}, max:{AQ:70,BQ:55,AQn:80,BQn:65}}, src:'ttl2', page:'6-66', load:'CL 15 pF, RL 400 Ω, Cext 80 pF, Rint to VCC',
+            Rint:2000, Rext:[1400,40000],
+            check:[{C:80e-12,R:2000,lo:70,hi:150},{C:100e-12,R:10000,lo:600,hi:800}]},
+};
+/* part marking on the board -> model */
+const VALUE_MODEL = {'U97404A':'7404', 'SN74H04N':'74H04', '7411':'7411', 'SN7437N':'7437', '74121':'74121'};
+const TTL = {VIH:2.0, VIL:0.8};
+const FNLABEL = {NOT:'inverter', AND:'AND', NAND:'NAND'};
+
+/* ============================================================
+   What this probe simulates and shows. The wiring itself comes
+   from the netlist; this only names the parts and the views.
+   ============================================================ */
+const PROBE = {
+  parts: ['IC36','IC25','IC26','IC32:A','IC33','IC28:D','R25','R26','R29','R30','C24','C25'],
+  supplies: {'+5V':5.0, 'VCC_TIM':4.7, 'GND':0},
+  supplyTag: {'+5V':'board', 'VCC_TIM':'assumed', 'GND':'board'},
+  supplyNote: {'VCC_TIM':'fed through R13 (80.6 Ω) with the Zener diode CR17 to GND; CR17 breaks down at 4.597 V at a few mA (measured by the maintainer), the voltage at working current is assumed'},
+  caps: {
+    C24: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25 (same type, same marking)'},
+    C25: {tag:'board', note:'100 pF, measured by the maintainer taken out; on the divider it only filters'},
+  },
+  stim: [
+    {net:'/Net-(IC29-Pad6)', label:'IC36 A1/A2', from:'driven by IC29 pin 6 (74H50), outside the probe', wave:'H 100:L 300:H'},
+    {net:'Net-(IC34-Pad8)', label:'IC34 Q, cycle window', from:'driven by IC34 pin 8 (74122), outside the probe', wave:'L 20:H 600:L'},
+    {net:'A1_TRIG_B1', label:'A1_TRIG_B1', from:'contact A1; A4 through two inverters of IC35, outside the probe', wave:'H'},
+  ],
+  chain: {from:['IC36',6], name:'DL3', count:12},
+  rows: [
+    {net:'/Net-(IC29-Pad6)', label:'IC36 A1/A2 (trigger)'},
+    {net:'Net-(IC33-Pad11)', label:'IC36 Q'},
+    {chain:true},
+    {net:'Net-(IC34-Pad8)', label:'IC34 Q (window)'},
+    {net:'A1_TRIG_B1', label:'A1_TRIG_B1'},
+    {net:'/Net-(C25-Pad2)', label:'IC33 pin 2 (divider)'},
+    {net:'/Net-(IC33-Pad12)', label:'IC33 pin 12, enable'},
+    {net:'/Net-(IC28-Pad12)', label:'IC33 pin 8'},
+    {net:'STROBE_A', label:'STROBE_A (active low)'},
+  ],
+  measures: [
+    {label:'IC36 trigger → Q rises', a:['/Net-(IC29-Pad6)',0], b:['Net-(IC33-Pad11)',1]},
+    {label:'IC36 Q pulse width', a:['Net-(IC33-Pad11)',1], b:['Net-(IC33-Pad11)',0]},
+    {label:'DL3: IC36 Q → stage 4 (tap to IC33)', a:['Net-(IC33-Pad11)',1], b:['/DL3_TAP4',1]},
+    {label:'DL3: IC36 Q → stage 12 (end)', a:['Net-(IC33-Pad11)',1], b:['@DL3:12',1]},
+    {label:'Trigger → STROBE_A low', a:['/Net-(IC29-Pad6)',0], b:['STROBE_A',0]},
+    {label:'STROBE_A low for', a:['STROBE_A',0], b:['STROBE_A',1]},
+  ],
+  select: ['STROBE_A',0],
+};
+
+/* ---------------------------------------------------------------- helpers */
+function parseValue(s) {            // '2k9' -> 2900, '378,4' -> 378.4, '1k2 1% 1/4W' -> 1200
+  const w = String(s).trim().split(/\s+/)[0].replace(',', '.');
+  const m = w.match(/^(\d*\.?\d*)([pnuµmkM]?)(\d*)$/);
+  if (!m || (!m[1] && !m[3])) return NaN;
+  const mult = {'':1, p:1e-12, n:1e-9, u:1e-6, 'µ':1e-6, m:1e-3, k:1e3, M:1e6}[m[2]];
+  const num = m[3] ? (m[1] || '0') + '.' + m[3] : m[1];
+  return parseFloat(num) * mult;
+}
+function parseWave(s) {             // 'H 100:L 300:H' -> {init:1, edges:[[100,0],[300,1]]}
+  const tok = String(s).trim().split(/\s+/).filter(Boolean);
+  const lv = c => c.toUpperCase() === 'H' ? 1 : c.toUpperCase() === 'L' ? 0 : NaN;
+  const out = {init:lv(tok[0] || ''), edges:[], err:null};
+  if (isNaN(out.init)) out.err = 'first entry must be H or L';
+  for (const t of tok.slice(1)) {
+    const m = t.match(/^(\d+(?:\.\d+)?):([HLhl])$/);
+    if (!m) { out.err = `cannot read “${t}”, write time:level, e.g. 100:L`; continue; }
+    out.edges.push([parseFloat(m[1]), lv(m[2])]);
+  }
+  out.edges.sort((a, b) => a[0] - b[0]);
+  return out;
+}
+const nsFmt = x => (Math.round(x * 10) / 10).toLocaleString('en-US', {maximumFractionDigits:1});
+const ohm = r => r >= 1000 ? `${nsFmt(r / 1000).replace(/\.0$/, '')} kΩ` : `${nsFmt(r)} Ω`;
+const pf = c => `${nsFmt(c * 1e12)} pF`;
+const isSupply = n => Object.prototype.hasOwnProperty.call(PROBE.supplies, n);
+
+function modelTiming(key, corner, ovr) {
+  const notes = [];
+  let M = LIB[key], used = key;
+  if (M.standin) { notes.push({tag:'assumed', text:`${M.name}: ${M.note}.`}); used = M.standin; M = LIB[used]; }
+  let c = corner, t = M.t[corner];
+  if (!t) { c = 'max'; t = M.t.max; notes.push({tag:'assumed', text:`${M.name}: the source gives no ${corner} values, the maximum values are used.`}); }
+  const vals = Object.assign({}, t), edited = {};
+  for (const k in (ovr[key] || {})) { vals[k] = ovr[key][k]; edited[k] = true; }
+  return {vals, corner:c, used, src:SRC[M.src], srcTyp:M.srcTyp ? SRC[M.srcTyp] : null, edited, notes};
+}
+
+/* ---------------------------------------------------------------- build */
+function build(NL, S) {
+  const W = [];                                 // notes for “what the probe does not know”
+  const warn = (tag, text) => { if (!W.some(w => w.text === text)) W.push({tag, text}); };
+  const nets = new Map();
+  const N = name => { if (!nets.has(name)) nets.set(name, {name, drv:[], ld:[], res:[], caps:[], stim:null, sup:null}); return nets.get(name); };
+  const gates = [], monos = [], Rs = [], Cs = [];
+  const parts = {};
+
+  for (const spec of PROBE.parts) {
+    const [ref, unitSel] = spec.split(':');
+    const part = NL.parts[ref];
+    if (!part) { warn('open', `${ref} is not in the netlist.`); continue; }
+    const pad = p => part.pads[String(p)] || `unconnected-(${ref}-Pad${p})`;
+    if (/^R\d/.test(ref)) {
+      const v = S.res[ref] != null ? S.res[ref] : parseValue(part.value);
+      const r = {ref, R:v, board:part.value, a:pad(1), b:pad(2)};
+      Rs.push(r); N(r.a).res.push(r); N(r.b).res.push(r); parts[ref] = {kind:'R', r}; continue;
+    }
+    if (/^C\d/.test(ref)) {
+      const cfg = PROBE.caps[ref] || {};
+      const bv = parseValue(part.value) * 1e12;
+      const pF = S.cap[ref] != null ? S.cap[ref] : isNaN(bv) ? null : bv;
+      const c = {ref, C:pF * 1e-12, a:pad(1), b:pad(2), cfg};
+      if (pF == null) warn('open', `${ref}: no value known.`);
+      Cs.push(c); N(c.a).caps.push(c); N(c.b).caps.push(c); parts[ref] = {kind:'C', c}; continue;
+    }
+    const key = S.model[ref] || VALUE_MODEL[part.value];
+    const M = LIB[key];
+    if (!M) { warn('open', `${ref} (${part.value}): no model in the library.`); continue; }
+    const tm = modelTiming(key, S.corner, S.ovr);
+    tm.notes.forEach(n => warn(n.tag, n.text.replace(M.name, `${ref} (${M.name})`)));
+    const vccNet = pad(M.vcc), vcc = PROBE.supplies[vccNet] != null ? S.sup[vccNet] : null;
+    if (vcc == null) warn('open', `${ref}: supply pin on ${vccNet}, not a known supply.`);
+    else if (vcc < 4.75 || vcc > 5.25) warn('assumed', `${ref} runs at ${nsFmt(vcc)} V on ${vccNet}, outside 4.75–5.25 V; its data sheet delays are not specified there, the probe still uses them.`);
+    parts[ref] = {kind:'IC', ref, key, M, tm, value:part.value, vccNet};
+    if (M.fn === 'MONO121') {
+      const P = M.pins, m = {kind:'mono', ref, id:ref, key, M, tm, part:parts[ref],
+        A1:pad(P.A1), A2:pad(P.A2), B:pad(P.B), Q:pad(P.Q), Qn:pad(P.Qn), Cx:pad(P.Cext), RC:pad(P.RC), Ri:pad(P.Rint)};
+      for (const n of [m.A1, m.A2, m.B]) N(n).ld.push(m);
+      N(m.Q).drv.push(m); N(m.Qn).drv.push(m);
+      monos.push(m);
+    } else {
+      for (const [u, [ins, out]] of Object.entries(M.units)) {
+        if (unitSel && !unitSel.includes(u)) continue;
+        const g = {kind:'gate', ref, unit:u, id:ref + u, key, M, fn:M.fn, tm, ins:ins.map(p => ({pin:p, net:pad(p)})), out:{pin:out, net:pad(out)}};
+        g.ins.forEach(i => N(i.net).ld.push(g));
+        N(g.out.net).drv.push(g);
+        gates.push(g);
+      }
+      if (unitSel) warn('assumed', `${ref}: only gate${unitSel.length > 1 ? 's' : ''} ${unitSel.split('').join(', ')} belong${unitSel.length > 1 ? '' : 's'} to this probe; the other gates of the package are left out.`);
+    }
+  }
+
+  /* timing components of the monoflops, found in the netlist */
+  for (const m of monos) {
+    const cx = Cs.filter(c => (c.a === m.Cx && c.b === m.RC) || (c.a === m.RC && c.b === m.Cx));
+    const Cext = cx.reduce((s, c) => s + (c.C || 0), 0);
+    const chain = []; let net = m.RC, end = null, err = null; const seen = new Set();
+    for (let i = 0; i < 8; i++) {
+      const cand = N(net).res.filter(r => !seen.has(r));
+      if (cand.length !== 1) { err = cand.length ? `${cand.length} resistors branch at ${net}` : `no resistor found on ${net}`; break; }
+      const r = cand[0]; seen.add(r); chain.push(r);
+      const other = r.a === net ? r.b : r.a;
+      if (isSupply(other) && other !== 'GND') { end = other; break; }
+      net = other;
+    }
+    let Rext = chain.reduce((s, r) => s + r.R, 0);
+    const rintOn = isSupply(m.Ri) && m.Ri !== 'GND';
+    const RT = end && rintOn ? 1 / (1 / Rext + 1 / m.M.Rint) : end ? Rext : rintOn ? m.M.Rint : NaN;
+    const tw = Math.LN2 * RT * Cext * 1e9;
+    m.calc = {cx, Cext, chain, end, err, Rext, rintOn, RT, tw};
+    if (err && !rintOn) warn('open', `${m.ref}: timing resistor not found (${err}).`);
+    if (end && (Rext < m.M.Rext[0] || Rext > m.M.Rext[1])) warn('assumed', `${m.ref}: Rext ${ohm(Rext)} is outside the data sheet range ${ohm(m.M.Rext[0])}–${ohm(m.M.Rext[1])}.`);
+    if (Cext < 1000e-12) warn('assumed', `${m.ref}: with Cext ${pf(Cext)} the data sheet refers to its design curves (formula stated for Cext above 1000 pF); the probe uses tw = ln 2 × RT × Cext, which matches the data sheet test points (see Models and sources).`);
+    if (tw < 40) warn('assumed', `${m.ref}: computed pulse ${nsFmt(tw)} ns is below the 40 ns that TI names as the shortest pulse with external timing parts (TTL Data Book p. 6-64); the real pulse would be longer.`);
+    m.tw = tw;
+  }
+
+  /* roles of the nets */
+  for (const s of PROBE.stim) { const w = parseWave(S.wave[s.net] != null ? S.wave[s.net] : s.wave); N(s.net).stim = Object.assign({}, s, {w}); if (w.err) warn('open', `Input ${s.label}: ${w.err}.`); }
+  for (const [name, v] of Object.entries(PROBE.supplies)) if (nets.has(name)) nets.get(name).sup = S.sup[name];
+  const floats = [];
+  for (const n of nets.values()) {
+    const loads = n.ld.length, drv = n.drv.length;
+    if (drv > 1) warn('open', `${n.name} has ${drv} drivers in the probe.`);
+    if (n.stim && drv) warn('open', `${n.name} is set as input and also driven inside the probe.`);
+    if (n.sup != null) { n.role = 'supply'; n.v = n.sup >= TTL.VIH ? 1 : n.sup <= TTL.VIL ? 0 : 'X'; n.volt = n.sup; continue; }
+    if (n.stim) { n.role = 'stim'; continue; }
+    if (drv) { n.role = 'logic'; continue; }
+    if (n.res.length) {                         // resistors to supplies: Millman
+      let g = 0, i = 0, ok = true;
+      for (const r of n.res) { const o = r.a === n.name ? r.b : r.a; if (!isSupply(o)) { ok = false; break; } g += 1 / r.R; i += S.sup[o] / r.R; }
+      if (ok) { n.role = 'analog'; n.volt = i / g; n.rth = 1 / g; n.v = n.volt >= TTL.VIH ? 1 : n.volt <= TTL.VIL ? 0 : 'X';
+        if (n.v === 'X') warn('open', `${n.name}: ${n.volt.toFixed(2)} V lies between VIL 0.8 V and VIH 2.0 V; the gate input is undefined (X).`);
+        continue; }
+    }
+    if (loads) { n.role = 'float'; n.v = 1; floats.push(n.name.replace(/^unconnected-\((.*)\)$/, '$1').replace(/-Pad(\d+)$/, ' pin $1').replace(/-/g, ' ')); continue; }
+    n.role = 'nc';
+  }
+  if (floats.length) warn('assumed', `Open TTL inputs read as high: ${floats.join(', ')}.`);
+  return {nets, gates, monos, Rs, Cs, parts, W};
+}
+
+/* ---------------------------------------------------------------- simulate */
+function gateFn(fn, vs) {
+  if (fn === 'NOT') return vs[0] === 'X' ? 'X' : 1 - vs[0];
+  const and = vs.includes(0) ? 0 : vs.includes('X') ? 'X' : 1;
+  if (fn === 'AND') return and;
+  if (fn === 'NAND') return and === 'X' ? 'X' : 1 - and;
+  return 'X';
+}
+function simulate(C, tEnd) {
+  const val = new Map(), hist = new Map(), evs = [];
+  const heap = [];
+  const less = (a, b) => a.t < b.t || (a.t === b.t && a.id < b.id);
+  const push = e => { heap.push(e); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (!less(heap[i], heap[p])) break; [heap[i], heap[p]] = [heap[p], heap[i]]; i = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && less(heap[l], heap[m])) m = l; if (r < heap.length && less(heap[r], heap[m])) m = r; if (m === i) break; [heap[i], heap[m]] = [heap[m], heap[i]]; i = m; } } return top; };
+  const sched = (t, net, v, info) => { const e = Object.assign({id:evs.length, t, net, v, dead:false}, info); evs.push(e); push(e); return e; };
+  const get = n => val.has(n) ? val.get(n) : 'X';
+
+  /* steady state before t = 0 */
+  for (const n of C.nets.values()) {
+    if (n.role === 'stim') val.set(n.name, n.stim.w.init);
+    else if (n.v != null && n.role !== 'logic') val.set(n.name, n.v);
+  }
+  for (const m of C.monos) { val.set(m.Q, 0); val.set(m.Qn, 1); }
+  for (let pass = 0; pass < 64; pass++) {
+    let ch = false;
+    for (const g of C.gates) { const v = gateFn(g.fn, g.ins.map(i => get(i.net))); if (get(g.out.net) !== v) { val.set(g.out.net, v); ch = true; } }
+    if (!ch) break;
+  }
+  for (const [n, v] of val) hist.set(n, [{t:0, v, ev:null}]);
+  const trig = m => { const a1 = get(m.A1), a2 = get(m.A2), b = get(m.B); const anyAlow = a1 === 0 || a2 === 0, allAhigh = a1 === 1 && a2 === 1;
+    if (b === 0 || allAhigh) return 0; if (b === 1 && anyAlow) return 1; return 'X'; };
+  for (const m of C.monos) { m.T = trig(m); m.busyTo = -1; }
+
+  for (const n of C.nets.values()) if (n.role === 'stim') for (const [t, v] of n.stim.w.edges) sched(t, n.name, v, {by:null, stim:n.stim});
+
+  const evalGate = (g, e) => {
+    const v = gateFn(g.fn, g.ins.map(i => get(i.net)));
+    const p = g.pend;
+    if (p && !p.dead && p.t > e.t) { if (p.v === v) return; p.dead = true; p.killedBy = e; g.pend = null; }
+    if (v === get(g.out.net)) return;
+    const d = v === 1 ? g.tm.vals.tPLH : v === 0 ? g.tm.vals.tPHL : Math.max(g.tm.vals.tPLH, g.tm.vals.tPHL);
+    const pins = g.ins.filter(i => i.net === e.net).map(i => i.pin);
+    g.pend = sched(e.t + d, g.out.net, v, {by:g, cause:e, delay:d, dname:v === 1 ? 'tPLH' : 'tPHL', pk:v === 1 ? 'tPLH' : 'tPHL', pins});
+  };
+  const evalMono = (m, e) => {
+    const T = trig(m), was = m.T; m.T = T;
+    if (!(was === 0 && T === 1)) return;
+    if (e.t < m.busyTo) { m.ignored = (m.ignored || []).concat(e); return; }
+    const x = e.net === m.B ? 'B' : 'A', tv = m.tm.vals;
+    const q = sched(e.t + tv[x + 'Q'], m.Q, 1, {by:m, cause:e, delay:tv[x + 'Q'], dname:`t${x}→Q`, pk:x + 'Q', inp:x});
+    const qn = sched(e.t + tv[x + 'Qn'], m.Qn, 0, {by:m, cause:e, delay:tv[x + 'Qn'], dname:`t${x}→Q̄`, pk:x + 'Qn', inp:x});
+    sched(q.t + m.tw, m.Q, 0, {by:m, cause:q, delay:m.tw, dname:'tw', end:true});
+    sched(qn.t + m.tw, m.Qn, 1, {by:m, cause:qn, delay:m.tw, dname:'tw', end:true});
+    m.busyTo = q.t + m.tw;
+  };
+  let guard = 0;
+  while (heap.length && guard++ < 200000) {
+    const e = pop();
+    if (e.dead) continue;
+    if (e.t > tEnd) break;
+    if (get(e.net) === e.v) { e.noop = true; continue; }
+    val.set(e.net, e.v);
+    if (!hist.has(e.net)) hist.set(e.net, [{t:0, v:'X', ev:null}]);
+    hist.get(e.net).push({t:e.t, v:e.v, ev:e});
+    const n = C.nets.get(e.net);
+    if (n) for (const el of n.ld) el.kind === 'gate' ? evalGate(el, e) : evalMono(el, e);
+  }
+  return {val, hist, evs};
+}
+
+/* chain of an inverter delay line, walked in the netlist */
+function walkChain(C, NL) {
+  const [ref, pin] = PROBE.chain.from;
+  let net = NL.parts[ref].pads[String(pin)];
+  const out = [];
+  for (let k = 0; k < 40; k++) {
+    const nx = C.gates.filter(g => g.fn === 'NOT' && g.ins[0].net === net && !g.out.net.startsWith('unconnected-'));
+    if (nx.length !== 1) break;
+    out.push({net:nx[0].out.net, gate:nx[0]});
+    net = nx[0].out.net;
+  }
+  return out;
+}
+
+/* nth edge (1-based) of a net with value v at or after t0 */
+function findEdge(R, net, v, t0) {
+  const h = R.hist.get(net) || [];
+  return h.find(x => x.ev && x.v === v && x.t >= (t0 || 0)) || null;
+}
+/*ENGINE-END*/
+
+/* ============================================================
+   Page
+   ============================================================ */
+const NL = JSON.parse(document.getElementById('netlist').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+const tag = t => t ? `<span class="tag t-${{board:'bd', datasheet:'ds', assumed:'as', open:'op'}[t]}">${t === 'datasheet' ? 'data sheet' : t}</span>` : '';
+const link = s => s ? (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.short)}</a>` : esc(s.short)) : '';
+
+const S = {corner:'typ', ovr:{}, res:{}, cap:{}, model:{}, wave:{}, sup:Object.assign({}, PROBE.supplies), sel:null};
+let C, R, CHAIN, ROWS, TEND = 700;
+
+function netLabel(name) {
+  const r = ROWS && ROWS.find(x => x.net === name);
+  return r ? r.label : name;
+}
+function resolveNet(n) { if (n.startsWith('@DL3:')) { const k = +n.split(':')[1]; return CHAIN[k - 1] ? CHAIN[k - 1].net : n; } return n; }
+
+function run() {
+  C = build(NL, S);
+  CHAIN = walkChain(C, NL);
+  ROWS = [];
+  for (const r of PROBE.rows) {
+    if (r.chain) CHAIN.forEach((c, i) => ROWS.push({net:c.net, label:`${PROBE.chain.name} stage ${i + 1}`, sub:`${c.gate.id} out`, thin:true}));
+    else ROWS.push(Object.assign({}, r));
+  }
+  if (CHAIN.length !== PROBE.chain.count) C.W.push({tag:'open', text:`Delay line walked in the netlist has ${CHAIN.length} stages, ${PROBE.chain.count} expected.`});
+  R = simulate(C, 1e6);
+  const last = R.evs.filter(e => !e.dead && !e.noop).reduce((m, e) => Math.max(m, e.t), 0);
+  const lastShown = Math.max(...ROWS.map(r => { const h = R.hist.get(r.net) || []; return h.length > 1 ? h[h.length - 1].t : 0; }));
+  TEND = Math.max(400, Math.ceil((Math.min(last, lastShown + 200) + 80) / 50) * 50);
+  if (!S.selKey) S.selKey = [PROBE.select[0], PROBE.select[1], 0];
+  const cand = (R.hist.get(S.selKey[0]) || []).filter(x => x.ev && x.v === S.selKey[1]);
+  const hit = cand[S.selKey[2]] || cand[0];
+  S.sel = hit ? hit.ev.id : null;
+  draw(); measures(); why(); values(); stim(); lib(); warnings(); foot();
+}
+
+/* ---------------------------------------------------------------- traces */
+function draw() {
+  const svg = $('td'), W = Math.max(760, svg.clientWidth || 1000);
+  const L = 200, Rr = 14, top = 26;
+  const x = t => L + (t / TEND) * (W - L - Rr);
+  let y = top, out = '';
+  const sel = S.sel != null ? R.evs[S.sel] : null;
+  const chainIds = new Set(); for (let e = sel; e; e = e.cause) chainIds.add(e.id);
+  const step = TEND > 1200 ? 200 : TEND > 600 ? 100 : 50;
+  const rowsSvg = [];
+  for (const r of ROWS) {
+    const h = r.thin ? 15 : 30, hi = y + 3, lo = y + h - 4;
+    const n = C.nets.get(r.net) || {};
+    const hist = R.hist.get(r.net) || [{t:0, v:'X'}];
+    let d = '', xz = '';
+    for (let i = 0; i < hist.length; i++) {
+      const a = hist[i], b = hist[i + 1], x0 = x(a.t), x1 = x(b ? Math.min(b.t, TEND) : TEND);
+      if (a.t > TEND) break;
+      if (a.v === 'X') { xz += `<rect class="xz" x="${x0}" y="${hi}" width="${Math.max(0, x1 - x0)}" height="${lo - hi}"/>`; d += `M${x1},${hi}`; continue; }
+      const yy = a.v ? hi : lo;
+      d += (i === 0 || hist[i - 1].v === 'X' ? `M${x0},${yy}` : `L${x0},${yy}`) + `L${x1},${yy}`;
+    }
+    const cls = 'wave' + (r.thin ? ' thin' : '') + (n.role === 'stim' ? ' in' : '');
+    let hits = '';
+    for (const a of hist) if (a.ev && a.t <= TEND) {
+      const on = chainIds.has(a.ev.id);
+      if (on) hits += `<line class="${a.ev.id === S.sel ? 'sel' : 'chainx'}" x1="${x(a.t)}" x2="${x(a.t)}" y1="${y}" y2="${y + h}"/><circle class="dot" cx="${x(a.t)}" cy="${a.v ? hi : lo}" r="${a.ev.id === S.sel ? 4 : 2.6}"/>`;
+      hits += `<rect class="hit" data-ev="${a.ev.id}" x="${x(a.t) - 6}" y="${y}" width="12" height="${h}"><title>${esc(r.label)}: ${a.v ? 'rises' : 'falls'} at ${nsFmt(a.t)} ns</title></rect>`;
+    }
+    const tagIn = n.role === 'stim' ? ' · input' : n.role === 'analog' ? ` · ${n.volt.toFixed(2)} V` : '';
+    const lab = r.thin
+      ? `<g class="lab" data-net="${esc(r.net)}"><text x="8" y="${y + h - 4}" class="sub" style="font-size:10px">${esc(r.label)} · ${esc(r.sub)}</text></g>`
+      : `<g class="lab" data-net="${esc(r.net)}"><text x="8" y="${y + 13}">${esc(r.label)}</text><text x="8" y="${y + 25}" class="sub">${esc(r.net.length > 30 ? r.net.slice(0, 29) + '…' : r.net)}${tagIn}</text></g>`;
+    rowsSvg.push(`<line class="grid" x1="${L}" x2="${W - Rr}" y1="${y + h}" y2="${y + h}" opacity=".5"/>${xz}<path class="${cls}" d="${d}"/>${lab}${hits}`);
+    y += h + (r.thin ? 1 : 6);
+  }
+  let axis = '';
+  for (let t = 0; t <= TEND; t += step) axis += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${y}" opacity=".45"/><text class="ax" x="${x(t)}" y="${top - 10}" text-anchor="middle">${t}</text>`;
+  axis += `<text class="ax" x="${L - 8}" y="${top - 10}" text-anchor="end">ns</text>`;
+  out = axis + rowsSvg.join('') + `<line id="cur" class="cur" x1="-10" x2="-10" y1="${top - 6}" y2="${y}"/><text id="curt" class="curt" x="-10" y="${y + 14}"></text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${y + 20}`);
+  svg.innerHTML = out;
+  svg.onpointermove = ev => {
+    const p = svg.getBoundingClientRect(), sx = (ev.clientX - p.left) * (W / p.width);
+    const c = $('cur'), ct = $('curt');
+    if (sx < L || sx > W - Rr) { c.setAttribute('x1', -10); c.setAttribute('x2', -10); ct.textContent = ''; return; }
+    c.setAttribute('x1', sx); c.setAttribute('x2', sx); ct.setAttribute('x', sx + 4); ct.textContent = `${nsFmt((sx - L) / (W - L - Rr) * TEND)} ns`;
+  };
+  svg.onclick = ev => {
+    const h = ev.target.closest('[data-ev]');
+    if (h) { select(+h.dataset.ev); return; }
+    const l = ev.target.closest('[data-net]');
+    if (l) netInfo(l.dataset.net);
+  };
+  $('tdnote').textContent = `Strobes are drawn as levels; STROBE_A is active low. Red bands: level undefined. Steady state before 0 ns is taken from the inputs. Delays: ${S.corner === 'typ' ? 'typical' : 'maximum'} data sheet values (change in “Component values and delays”).`;
+}
+function select(id) {
+  const e = R.evs[id];
+  const k = (R.hist.get(e.net) || []).filter(x => x.ev && x.v === e.v).findIndex(x => x.ev.id === id);
+  S.sel = id; S.selKey = [e.net, e.v, Math.max(0, k)];
+  draw(); why();
+}
+
+/* ---------------------------------------------------------------- measurements */
+function measures() {
+  let h = '<tr><th>Between</th><th class="num" style="text-align:right">ns</th></tr>';
+  PROBE.measures.forEach((m, i) => {
+    const a = findEdge(R, resolveNet(m.a[0]), m.a[1], 0);
+    const b = a && findEdge(R, resolveNet(m.b[0]), m.b[1], a.t);
+    const v = a && b ? nsFmt(b.t - a.t) : '—';
+    h += `<tr class="clk" data-i="${i}" tabindex="0"><td>${esc(m.label)}</td><td class="num">${v}</td></tr>`;
+  });
+  $('meas').innerHTML = h;
+  $('meas').onclick = ev => { const tr = ev.target.closest('[data-i]'); if (!tr) return; const m = PROBE.measures[+tr.dataset.i];
+    const a = findEdge(R, resolveNet(m.a[0]), m.a[1], 0), b = a && findEdge(R, resolveNet(m.b[0]), m.b[1], a.t); if (b) select(b.ev.id); };
+  $('meas').onkeydown = ev => { if (ev.key === 'Enter') ev.target.click(); };
+}
+
+/* ---------------------------------------------------------------- why */
+function delaySource(el, pk) {
+  const tm = el.tm, typ = tm.corner === 'typ';
+  if (tm.edited[pk]) return `${tag('assumed')} value edited on this page`;
+  const src = tm.src;
+  const std = LIB[el.key].standin ? `, ${el.key} uses ${tm.used} values` : '';
+  const M = LIB[tm.used], pg = M.page && src === tm.src ? `, p. ${M.page}, ${esc(M.load)}` : '';
+  return `${tag('datasheet')} ${typ ? 'typical' : 'maximum'}${std}, ${link(src)}${pg}`;
+}
+function step(e) {
+  const lbl = `<b>${esc(netLabel(e.net))}</b> ${e.v === 1 ? 'rises' : e.v === 0 ? 'falls' : 'goes undefined'} at <span class="t">${nsFmt(e.t)} ns</span>`;
+  if (!e.by) return `${lbl}<br><span class="src">${tag('assumed')} input at the edge of the probe, set under “Inputs at the edge of the probe” (${esc(e.stim.from)})</span>`;
+  const el = e.by;
+  if (el.kind === 'gate') {
+    const pins = `${el.ins.map(i => i.pin).join(', ')} → ${el.out.pin}`;
+    return `${lbl}<br>${esc(el.id)}, ${esc(LIB[el.key].name.split(',')[0])} ${FNLABEL[el.fn]} (pins ${pins}): pin${e.pins.length > 1 ? 's' : ''} ${e.pins.join(', ')} changed, output follows after ${e.dname} = <span class="t">${nsFmt(e.delay)} ns</span><br><span class="src">${delaySource(el, e.pk)}</span>`;
+  }
+  const c = el.calc;
+  if (e.end) {
+    const parts = c.chain.map(r => `${r.ref} ${ohm(r.R)}`).join(' + ');
+    const caps = c.cx.map(k => `${k.ref} ${pf(k.C)}`).join(' + ') || 'none';
+    return `${lbl}<br>${esc(el.ref)} (74121) ends its pulse tw after the output changed: tw = ln 2 × RT × Cext = 0.693 × ${ohm(c.RT)} (${esc(parts)} to ${esc(c.end || '?')}) × ${pf(c.Cext)} (${esc(caps)}) = <span class="t">${nsFmt(e.delay)} ns</span><br><span class="src">${tag('datasheet')} formula ${link(SRC.ttl2)}, p. 6-64; resistors and capacitor ${tag('board')} found in the netlist between pins 10, 11 and the supply${c.cx.some(k => k.cfg.tag !== 'board') ? `; capacitor value ${tag('assumed')}` : ''}</span>`;
+  }
+  return `${lbl}<br>${esc(el.ref)} (74121) fires: its trigger NOT(A1·A2)·B went high through input ${e.inp === 'A' ? 'A1/A2' : 'B'}, output follows after ${e.dname} = <span class="t">${nsFmt(e.delay)} ns</span><br><span class="src">${delaySource(el, e.pk)}</span>`;
+}
+function why() {
+  const box = $('why');
+  if (S.sel == null) { box.innerHTML = '<h2>Why</h2><p>Click an edge in the traces.</p>'; return; }
+  const e = R.evs[S.sel], list = [];
+  for (let x = e; x; x = x.cause) list.push(x);
+  let sum = '';
+  const first = list[list.length - 1];
+  const ds = list.slice(0, -1).reverse().map(x => nsFmt(x.delay));
+  if (ds.length) sum = `<div class="sum">Check: ${nsFmt(first.t)} ns (${first.by ? 'start' : 'input'}) + ${ds.join(' + ')} = <b class="t">${nsFmt(first.t + list.slice(0, -1).reduce((s, x) => s + x.delay, 0))} ns</b></div>`;
+  box.innerHTML = `<h2>Why ${esc(netLabel(e.net))} ${e.v === 1 ? 'rises' : 'falls'} at ${nsFmt(e.t)} ns</h2><ol>${list.map(x => `<li>${step(x)}</li>`).join('')}</ol>${sum}`;
+}
+function netInfo(name) {
+  const n = C.nets.get(name) || {}, pads = NL.nets[name] || [];
+  const inProbe = new Set(); for (const p of PROBE.parts) inProbe.add(p.split(':')[0]);
+  const ps = pads.map(p => inProbe.has(p.split('.')[0]) ? `<b>${esc(p)}</b>` : esc(p)).join(', ');
+  let role = {stim:'input at the edge of the probe', logic:'driven inside the probe', supply:'supply', analog:'resistor network to the supplies', float:'open input', nc:'not connected'}[n.role] || '';
+  let extra = '';
+  if (n.role === 'analog') extra = `<p>${n.res.map(r => `${esc(r.ref)} ${ohm(r.R)} to ${esc(r.a === name ? r.b : r.a)}`).join(', ')}: V = Σ(V/R) / Σ(1/R) = <b class="t">${n.volt.toFixed(2)} V</b> (source resistance ${ohm(n.rth)}) → ${n.v === 1 ? 'high' : n.v === 0 ? 'low' : 'undefined'} against VIH ${TTL.VIH.toFixed(1)} V / VIL ${TTL.VIL.toFixed(1)} V. ${n.caps.length ? `${n.caps.map(c => esc(c.ref)).join(', ')} only filter${n.caps.length > 1 ? '' : 's'} this node and do${n.caps.length > 1 ? '' : 'es'} not change the steady level.` : ''} TTL input current is left out.</p><p class="src">${tag('board')} values from the netlist, ${tag('datasheet')} ${link(SRC.ttl)}</p>`;
+  $('why').innerHTML = `<h2>Net ${esc(name)}</h2><p>${esc(role)}. Pads on this net in the board (<b>bold</b>: in the probe): ${ps || '—'}</p>${extra}`;
+}
+
+/* ---------------------------------------------------------------- values */
+function values() {
+  const box = $('vals');
+  const cornerSeg = `<div class="seg" role="radiogroup" aria-label="Delay values">${['typ', 'max'].map(c => `<label><input type="radio" name="corner" value="${c}" ${S.corner === c ? 'checked' : ''}><span>${c === 'typ' ? 'typical' : 'maximum'}</span></label>`).join('')}</div>`;
+  let sup = '<table><tr><th>Supply</th><th class="num" style="text-align:right">V</th><th></th></tr>';
+  for (const n of ['+5V', 'VCC_TIM']) sup += `<tr><td>${n} ${tag(PROBE.supplyTag[n])}${PROBE.supplyNote[n] ? `<div class="note">${esc(PROBE.supplyNote[n])}</div>` : ''}</td><td class="num"><input type="number" step="0.05" min="0" max="7" data-sup="${n}" value="${S.sup[n]}" class="${S.sup[n] !== PROBE.supplies[n] ? 'edited' : ''}"></td><td>${S.sup[n] !== PROBE.supplies[n] ? `<button class="rst" data-rsup="${n}">reset</button>` : ''}</td></tr>`;
+  sup += '</table>';
+  let rc = '<table><tr><th>Part</th><th>On the board</th><th class="num" style="text-align:right">Value</th><th></th></tr>';
+  for (const r of C.Rs) { const ed = S.res[r.ref] != null; rc += `<tr><td>${r.ref}</td><td>${esc(r.board)} ${tag('board')}</td><td class="num"><input type="number" step="1" min="1" data-res="${r.ref}" value="${+r.R.toFixed(3)}" class="${ed ? 'edited' : ''}"> Ω</td><td>${ed ? `<button class="rst" data-rres="${r.ref}">reset</button>` : ''}</td></tr>`; }
+  for (const c of C.Cs) { const ed = S.cap[c.ref] != null; rc += `<tr><td>${c.ref}</td><td>${tag(c.cfg.tag)} <span class="note">${esc(c.cfg.note || '')}</span></td><td class="num"><input type="number" step="1" min="0" data-cap="${c.ref}" value="${+(c.C * 1e12).toFixed(3)}" class="${ed ? 'edited' : ''}"> pF</td><td>${ed ? `<button class="rst" data-rcap="${c.ref}">reset</button>` : ''}</td></tr>`; }
+  rc += '</table>';
+  let ics = '<table><tr><th>IC</th><th>In KiCad</th><th>Model</th></tr>';
+  for (const p of Object.values(C.parts).filter(p => p.kind === 'IC')) {
+    const opts = Object.keys(LIB).filter(k => LIB[k].fn === p.M.fn);
+    const ed = S.model[p.ref] != null;
+    ics += `<tr><td>${p.ref}</td><td>${esc(p.value)} ${tag('board')}</td><td><select data-model="${p.ref}" class="${ed ? 'edited' : ''}" ${opts.length < 2 ? 'disabled' : ''}>${opts.map(k => `<option value="${k}" ${k === p.key ? 'selected' : ''}>${k}</option>`).join('')}</select></td></tr>`;
+  }
+  ics += '</table>';
+  let dl = '<table><tr><th>Model</th><th>Delay</th><th class="num" style="text-align:right">ns</th><th></th></tr>';
+  const used = [...new Set(Object.values(C.parts).filter(p => p.kind === 'IC').map(p => p.key))];
+  for (const k of used) {
+    const tm = modelTiming(k, S.corner, S.ovr);
+    for (const [pk, v] of Object.entries(tm.vals)) {
+      const ed = tm.edited[pk];
+      const name = pk.replace(/^([AB])Qn$/, 't$1→Q̄').replace(/^([AB])Q$/, 't$1→Q');
+      dl += `<tr><td>${k}${LIB[k].standin ? ` <span class="note">(${tm.used} values)</span>` : ''}</td><td>${name}</td><td class="num"><input type="number" step="0.5" min="0" data-ovr="${k}|${pk}" value="${v}" class="${ed ? 'edited' : ''}"></td><td>${ed ? `<button class="rst" data-rovr="${k}|${pk}">reset</button>` : ''}</td></tr>`;
+    }
+  }
+  dl += '</table>';
+  box.innerHTML = `<div><p><b>Delays from the data sheets</b> ${cornerSeg}</p>${dl}<p class="note">Edited delays apply to every IC of that model and are marked in the explanation.</p></div><div><p><b>Supplies</b></p>${sup}<p style="margin-top:14px"><b>Resistors and capacitors</b></p>${rc}<p style="margin-top:14px"><b>IC models</b></p>${ics}</div>`;
+}
+function onValue(ev) {
+  const t = ev.target, d = t.dataset;
+  if (t.name === 'corner') { S.corner = t.value; }
+  else if (d.sup) { const v = parseFloat(t.value); if (isNaN(v)) return; S.sup[d.sup] = v; }
+  else if (d.res) { const v = parseFloat(t.value); if (!(v > 0)) return; S.res[d.res] = v; }
+  else if (d.cap) { const v = parseFloat(t.value); if (!(v >= 0)) return; S.cap[d.cap] = v; }
+  else if (d.model) { S.model[d.model] = t.value; }
+  else if (d.ovr) { const [k, p] = d.ovr.split('|'); const v = parseFloat(t.value); if (!(v >= 0)) return; (S.ovr[k] = S.ovr[k] || {})[p] = v; }
+  else if (d.wave) { S.wave[d.wave] = t.value; }
+  else return;
+  rerun(t);
+}
+function onReset(ev) {
+  const d = ev.target.dataset; if (!ev.target.classList.contains('rst')) return;
+  if (d.rsup) S.sup[d.rsup] = PROBE.supplies[d.rsup];
+  if (d.rres) delete S.res[d.rres];
+  if (d.rcap) delete S.cap[d.rcap];
+  if (d.rovr) { const [k, p] = d.rovr.split('|'); delete S.ovr[k][p]; }
+  if (d.rwave) delete S.wave[d.rwave];
+  rerun(null);
+}
+function rerun(focusEl) {
+  const sel = focusEl && (focusEl.dataset && Object.keys(focusEl.dataset).map(k => `[data-${k}="${focusEl.dataset[k]}"]`).join('') || (focusEl.name ? `[name="${focusEl.name}"][value="${focusEl.value}"]` : null));
+  run();
+  if (sel) { const el = document.querySelector(sel); if (el) el.focus(); }
+}
+
+/* ---------------------------------------------------------------- inputs */
+function stim() {
+  let h = '<p class="note">Signals that come from parts outside this probe. Write the level before 0 ns, then time:level pairs, e.g. <span class="mono">H 100:L 300:H</span>.</p><table><tr><th>Input</th><th>Net</th><th style="width:45%">Waveform</th><th></th></tr>';
+  for (const s of PROBE.stim) {
+    const ed = S.wave[s.net] != null;
+    h += `<tr><td>${esc(s.label)}<div class="note">${esc(s.from)}</div></td><td class="mono" style="font-size:12px">${esc(s.net)}</td><td><input type="text" class="wave ${ed ? 'edited' : ''}" data-wave="${esc(s.net)}" value="${esc(ed ? S.wave[s.net] : s.wave)}" aria-label="Waveform of ${esc(s.label)}"></td><td>${ed ? `<button class="rst" data-rwave="${esc(s.net)}">reset</button>` : ''}</td></tr>`;
+  }
+  $('stim').innerHTML = h + '</table>';
+}
+
+/* ---------------------------------------------------------------- library */
+function lib() {
+  const used = [...new Set(Object.values(C.parts).filter(p => p.kind === 'IC').map(p => p.key))];
+  let h = `<p>Each IC follows its function table; the output changes a delay after the input that caused it. The delay is <b>inertial</b>: an input pulse shorter than the delay does not reach the output. The delays are the data sheet values at the data sheet test load; the real wiring and fan-out on the board are not part of the model. Input levels: ${link(SRC.ttl)}; a voltage between 0.8 V and 2.0 V counts as undefined. Open TTL inputs count as high.</p><div class="grid2">`;
+  for (const k of used) {
+    const M = LIB[k], src = M.standin ? LIB[M.standin] : M;
+    let t = '<table><tr><th></th>' + ['typ', 'max'].map(c => `<th class="num" style="text-align:right">${c}</th>`).join('') + '</tr>';
+    const keys = Object.keys(src.t.max);
+    for (const pk of keys) t += `<tr><td>${pk.replace(/^([AB])Qn$/, 't$1→Q̄').replace(/^([AB])Q$/, 't$1→Q')}</td>${['typ', 'max'].map(c => `<td class="num">${src.t[c] ? src.t[c][pk] : '—'}</td>`).join('')}</tr>`;
+    t += '</table>';
+    let body = '';
+    if (M.fn === 'MONO121') {
+      body = `<p>Fires on the rising edge of NOT(A1·A2)·B and is not retriggerable while its pulse runs. Pulse width tw = Cext × RT × ln 2 ≈ 0.7 Cext RT (${link(SRC.ttl2)}, p. 6-64); RT is the resistor chain from pin 11 to the supply, Cext the capacitor between pins 10 and 11, both looked up in the netlist. Internal resistor ${ohm(M.Rint)} (pin 9, used only when tied to VCC). Rext range ${ohm(M.Rext[0])}–${ohm(M.Rext[1])} (p. 6-65).</p>
+      <p>The data sheet states the formula for Cext above 1000 pF and refers to design curves below. At its own test points the formula lands inside the table range: ${M.check.map(c => `${pf(c.C)} / ${ohm(c.R)} → ${nsFmt(Math.LN2 * c.R * c.C * 1e9)} ns, table ${c.lo}–${c.hi} ns`).join('; ')} (${link(SRC.ttl2)}, p. 6-66). The note on design curves below 1000 pF is from ${link(SRC.fs121)}.</p>
+      <p class="src">Delays: ${link(SRC.ttl2)}, p. ${M.page}, ${esc(M.load)}.</p>`;
+    } else {
+      body = `<p>${FNLABEL[M.fn]} gates: ${Object.entries(M.units).map(([u, [i, o]]) => `${u}: ${i.join(', ')} → ${o}`).join('; ')}.</p><p class="src">${M.standin ? `${tag('assumed')} ${esc(M.note)}. Values shown: ${link(SRC[src.src])}` : link(SRC[M.src]) + (M.page ? `, p. ${M.page}, ${esc(M.load)}` : ': ' + esc(SRC[M.src].text))}</p>`;
+    }
+    h += `<div class="card pad"><p><b>${esc(M.name)}</b></p>${t}${body}</div>`;
+  }
+  $('lib').innerHTML = h + '</div>';
+}
+
+/* ---------------------------------------------------------------- warnings, footer */
+function warnings() {
+  const W = C.W.slice();
+  for (const c of NL.checks || []) W.push({tag:'open', text:`Netlist check: ${c.text}.`});
+  W.push({tag:'assumed', text:'Inputs at the edge of the probe are set by hand; in the real board they come from IC29, IC34 and IC35.'});
+  W.push({tag:'assumed', text:'IC36 carries no legible type; it is taken as a 74121 from its wiring.'});
+  W.push({tag:'assumed', text:'The monoflops start at rest (Q low) before 0 ns.'});
+  $('warnsum').textContent = `What the probe does not know (${W.length})`;
+  $('warn').innerHTML = W.map(w => `<li>${tag(w.tag)} ${esc(w.text)}</li>`).join('');
+}
+function foot() {
+  const s = NL.source || {};
+  $('foot').innerHTML = `Netlist: <span class="mono">${esc(s.file || '?')}</span>, sha1 <span class="mono">${esc(s.sha1 || '?')}</span>, exported by <span class="mono">${esc(s.tool || '?')}</span>; ${Object.keys(NL.parts || {}).length} parts, ${Object.keys(NL.nets || {}).length} nets. The page, the models and the probe were written by Claude from the maintainer's traced board; the data sheet values are listed with their sources under “Models and sources”. A simulation, not a measurement.`;
+}
+
+document.addEventListener('change', onValue);
+document.addEventListener('click', onReset);
+window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz = setTimeout(draw, 120); });
+{
+  const hot = window.claude && window.claude.hot;
+  const boot = d => { if (d && d.S) for (const k of ['corner', 'ovr', 'res', 'cap', 'model', 'wave', 'sup', 'selKey']) if (d.S[k] != null) S[k] = d.S[k]; run(); };
+  if (hot && hot.snapshot) hot.snapshot(() => ({S:{corner:S.corner, ovr:S.ovr, res:S.res, cap:S.cap, model:S.model, wave:S.wave, sup:S.sup, selKey:S.selKey}}));
+  if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
+}
+</script>
+</body>
+</html>
