@@ -47,7 +47,7 @@ The module is a sandwich of two boards: the core board (core plane, diode matric
 Done so far:
 
 - Driver board traced on both sides, in KiCad as board and hand-edited schematic; all ICs identified ([parts](docs/driver_board.md#parts)).
-- Its circuit, timing and one memory cycle written up ([documentation](docs/README.md)). From the traced logic the driver board seems to run the whole read/restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)).
+- Its circuit, timing and one memory cycle written up ([documentation](docs/README.md)). From the traced logic the driver board seems to run the whole read/restore cycle itself (*assumed*, see [findings](docs/driver_board_findings.md)); a [simulation from the netlist](docs/netlist_simulation.md) with all its ICs does so in about 970 ns after one start edge.
 - Pulse transformer TR1 measured: 1:1, winding sense, saturation; enough to rewind it ([timing in detail](docs/driver_board_timing.md#tr1-the-pulse-transformer)).
 - Board-to-board contacts measured and placed in KiCad, with the TE 87003-2 as candidate replacement for the original contacts ([connections](docs/driver_board.md#connections-to-the-core-board)).
 
@@ -67,7 +67,7 @@ Start at the [documentation index](docs/README.md). The pages:
 - [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, net names, connector, open points
 - [Driver board, findings and hypotheses](docs/driver_board_findings.md): what happens in one memory cycle, what else was found, open points; with an [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html)
 - [Driver board, timing in detail](docs/driver_board_timing.md): strobes, delay lines, contacts, factory changes, TR1 measurements, VCC_TIM
-- [Simulation from the netlist](docs/netlist_simulation.md): first part of a simulation built from the traced board, with data sheet delays
+- [Simulation from the netlist](docs/netlist_simulation.md): one full cycle of the driver board, simulated from the traced board with data sheet delays, and how to drive it
 - [What follows from joining the two boards](docs/module_equations.md): equations derived from both schematics by a script
 - [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html): the traced copper over the backlit photo, one net after another
 - [Core board](docs/core_board.md): what is on it, how the core plane works, part list, condition, temperature compensation

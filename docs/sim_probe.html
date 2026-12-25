@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Driver board, netlist simulation probe</title>
-<meta name="claude:search" content="Interactive logic simulation of one part of an old core memory driver board, built from the traced board netlist: a delay line of inverters, a monostable and the strobe gates. Shows logic-analyser style traces; clicking an edge explains which gate caused it, which data sheet delay applied and where the number comes from. Component values, supply voltages, delay corners and input waveforms can be changed in collapsible panels.">
+<title>Driver board, simulated from the netlist</title>
+<meta name="claude:search" content="Interactive logic simulation of an old core memory driver board, built from the traced board netlist: one memory cycle with cycle monostable, address latches, decoders, inverter delay lines, strobes and core driver switches. Shows logic-analyser style traces; clicking an edge explains which gate caused it, which data sheet delay applied and where the number comes from. Cycle type, address, component values, supply voltages, delays and input levels can be changed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
@@ -41,6 +41,8 @@ button,select,input{font:inherit;color:inherit}
 #td .sel{stroke:var(--acc);stroke-width:2}
 #td .chainx{stroke:var(--acc);stroke-width:1;stroke-dasharray:3 3;opacity:.8}
 #td .dot{fill:var(--acc)}
+#td .hd{font-weight:600;font-size:12px;fill:var(--mut)}
+#td .on{fill:var(--acc);opacity:.2}
 #td .cur{stroke:var(--mut);stroke-width:1}
 #td .curt{font-size:11px;fill:var(--mut)}
 #td .ana{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;fill:var(--mut)}
@@ -57,6 +59,8 @@ tr.clk:hover td{background:var(--hi)}
 #why li{margin:0 0 8px}
 #why .t{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500}
 #why .src{font-size:13px;color:var(--mut)}
+#why details{margin:2px 0 0}
+#why details>summary{font-size:13px;font-weight:400;padding:0;color:var(--mut)}
 #why .sum{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
 .note{font-size:13px;color:var(--mut)}
 details{margin-top:12px}
@@ -70,8 +74,14 @@ input.edited,select.edited{border-color:var(--acc);box-shadow:0 0 0 1px var(--ac
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg label{padding:4px 12px;cursor:pointer}
 .seg input{position:absolute;opacity:0}
+.seg label:focus-within{outline:3px solid var(--acc);outline-offset:-3px}
 .seg input:checked+span{font-weight:600;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
 .rst{border:0;background:none;color:var(--acc);cursor:pointer;padding:0 4px;font-size:13px}
+tr.bad td{color:var(--bad)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:12px;font-size:14px}
+.ctl .cl{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+.ctl .seg{flex-wrap:wrap}
+.chk{display:inline-flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
 ul.warn{margin:0;padding-left:20px}
 ul.warn li{margin:0 0 6px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -81,24 +91,26 @@ footer{color:var(--mut);font-size:13px}
 <body>
 
 <header class="band"><div class="wrap">
-<h1>Delay line 3 and strobe A, simulated from the netlist</h1>
+<h1>One cycle of the driver board, simulated from the netlist</h1>
 <p><a href="https://mad-sol-dev.github.io/umacore/docs/netlist_simulation.html" style="color:inherit">About this page: method, results, limits</a></p>
-<p class="lede">A probe for the next version of the function model. The circuit is not written into this page: it is built from the netlist of the traced board, every IC follows the numbers in its data sheet, and the resistor and capacitor values set the pulse widths. Click an edge in the traces to see why it happens and where each number comes from.</p>
+<p class="lede">One start edge on A24, and the board does the rest. The circuit is not written into this page: it is built from the netlist of the traced board, every IC follows the numbers in its data sheet, and the resistor and capacitor values set the pulse widths. Click an edge in the traces to see why it happens and where each number comes from.</p>
 <div class="legend"><span><span class="tag t-bd">board</span> from the traced board</span><span><span class="tag t-ds">data sheet</span> with its source</span><span><span class="tag t-as">assumed</span> a reading, not confirmed</span><span><span class="tag t-op">open</span> not known yet, to be measured</span></div>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap">
+<div class="card pad ctl" id="ctl"></div>
 <div class="card diag"><svg id="td" aria-label="Simulated traces"></svg></div>
 <p class="note" id="tdnote"></p>
 <div class="below">
- <div class="card pad"><h2>Measured in the simulation</h2><table id="meas"></table><p class="note" style="margin-top:8px">Times between two edges of the traces above. Click a row to see the second edge explained.</p></div>
+ <div class="card pad"><h2>Times in the simulation</h2><table id="meas"></table><p class="note" style="margin-top:8px">Between two edges of the traces above. Click a row to see the second edge explained.</p><h2 style="margin-top:18px">Held against the limits</h2><table id="lim"></table></div>
  <div class="card pad" id="why" aria-live="polite"></div>
 </div>
 
 <details id="dvals"><summary>Component values and delays</summary><div class="grid2" id="vals"></div></details>
-<details id="dstim"><summary>Inputs at the edge of the probe</summary><div id="stim"></div></details>
+<details id="dstim"><summary>Levels at the contacts</summary><div id="stim"></div></details>
 <details id="dlib"><summary>Models and sources</summary><div id="lib"></div></details>
-<details id="dwarn"><summary id="warnsum">What the probe does not know</summary><ul class="warn" id="warn"></ul></details>
+<details id="dparts"><summary>Every part on the board</summary><div id="parts"></div></details>
+<details id="dwarn"><summary id="warnsum">What the page assumes or does not know</summary><ul class="warn" id="warn"></ul></details>
 </div></section>
 
 <footer class="band"><div class="wrap" id="foot"></div></footer>
@@ -115,8 +127,8 @@ const SRC = {
   ti7404: {short:'TI SN7404 data sheet SDLS029C (2004)', text:'switching characteristics, VCC 5 V, 25 °C, RL 400 Ω, CL 15 pF', url:'https://ti.com/lit/gpn/sn7404'},
   ns7411: {short:'National DM7411 data sheet (1989)', text:'switching characteristics, VCC 5 V, 25 °C, CL 15 pF, RL 400 Ω; the sheet gives maximum values only', url:'https://www.scribd.com/document/719632566/7411'},
   fs121: {short:'Fairchild DM74121 data sheet DS006538 (1999)', text:'switching characteristics (maximum values) and operating rules', url:'https://faculty-web.msoe.edu/meier/ce3101/74121.pdf'},
-  if77: {short:'TI, Memory Interface Data Book (1977)', text:'function tables and pin assignments'},
-  if81: {short:'TI, The Interface Circuits Data Book for Design Engineers, 2nd ed. (1981)', text:'function tables and pin assignments'},
+  if77: {short:'TI, Memory Interface Data Book (1977)', text:'function tables, pin assignments, switching characteristics'},
+  if81: {short:'TI, The Interface Circuits Data Book for Design Engineers, 2nd ed. (1981)', text:'function tables, pin assignments, switching characteristics'},
   ttl: {short:'TTL input levels', text:'VIH min 2.0 V, VIL max 0.8 V (recommended operating conditions, e.g. National DM7437)', url:'https://manualmachine.com/nationalsemiconductor/5437/8381545-technical-data'},
 };
 
@@ -134,21 +146,27 @@ const LIB = {
   '74121': {name:'74121, monostable multivibrator', fn:'MONO121', vcc:14,
             pins:{Qn:1,A1:3,A2:4,B:5,Q:6,Rint:9,Cext:10,RC:11},
             t:{typ:{AQ:45,BQ:35,AQn:50,BQn:40}, max:{AQ:70,BQ:55,AQn:80,BQn:65}}, src:'ttl2', page:'6-66', load:'CL 15 pF, RL 400 Ω, Cext 80 pF, Rint to VCC',
-            Rint:2000, Rext:[1400,40000],
+            Rint:2000, Rext:[1400,40000], minIn:50, minInPage:'6-65',
             check:[{C:80e-12,R:2000,lo:70,hi:150},{C:100e-12,R:10000,lo:600,hi:800}]},
 
-  /* Function only, no delays yet: used by tools/module_equations.js, not by this page.
-     Pin assignments and function tables from the page named in fpage of the source fsrc.
+  /* fsrc, fpage: source and page of pin assignment and function table; src, page: of the delays.
+     Types without t have no delays yet; they are used by tools/module_equations.js only.
      oc: open collector, only pulls low. sw: driver switch, listed as "on" when it conducts. */
-  '74H00': {name:'74H00, quad 2-input NAND', fn:'NAND', units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, fsrc:'ttl2', fpage:'5-6'},
+  '74H00': {name:'74H00, quad 2-input NAND', fn:'NAND', units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, t:{typ:{tPLH:5.9,tPHL:6.2}, max:{tPLH:10,tPHL:10}}, src:'ttl2', page:'6-3', load:'CL 25 pF, RL 280 Ω', fsrc:'ttl2', fpage:'5-6'},
   '74H01': {name:'74H01, quad 2-input NAND, open collector', fn:'NAND', oc:true, units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, fsrc:'ttl2', fpage:'5-6'},
-  '74H10': {name:'74H10, triple 3-input NAND', fn:'NAND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, fsrc:'ttl2', fpage:'5-8'},
-  '74H50': {name:'74H50, dual AND-OR-invert', fn:'AOI', units:{1:[[1,13,9,10],8],2:[[2,3,4,5],6]}, vcc:14, fsrc:'ttl2', fpage:'5-16'},
-  '7442': {name:'7442, BCD to decimal decoder', fn:'DEC', units:Object.fromEntries([1,2,3,4,5,6,7,9,10,11].map((p, n) => [n, [[15,14,13,12], p, n]])), vcc:16, gnd:[8], fsrc:'ttl2', fpage:'5-14'},
-  'SN75453': {name:'SN75453, dual peripheral OR driver', fn:'OR', sw:'sink', units:{1:[[1,2],3],2:[[6,7],5]}, vcc:8, gnd:[4], fsrc:'if81', fpage:'4-57'},
-  'SN75325': {name:'SN75325, memory core driver', fn:'OR', sw:'by unit', units:{W:[[3,4],2,'source'],X:[[14,4],15,'source'],Y:[[6,5],7,'sink'],Z:[[11,5],10,'sink']}, vcc:9, gnd:[8], fsrc:'if77', fpage:'198'},
-  '74122': {name:'74122, retriggerable monoflop with clear', fn:'MONO122', state:[{Q:8, Qn:6, in:{A1:1,A2:2,B1:3,B2:4,clear:5}}], vcc:14, fsrc:'ttl2', fpage:'5-36'},
-  '7475': {name:'7475, quad latch', fn:'LATCH', state:[{Q:16, Qn:1, in:{D:2,enable:13}},{Q:15, Qn:14, in:{D:3,enable:13}},{Q:10, Qn:11, in:{D:6,enable:4}},{Q:9, Qn:8, in:{D:7,enable:4}}], vcc:5, gnd:[12], fsrc:'ttl2', fpage:'5-23'},
+  '74H10': {name:'74H10, triple 3-input NAND', fn:'NAND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, t:{typ:{tPLH:5.9,tPHL:6.3}, max:{tPLH:10,tPHL:10}}, src:'ttl2', page:'6-3', load:'CL 25 pF, RL 280 Ω', fsrc:'ttl2', fpage:'5-8'},
+  '74H50': {name:'74H50, dual AND-OR-invert', fn:'AOI', units:{1:[[1,13,9,10],8],2:[[2,3,4,5],6]}, vcc:14, t:{typ:{tPLH:6.8,tPHL:6.2}, max:{tPLH:11,tPHL:11}}, src:'ttl2', page:'6-41', load:'CL 25 pF, RL 280 Ω, expander pins open',
+            out:{VOH:3.4, VOL:0.2, IOS:[0.040,0.100], page:'6-39'}, fsrc:'ttl2', fpage:'5-16'},
+  '7442': {name:'7442, BCD to decimal decoder', fn:'DEC', units:Object.fromEntries([1,2,3,4,5,6,7,9,10,11].map((p, n) => [n, [[15,14,13,12], p, n]])), vcc:16, gnd:[8],
+           t:{typ:{tPLH2:10,tPLH3:17,tPHL2:14,tPHL3:17}, max:{tPLH2:25,tPLH3:30,tPHL2:25,tPHL3:30}}, src:'ttl2', page:'7-17', load:'CL 15 pF, RL 400 Ω', fsrc:'ttl2', fpage:'5-14'},
+  'SN75453': {name:'SN75453, dual peripheral OR driver', fn:'OR', sw:'sink', units:{1:[[1,2],3],2:[[6,7],5]}, vcc:8, gnd:[4], t:{typ:{on:16,off:18}, max:{on:25,off:25}}, src:'if81', page:'4-57', load:'CL 15 pF, RL 50 Ω, 200 mA', fsrc:'if81', fpage:'4-57'},
+  'SN75325': {name:'SN75325, memory core driver', fn:'OR', sw:'by unit', units:{W:[[3,4],2,'source'],X:[[14,4],15,'source'],Y:[[6,5],7,'sink'],Z:[[11,5],10,'sink']}, vcc:9, gnd:[8],
+             t:{typ:{srcOn:35,srcOff:35,snkOn:20,snkOff:20}, max:{srcOn:50,srcOff:50,snkOn:45,snkOff:45}}, src:'if77', page:'200', load:'VCC2 15 V, RL 24 Ω, CL 25 pF', fsrc:'if77', fpage:'198'},
+  '74122': {name:'74122, retriggerable monoflop with clear', fn:'MONO122', state:[{Q:8, Qn:6, in:{A1:1,A2:2,B1:3,B2:4,clear:5}}], pins:{Rint:9,Cext:11,RC:13}, vcc:14,
+            t:{typ:{AQ:22,BQ:19,AQn:30,BQn:27,CQ:18,CQn:30}, max:{AQ:33,BQ:28,AQn:40,BQn:36,CQ:27,CQn:40}}, src:'ttl2', page:'6-78', load:'CL 15 pF, RL 400 Ω, Cext 0, Rext 5 kΩ',
+            Rint:10000, Rext:[5000,50000], minIn:40, minInPage:'6-78', K:0.32, Cint:45 / (0.32 * 5 * (1 + 0.7 / 5)) * 1e-12, fsrc:'ttl2', fpage:'5-36'},
+  '7475': {name:'7475, quad latch', fn:'LATCH', state:[{Q:16, Qn:1, in:{D:2,enable:13}},{Q:15, Qn:14, in:{D:3,enable:13}},{Q:10, Qn:11, in:{D:6,enable:4}},{Q:9, Qn:8, in:{D:7,enable:4}}], vcc:5, gnd:[12],
+           t:{typ:{DQ1:16,DQ0:14,DQn1:24,DQn0:7,GQ1:16,GQ0:7,GQn1:16,GQn0:7}, max:{DQ1:30,DQ0:25,DQn1:40,DQn0:15,GQ1:30,GQ0:15,GQn1:30,GQn0:15}}, src:'ttl2', page:'7-37', load:'CL 15 pF, RL 400 Ω', setup:20, hold:5, fsrc:'ttl2', fpage:'5-23'},
   '74H74': {name:'74H74, dual D flip-flop', fn:'DFF', state:[{Q:5, Qn:6, in:{D:2,clock:3,clear:1,preset:4}},{Q:9, Qn:8, in:{D:12,clock:11,clear:13,preset:10}}], vcc:14, fsrc:'ttl2', fpage:'5-22'},
   'SN7524': {name:'SN7524, dual sense amplifier', fn:'SENSE', state:[{Q:14, in:{strobe:15}},{Q:12, in:{strobe:11}}], vcc:16, gnd:[9,13], fsrc:'if77', fpage:'42'},
 };
@@ -158,45 +176,85 @@ const VALUE_MODEL = {'U97404A':'7404', 'SPRAGUE US7404A':'7404', 'SN7404N':'7404
   'SN74H01N':'74H01', 'SN74H10N':'74H10', 'SN74H50N':'74H50', 'SN7442AN':'7442', 'SN7475N':'7475', 'SW7475-J':'7475', 'SN74122N':'74122',
   'SN74H74N':'74H74', 'SN75325N':'SN75325', 'SN75453BP':'SN75453', 'SN7524N':'SN7524'};
 const TTL = {VIH:2.0, VIL:0.8};
-const FNLABEL = {NOT:'inverter', AND:'AND', NAND:'NAND'};
+const FNLABEL = {NOT:'inverter', AND:'AND', NAND:'NAND', AOI:'AND-OR-invert', OR:'OR', DEC:'decoder'};
+const VTH = 1.5;                   // level at which the TTL data book measures its delays, used for the C22/R27 pulse
 
 /* ============================================================
-   What this probe simulates and shows. The wiring itself comes
-   from the netlist; this only names the parts and the views.
+   What the page simulates and shows. The wiring comes from the
+   netlist: all ICs, all inputs (contacts that drive an IC and
+   have no source), the delay lines and the timing parts are
+   found there. This only holds supplies, input levels and views.
    ============================================================ */
 const PROBE = {
-  parts: ['IC36','IC25','IC26','IC32:A','IC33','IC28:D','R25','R26','R29','R30','C24','C25'],
   supplies: {'+5V':5.0, 'VCC_TIM':4.7, 'GND':0},
   supplyTag: {'+5V':'board', 'VCC_TIM':'assumed', 'GND':'board'},
   supplyNote: {'VCC_TIM':'fed through R13 (80.6 Ω) with the Zener diode CR17 to GND; CR17 breaks down at 4.597 V at a few mA (measured by the maintainer), the voltage at working current is assumed'},
   caps: {
-    C24: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25 (same type, same marking)'},
+    C16: {tag:'board', note:'marked 101J, 99.3 pF measured by the maintainer taken out'},
+    C21: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25 (same type, same marking)'},
+    C22: {tag:'board', note:'marked 471K; 452.6 pF measured by the maintainer'},
+    C23: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25'},
+    C24: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25'},
     C25: {tag:'board', note:'100 pF, measured by the maintainer taken out; on the divider it only filters'},
   },
-  stim: [
-    {net:'/Net-(IC29-Pad6)', label:'IC36 A1/A2', from:'driven by IC29 pin 6 (74H50), outside the probe', wave:'H 100:L 300:H'},
-    {net:'Net-(IC34-Pad8)', label:'IC34 Q, cycle window', from:'driven by IC34 pin 8 (74122), outside the probe', wave:'L 20:H 600:L'},
-    {net:'A1_TRIG_B1', label:'A1_TRIG_B1', from:'contact A1; A4 through two inverters of IC35, outside the probe', wave:'H'},
+  /* level at each input contact; a contact that is not listed is open and reads high */
+  inputs: {
+    A24: {label:'A24, cycle start', wave:'L 100:H 200:L', note:'the length of the start pulse is assumed'},
+    A4:  {label:'A4, enable', wave:'H', note:'low blocks the start and both strobes'},
+    A5:  {label:'A5, blocks IC36 when high', wave:'L'},
+    A6:  {label:'A6, blocks IC31 when high', wave:'L'},
+    A9:  {label:'A9, order of the pulses', wave:'H'},
+    A10: {label:'A10, order of the pulses', wave:'H'},
+    A70: {label:'A70, enables IC18 when low', wave:'L', note:'no source found yet; low so that A71 and A72 can be seen'},
+    A13: {wave:'L'}, A14: {wave:'L'}, A15: {wave:'L'}, A16: {wave:'L'}, A17: {wave:'L'},
+    A18: {wave:'L'}, A19: {wave:'L'}, A20: {wave:'L'}, A21: {wave:'L'}, A22: {wave:'L'},
+  },
+  modes: [
+    {name:'read and write back', set:{A5:'L', A6:'L', A9:'H', A10:'H'}},
+    {name:'read only', set:{A5:'H', A6:'L', A9:'L', A10:'H'}},
+    {name:'write only', set:{A5:'L', A6:'H', A9:'L', A10:'H'}},
+    {name:'both at once', set:{A5:'L', A6:'L', A9:'L', A10:'H'}},
   ],
-  chain: {from:['IC36',6], name:'DL3', count:12},
+  chains: {DL1:{from:['IC31',6], name:'delay line 1'}, DL2:{from:['IC18',6], name:'delay line 2'}, DL3:{from:['IC36',6], name:'delay line 3'}},
   rows: [
-    {net:'/Net-(IC29-Pad6)', label:'IC36 A1/A2 (trigger)'},
-    {net:'Net-(IC33-Pad11)', label:'IC36 Q'},
-    {chain:true},
-    {net:'Net-(IC34-Pad8)', label:'IC34 Q (window)'},
-    {net:'A1_TRIG_B1', label:'A1_TRIG_B1'},
-    {net:'/Net-(C25-Pad2)', label:'IC33 pin 2 (divider)'},
-    {net:'/Net-(IC33-Pad12)', label:'IC33 pin 12, enable'},
-    {net:'/Net-(IC28-Pad12)', label:'IC33 pin 8'},
+    {head:'Start'},
+    {net:'A24_CYC_START', label:'A24, cycle start'},
+    {net:'Net-(IC34-Pad8)', label:'IC34 Q, cycle window'},
+    {net:'LATCH_EN', label:'Address latches (low = held)'},
+    {net:'/Net-(IC33-Pad12)', label:'IC33 pin 12, strobe enable'},
+    {head:'Read'},
+    {net:'/Net-(IC28-Pad5)', label:'IC31 Q, read pulse'},
+    {chain:'DL1'},
+    {net:'A7_DL1_END', label:'A7, delay line 1 stage 12'},
+    {net:'STROBE_B', label:'STROBE_B (active low)'},
+    {net:'S1_IC1_IC7', label:'S1 of IC1/IC7 (active low)'},
+    {paths:'read'},
+    {net:'/Net-(IC17-Pad1)', label:'IC18 Q'},
+    {chain:'DL2'},
+    {net:'A71_DL2_OUT', label:'A71, delay line 2 end'},
+    {head:'Write back'},
+    {net:'/Net-(IC29-Pad6)', label:'IC36 A1/A2, trigger'},
+    {net:'Net-(IC33-Pad11)', label:'IC36 Q, write pulse'},
+    {chain:'DL3'},
     {net:'STROBE_A', label:'STROBE_A (active low)'},
+    {paths:'write'},
+    {net:'A12_DL3_TAP', label:'A12, inhibit timing'},
+    {head:'End'},
+    {net:'/Net-(IC34-Pad6)', label:'Delay line 3 stage 12'},
+    {net:'/Net-(R23-Pad2)', label:'IC29 pin 8, end of cycle'},
+    {net:'/Net-(C22-Pad2)', label:'C22/R27, edge pulse'},
+    {net:'Net-(IC34-Pad5)', label:'IC34 clear (active low)'},
   ],
   measures: [
-    {label:'IC36 trigger → Q rises', a:['/Net-(IC29-Pad6)',0], b:['Net-(IC33-Pad11)',1]},
-    {label:'IC36 Q pulse width', a:['Net-(IC33-Pad11)',1], b:['Net-(IC33-Pad11)',0]},
-    {label:'DL3: IC36 Q → stage 4 (tap to IC33)', a:['Net-(IC33-Pad11)',1], b:['/DL3_TAP4',1]},
-    {label:'DL3: IC36 Q → stage 12 (end)', a:['Net-(IC33-Pad11)',1], b:['@DL3:12',1]},
-    {label:'Trigger → STROBE_A low', a:['/Net-(IC29-Pad6)',0], b:['STROBE_A',0]},
-    {label:'STROBE_A low for', a:['STROBE_A',0], b:['STROBE_A',1]},
+    {label:'Start edge → IC34 Q, window opens', a:['A24_CYC_START',1], b:['Net-(IC34-Pad8)',1]},
+    {label:'Start edge → address held', a:['A24_CYC_START',1], b:['LATCH_EN',0]},
+    {label:'Start edge → read switches on, axis 2', a:['A24_CYC_START',1], b:['read:2',1]},
+    {label:'Read switches on, axis 2', a:['read:2',1], b:['read:2',0]},
+    {label:'Read switches on, axis 1', a:['read:1',1], b:['read:1',0]},
+    {label:'Read off → write on, axis 1', a:['read:1',0], b:['write:1',1]},
+    {label:'Write switches on, axis 1', a:['write:1',1], b:['write:1',0]},
+    {label:'IC34 Q, length of the window', a:['Net-(IC34-Pad8)',1], b:['Net-(IC34-Pad8)',0]},
+    {label:'Start edge → address free again, whole cycle', a:['A24_CYC_START',1], b:['LATCH_EN',1]},
   ],
   select: ['STROBE_A',0],
 };
@@ -224,7 +282,7 @@ function parseWave(s) {             // 'H 100:L 300:H' -> {init:1, edges:[[100,0
   return out;
 }
 const nsFmt = x => (Math.round(x * 10) / 10).toLocaleString('en-US', {maximumFractionDigits:1});
-const ohm = r => r >= 1000 ? `${nsFmt(r / 1000).replace(/\.0$/, '')} kΩ` : `${nsFmt(r)} Ω`;
+const ohm = r => r >= 1000 ? `${+(r / 1000).toFixed(2)} kΩ` : `${nsFmt(r)} Ω`;
 const pf = c => `${nsFmt(c * 1e12)} pF`;
 const isSupply = n => Object.prototype.hasOwnProperty.call(PROBE.supplies, n);
 
@@ -240,99 +298,141 @@ function modelTiming(key, corner, ovr) {
 }
 
 /* ---------------------------------------------------------------- build */
+const isNC = n => n.startsWith('unconnected-');
+const byRef = (a, b) => { const p = x => x.match(/^(\D+)(\d*)/), x = p(a), y = p(b); return x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : x[2] - y[2]; };
+/* contact a net leads to: its own, or through a diode in the direction of the current */
+function contactOf(NL, net) {
+  const own = (NL.nets[net] || []).map(p => p.split('.')[0]).find(r => /^A\d+$/.test(r));
+  if (own) return {ref:own, net};
+  for (const p of NL.nets[net] || []) { const [r, pin] = p.split('.');
+    if (/^CR\d/.test(r) && pin === '2') { const k = NL.parts[r].pads['1'], c = contactOf(NL, k); if (c) return {ref:c.ref, net:k, via:r}; } }
+  return null;
+}
 function build(NL, S) {
-  const W = [];                                 // notes for “what the probe does not know”
+  const W = [];                                 // notes for “what the page does not know”
   const warn = (tag, text) => { if (!W.some(w => w.text === text)) W.push({tag, text}); };
   const nets = new Map();
   const N = name => { if (!nets.has(name)) nets.set(name, {name, drv:[], ld:[], res:[], caps:[], stim:null, sup:null}); return nets.get(name); };
-  const gates = [], monos = [], Rs = [], Cs = [];
-  const parts = {};
+  const gates = [], latches = [], monos = [], edges = [], Rs = [], Cs = [], spare = [];
+  const parts = {}, lowVcc = new Map();
 
-  for (const spec of PROBE.parts) {
-    const [ref, unitSel] = spec.split(':');
+  for (const ref of Object.keys(NL.parts).filter(r => /^(IC|R|C)\d/.test(r)).sort(byRef)) {
     const part = NL.parts[ref];
-    if (!part) { warn('open', `${ref} is not in the netlist.`); continue; }
     const pad = p => part.pads[String(p)] || `unconnected-(${ref}-Pad${p})`;
     if (/^R\d/.test(ref)) {
-      const v = S.res[ref] != null ? S.res[ref] : parseValue(part.value);
-      const r = {ref, R:v, board:part.value, a:pad(1), b:pad(2)};
+      const r = {ref, R:S.res[ref] != null ? S.res[ref] : parseValue(part.value), board:part.value, a:pad(1), b:pad(2), used:null};
       Rs.push(r); N(r.a).res.push(r); N(r.b).res.push(r); parts[ref] = {kind:'R', r}; continue;
     }
     if (/^C\d/.test(ref)) {
-      const cfg = PROBE.caps[ref] || {};
-      const bv = parseValue(part.value) * 1e12;
-      const pF = S.cap[ref] != null ? S.cap[ref] : isNaN(bv) ? null : bv;
-      const c = {ref, C:pF * 1e-12, a:pad(1), b:pad(2), cfg};
-      if (pF == null) warn('open', `${ref}: no value known.`);
+      const bv = parseValue(part.value) * 1e12, pF = S.cap[ref] != null ? S.cap[ref] : isNaN(bv) ? null : bv;
+      const c = {ref, C:pF * 1e-12, a:pad(1), b:pad(2), cfg:PROBE.caps[ref] || {}, used:null, open:pF == null};
       Cs.push(c); N(c.a).caps.push(c); N(c.b).caps.push(c); parts[ref] = {kind:'C', c}; continue;
     }
-    const key = S.model[ref] || VALUE_MODEL[part.value];
-    const M = LIB[key];
-    if (!M) { warn('open', `${ref} (${part.value}): no model in the library.`); continue; }
+    const key = S.model[ref] || VALUE_MODEL[part.value], M = LIB[key];
+    if (!M || !(M.t || M.standin)) { warn('open', `${ref} (${part.value}): no model with delays in the library.`); continue; }
     const tm = modelTiming(key, S.corner, S.ovr);
     tm.notes.forEach(n => warn(n.tag, n.text.replace(M.name, `${ref} (${M.name})`)));
     const vccNet = pad(M.vcc), vcc = PROBE.supplies[vccNet] != null ? S.sup[vccNet] : null;
     if (vcc == null) warn('open', `${ref}: supply pin on ${vccNet}, not a known supply.`);
-    else if (vcc < 4.75 || vcc > 5.25) warn('assumed', `${ref} runs at ${nsFmt(vcc)} V on ${vccNet}, outside 4.75–5.25 V; its data sheet delays are not specified there, the probe still uses them.`);
+    else if (vcc < 4.75 || vcc > 5.25) { const k = `${nsFmt(vcc * 10) / 10} V on ${vccNet}`; if (!lowVcc.has(k)) lowVcc.set(k, []); lowVcc.get(k).push(ref); }
     parts[ref] = {kind:'IC', ref, key, M, tm, value:part.value, vccNet};
+    const add = (el, ins, outs, list) => { ins.forEach(n => N(n).ld.push(el)); outs.forEach(n => N(n).drv.push(el)); list.push(el); };
     if (M.fn === 'MONO121') {
-      const P = M.pins, m = {kind:'mono', ref, id:ref, key, M, tm, part:parts[ref],
+      const P = M.pins, m = {kind:'mono', ref, id:ref, key, M, tm,
         A1:pad(P.A1), A2:pad(P.A2), B:pad(P.B), Q:pad(P.Q), Qn:pad(P.Qn), Cx:pad(P.Cext), RC:pad(P.RC), Ri:pad(P.Rint)};
-      for (const n of [m.A1, m.A2, m.B]) N(n).ld.push(m);
-      N(m.Q).drv.push(m); N(m.Qn).drv.push(m);
-      monos.push(m);
+      add(m, [m.A1, m.A2, m.B], [m.Q, m.Qn], monos);
+    } else if (M.fn === 'MONO122') {
+      const s = M.state[0], P = M.pins, m = {kind:'mono122', ref, id:ref, key, M, tm,
+        A1:pad(s.in.A1), A2:pad(s.in.A2), B1:pad(s.in.B1), B2:pad(s.in.B2), clear:pad(s.in.clear), Q:pad(s.Q), Qn:pad(s.Qn), Cx:pad(P.Cext), RC:pad(P.RC), Ri:pad(P.Rint)};
+      add(m, [m.A1, m.A2, m.B1, m.B2, m.clear], [m.Q, m.Qn], monos);
+    } else if (M.fn === 'LATCH') {
+      M.state.forEach((s, i) => {
+        const l = {kind:'latch', ref, id:`${ref}.${i + 1}`, key, M, tm, D:pad(s.in.D), G:pad(s.in.enable), Q:pad(s.Q), Qn:pad(s.Qn), pin:{D:s.in.D, G:s.in.enable, Q:s.Q, Qn:s.Qn}, pend:{}};
+        if (isNC(l.D) && isNC(l.Q) && isNC(l.Qn)) { spare.push(l.id); return; }
+        add(l, [l.D, l.G], [l.Q, l.Qn], latches);
+      });
     } else {
-      for (const [u, [ins, out]] of Object.entries(M.units)) {
-        if (unitSel && !unitSel.includes(u)) continue;
-        const g = {kind:'gate', ref, unit:u, id:ref + u, key, M, fn:M.fn, tm, ins:ins.map(p => ({pin:p, net:pad(p)})), out:{pin:out, net:pad(out)}};
-        g.ins.forEach(i => N(i.net).ld.push(g));
-        N(g.out.net).drv.push(g);
-        gates.push(g);
+      for (const [u, [ins, out, n]] of Object.entries(M.units || {})) {
+        const real = pad(out), sw = M.sw && (M.sw === 'by unit' ? n : M.sw);
+        if (ins.every(p => isNC(pad(p))) && isNC(real)) { spare.push(/^\d/.test(u) ? `${ref} gate ${u}` : ref + u); continue; }
+        const g = {kind:'gate', ref, unit:u, id:/^\d/.test(u) ? `${ref} gate ${u}` : ref + u, key, M, fn:M.fn, n, sw, real, tm, ins:ins.map(p => ({pin:p, net:pad(p)})), out:{pin:out, net:sw ? `on:${ref}.${out}` : real}};
+        add(g, g.ins.map(i => i.net), [g.out.net], gates);
       }
-      if (unitSel) warn('assumed', `${ref}: only gate${unitSel.length > 1 ? 's' : ''} ${unitSel.split('').join(', ')} belong${unitSel.length > 1 ? '' : 's'} to this probe; the other gates of the package are left out.`);
     }
   }
+  for (const [k, refs] of lowVcc) warn('assumed', `${refs.join(', ')} run${refs.length > 1 ? '' : 's'} at ${k}, outside 4.75–5.25 V; the data sheet delays are not specified there, the page still uses them.`);
 
   /* timing components of the monoflops, found in the netlist */
   for (const m of monos) {
     const cx = Cs.filter(c => (c.a === m.Cx && c.b === m.RC) || (c.a === m.RC && c.b === m.Cx));
+    cx.forEach(c => { c.used = `pulse width of ${m.ref}`; if (c.open) warn('open', `${c.ref}: no value known.`); });
     const Cext = cx.reduce((s, c) => s + (c.C || 0), 0);
     const chain = []; let net = m.RC, end = null, err = null; const seen = new Set();
     for (let i = 0; i < 8; i++) {
       const cand = N(net).res.filter(r => !seen.has(r));
       if (cand.length !== 1) { err = cand.length ? `${cand.length} resistors branch at ${net}` : `no resistor found on ${net}`; break; }
-      const r = cand[0]; seen.add(r); chain.push(r);
+      const r = cand[0]; seen.add(r); chain.push(r); r.used = `pulse width of ${m.ref}`;
       const other = r.a === net ? r.b : r.a;
       if (isSupply(other) && other !== 'GND') { end = other; break; }
       net = other;
     }
-    let Rext = chain.reduce((s, r) => s + r.R, 0);
+    const Rext = chain.reduce((s, r) => s + r.R, 0);
     const rintOn = isSupply(m.Ri) && m.Ri !== 'GND';
     const RT = end && rintOn ? 1 / (1 / Rext + 1 / m.M.Rint) : end ? Rext : rintOn ? m.M.Rint : NaN;
-    const tw = Math.LN2 * RT * Cext * 1e9;
-    m.calc = {cx, Cext, chain, end, err, Rext, rintOn, RT, tw};
+    const k = RT / 1000;
+    const tw = m.kind === 'mono122' ? m.M.K * k * (Cext + m.M.Cint) * 1e12 * (1 + 0.7 / k) : Math.LN2 * RT * Cext * 1e9;
+    m.calc = {cx, Cext, chain, end, err, Rext, rintOn, RT, tw}; m.tw = tw;
     if (err && !rintOn) warn('open', `${m.ref}: timing resistor not found (${err}).`);
     if (end && (Rext < m.M.Rext[0] || Rext > m.M.Rext[1])) warn('assumed', `${m.ref}: Rext ${ohm(Rext)} is outside the data sheet range ${ohm(m.M.Rext[0])}–${ohm(m.M.Rext[1])}.`);
-    if (Cext < 1000e-12) warn('assumed', `${m.ref}: with Cext ${pf(Cext)} the data sheet refers to its design curves (formula stated for Cext above 1000 pF); the probe uses tw = ln 2 × RT × Cext, which matches the data sheet test points (see Models and sources).`);
-    if (tw < 40) warn('assumed', `${m.ref}: computed pulse ${nsFmt(tw)} ns is below the 40 ns that TI names as the shortest pulse with external timing parts (TTL Data Book p. 6-64); the real pulse would be longer.`);
-    m.tw = tw;
+    if (m.kind === 'mono122') warn('assumed', `${m.ref}: the data sheet formula is stated for Cext above 1000 pF. The page adds ${pf(m.M.Cint)} to Cext, the amount that gives the 45 ns the data sheet lists without a capacitor (see Models and sources). This pulse only matters when the clear does not come.`);
+    if (m.kind === 'mono' && tw < 40) warn('assumed', `${m.ref}: computed pulse ${nsFmt(tw)} ns is below the 40 ns that TI names as the shortest pulse with external timing parts (TTL Data Book p. 6-64); the real pulse would be longer.`);
   }
 
-  /* roles of the nets */
-  for (const s of PROBE.stim) { const w = parseWave(S.wave[s.net] != null ? S.wave[s.net] : s.wave); N(s.net).stim = Object.assign({}, s, {w}); if (w.err) warn('open', `Input ${s.label}: ${w.err}.`); }
-  for (const [name, v] of Object.entries(PROBE.supplies)) if (nets.has(name)) nets.get(name).sup = S.sup[name];
+  const small = monos.filter(m => m.kind === 'mono' && m.calc.Cext < 1000e-12).map(m => m.ref);
+  if (small.length) warn('assumed', `${small.join(', ')}: the data sheet formula is stated for Cext above 1000 pF and refers to design curves below. The page uses tw = ln 2 × RT × Cext all the same; it matches the data sheet test points (see Models and sources).`);
+
+  /* capacitor from a gate output to a gate input with a resistor to GND: makes a pulse from a rising edge */
+  for (const c of Cs) for (const [x, y] of [[c.a, c.b], [c.b, c.a]]) {
+    const X = N(x), Y = N(y), src = X.drv.find(g => g.kind === 'gate' && !g.sw), rg = Y.res.find(r => (r.a === y ? r.b : r.a) === 'GND');
+    if (!src || !rg || !Y.ld.length || Y.drv.length) continue;
+    const pull = X.res.find(r => { const o = r.a === x ? r.b : r.a; return isSupply(o) && o !== 'GND'; });
+    const clamp = (NL.nets[y] || []).find(p => /^CR\d+\.1$/.test(p) && NL.parts[p.split('.')[0]].pads['2'] === 'GND');
+    const O = src.M.out; if (!O) { warn('open', `${c.ref}: output data of ${src.key} missing, edge pulse not calculated.`); continue; }
+    const Ro = O.VOH / ((O.IOS[0] + O.IOS[1]) / 2), gs = 1 / Ro + (pull ? 1 / pull.R : 0);
+    const vs = (O.VOH / Ro + (pull ? S.sup[pull.a === x ? pull.b : pull.a] / pull.R : 0)) / gs, Rs = 1 / gs;
+    const V0 = (vs - O.VOL) * rg.R / (rg.R + Rs), tau = (rg.R + Rs) * c.C * 1e9, tw = V0 > VTH ? tau * Math.log(V0 / VTH) : 0;
+    const el = {kind:'edge', ref:c.ref, id:c.ref, in:x, out:y, c, rg, pull, clamp:clamp && clamp.split('.')[0], src, Ro, vs, Rs, V0, tau, tw};
+    c.used = rg.used = 'edge pulse'; if (pull) pull.used = 'edge pulse';
+    X.ld.push(el); Y.drv.push(el); edges.push(el);
+    warn('assumed', `${c.ref} with ${rg.ref}: the edge pulse is calculated with an output resistance of ${ohm(Ro)} for ${src.ref} (middle of the short-circuit current ${O.IOS.map(i => i * 1000).join('–')} mA, TTL Data Book p. ${O.page}) and a switching level of ${VTH} V; both vary from part to part.`);
+    if (!(tw > 0)) warn('open', `${c.ref} with ${rg.ref}: the edge does not reach ${VTH} V, no pulse.`);
+  }
+
+  /* roles of the nets; every contact that drives an IC and has no source is an input */
+  const stims = [];
+  for (const ref of Object.keys(NL.parts).filter(r => /^A\d+$/.test(r)).sort(byRef)) {
+    const net = NL.parts[ref].pads['1'], n = nets.get(net);
+    if (!n || !n.ld.length || n.drv.length || isSupply(net) || n.stim) continue;
+    const cfg = PROBE.inputs[ref] || {}, adr = net.match(/ADR(\d)_([LG])(\d)/);
+    if (!cfg.wave) warn('assumed', `${ref} (${net}) has no level set, open inputs read as high.`);
+    const s = Object.assign({ref, net, adr, label:adr ? `${ref}, address axis ${adr[1]}, ${adr[2] === 'L' ? 'line' : 'group'} bit ${adr[3]}` : ref, wave:'H'}, cfg);
+    s.w = parseWave(S.wave[net] != null ? S.wave[net] : s.wave);
+    if (s.w.err) warn('open', `Input ${s.label}: ${s.w.err}.`);
+    n.stim = s; stims.push(s);
+  }
+  for (const [name] of Object.entries(PROBE.supplies)) if (nets.has(name)) nets.get(name).sup = S.sup[name];
   const floats = [];
   for (const n of nets.values()) {
     const loads = n.ld.length, drv = n.drv.length;
-    if (drv > 1) warn('open', `${n.name} has ${drv} drivers in the probe.`);
-    if (n.stim && drv) warn('open', `${n.name} is set as input and also driven inside the probe.`);
+    if (drv > 1) warn('open', `${n.name} has ${drv} drivers.`);
     if (n.sup != null) { n.role = 'supply'; n.v = n.sup >= TTL.VIH ? 1 : n.sup <= TTL.VIL ? 0 : 'X'; n.volt = n.sup; continue; }
     if (n.stim) { n.role = 'stim'; continue; }
     if (drv) { n.role = 'logic'; continue; }
-    if (n.res.length) {                         // resistors to supplies: Millman
+    if (n.res.length && loads) {                // resistors to supplies: Millman
       let g = 0, i = 0, ok = true;
       for (const r of n.res) { const o = r.a === n.name ? r.b : r.a; if (!isSupply(o)) { ok = false; break; } g += 1 / r.R; i += S.sup[o] / r.R; }
       if (ok) { n.role = 'analog'; n.volt = i / g; n.rth = 1 / g; n.v = n.volt >= TTL.VIH ? 1 : n.volt <= TTL.VIL ? 0 : 'X';
+        n.res.forEach(r => { r.used = 'divider'; }); n.caps.forEach(c => { c.used = 'filters the divider'; });
         if (n.v === 'X') warn('open', `${n.name}: ${n.volt.toFixed(2)} V lies between VIL 0.8 V and VIH 2.0 V; the gate input is undefined (X).`);
         continue; }
     }
@@ -340,7 +440,29 @@ function build(NL, S) {
     n.role = 'nc';
   }
   if (floats.length) warn('assumed', `Open TTL inputs read as high: ${floats.join(', ')}.`);
-  return {nets, gates, monos, Rs, Cs, parts, W};
+  return {nets, gates, latches, monos, edges, Rs, Cs, parts, stims, spare, W, audit:auditParts(NL, parts, edges)};
+}
+
+/* what happens with every part on the board: simulated, or left out and why */
+function auditParts(NL, parts, edges) {
+  const out = new Map(), put = (k, ref) => { if (!out.has(k)) out.set(k, []); out.get(k).push(ref); };
+  const clamps = edges.map(e => e.clamp);
+  for (const ref of Object.keys(NL.parts).sort(byRef)) {
+    const p = NL.parts[ref], P = parts[ref], ns = Object.values(p.pads), sup = n => isSupply(n) || n === 'VCC2';
+    if (P && P.kind === 'IC') put('simulated', ref);
+    else if (P && (P.r || P.c).used) put('simulated, value used', ref);
+    else if (/^(A|H)\d/.test(ref)) put(ref[0] === 'A' ? 'contact' : 'mounting hole', ref);
+    else if (/^C\d/.test(ref) && ns.every(sup)) put('supply filter, no effect here', ref);
+    else if (/^[RC]\d/.test(ref) && ns.some(n => n.startsWith('SRCCOL_'))) put('drive current from VCC2, not simulated', ref);
+    else if (/^R\d/.test(ref) && ns.includes('VCC2')) put('base current of the source switches, not simulated', ref);
+    else if (/^CR\d/.test(ref) && ns.some(n => /^LINE\d_\d_SRC$/.test(n))) put('from source switch to line, only its direction is used', ref);
+    else if (clamps.includes(ref)) put('clamps the negative edge pulse, no effect on the logic', ref);
+    else if (ns.includes('VCC_TIM')) put('makes VCC_TIM, whose voltage is set by hand', ref);
+    else if (P && P.r && parts[ref].r && ns.includes('GND') && ns.some(n => /^A\d+_/.test(n))) put('holds an open input low, not needed while the input is set', ref);
+    else if (ref === 'TR1' || ns.includes('A32_TR1')) put('A32 output, only its driver IC22 is simulated', ref);
+    else put('left out, no reason on file', ref);
+  }
+  return out;
 }
 
 /* ---------------------------------------------------------------- simulate */
@@ -354,6 +476,19 @@ function gateFn(fn, vs, n) {                    // n: output number of a decoder
   if (fn === 'DEC') return vs.includes('X') ? 'X' : vs[0] + 2 * vs[1] + 4 * vs[2] + 8 * vs[3] === n ? 0 : 1;
   return 'X';
 }
+/* output of a gate; a driver switch is given as 1 = conducts, which is its output pulled low (OR low) */
+function gateOut(g, get) { const v = gateFn(g.fn, g.ins.map(i => get(i.net)), g.n); return g.sw && v !== 'X' ? 1 - v : v; }
+function gateDelay(g, v, pins) {                // -> [name of the data sheet value, ns]
+  const t = g.tm.vals, pick = ks => ks.reduce((a, b) => t[b] > t[a] ? b : a);
+  let ks;
+  if (g.key === 'SN75325') { const s = g.sw === 'source' ? 'src' : 'snk'; ks = v === 'X' ? [s + 'On', s + 'Off'] : [s + (v ? 'On' : 'Off')]; }
+  else if (g.sw) ks = v === 'X' ? ['on', 'off'] : [v ? 'on' : 'off'];
+  else if (g.fn === 'DEC') {                    // an input that has to be high for this output passes one inverter more
+    const lv = [...new Set(pins.map(p => (g.n >> g.ins.findIndex(i => i.pin === p)) & 1 ? 3 : 2))];
+    ks = (v === 'X' ? ['tPLH', 'tPHL'] : [v ? 'tPLH' : 'tPHL']).flatMap(n => lv.map(l => n + l));
+  } else ks = v === 'X' ? ['tPLH', 'tPHL'] : [v ? 'tPLH' : 'tPHL'];
+  const k = pick(ks); return [k, t[k]];
+}
 function simulate(C, tEnd) {
   const val = new Map(), hist = new Map(), evs = [];
   const heap = [];
@@ -362,44 +497,93 @@ function simulate(C, tEnd) {
   const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && less(heap[l], heap[m])) m = l; if (r < heap.length && less(heap[r], heap[m])) m = r; if (m === i) break; [heap[i], heap[m]] = [heap[m], heap[i]]; i = m; } } return top; };
   const sched = (t, net, v, info) => { const e = Object.assign({id:evs.length, t, net, v, dead:false}, info); evs.push(e); push(e); return e; };
   const get = n => val.has(n) ? val.get(n) : 'X';
+  const checks = [];                            // events to hold against data sheet limits, see limits()
 
-  /* steady state before t = 0 */
+  /* steady state before t = 0: monoflops at rest */
   for (const n of C.nets.values()) {
     if (n.role === 'stim') val.set(n.name, n.stim.w.init);
     else if (n.v != null && n.role !== 'logic') val.set(n.name, n.v);
   }
   for (const m of C.monos) { val.set(m.Q, 0); val.set(m.Qn, 1); }
-  for (let pass = 0; pass < 64; pass++) {
+  for (const x of C.edges) val.set(x.out, 0);
+  for (let pass = 0; pass < 100; pass++) {
     let ch = false;
-    for (const g of C.gates) { const v = gateFn(g.fn, g.ins.map(i => get(i.net))); if (get(g.out.net) !== v) { val.set(g.out.net, v); ch = true; } }
+    const put = (n, v) => { if (get(n) !== v) { val.set(n, v); ch = true; } };
+    for (const g of C.gates) put(g.out.net, gateOut(g, get));
+    for (const l of C.latches) if (get(l.G) === 1) { const d = get(l.D); put(l.Q, d); put(l.Qn, d === 'X' ? 'X' : 1 - d); }
     if (!ch) break;
   }
   for (const [n, v] of val) hist.set(n, [{t:0, v, ev:null}]);
-  const trig = m => { const a1 = get(m.A1), a2 = get(m.A2), b = get(m.B); const anyAlow = a1 === 0 || a2 === 0, allAhigh = a1 === 1 && a2 === 1;
-    if (b === 0 || allAhigh) return 0; if (b === 1 && anyAlow) return 1; return 'X'; };
-  for (const m of C.monos) { m.T = trig(m); m.busyTo = -1; }
 
-  for (const n of C.nets.values()) if (n.role === 'stim') for (const [t, v] of n.stim.w.edges) sched(t, n.name, v, {by:null, stim:n.stim});
+  /* trigger condition of a monoflop: 1 active, 0 not, X undefined */
+  const trig = m => {
+    const a1 = get(m.A1), a2 = get(m.A2), hi = m.kind === 'mono' ? [get(m.B)] : [get(m.B1), get(m.B2), get(m.clear)];
+    if (hi.includes(0) || (a1 === 1 && a2 === 1)) return 0;
+    return !hi.includes('X') && (a1 === 0 || a2 === 0) ? 1 : 'X';
+  };
+  for (const m of C.monos) { m.T = trig(m); m.busyTo = -1; m.fut = []; m.ignored = []; }
 
+  for (const s of C.stims) for (const [t, v] of s.w.edges) sched(t, s.net, v, {by:null, stim:s});
+
+  /* inertial output: a change that is taken back before the delay is over does not appear */
+  const drive = (el, slot, net, v, e, d, info) => {
+    const p = el[slot];
+    if (p && !p.dead && p.t > e.t) { if (p.v === v) return; p.dead = true; p.killedBy = e; el[slot] = null; }
+    if (v === get(net)) return;
+    el[slot] = sched(e.t + d, net, v, Object.assign({by:el, cause:e, delay:d}, info));
+  };
   const evalGate = (g, e) => {
-    const v = gateFn(g.fn, g.ins.map(i => get(i.net)));
-    const p = g.pend;
-    if (p && !p.dead && p.t > e.t) { if (p.v === v) return; p.dead = true; p.killedBy = e; g.pend = null; }
-    if (v === get(g.out.net)) return;
-    const d = v === 1 ? g.tm.vals.tPLH : v === 0 ? g.tm.vals.tPHL : Math.max(g.tm.vals.tPLH, g.tm.vals.tPHL);
-    const pins = g.ins.filter(i => i.net === e.net).map(i => i.pin);
-    g.pend = sched(e.t + d, g.out.net, v, {by:g, cause:e, delay:d, dname:v === 1 ? 'tPLH' : 'tPHL', pk:v === 1 ? 'tPLH' : 'tPHL', pins});
+    const v = gateOut(g, get), pins = g.ins.filter(i => i.net === e.net).map(i => i.pin);
+    const [pk, d] = gateDelay(g, v, pins);
+    drive(g, 'pend', g.out.net, v, e, d, {dname:pk, pk, pins});
+  };
+  const evalLatch = (l, e) => {
+    const g = get(l.G), d = get(l.D);
+    if (e.net === l.D) { l.lastD = e; if (l.closed && e.t > l.closed.t) checks.push({kind:'hold', el:l, got:e.t - l.closed.t, ev:e}); }
+    if (e.net === l.G && g === 0) { l.closed = e; checks.push({kind:'setup', el:l, got:l.lastD ? e.t - l.lastD.t : Infinity, ev:e}); return; }   // keeps what is on its way
+    if (e.net === l.G) l.closed = null;
+    if (g !== 1) return;
+    const src = e.net === l.D ? 'D' : 'G', dn = d === 'X' ? 'X' : 1 - d;
+    for (const [slot, net, v] of [['Q', l.Q, d], ['Qn', l.Qn, dn]]) {
+      const pk = v === 'X' ? src + slot + '1' : src + slot + v;
+      drive(l.pend, slot, net, v, e, l.tm.vals[pk], {by:l, dname:`${src}→${slot === 'Q' ? 'Q' : 'Q̄'}`, pk, pins:[l.pin[src]]});
+    }
+  };
+  const fire = (m, e, x) => {
+    const tv = m.tm.vals, on = {by:m, cause:e, inp:x}, old = m.fut.filter(f => f.end && !f.dead && f.t > e.t);
+    m.fut = m.fut.filter(f => !f.dead && f.t > e.t);
+    let q, qn;
+    if (get(m.Q) === 1) { old.forEach(f => { f.dead = true; }); q = qn = e; }       // retriggered: the running pulse is extended
+    else {
+      q = sched(e.t + tv[x + 'Q'], m.Q, 1, Object.assign({delay:tv[x + 'Q'], dname:`t${x}→Q`, pk:x + 'Q'}, on));
+      qn = sched(e.t + tv[x + 'Qn'], m.Qn, 0, Object.assign({delay:tv[x + 'Qn'], dname:`t${x}→Q̄`, pk:x + 'Qn'}, on));
+      m.fut.push(q, qn);
+    }
+    m.fut.push(sched(q.t + m.tw, m.Q, 0, {by:m, cause:q, delay:m.tw, dname:'tw', end:true}), sched(qn.t + m.tw, m.Qn, 1, {by:m, cause:qn, delay:m.tw, dname:'tw', end:true}));
+    m.busyTo = q.t + m.tw;
+    checks.push(e.net === m.clear ? {kind:'restart', el:m, ev:q} : {kind:'input', el:m, net:e.net, v:e.v, ev:e});
   };
   const evalMono = (m, e) => {
     const T = trig(m), was = m.T; m.T = T;
+    if (m.kind === 'mono122' && e.net === m.clear && e.v === 0) {
+      m.fut.forEach(f => { if (f.t > e.t) f.dead = true; }); m.fut = [];
+      const tv = m.tm.vals;
+      checks.push({kind:'input', el:m, net:e.net, v:0, ev:e});
+      sched(e.t + tv.CQ, m.Q, 0, {by:m, cause:e, delay:tv.CQ, dname:'clear→Q', pk:'CQ', cleared:true});
+      sched(e.t + tv.CQn, m.Qn, 1, {by:m, cause:e, delay:tv.CQn, dname:'clear→Q̄', pk:'CQn', cleared:true});
+      return;
+    }
     if (!(was === 0 && T === 1)) return;
-    if (e.t < m.busyTo) { m.ignored = (m.ignored || []).concat(e); return; }
-    const x = e.net === m.B ? 'B' : 'A', tv = m.tm.vals;
-    const q = sched(e.t + tv[x + 'Q'], m.Q, 1, {by:m, cause:e, delay:tv[x + 'Q'], dname:`t${x}→Q`, pk:x + 'Q', inp:x});
-    const qn = sched(e.t + tv[x + 'Qn'], m.Qn, 0, {by:m, cause:e, delay:tv[x + 'Qn'], dname:`t${x}→Q̄`, pk:x + 'Qn', inp:x});
-    sched(q.t + m.tw, m.Q, 0, {by:m, cause:q, delay:m.tw, dname:'tw', end:true});
-    sched(qn.t + m.tw, m.Qn, 1, {by:m, cause:qn, delay:m.tw, dname:'tw', end:true});
-    m.busyTo = q.t + m.tw;
+    if (m.kind === 'mono' && e.t < m.busyTo) { m.ignored.push(e); return; }
+    fire(m, e, e.net === m.A1 || e.net === m.A2 ? 'A' : 'B');                         // no figure for a start by the clear: B is used
+  };
+  const evalEdge = (x, e) => {
+    if (x.end && !x.end.dead && x.end.t > e.t) x.end.dead = true;
+    if (e.v !== 1) { x.low = e; if (get(x.out) !== 0) sched(e.t, x.out, 0, {by:x, cause:e, delay:0, dname:'edge'}); return; }
+    if (!(x.tw > 0)) return;
+    if (x.low) checks.push({kind:'rest', el:x, got:e.t - x.low.t, ev:e});
+    const up = sched(e.t, x.out, 1, {by:x, cause:e, delay:0, dname:'edge'});
+    x.end = sched(e.t + x.tw, x.out, 0, {by:x, cause:up, delay:x.tw, dname:'decay', end:true});
   };
   let guard = 0;
   while (heap.length && guard++ < 200000) {
@@ -411,18 +595,64 @@ function simulate(C, tEnd) {
     if (!hist.has(e.net)) hist.set(e.net, [{t:0, v:'X', ev:null}]);
     hist.get(e.net).push({t:e.t, v:e.v, ev:e});
     const n = C.nets.get(e.net);
-    if (n) for (const el of n.ld) el.kind === 'gate' ? evalGate(el, e) : evalMono(el, e);
+    if (n) for (const el of n.ld) (el.kind === 'gate' ? evalGate : el.kind === 'latch' ? evalLatch : el.kind === 'edge' ? evalEdge : evalMono)(el, e);
   }
-  return {val, hist, evs};
+  return {val, hist, evs, checks, tEnd};
+}
+
+/* A current flows only while a group switch and a line switch of the same axis conduct, one as source,
+   one as sink. Which contacts belong to an axis comes from the net names. Adds the traces read:1, write:1 … */
+function currentPaths(C, R, NL) {
+  const sw = [];
+  for (const g of C.gates) if (g.key === 'SN75325') {
+    const h = R.hist.get(g.out.net) || [], m = g.real.match(/(LINE|GRP)(\d)_(\d)/), c = contactOf(NL, g.real);
+    if (m && c && h.some(x => x.v === 1)) sw.push({g, h, type:m[1], axis:+m[2], no:+m[3], c});
+  }
+  const paths = [];
+  for (const a of sw.filter(s => s.type === 'GRP')) for (const b of sw.filter(s => s.type === 'LINE' && s.axis === a.axis && s.g.sw !== a.g.sw)) {
+    const at = (h, t) => { let v = 0; for (const x of h) if (x.t <= t) v = x.v; return v; };
+    const hist = [];
+    for (const x of [...a.h, ...b.h].sort((p, q) => p.t - q.t || (p.ev ? p.ev.id : -1) - (q.ev ? q.ev.id : -1))) {
+      const v = at(a.h, x.t) === 1 && at(b.h, x.t) === 1 ? 1 : 0;
+      if (!hist.length) hist.push({t:0, v, ev:null}); else if (hist[hist.length - 1].v !== v) hist.push({t:x.t, v, ev:x.ev});
+    }
+    if (!hist.some(x => x.v)) continue;
+    const dir = b.g.sw === 'sink' ? 'read' : 'write', from = dir === 'read' ? a : b, to = dir === 'read' ? b : a;
+    let net = `${dir}:${a.axis}`; if (paths.some(p => p.net === net)) net += `:${paths.length}`;
+    paths.push({net, dir, axis:a.axis, group:a, line:b, from, to, hist}); R.hist.set(net, hist);
+  }
+  paths.sort((p, q) => p.dir < q.dir ? -1 : p.dir > q.dir ? 1 : p.hist.find(x => x.v).t - q.hist.find(x => x.v).t);
+  R.paths = paths;
+  return paths;
+}
+
+/* the run held against the limits in the data sheets; need: smallest allowed value in ns */
+function limits(C, R) {
+  const out = [], add = (what, got, need, src, ev, tag) => { const o = out.find(x => x.what === what); if (!o) out.push({what, got, need, src, ev, tag, ok:got >= need}); else if (got < o.got) Object.assign(o, {got, ev, ok:got >= need}); };
+  for (const c of R.checks) {
+    if (c.kind === 'setup' || c.kind === 'hold') { const M = c.el.M; if (c.got < 1000) add(`${c.el.ref}: address ${c.kind === 'setup' ? 'stable before' : 'kept after'} the latch closes`, c.got, M[c.kind], `TTL Data Book, p. ${M.page}`, c.ev, 'datasheet'); }
+    else if (c.kind === 'input') {
+      const h = R.hist.get(c.net) || [], i = h.findIndex(x => x.ev === c.ev), next = h[i + 1], M = c.el.M;
+      if (next) add(`${c.el.ref}: ${c.net === c.el.clear ? 'clear pulse' : 'trigger level'} long enough`, next.t - c.ev.t, M.minIn, `TTL Data Book, p. ${M.minInPage}`, next.ev, 'datasheet');
+    } else if (c.kind === 'restart') { if (!out.some(o => o.got === null)) out.push({what:`${c.el.ref}: started again by the end of its own clear, because the start input is still high`, got:null, need:null, src:`TTL Data Book, p. ${c.el.M.fpage}`, ev:c.ev, tag:'datasheet', ok:false}); }
+    else if (c.kind === 'rest') add(`${c.el.ref}: time to recharge before the edge pulse`, c.got, 3 * c.el.rg.R * c.el.c.C * 1e9, '3 × R × C', c.ev, 'assumed');
+  }
+  const on = p => { const s = []; p.hist.forEach((x, i) => { if (x.v === 1) s.push([x.t, p.hist[i + 1] ? p.hist[i + 1].t : R.tEnd, x.ev]); }); return s; };
+  for (const p of R.paths || []) for (const q of R.paths) if (p.dir === 'read' && q.dir === 'write' && p.axis === q.axis) {
+    let gap = Infinity, ev = null;
+    for (const a of on(p)) for (const b of on(q)) { const g = Math.max(b[0] - a[1], a[0] - b[1]); if (g < gap) { gap = g; ev = b[2]; } }
+    add(`Axis ${p.axis}: pause between read and write switches`, gap, 0, 'both on at once would short a source to a sink', ev, 'assumed');
+  }
+  return out;
 }
 
 /* chain of an inverter delay line, walked in the netlist */
-function walkChain(C, NL) {
-  const [ref, pin] = PROBE.chain.from;
+function walkChain(C, NL, which) {
+  const [ref, pin] = PROBE.chains[which].from;
   let net = NL.parts[ref].pads[String(pin)];
   const out = [];
   for (let k = 0; k < 40; k++) {
-    const nx = C.gates.filter(g => g.fn === 'NOT' && g.ins[0].net === net && !g.out.net.startsWith('unconnected-'));
+    const nx = C.gates.filter(g => g.fn === 'NOT' && g.ins[0].net === net && !isNC(g.out.net));
     if (nx.length !== 1) break;
     out.push({net:nx[0].out.net, gate:nx[0]});
     net = nx[0].out.net;
@@ -445,54 +675,86 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const tag = t => t ? `<span class="tag t-${{board:'bd', datasheet:'ds', assumed:'as', open:'op'}[t]}">${t === 'datasheet' ? 'data sheet' : t}</span>` : '';
 const link = s => s ? (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.short)}</a>` : esc(s.short)) : '';
+const TSIM = 4000, TSHOW = 3000;                // ns simulated and shown at most
 
-const S = {corner:'typ', ovr:{}, res:{}, cap:{}, model:{}, wave:{}, sup:Object.assign({}, PROBE.supplies), sel:null};
-let C, R, CHAIN, ROWS, TEND = 700;
+const S = {corner:'typ', stages:false, ovr:{}, res:{}, cap:{}, model:{}, wave:{}, sup:Object.assign({}, PROBE.supplies), sel:null};
+let C, R, ROWS, LIMITS, STAGE, TEND = 1200;
 
 function netLabel(name) {
-  const r = ROWS && ROWS.find(x => x.net === name);
-  return r ? r.label : name;
+  const r = ROWS && ROWS.find(x => x.net === name); if (r) return r.label;
+  const m = name.match(/^on:(IC\d+)\.(\d+)$/);
+  if (m) { const g = C.gates.find(x => x.out.net === name), c = contactOf(NL, g.real); return `${m[1]} pin ${m[2]}, ${g.sw} switch${c ? ` (${c.ref})` : ''}`; }
+  const s = C.stims.find(x => x.net === name);
+  const st = STAGE.get(name);
+  return s ? s.label : st ? `${PROBE.chains[st.k].name}, stage ${st.n}` : name;
 }
-function resolveNet(n) { if (n.startsWith('@DL3:')) { const k = +n.split(':')[1]; return CHAIN[k - 1] ? CHAIN[k - 1].net : n; } return n; }
+const pathLabel = p => `${p.dir === 'read' ? 'Read' : 'Write'} switches, axis ${p.axis}`;
+const pathSub = p => `${p.from.c.ref} → ${p.to.c.ref}`;
+const swPin = s => `${s.g.ref} pin ${s.g.out.pin}`;
 
 function run() {
   C = build(NL, S);
-  CHAIN = walkChain(C, NL);
+  R = simulate(C, TSIM);
+  currentPaths(C, R, NL);
+  STAGE = new Map();                            // net -> delay line and stage
+  for (const k in PROBE.chains) walkChain(C, NL, k).forEach((c, i) => STAGE.set(c.net, {k, n:i + 1}));
+  LIMITS = limits(C, R).sort((a, b) => a.ok - b.ok);
   ROWS = [];
   for (const r of PROBE.rows) {
-    if (r.chain) CHAIN.forEach((c, i) => ROWS.push({net:c.net, label:`${PROBE.chain.name} stage ${i + 1}`, sub:`${c.gate.id} out`, thin:true}));
+    if (r.chain) { if (S.stages) walkChain(C, NL, r.chain).forEach((c, i) => ROWS.push({net:c.net, label:`${PROBE.chains[r.chain].name}, stage ${i + 1}`, sub:`${c.gate.id} out`, thin:true})); }
+    else if (r.paths) R.paths.filter(p => p.dir === r.paths).forEach(p => ROWS.push({net:p.net, label:pathLabel(p), sub:pathSub(p), path:p}));
     else ROWS.push(Object.assign({}, r));
   }
-  if (CHAIN.length !== PROBE.chain.count) C.W.push({tag:'open', text:`Delay line walked in the netlist has ${CHAIN.length} stages, ${PROBE.chain.count} expected.`});
-  R = simulate(C, 1e6);
-  const last = R.evs.filter(e => !e.dead && !e.noop).reduce((m, e) => Math.max(m, e.t), 0);
-  const lastShown = Math.max(...ROWS.map(r => { const h = R.hist.get(r.net) || []; return h.length > 1 ? h[h.length - 1].t : 0; }));
-  TEND = Math.max(400, Math.ceil((Math.min(last, lastShown + 200) + 80) / 50) * 50);
+  const last = Math.max(0, ...ROWS.filter(r => r.net).map(r => { const h = R.hist.get(r.net) || []; return h.length > 1 ? h[h.length - 1].t : 0; }));
+  TEND = Math.min(TSHOW, Math.max(400, Math.ceil((last + 60) / 50) * 50));
   if (!S.selKey) S.selKey = [PROBE.select[0], PROBE.select[1], 0];
   const cand = (R.hist.get(S.selKey[0]) || []).filter(x => x.ev && x.v === S.selKey[1]);
   const hit = cand[S.selKey[2]] || cand[0];
   S.sel = hit ? hit.ev.id : null;
-  draw(); measures(); why(); values(); stim(); lib(); warnings(); foot();
+  control(); draw(); measures(); limitTable(); why(); values(); stim(); lib(); audit(); warnings(); foot();
+}
+
+/* ---------------------------------------------------------------- control bar */
+const lvl = s => { const w = parseWave(S.wave[s.net] != null ? S.wave[s.net] : s.wave); return w.edges.length ? null : w.init === 1 ? 'H' : 'L'; };
+const setLvl = (s, l) => { if (l === s.wave) delete S.wave[s.net]; else S.wave[s.net] = l; };
+const adrStims = (ax, k) => C.stims.filter(s => s.adr && +s.adr[1] === ax && s.adr[2] === k).sort((a, b) => a.adr[3] - b.adr[3]);
+function control() {
+  const cur = PROBE.modes.findIndex(m => Object.entries(m.set).every(([a, l]) => { const s = C.stims.find(x => x.ref === a); return s && lvl(s) === l; }));
+  const seg = (name, items, on) => `<div class="seg" role="radiogroup">${items.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${v === on ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`;
+  let h = `<div><span class="cl">Cycle</span>${seg('mode', PROBE.modes.map((m, i) => [i, m.name]), cur)}</div>`;
+  for (const ax of [1, 2]) {
+    h += `<div><span class="cl">Address, axis ${ax}</span>`;
+    for (const [k, t] of [['L', 'line'], ['G', 'group']]) {
+      const ss = adrStims(ax, k), v = ss.reduce((a, s, i) => a + (lvl(s) === 'H' ? 1 << i : 0), 0);
+      h += `<label>${t} <select data-adr="${ax}${k}">${Array.from({length:1 << ss.length}, (_, i) => `<option ${i === v ? 'selected' : ''}>${i}</option>`).join('')}</select></label> `;
+    }
+    h += '</div>';
+  }
+  h += `<div><span class="cl">Delays</span>${seg('corner', [['typ', 'typical'], ['max', 'maximum']], S.corner)}</div>`;
+  h += `<div><label class="chk"><input type="checkbox" data-stages="1" ${S.stages ? 'checked' : ''}> show every stage of the delay lines</label></div>`;
+  $('ctl').innerHTML = h;
 }
 
 /* ---------------------------------------------------------------- traces */
 function draw() {
   const svg = $('td'), W = Math.max(760, svg.clientWidth || 1000);
-  const L = 200, Rr = 14, top = 26;
+  const L = 214, Rr = 14, top = 26;
   const x = t => L + (t / TEND) * (W - L - Rr);
   let y = top, out = '';
   const sel = S.sel != null ? R.evs[S.sel] : null;
   const chainIds = new Set(); for (let e = sel; e; e = e.cause) chainIds.add(e.id);
-  const step = TEND > 1200 ? 200 : TEND > 600 ? 100 : 50;
+  const step = TEND > 1500 ? 200 : TEND > 600 ? 100 : 50;
   const rowsSvg = [];
   for (const r of ROWS) {
-    const h = r.thin ? 15 : 30, hi = y + 3, lo = y + h - 4;
+    if (r.head) { rowsSvg.push(`<text class="hd" x="8" y="${y + 15}">${esc(r.head)}</text>`); y += 21; continue; }
+    const h = r.thin ? 15 : 27, hi = y + 3, lo = y + h - 4;
     const n = C.nets.get(r.net) || {};
     const hist = R.hist.get(r.net) || [{t:0, v:'X'}];
     let d = '', xz = '';
     for (let i = 0; i < hist.length; i++) {
       const a = hist[i], b = hist[i + 1], x0 = x(a.t), x1 = x(b ? Math.min(b.t, TEND) : TEND);
       if (a.t > TEND) break;
+      if (r.path && a.v === 1) xz += `<rect class="on" x="${x0}" y="${hi}" width="${Math.max(0, x1 - x0)}" height="${lo - hi}"/>`;
       if (a.v === 'X') { xz += `<rect class="xz" x="${x0}" y="${hi}" width="${Math.max(0, x1 - x0)}" height="${lo - hi}"/>`; d += `M${x1},${hi}`; continue; }
       const yy = a.v ? hi : lo;
       d += (i === 0 || hist[i - 1].v === 'X' ? `M${x0},${yy}` : `L${x0},${yy}`) + `L${x1},${yy}`;
@@ -502,14 +764,14 @@ function draw() {
     for (const a of hist) if (a.ev && a.t <= TEND) {
       const on = chainIds.has(a.ev.id);
       if (on) hits += `<line class="${a.ev.id === S.sel ? 'sel' : 'chainx'}" x1="${x(a.t)}" x2="${x(a.t)}" y1="${y}" y2="${y + h}"/><circle class="dot" cx="${x(a.t)}" cy="${a.v ? hi : lo}" r="${a.ev.id === S.sel ? 4 : 2.6}"/>`;
-      hits += `<rect class="hit" data-ev="${a.ev.id}" x="${x(a.t) - 6}" y="${y}" width="12" height="${h}"><title>${esc(r.label)}: ${a.v ? 'rises' : 'falls'} at ${nsFmt(a.t)} ns</title></rect>`;
+      hits += `<rect class="hit" data-ev="${a.ev.id}" x="${x(a.t) - 6}" y="${y}" width="12" height="${h}"><title>${esc(r.label)}: ${r.path ? (a.v ? 'on' : 'off') : a.v ? 'rises' : 'falls'} at ${nsFmt(a.t)} ns</title></rect>`;
     }
-    const tagIn = n.role === 'stim' ? ' · input' : n.role === 'analog' ? ` · ${n.volt.toFixed(2)} V` : '';
+    const sub = r.sub || (r.net.length > 32 ? r.net.slice(0, 31) + '…' : r.net), tagIn = n.role === 'stim' ? ' · input' : '';
     const lab = r.thin
       ? `<g class="lab" data-net="${esc(r.net)}"><text x="8" y="${y + h - 4}" class="sub" style="font-size:10px">${esc(r.label)} · ${esc(r.sub)}</text></g>`
-      : `<g class="lab" data-net="${esc(r.net)}"><text x="8" y="${y + 13}">${esc(r.label)}</text><text x="8" y="${y + 25}" class="sub">${esc(r.net.length > 30 ? r.net.slice(0, 29) + '…' : r.net)}${tagIn}</text></g>`;
+      : `<g class="lab" data-net="${esc(r.net)}"><text x="8" y="${y + 12}">${esc(r.label)}</text><text x="8" y="${y + 23}" class="sub">${esc(sub)}${tagIn}</text></g>`;
     rowsSvg.push(`<line class="grid" x1="${L}" x2="${W - Rr}" y1="${y + h}" y2="${y + h}" opacity=".5"/>${xz}<path class="${cls}" d="${d}"/>${lab}${hits}`);
-    y += h + (r.thin ? 1 : 6);
+    const nx = ROWS[ROWS.indexOf(r) + 1]; y += h + (r.thin && nx && nx.thin ? 1 : 4);
   }
   let axis = '';
   for (let t = 0; t <= TEND; t += step) axis += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${y}" opacity=".45"/><text class="ax" x="${x(t)}" y="${top - 10}" text-anchor="middle">${t}</text>`;
@@ -529,7 +791,7 @@ function draw() {
     const l = ev.target.closest('[data-net]');
     if (l) netInfo(l.dataset.net);
   };
-  $('tdnote').textContent = `Strobes are drawn as levels; STROBE_A is active low. Red bands: level undefined. Steady state before 0 ns is taken from the inputs. Delays: ${S.corner === 'typ' ? 'typical' : 'maximum'} data sheet values (change in “Component values and delays”).`;
+  $('tdnote').textContent = `Shaded: a group switch and a line switch of the same axis conduct, so a current can flow; how large it is and how fast it rises is not simulated. Red: level undefined. Before 0 ns the board is at rest. Delays: ${S.corner === 'typ' ? 'typical' : 'maximum'} data sheet values.`;
 }
 function select(id) {
   const e = R.evs[id];
@@ -539,100 +801,134 @@ function select(id) {
 }
 
 /* ---------------------------------------------------------------- measurements */
+function measured(m) { const a = findEdge(R, m.a[0], m.a[1], 0), b = a && findEdge(R, m.b[0], m.b[1], a.t); return a && b ? {a, b, v:b.t - a.t} : null; }
 function measures() {
   let h = '<tr><th>Between</th><th class="num" style="text-align:right">ns</th></tr>';
-  PROBE.measures.forEach((m, i) => {
-    const a = findEdge(R, resolveNet(m.a[0]), m.a[1], 0);
-    const b = a && findEdge(R, resolveNet(m.b[0]), m.b[1], a.t);
-    const v = a && b ? nsFmt(b.t - a.t) : '—';
-    h += `<tr class="clk" data-i="${i}" tabindex="0"><td>${esc(m.label)}</td><td class="num">${v}</td></tr>`;
-  });
+  PROBE.measures.forEach((m, i) => { const r = measured(m); h += `<tr class="clk" data-i="${i}" tabindex="0"><td>${esc(m.label)}</td><td class="num">${r ? nsFmt(r.v) : '—'}</td></tr>`; });
+  const hold = measured(PROBE.measures.find(m => m.b[0] === 'LATCH_EN' && m.b[1] === 0)), M = LIB['7475'];
+  if (hold) h += `<tr><td>Address has to be stable, counted from the start edge <span class="note">(latch closes, ${M.setup} ns before to ${M.hold} ns after, TTL Data Book p. ${M.page})</span></td><td class="num">${nsFmt(hold.v - M.setup)} to ${nsFmt(hold.v + M.hold)}</td></tr>`;
   $('meas').innerHTML = h;
-  $('meas').onclick = ev => { const tr = ev.target.closest('[data-i]'); if (!tr) return; const m = PROBE.measures[+tr.dataset.i];
-    const a = findEdge(R, resolveNet(m.a[0]), m.a[1], 0), b = a && findEdge(R, resolveNet(m.b[0]), m.b[1], a.t); if (b) select(b.ev.id); };
+  $('meas').onclick = ev => { const tr = ev.target.closest('[data-i]'); if (!tr) return; const r = measured(PROBE.measures[+tr.dataset.i]); if (r) select(r.b.ev.id); };
   $('meas').onkeydown = ev => { if (ev.key === 'Enter') ev.target.click(); };
+}
+function limitTable() {
+  let h = '<tr><th>Limit</th><th class="num" style="text-align:right">here</th><th class="num" style="text-align:right">needed</th></tr>';
+  LIMITS.forEach((l, i) => {
+    const got = l.got == null ? 'yes' : l.got === Infinity ? '—' : l.got < 0 ? `overlap ${nsFmt(-l.got)}` : nsFmt(l.got);
+    h += `<tr class="clk${l.ok ? '' : ' bad'}" data-i="${i}" tabindex="0"><td>${l.ok ? '' : '<b>Violated:</b> '}${esc(l.what)}<div class="note">${tag(l.tag)} ${esc(l.src)}</div></td><td class="num">${got}</td><td class="num">${l.need == null ? 'no' : l.need ? '≥ ' + nsFmt(l.need) : '> 0'}</td></tr>`;
+  });
+  $('lim').innerHTML = h;
+  $('lim').onclick = ev => { const tr = ev.target.closest('[data-i]'); if (tr && LIMITS[+tr.dataset.i].ev) select(LIMITS[+tr.dataset.i].ev.id); };
+  $('lim').onkeydown = ev => { if (ev.key === 'Enter') ev.target.click(); };
 }
 
 /* ---------------------------------------------------------------- why */
+const PK = {on:'on', off:'off', srcOn:'source on', srcOff:'source off', snkOn:'sink on', snkOff:'sink off', AQ:'A→Q', BQ:'B→Q', AQn:'A→Q̄', BQn:'B→Q̄', CQ:'clear→Q', CQn:'clear→Q̄'};
+const pkName = pk => { const m = pk.match(/^(tP[LH]{2})([23])$/), l = pk.match(/^([DG])(Qn?)([01])$/);
+  return PK[pk] || (m ? `${m[1]}, ${m[2]} levels` : l ? `${l[1]}→${l[2] === 'Q' ? 'Q' : 'Q̄'} ${l[3] === '1' ? 'rises' : 'falls'}` : pk); };
 function delaySource(el, pk) {
   const tm = el.tm, typ = tm.corner === 'typ';
   if (tm.edited[pk]) return `${tag('assumed')} value edited on this page`;
-  const src = tm.src;
   const std = LIB[el.key].standin ? `, ${el.key} uses ${tm.used} values` : '';
-  const M = LIB[tm.used], pg = M.page && src === tm.src ? `, p. ${M.page}, ${esc(M.load)}` : '';
-  return `${tag('datasheet')} ${typ ? 'typical' : 'maximum'}${std}, ${link(src)}${pg}`;
+  const M = LIB[tm.used], pg = M.page ? `, p. ${M.page}, ${esc(M.load)}` : '';
+  return `${tag('datasheet')} ${typ ? 'typical' : 'maximum'}${std}, ${link(tm.src)}${pg}`;
+}
+function rcText(c) {
+  return {R:`${ohm(c.RT)} (${esc(c.chain.map(r => `${r.ref} ${ohm(r.R)}`).join(' + '))} to ${esc(c.end || '?')})`, C:`${pf(c.Cext)} (${esc(c.cx.map(k => `${k.ref} ${pf(k.C)}`).join(' + ') || 'none')})`};
 }
 function step(e) {
-  const lbl = `<b>${esc(netLabel(e.net))}</b> ${e.v === 1 ? 'rises' : e.v === 0 ? 'falls' : 'goes undefined'} at <span class="t">${nsFmt(e.t)} ns</span>`;
-  if (!e.by) return `${lbl}<br><span class="src">${tag('assumed')} input at the edge of the probe, set under “Inputs at the edge of the probe” (${esc(e.stim.from)})</span>`;
-  const el = e.by;
+  const sw = e.net.startsWith('on:');
+  const lbl = `<b>${esc(netLabel(e.net))}</b> ${e.v === 'X' ? 'goes undefined' : sw ? (e.v ? 'conducts' : 'stops') : e.v ? 'rises' : 'falls'} at <span class="t">${nsFmt(e.t)} ns</span>`;
+  if (!e.by) return `${lbl}<br><span class="src">${tag('assumed')} level at the contact, set under “Levels at the contacts”</span>`;
+  const el = e.by, d = `<span class="t">${nsFmt(e.delay)} ns</span>`;
   if (el.kind === 'gate') {
-    const pins = `${el.ins.map(i => i.pin).join(', ')} → ${el.out.pin}`;
-    return `${lbl}<br>${esc(el.id)}, ${esc(LIB[el.key].name.split(',')[0])} ${FNLABEL[el.fn]} (pins ${pins}): pin${e.pins.length > 1 ? 's' : ''} ${e.pins.join(', ')} changed, output follows after ${e.dname} = <span class="t">${nsFmt(e.delay)} ns</span><br><span class="src">${delaySource(el, e.pk)}</span>`;
+    const what = el.sw ? `${LIB[el.key].name.split(',')[0]} ${el.sw} switch, on while both inputs are low` : `${LIB[el.key].name.split(',')[0]} ${FNLABEL[el.fn]}${el.fn === 'DEC' ? `, output ${el.n}` : ''}`;
+    return `${lbl}<br>${esc(el.id)}, ${esc(what)} (pins ${el.ins.map(i => i.pin).join(', ')} → ${el.out.pin}): pin${e.pins.length > 1 ? 's' : ''} ${e.pins.join(', ')} changed, output follows after ${esc(pkName(e.pk))} = ${d}<br><span class="src">${delaySource(el, e.pk)}</span>`;
   }
-  const c = el.calc;
+  if (el.kind === 'latch') return `${lbl}<br>${esc(el.ref)} (7475 latch, pin ${e.pins[0]}): ${e.dname[0] === 'G' ? 'the latch opens and lets the input through' : 'the latch is open and follows its input'} after ${esc(pkName(e.pk))} = ${d}<br><span class="src">${delaySource(el, e.pk)}</span>`;
+  if (el.kind === 'edge') {
+    if (!e.end) return `${lbl}<br>${esc(el.c.ref)} passes the edge of ${esc(el.src.ref)} pin ${el.src.out.pin} on at once`;
+    return `${lbl}<br>The voltage behind ${esc(el.c.ref)} starts at ${el.V0.toFixed(2)} V and decays through ${esc(el.rg.ref)} below ${VTH} V after (${ohm(el.rg.R)} + ${ohm(el.Rs)}) × ${pf(el.c.C)} × ln(${el.V0.toFixed(2)} / ${VTH}) = ${d}<br><span class="src">${tag('board')} ${esc(el.c.ref)}, ${esc(el.rg.ref)}${el.pull ? `, ${esc(el.pull.ref)}` : ''}; ${tag('assumed')} output of ${esc(el.src.ref)} as ${el.vs.toFixed(2)} V behind ${ohm(el.Rs)}${el.pull ? ` (with ${esc(el.pull.ref)})` : ''}, switching level ${VTH} V</span>`;
+  }
+  const c = el.calc, type = el.kind === 'mono122' ? '74122' : '74121';
   if (e.end) {
-    const parts = c.chain.map(r => `${r.ref} ${ohm(r.R)}`).join(' + ');
-    const caps = c.cx.map(k => `${k.ref} ${pf(k.C)}`).join(' + ') || 'none';
-    return `${lbl}<br>${esc(el.ref)} (74121) ends its pulse tw after the output changed: tw = ln 2 × RT × Cext = 0.693 × ${ohm(c.RT)} (${esc(parts)} to ${esc(c.end || '?')}) × ${pf(c.Cext)} (${esc(caps)}) = <span class="t">${nsFmt(e.delay)} ns</span><br><span class="src">${tag('datasheet')} formula ${link(SRC.ttl2)}, p. 6-64; resistors and capacitor ${tag('board')} found in the netlist between pins 10, 11 and the supply${c.cx.some(k => k.cfg.tag !== 'board') ? `; capacitor value ${tag('assumed')}` : ''}</span>`;
+    const t = rcText(c), f = el.kind === 'mono122'
+      ? `tw = ${el.M.K} × RT × (Cext + ${pf(el.M.Cint)}) × (1 + 0.7 / RT in kΩ) with RT = ${t.R}, Cext = ${t.C}` : `tw = ln 2 × RT × Cext = 0.693 × ${t.R} × ${t.C}`;
+    return `${lbl}<br>${esc(el.ref)} (${type}) ends its pulse tw after the output changed: ${f} = ${d}<br><span class="src">${tag('datasheet')} formula ${link(SRC.ttl2)}, p. ${el.kind === 'mono122' ? '6-81' : '6-64'}; resistors and capacitor ${tag('board')} found in the netlist${c.cx.some(k => k.cfg.tag !== 'board') ? `; capacitor value ${tag('assumed')}` : ''}</span>`;
   }
-  return `${lbl}<br>${esc(el.ref)} (74121) fires: its trigger NOT(A1·A2)·B went high through input ${e.inp === 'A' ? 'A1/A2' : 'B'}, output follows after ${e.dname} = <span class="t">${nsFmt(e.delay)} ns</span><br><span class="src">${delaySource(el, e.pk)}</span>`;
+  if (e.cleared) return `${lbl}<br>${esc(el.ref)} (${type}) is cleared by its pin 5, output follows after ${esc(pkName(e.pk))} = ${d}<br><span class="src">${delaySource(el, e.pk)}</span>`;
+  return `${lbl}<br>${esc(el.ref)} (${type}) fires: its trigger condition became true through input ${e.inp === 'A' ? 'A1/A2' : e.cause.net === el.clear ? 'clear' : 'B'}, output follows after ${esc(pkName(e.pk))} = ${d}<br><span class="src">${delaySource(el, e.pk)}</span>`;
 }
 function why() {
   const box = $('why');
   if (S.sel == null) { box.innerHTML = '<h2>Why</h2><p>Click an edge in the traces.</p>'; return; }
   const e = R.evs[S.sel], list = [];
   for (let x = e; x; x = x.cause) list.push(x);
-  let sum = '';
-  const first = list[list.length - 1];
-  const ds = list.slice(0, -1).reverse().map(x => nsFmt(x.delay));
-  if (ds.length) sum = `<div class="sum">Check: ${nsFmt(first.t)} ns (${first.by ? 'start' : 'input'}) + ${ds.join(' + ')} = <b class="t">${nsFmt(first.t + list.slice(0, -1).reduce((s, x) => s + x.delay, 0))} ns</b></div>`;
-  box.innerHTML = `<h2>Why ${esc(netLabel(e.net))} ${e.v === 1 ? 'rises' : 'falls'} at ${nsFmt(e.t)} ns</h2><ol>${list.map(x => `<li>${step(x)}</li>`).join('')}</ol>${sum}`;
+  /* stages of a delay line that follow each other are shown as one step that can be unfolded */
+  const groups = [];
+  for (const x of list) {
+    const s = x.by && x.by.kind === 'gate' && STAGE.get(x.net), g = groups[groups.length - 1];
+    if (s && g && g.k === s.k) g.ev.push(x); else groups.push({k:s ? s.k : null, ev:[x]});
+  }
+  const total = g => g.ev.reduce((s, x) => s + x.delay, 0), first = list[list.length - 1];
+  const item = g => {
+    if (g.ev.length < 3) return g.ev.map(x => `<li>${step(x)}</li>`).join('');
+    const hi = STAGE.get(g.ev[0].net).n, lo = STAGE.get(g.ev[g.ev.length - 1].net).n, n = {};
+    g.ev.forEach(x => { n[x.delay] = (n[x.delay] || 0) + 1; });
+    return `<li><b>${esc(PROBE.chains[g.k].name.replace('delay', 'Delay'))}, stages ${lo} to ${hi}</b>: the edge passes ${g.ev.length} inverters, ${Object.entries(n).map(([d, c]) => `${c} × ${nsFmt(+d)}`).join(' + ')} = <span class="t">${nsFmt(total(g))} ns</span><details><summary>stage by stage</summary><ol>${g.ev.map(x => `<li>${step(x)}</li>`).join('')}</ol></details></li>`;
+  };
+  const ds = groups.flatMap(g => g.ev.length < 3 ? g.ev.map(x => x.delay) : [total(g)]).slice(0, -1).reverse().map(nsFmt);
+  const sum = ds.length ? `<div class="sum">Check: ${nsFmt(first.t)} ns (input) + ${ds.join(' + ')} = <b class="t">${nsFmt(first.t + list.slice(0, -1).reduce((s, x) => s + x.delay, 0))} ns</b></div>` : '';
+  const verb = e.net.startsWith('on:') ? (e.v ? 'conducts' : 'stops') : e.v ? 'rises' : 'falls';
+  box.innerHTML = `<h2>Why ${esc(netLabel(e.net))} ${verb} at ${nsFmt(e.t)} ns</h2><p class="note">Newest first, back to the input: ${list.length - 1} delays.</p><ol>${groups.map(item).join('')}</ol>${sum}`;
 }
 function netInfo(name) {
-  const n = C.nets.get(name) || {}, pads = NL.nets[name] || [];
-  const inProbe = new Set(); for (const p of PROBE.parts) inProbe.add(p.split(':')[0]);
-  const ps = pads.map(p => inProbe.has(p.split('.')[0]) ? `<b>${esc(p)}</b>` : esc(p)).join(', ');
-  let role = {stim:'input at the edge of the probe', logic:'driven inside the probe', supply:'supply', analog:'resistor network to the supplies', float:'open input', nc:'not connected'}[n.role] || '';
-  let extra = '';
-  if (n.role === 'analog') extra = `<p>${n.res.map(r => `${esc(r.ref)} ${ohm(r.R)} to ${esc(r.a === name ? r.b : r.a)}`).join(', ')}: V = Σ(V/R) / Σ(1/R) = <b class="t">${n.volt.toFixed(2)} V</b> (source resistance ${ohm(n.rth)}) → ${n.v === 1 ? 'high' : n.v === 0 ? 'low' : 'undefined'} against VIH ${TTL.VIH.toFixed(1)} V / VIL ${TTL.VIL.toFixed(1)} V. ${n.caps.length ? `${n.caps.map(c => esc(c.ref)).join(', ')} only filter${n.caps.length > 1 ? '' : 's'} this node and do${n.caps.length > 1 ? '' : 'es'} not change the steady level.` : ''} TTL input current is left out.</p><p class="src">${tag('board')} values from the netlist, ${tag('datasheet')} ${link(SRC.ttl)}</p>`;
-  $('why').innerHTML = `<h2>Net ${esc(name)}</h2><p>${esc(role)}. Pads on this net in the board (<b>bold</b>: in the probe): ${ps || '—'}</p>${extra}`;
+  const p = R.paths.find(x => x.net === name);
+  if (p) {
+    const s = q => `${swPin(q)} (${q.g.sw})${q.c.via ? ` through ${q.c.via}` : ''} at contact ${q.c.ref}, <span class="mono">${esc(q.c.net)}</span>`;
+    $('why').innerHTML = `<h2>${esc(pathLabel(p))}: ${esc(pathSub(p))}</h2><p>Out of the driver board: ${s(p.from)}.</p><p>Back into it: ${s(p.to)}.</p><p class="note">The trace is high while both conduct. What lies between the two contacts is the core plane. “Read” is the direction switched by strobe B, “write” the one switched by strobe A ${tag('assumed')}.</p>`;
+    return;
+  }
+  const n = C.nets.get(name) || {}, pads = [...new Set(NL.nets[name] || [])];
+  const role = {stim:'level at a contact, set by hand', logic:'driven on the board', supply:'supply', analog:'resistor network to the supplies', float:'open input', nc:'not connected'}[n.role] || '';
+  $('why').innerHTML = `<h2>Net ${esc(name)}</h2><p>${esc(role)}. Pads on this net: ${pads.map(esc).join(', ') || '—'}</p>`;
 }
 
 /* ---------------------------------------------------------------- values */
 function values() {
-  const box = $('vals');
-  const cornerSeg = `<div class="seg" role="radiogroup" aria-label="Delay values">${['typ', 'max'].map(c => `<label><input type="radio" name="corner" value="${c}" ${S.corner === c ? 'checked' : ''}><span>${c === 'typ' ? 'typical' : 'maximum'}</span></label>`).join('')}</div>`;
   let sup = '<table><tr><th>Supply</th><th class="num" style="text-align:right">V</th><th></th></tr>';
   for (const n of ['+5V', 'VCC_TIM']) sup += `<tr><td>${n} ${tag(PROBE.supplyTag[n])}${PROBE.supplyNote[n] ? `<div class="note">${esc(PROBE.supplyNote[n])}</div>` : ''}</td><td class="num"><input type="number" step="0.05" min="0" max="7" data-sup="${n}" value="${S.sup[n]}" class="${S.sup[n] !== PROBE.supplies[n] ? 'edited' : ''}"></td><td>${S.sup[n] !== PROBE.supplies[n] ? `<button class="rst" data-rsup="${n}">reset</button>` : ''}</td></tr>`;
   sup += '</table>';
+  const div = [...C.nets.values()].filter(n => n.role === 'analog').map(n => `<p class="note">Divider on ${esc((NL.nets[n.name] || []).filter(p => /^IC/.test(p)).join(', '))}: ${n.res.map(r => `${esc(r.ref)} ${ohm(r.R)} to ${esc(r.a === n.name ? r.b : r.a)}`).join(', ')} give <b>${n.volt.toFixed(2)} V</b>, ${n.v === 1 ? 'high' : n.v === 0 ? 'low' : 'undefined'} (VIH ${TTL.VIH.toFixed(1)} V, VIL ${TTL.VIL.toFixed(1)} V, ${link(SRC.ttl)}). Input current is left out.</p>`).join('');
   let rc = '<table><tr><th>Part</th><th>On the board</th><th class="num" style="text-align:right">Value</th><th></th></tr>';
-  for (const r of C.Rs) { const ed = S.res[r.ref] != null; rc += `<tr><td>${r.ref}</td><td>${esc(r.board)} ${tag('board')}</td><td class="num"><input type="number" step="1" min="1" data-res="${r.ref}" value="${+r.R.toFixed(3)}" class="${ed ? 'edited' : ''}"> Ω</td><td>${ed ? `<button class="rst" data-rres="${r.ref}">reset</button>` : ''}</td></tr>`; }
-  for (const c of C.Cs) { const ed = S.cap[c.ref] != null; rc += `<tr><td>${c.ref}</td><td>${tag(c.cfg.tag)} <span class="note">${esc(c.cfg.note || '')}</span></td><td class="num"><input type="number" step="1" min="0" data-cap="${c.ref}" value="${+(c.C * 1e12).toFixed(3)}" class="${ed ? 'edited' : ''}"> pF</td><td>${ed ? `<button class="rst" data-rcap="${c.ref}">reset</button>` : ''}</td></tr>`; }
+  for (const r of C.Rs.filter(r => r.used)) { const ed = S.res[r.ref] != null; rc += `<tr><td>${r.ref}</td><td>${esc(r.board)} ${tag('board')} <span class="note">${esc(r.used)}</span></td><td class="num"><input type="number" step="1" min="1" data-res="${r.ref}" value="${+r.R.toFixed(3)}" class="${ed ? 'edited' : ''}"> Ω</td><td>${ed ? `<button class="rst" data-rres="${r.ref}">reset</button>` : ''}</td></tr>`; }
+  for (const c of C.Cs.filter(c => c.used)) { const ed = S.cap[c.ref] != null; rc += `<tr><td>${c.ref}</td><td>${tag(c.cfg.tag)} <span class="note">${esc(c.used)}; ${esc(c.cfg.note || '')}</span></td><td class="num"><input type="number" step="1" min="0" data-cap="${c.ref}" value="${+(c.C * 1e12).toFixed(3)}" class="${ed ? 'edited' : ''}"> pF</td><td>${ed ? `<button class="rst" data-rcap="${c.ref}">reset</button>` : ''}</td></tr>`; }
   rc += '</table>';
+  const ICs = Object.values(C.parts).filter(p => p.kind === 'IC');
   let ics = '<table><tr><th>IC</th><th>In KiCad</th><th>Model</th></tr>';
-  for (const p of Object.values(C.parts).filter(p => p.kind === 'IC')) {
-    const opts = Object.keys(LIB).filter(k => LIB[k].fn === p.M.fn);
-    const ed = S.model[p.ref] != null;
-    ics += `<tr><td>${p.ref}</td><td>${esc(p.value)} ${tag('board')}</td><td><select data-model="${p.ref}" class="${ed ? 'edited' : ''}" ${opts.length < 2 ? 'disabled' : ''}>${opts.map(k => `<option value="${k}" ${k === p.key ? 'selected' : ''}>${k}</option>`).join('')}</select></td></tr>`;
+  for (const p of ICs) {
+    const opts = Object.keys(LIB).filter(k => (LIB[k].t || LIB[k].standin) && LIB[k].fn === p.M.fn && JSON.stringify(LIB[k].units) === JSON.stringify(p.M.units) && JSON.stringify(LIB[k].pins) === JSON.stringify(p.M.pins));
+    if (opts.length < 2) continue;
+    ics += `<tr><td>${p.ref}</td><td>${esc(p.value)} ${tag('board')}</td><td><select data-model="${p.ref}" class="${S.model[p.ref] != null ? 'edited' : ''}">${opts.map(k => `<option value="${k}" ${k === p.key ? 'selected' : ''}>${k}</option>`).join('')}</select></td></tr>`;
   }
-  ics += '</table>';
+  ics += '</table><p class="note">Only types with the same pins can be swapped. The other ICs have one model each.</p>';
   let dl = '<table><tr><th>Model</th><th>Delay</th><th class="num" style="text-align:right">ns</th><th></th></tr>';
-  const used = [...new Set(Object.values(C.parts).filter(p => p.kind === 'IC').map(p => p.key))];
-  for (const k of used) {
+  for (const k of [...new Set(ICs.map(p => p.key))]) {
     const tm = modelTiming(k, S.corner, S.ovr);
     for (const [pk, v] of Object.entries(tm.vals)) {
       const ed = tm.edited[pk];
-      const name = pk.replace(/^([AB])Qn$/, 't$1→Q̄').replace(/^([AB])Q$/, 't$1→Q');
-      dl += `<tr><td>${k}${LIB[k].standin ? ` <span class="note">(${tm.used} values)</span>` : ''}</td><td>${name}</td><td class="num"><input type="number" step="0.5" min="0" data-ovr="${k}|${pk}" value="${v}" class="${ed ? 'edited' : ''}"></td><td>${ed ? `<button class="rst" data-rovr="${k}|${pk}">reset</button>` : ''}</td></tr>`;
+      dl += `<tr><td>${k}</td><td>${esc(pkName(pk))}</td><td class="num"><input type="number" step="0.5" min="0" data-ovr="${k}|${pk}" value="${v}" class="${ed ? 'edited' : ''}"></td><td>${ed ? `<button class="rst" data-rovr="${k}|${pk}">reset</button>` : ''}</td></tr>`;
     }
   }
   dl += '</table>';
-  box.innerHTML = `<div><p><b>Delays from the data sheets</b> ${cornerSeg}</p>${dl}<p class="note">Edited delays apply to every IC of that model and are marked in the explanation.</p></div><div><p><b>Supplies</b></p>${sup}<p style="margin-top:14px"><b>Resistors and capacitors</b></p>${rc}<p style="margin-top:14px"><b>IC models</b></p>${ics}</div>`;
+  $('vals').innerHTML = `<div><p><b>Resistors and capacitors</b></p>${rc}${div}<p style="margin-top:14px"><b>Supplies</b></p>${sup}<p style="margin-top:14px"><b>IC models</b></p>${ics}</div><div><p><b>Delays from the data sheets</b></p>${dl}<p class="note">Edited delays apply to every IC of that model and are marked in the explanation.</p></div>`;
 }
 function onValue(ev) {
   const t = ev.target, d = t.dataset;
   if (t.name === 'corner') { S.corner = t.value; }
+  else if (t.name === 'mode') { for (const [a, l] of Object.entries(PROBE.modes[+t.value].set)) setLvl(C.stims.find(s => s.ref === a), l); }
+  else if (d.adr) { adrStims(+d.adr[0], d.adr[1]).forEach((s, i) => setLvl(s, (+t.value >> i) & 1 ? 'H' : 'L')); }
+  else if (d.stages) { S.stages = t.checked; }
   else if (d.sup) { const v = parseFloat(t.value); if (isNaN(v)) return; S.sup[d.sup] = v; }
   else if (d.res) { const v = parseFloat(t.value); if (!(v > 0)) return; S.res[d.res] = v; }
   else if (d.cap) { const v = parseFloat(t.value); if (!(v >= 0)) return; S.cap[d.cap] = v; }
@@ -643,7 +939,7 @@ function onValue(ev) {
   rerun(t);
 }
 function onReset(ev) {
-  const d = ev.target.dataset; if (!ev.target.classList.contains('rst')) return;
+  const d = ev.target.dataset; if (!ev.target.classList || !ev.target.classList.contains('rst')) return;
   if (d.rsup) S.sup[d.rsup] = PROBE.supplies[d.rsup];
   if (d.rres) delete S.res[d.rres];
   if (d.rcap) delete S.cap[d.rcap];
@@ -652,17 +948,18 @@ function onReset(ev) {
   rerun(null);
 }
 function rerun(focusEl) {
-  const sel = focusEl && (focusEl.dataset && Object.keys(focusEl.dataset).map(k => `[data-${k}="${focusEl.dataset[k]}"]`).join('') || (focusEl.name ? `[name="${focusEl.name}"][value="${focusEl.value}"]` : null));
+  const ds = focusEl && focusEl.dataset ? Object.keys(focusEl.dataset) : [];
+  const sel = !focusEl ? null : ds.length ? ds.map(k => `[data-${k}="${focusEl.dataset[k]}"]`).join('') : focusEl.name ? `[name="${focusEl.name}"][value="${focusEl.value}"]` : null;
   run();
-  if (sel) { const el = document.querySelector(sel); if (el) el.focus(); }
+  if (sel) { const el = document.querySelector(sel); if (el) el.focus({preventScroll:true}); }
 }
 
 /* ---------------------------------------------------------------- inputs */
 function stim() {
-  let h = '<p class="note">Signals that come from parts outside this probe. Write the level before 0 ns, then time:level pairs, e.g. <span class="mono">H 100:L 300:H</span>.</p><table><tr><th>Input</th><th>Net</th><th style="width:45%">Waveform</th><th></th></tr>';
-  for (const s of PROBE.stim) {
+  let h = '<p class="note">Every contact that leads into an IC and has no source on this board. Write the level before 0 ns, then time:level pairs, e.g. <span class="mono">L 100:H 200:L</span>.</p><table><tr><th>Input</th><th>Net</th><th style="width:45%">Level</th><th></th></tr>';
+  for (const s of C.stims) {
     const ed = S.wave[s.net] != null;
-    h += `<tr><td>${esc(s.label)}<div class="note">${esc(s.from)}</div></td><td class="mono" style="font-size:12px">${esc(s.net)}</td><td><input type="text" class="wave ${ed ? 'edited' : ''}" data-wave="${esc(s.net)}" value="${esc(ed ? S.wave[s.net] : s.wave)}" aria-label="Waveform of ${esc(s.label)}"></td><td>${ed ? `<button class="rst" data-rwave="${esc(s.net)}">reset</button>` : ''}</td></tr>`;
+    h += `<tr><td>${esc(s.label)}${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}</td><td class="mono" style="font-size:12px">${esc(s.net)}</td><td><input type="text" class="wave ${ed ? 'edited' : ''}" data-wave="${esc(s.net)}" value="${esc(ed ? S.wave[s.net] : s.wave)}" aria-label="Level of ${esc(s.label)}"></td><td>${ed ? `<button class="rst" data-rwave="${esc(s.net)}">reset</button>` : ''}</td></tr>`;
   }
   $('stim').innerHTML = h + '</table>';
 }
@@ -674,44 +971,55 @@ function lib() {
   for (const k of used) {
     const M = LIB[k], src = M.standin ? LIB[M.standin] : M;
     let t = '<table><tr><th></th>' + ['typ', 'max'].map(c => `<th class="num" style="text-align:right">${c}</th>`).join('') + '</tr>';
-    const keys = Object.keys(src.t.max);
-    for (const pk of keys) t += `<tr><td>${pk.replace(/^([AB])Qn$/, 't$1→Q̄').replace(/^([AB])Q$/, 't$1→Q')}</td>${['typ', 'max'].map(c => `<td class="num">${src.t[c] ? src.t[c][pk] : '—'}</td>`).join('')}</tr>`;
+    for (const pk of Object.keys(src.t.max)) t += `<tr><td>${esc(pkName(pk))}</td>${['typ', 'max'].map(c => `<td class="num">${src.t[c] ? src.t[c][pk] : '—'}</td>`).join('')}</tr>`;
     t += '</table>';
+    const fsrc = M.fsrc && (M.fsrc !== M.src || M.fpage !== M.page) ? ` Function: ${link(SRC[M.fsrc])}, p. ${M.fpage}.` : '';
     let body = '';
-    if (M.fn === 'MONO121') {
-      body = `<p>Fires on the rising edge of NOT(A1·A2)·B and is not retriggerable while its pulse runs. Pulse width tw = Cext × RT × ln 2 ≈ 0.7 Cext RT (${link(SRC.ttl2)}, p. 6-64); RT is the resistor chain from pin 11 to the supply, Cext the capacitor between pins 10 and 11, both looked up in the netlist. Internal resistor ${ohm(M.Rint)} (pin 9, used only when tied to VCC). Rext range ${ohm(M.Rext[0])}–${ohm(M.Rext[1])} (p. 6-65).</p>
-      <p>The data sheet states the formula for Cext above 1000 pF and refers to design curves below. At its own test points the formula lands inside the table range: ${M.check.map(c => `${pf(c.C)} / ${ohm(c.R)} → ${nsFmt(Math.LN2 * c.R * c.C * 1e9)} ns, table ${c.lo}–${c.hi} ns`).join('; ')} (${link(SRC.ttl2)}, p. 6-66). The note on design curves below 1000 pF is from ${link(SRC.fs121)}.</p>
-      <p class="src">Delays: ${link(SRC.ttl2)}, p. ${M.page}, ${esc(M.load)}.</p>`;
-    } else {
-      body = `<p>${FNLABEL[M.fn]} gates: ${Object.entries(M.units).map(([u, [i, o]]) => `${u}: ${i.join(', ')} → ${o}`).join('; ')}.</p><p class="src">${M.standin ? `${tag('assumed')} ${esc(M.note)}. Values shown: ${link(SRC[src.src])}` : link(SRC[M.src]) + (M.page ? `, p. ${M.page}, ${esc(M.load)}` : ': ' + esc(SRC[M.src].text))}</p>`;
-    }
+    if (M.fn === 'MONO121') body = `<p>Fires on the rising edge of NOT(A1·A2)·B and is not retriggerable while its pulse runs. Pulse width tw = Cext × RT × ln 2 ≈ 0.7 Cext RT (${link(SRC.ttl2)}, p. 6-64); RT is the resistor chain from pin 11 to the supply, Cext the capacitor between pins 10 and 11, both looked up in the netlist. Internal resistor ${ohm(M.Rint)} (pin 9, used only when tied to VCC). Rext range ${ohm(M.Rext[0])}–${ohm(M.Rext[1])} (p. 6-65).</p>
+      <p>The data sheet states the formula for Cext above 1000 pF and refers to design curves below. At its own test points the formula lands inside the table range: ${M.check.map(c => `${pf(c.C)} / ${ohm(c.R)} → ${nsFmt(Math.LN2 * c.R * c.C * 1e9)} ns, table ${c.lo}–${c.hi} ns`).join('; ')} (${link(SRC.ttl2)}, p. 6-66). The note on design curves below 1000 pF is from ${link(SRC.fs121)}.</p>`;
+    else if (M.fn === 'MONO122') { const f = (R, Cx) => M.K * R * (Cx + M.Cint * 1e12) * (1 + 0.7 / R);
+      body = `<p>Fires when clear·B1·B2·NOT(A1·A2) becomes true, also through a rising clear; a further trigger extends the pulse; clear low ends it at once. The data sheet gives no delay for a start by the clear, B→Q is used.</p>
+      <p>Pulse width tw = ${M.K} × RT × Cext × (1 + 0.7 / RT), RT in kΩ, Cext in pF (${link(SRC.ttl2)}, p. 6-81), stated for Cext above 1000 pF. ${tag('assumed')} To use it below, ${pf(M.Cint)} are added to Cext, so that it gives the 45 ns the table lists for Cext = 0 and 5 kΩ. With 1000 pF and 10 kΩ it then gives ${nsFmt(f(10, 1000))} ns, table 3080–3760 ns (p. 6-78); with 100 pF and 50 kΩ ${nsFmt(f(50, 100))} ns, the curve on p. 6-81 shows about 2000 ns.</p>`; }
+    else if (M.fn === 'LATCH') body = `<p>Output follows the input while the enable is high and is held while it is low. The input has to be stable from ${M.setup} ns before to ${M.hold} ns after the enable falls.</p>`;
+    else if (M.fn === 'DEC') body = `<p>The output whose number is on the inputs is low. An input that has to be high for an output passes one more inverter inside: 3 levels instead of 2.</p>`;
+    else if (M.sw) body = `<p>Each switch conducts while its two inputs are low: ${Object.values(M.units).map(([i, o, n]) => `${i.join(', ')} → ${o}${typeof n === 'string' ? ` (${n})` : ''}`).join('; ')}.</p>`;
+    else body = `<p>${FNLABEL[M.fn]} gates: ${Object.entries(M.units).map(([u, [i, o]]) => `${u}: ${i.join(', ')} → ${o}`).join('; ')}.</p>`;
+    body += `<p class="src">${M.standin ? `${tag('assumed')} ${esc(M.note)}. Values shown: ${link(SRC[src.src])}` : 'Delays: ' + link(SRC[M.src]) + (M.page ? `, p. ${M.page}, ${esc(M.load)}` : ': ' + esc(SRC[M.src].text))}.${fsrc}</p>`;
     h += `<div class="card pad"><p><b>${esc(M.name)}</b></p>${t}${body}</div>`;
   }
   $('lib').innerHTML = h + '</div>';
 }
 
-/* ---------------------------------------------------------------- warnings, footer */
+/* ---------------------------------------------------------------- parts, warnings, footer */
+function audit() {
+  let h = '<table><tr><th>What happens with it</th><th>Parts</th></tr>';
+  for (const [k, refs] of C.audit) h += `<tr><td>${/no reason/.test(k) ? tag('open') + ' ' : ''}${esc(k)}</td><td>${k === 'contact' ? `${refs[0]}–${refs[refs.length - 1]}` : esc(refs.join(', '))}</td></tr>`;
+  if (C.spare.length) h += `<tr><td>unused gates and latches of the ICs above, all pins open</td><td>${esc(C.spare.join(', '))}</td></tr>`;
+  $('parts').innerHTML = h + '</table>';
+}
 function warnings() {
   const W = C.W.slice();
   for (const c of NL.checks || []) W.push({tag:'open', text:`Netlist check: ${c.text}.`});
-  W.push({tag:'assumed', text:'Inputs at the edge of the probe are set by hand; in the real board they come from IC29, IC34 and IC35.'});
-  W.push({tag:'assumed', text:'IC36 carries no legible type; it is taken as a 74121 from its wiring.'});
+  W.push({tag:'open', text:'The levels at the contacts are set by hand. What the core board and the rest of the control put there is not simulated.'});
+  W.push({tag:'open', text:'The currents through the core plane, VCC2 and the voltage on the lines are not simulated, only when the switches conduct.'});
+  W.push({tag:'assumed', text:'IC18, IC31 and IC36 carry no legible type; they are taken as 74121 from their wiring.'});
   W.push({tag:'assumed', text:'The monoflops start at rest (Q low) before 0 ns.'});
-  $('warnsum').textContent = `What the probe does not know (${W.length})`;
+  $('warnsum').textContent = `What the page assumes or does not know (${W.length})`;
   $('warn').innerHTML = W.map(w => `<li>${tag(w.tag)} ${esc(w.text)}</li>`).join('');
 }
 function foot() {
   const s = NL.source || {};
-  $('foot').innerHTML = `Netlist: <span class="mono">${esc(s.file || '?')}</span>, sha1 <span class="mono">${esc(s.sha1 || '?')}</span>, exported by <span class="mono">${esc(s.tool || '?')}</span>; ${Object.keys(NL.parts || {}).length} parts, ${Object.keys(NL.nets || {}).length} nets. The page, the models and the probe were written by Claude from the maintainer's traced board; the data sheet values are listed with their sources under “Models and sources”. A simulation, not a measurement.`;
+  $('foot').innerHTML = `Netlist: <span class="mono">${esc(s.file || '?')}</span>, sha1 <span class="mono">${esc(s.sha1 || '?')}</span>, exported by <span class="mono">${esc(s.tool || '?')}</span>; ${Object.keys(NL.parts || {}).length} parts, ${Object.keys(NL.nets || {}).length} nets. The page and the models were written by Claude from the maintainer's traced board; the data sheet values are listed with their sources under “Models and sources”. A simulation, not a measurement.`;
 }
 
 document.addEventListener('change', onValue);
 document.addEventListener('click', onReset);
 window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz = setTimeout(draw, 120); });
 {
+  const keep = ['corner', 'stages', 'ovr', 'res', 'cap', 'model', 'wave', 'sup', 'selKey'];
   const hot = window.claude && window.claude.hot;
-  const boot = d => { if (d && d.S) for (const k of ['corner', 'ovr', 'res', 'cap', 'model', 'wave', 'sup', 'selKey']) if (d.S[k] != null) S[k] = d.S[k]; run(); };
-  if (hot && hot.snapshot) hot.snapshot(() => ({S:{corner:S.corner, ovr:S.ovr, res:S.res, cap:S.cap, model:S.model, wave:S.wave, sup:S.sup, selKey:S.selKey}}));
+  const boot = d => { if (d && d.S) for (const k of keep) if (d.S[k] != null) S[k] = d.S[k]; run(); };
+  if (hot && hot.snapshot) hot.snapshot(() => ({S:Object.fromEntries(keep.map(k => [k, S[k]]))}));
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
 }
 </script>

@@ -33,7 +33,7 @@ The maintainer read the part markings and measured in circuit (drive resistor pa
 
 From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis) and read the winding sense and saturation of TR1 off the maintainer's screen photos. I drew the timing sketches and wrote the interactive model, with a script that checks every connection the model relies on against the schematic netlist.
 
-The maintainer asked for a stricter simulation with real component values that is easy to verify, and found the TI data book with the missing delays. I wrote the [simulation from the netlist](netlist_simulation.md), its models and its checks.
+The maintainer asked for a stricter simulation with real component values that is easy to verify, and found the TI data book with the missing delays. I wrote the [simulation from the netlist](netlist_simulation.md), its models and its checks, first for one part of the board and then, at the maintainer's suggestion, for a full cycle.
 
 The maintainer's idea was also that the function of the module should follow from joining the two boards, not from an explanation of mine, and that nothing of it should go stale. I wrote the script that derives the [equations](module_equations.md) and the git hook that keeps them up to date.
 

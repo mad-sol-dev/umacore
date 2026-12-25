@@ -12,26 +12,26 @@ The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_
 
 Reading a core memory clears the word, so it has to be written back. The driver board seems to do both by itself after one start edge (*assumed*):
 
-| Step | What happens | Timed by | Duration (*assumed*) |
+| Step | What happens | Timed by | Duration (*calculated*) |
 |---|---|---|---|
 | 1. Start | an edge on A24 starts the cycle; the address is held and the strobes are enabled | IC34 | until step 5 |
-| 2. Read | strobe B switches the read current on, first through one of the two drive wires, about 130 ns later also through the other | IC31 | about 290 ns |
-| 3. Hand-over | the end of the read pulse runs through a chain of inverters | delay line 1 | about 120 ns |
-| 4. Write back | strobe A switches the current in the opposite direction | IC36 | about 250 ns |
+| 2. Read | strobe B switches the read current on, first through one of the two drive wires, about 120 ns later also through the other | IC31 | about 300 ns |
+| 3. Hand-over | the end of the read pulse runs through a chain of inverters and starts the write pulse | delay line 1, IC36, first stages of delay line 3 | about 225 ns |
+| 4. Write back | strobe A switches the current in the opposite direction | IC36 | about 240 ns |
 | 5. End | the end of the write pulse runs through a second chain and resets IC34; the address is released | delay line 3 | about 130 ns |
 
 ![Cycle sketch](driver_board_timing_cycle.svg)
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement.*
 
-The whole cycle takes about 860 ns. The durations are calculated from the timing resistors and 100 pF capacitors, of which only C25 is measured; the pulse width factor of the 74121 is an estimate.
+The whole cycle takes about 970 ns. The durations come from the [simulation from the netlist](netlist_simulation.md#one-cycle) with typical data sheet delays; of the 100 pF timing capacitors only C25 is measured. The sketch counts 10 ns for every gate and comes to 860 ns. How the board would be driven is described [there](netlist_simulation.md#how-to-drive-it) too.
 
 ## What else was found
 
 - **Timing without a clock:** three monoflops set the pulse lengths, and chains of inverters, about 10 ns each, set the pauses between them (*traced*, the 10 ns from the data sheet).
 - **Cycle types:** A5, A6, A9 and A10 seem to select the full read and write-back cycle, or reading or writing alone (*assumed*). With all inputs open nothing starts. [All contacts](driver_board_timing.md#inputs-and-outputs-of-the-timing)
 - **Signals for the core board:** IC18 gives a short pulse on A71/A72 inside the read pulse. On the core board A71 goes to a gate that drives P1.66 on the card edge (*traced*); the strobe of the sense amplifiers comes from IC5 there, started from A7 ([control logic](core_board.md#control-logic)).
-- **Two factory changes:** each is a cut track and a glued blue wire (*measured*). One makes the write strobe start about 60 ns earlier (*assumed*, from the stage count), the other feeds IC30 from IC28 instead of IC34 ([IC33](driver_board_timing.md#ic33-and-the-factory-wire), [IC34/IC30](driver_board_timing.md#the-second-factory-change-at-ic34ic30)).
+- **Two factory changes:** each is a cut track and a glued blue wire (*measured*). One makes the write strobe start about 60 ns earlier (*calculated*), the other feeds IC30 from IC28 instead of IC34 ([IC33](driver_board_timing.md#ic33-and-the-factory-wire), [IC34/IC30](driver_board_timing.md#the-second-factory-change-at-ic34ic30)).
 - **Own supply for the timing:** the timing parts run on their own rail VCC_TIM behind a resistor and a Zener diode of about 4.6 V (*measured*), so it is probably fed from well above 5 V (*assumed*). [VCC_TIM](driver_board_timing.md#vcc_tim-the-supply-of-the-timing-parts)
 - **Low supply lockout:** a divider on +5V seems to keep the strobes off below about 3.7 V (*assumed*).
 - **TR1:** a 1:1 pulse transformer that pulls A32 low from the start of the read pulse; measured well enough to be rewound. [TR1](driver_board_timing.md#tr1-the-pulse-transformer)

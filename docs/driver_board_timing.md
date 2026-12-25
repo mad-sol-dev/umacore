@@ -34,7 +34,7 @@ A current path needs a group switch and a line switch of the same set (set 1: IC
 *Assumed:* a core memory cycle in two halves, inside a window set by IC34:
 
 1. IC34 starts. Its Q closes the address latches (IC28A, enable low while Q is high), enables both strobes through IC33 gate 1 and, through IC28A and IC30A, starts IC31 two gates later.
-2. Read: IC31 drives strobe B for its whole pulse. Set 2 is on from the start, set 1 only from stage 13 of delay line 1 (about 130 ns later) to the end. Why, is open; one reason could be to keep the switching noise of the two half-currents apart.
+2. Read: IC31 drives strobe B for its whole pulse. Set 2 is on from the start, set 1 only from stage 13 of delay line 1 (about 120 ns later) to the end. Why, is open; one reason could be to keep the switching noise of the two half-currents apart.
 3. Hand-over: about 12 stages after the end of the read pulse, IC29 starts IC36.
 4. Write back: strobe A in the opposite direction, from stage 4 of delay line 3 to the end of the IC36 pulse.
 5. End: with A9 = A10 = high, IC29 1Y is NOT(stage 12 of delay line 3). It rises about 13 stages after the IC36 pulse; C22 (470 pF) and R27 turn that edge into a short pulse, CR19 clamps the negative one, IC35 (5 → 6) inverts it onto the clear input of IC34 (pin 5, active low). The window closes and the latches open again.
@@ -45,7 +45,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 pulse 13 units (estimate from R33 and C16).*
 
-*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) the data sheet formula gives about 1.5 µs (tw = 0.32 · R · C · (1 + 0.7/R), R in kΩ, C in pF, tw in ns; given for larger capacitors, so only a rough figure), longer than the cycle, and the clear ends the window.
+*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns; the [simulation from the netlist](netlist_simulation.md#one-cycle), with the delays of each type, gives about 970 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) its pulse is about 1.9 µs, longer than the cycle, and the clear ends the window. The data sheet formula tw = 0.32 · R · C · (1 + 0.7/R) (R in kΩ, C in pF, tw in ns) alone would give 1.5 µs, but it is given for capacitors above 1000 pF; the curve for smaller ones (TI TTL Data Book, p. 6-81) shows about 2 µs.
 
 ## Inputs and outputs of the timing
 
@@ -142,7 +142,7 @@ Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS02
 | original, tap at stage 10 | from stage 12 to T + 2 | 19 stages, about 190 ns |
 | with the wire, tap at stage 4 | from stage 6 to T + 2 | 25 stages, about 250 ns |
 
-The wire therefore starts strobe A six stages, about 60 ns, earlier and makes it as much longer. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (strobe B, delay line 1) time to die down, or keep strobe A away from the trigger edge of IC36.
+The wire therefore starts strobe A six stages, about 60 ns, earlier and makes it as much longer. The [simulation](netlist_simulation.md#what-the-factory-changes-did) gives the same 60 ns with typical delays; with maximum delays the original wiring leaves the write switches on for only 94 ns, against 205 ns with the wire. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (strobe B, delay line 1) time to die down, or keep strobe A away from the trigger edge of IC36.
 
 To check once the board can be powered: IC28 pin 11 on the scope during a cycle, against IC36 pin 6.
 
@@ -150,7 +150,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 *Measured:* the track from IC34 pin 6 (Q̄) is cut, and a second blue wire, glued down like the first, runs from IC28 pin 3 to IC30 pin 5. The maintainer takes both wires for changes made by the manufacturer, not for repairs in the field; the core board has similar ones.
 
-*Traced:* IC34 Q̄ now drives nothing. IC28 pin 3 is NOT(IC34 Q) from IC28A, the latch enable; through the wire it also reaches IC30 pin 5, the input of IC30B that forms A25 = A5 OR IC34 Q. Both IC30 gates therefore take IC34 Q through IC28A. What the cut track fed before the change is not known. In the KiCad layout both wires are drawn as tracks, so that a replica needs no wires (the maintainer's choice).
+*Traced:* IC34 Q̄ now drives nothing. IC28 pin 3 is NOT(IC34 Q) from IC28A, the latch enable; through the wire it also reaches IC30 pin 5, the input of IC30B that forms A25 = A5 OR IC34 Q. Both IC30 gates therefore take IC34 Q through IC28A. What the cut track fed before the change is not known. If it was IC30 pin 5 (*assumed*), the change makes no difference to the cycle in the [simulation](netlist_simulation.md#what-the-factory-changes-did). In the KiCad layout both wires are drawn as tracks, so that a replica needs no wires (the maintainer's choice).
 
 ## TR1, the pulse transformer
 

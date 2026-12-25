@@ -6,33 +6,67 @@ Written by Claude with the maintainer, see [How this came about](how_this_came_a
 
 The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) explains one memory cycle, but its logic is written by hand: each signal is a formula, the pulse widths are sliders in ns, and every gate has the same delay. A check compares its connections with the schematic; how the parts behave is not checked. The maintainer asked for a simulation that does not skip over parts, takes real component values, and is easy to verify.
 
-The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) (from github.com, download [sim_probe.html](sim_probe.html) and open it in a browser) is a first test of that. It covers one part of the driver board: IC36, delay line 3, IC33 and the gate of IC28 that makes `STROBE_A`.
+The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) (from github.com, download [sim_probe.html](sim_probe.html) and open it in a browser) runs one full cycle of the driver board. All 36 ICs are simulated. The only things set by hand are the levels at the contacts and the supply voltages.
 
 ## How it works
 
-- **Wiring:** `tools/sim_netlist.py` reads the traced board and writes every part, value and net into the page. The page names the parts to simulate, the inputs and the signals to show; the connections all come from the board. It finds the twelve inverters of the delay line and the timing parts of IC36 by following the nets.
+- **Wiring:** `tools/sim_netlist.py` reads the traced board and writes every part, value and net into the page. The simulation finds the rest there: the inputs (contacts that lead into an IC and have no source), the delay lines, the timing parts of the four monoflops, and the pairs of driver switches that conduct together.
 - **ICs:** each type has a function table and the delays from its data sheet. A pulse shorter than the delay of a gate does not get through.
-- **Monoflop:** the pulse width is calculated from the resistors and the capacitor on pins 10 and 11.
+- **Monoflops:** the pulse width is calculated from the resistors and the capacitor at each IC.
+- **End of the cycle:** C22 and R27 turn an edge into a short pulse. Its length is calculated from C22, R23, R27 and the output of IC29.
 - **Levels:** high, low or undefined. The divider on IC33 pin 2 is calculated as a voltage; between 0.8 V and 2.0 V it counts as undefined.
+- **Limits:** the run is held against the data sheet limits (length of trigger and clear pulses, setup and hold time of the address latches) and against source and sink of one line being on together.
 
-A click on an edge in the traces lists what caused it, back to the input, with each delay, its source and the sum. Resistors, capacitors, supplies, delays and input signals can be changed in the folded menus below the traces. The last menu lists what the page assumes.
+A click on an edge in the traces lists what caused it, back to the start edge, with each delay, its source and the sum. Cycle type, address, resistors, capacitors, supplies, delays and input levels can be changed. A list accounts for every part on the board: simulated, or left out and why.
 
-Transistors inside the ICs, wiring delays and the real load of each output are not simulated.
+Transistors inside the ICs, wiring delays, the real load of each output and the currents through the core plane are not simulated. The page shows when the switches conduct, not how fast the current rises.
 
-## Result
+## One cycle
 
-*Calculated*, not measured, with typical delays and the KiCad values of 25 December 2026 (R29 + R30 = 4.11 kΩ, C24 = 100 pF *assumed*). Times count from the trigger edge on IC36 pins 3 and 4:
+*Calculated*, not measured, with the KiCad values of 25 December 2026 (C21, C23, C24 = 100 pF *assumed*). One edge on A24, everything else follows from the circuit. Times in ns from that edge, with typical and with maximum data sheet delays:
 
-| Event | Time |
-|---|---|
-| IC36 Q rises | 45 ns |
-| stage 4 of delay line 3 rises (tap to IC33) | 85 ns |
-| `STROBE_A` goes low | 120 ns |
-| stage 12 rises | 159 ns |
-| IC36 Q falls (pulse 285 ns) | 330 ns |
-| `STROBE_A` goes high (low for 242 ns) | 362 ns |
+| Event | Typical | Maximum |
+|---|---|---|
+| IC34 Q rises, the window opens | 19 | 28 |
+| address held | 27 | 43 |
+| read switches on, axis 2 | 111 | 173 |
+| read switches on, axis 1 | 229 | 390 |
+| read switches off, both axes | 395 | 469 |
+| IC36 starts the write pulse | 525 | 690 |
+| write switches on, both axes | 635 | 856 |
+| write switches off | 862 | 1061 |
+| clear of IC34 | 942 | 1213 |
+| address free again, end of the cycle | 973 | 1262 |
 
-This agrees with the estimate of about 250 ns for the write strobe in [timing in detail](driver_board_timing.md#ic33-and-the-factory-wire). With a 74H11 as IC33, `STROBE_A` starts 19 ns earlier and is 9 ns longer. The 7411 has only maximum delays on file, so the real difference is probably smaller.
+- **It closes by itself.** The window of IC34 ends by the clear from the end of delay line 3, long before its own pulse would (about 1.9 µs). This was a hypothesis so far; in the simulation it follows from the connections.
+- **Both read currents together:** the switches of both axes conduct together for 165 ns, with maximum delays only for 79 ns. A core needs both currents to switch, so this is the time that counts for reading.
+- **Every address selects one path:** seen from the driver board, all 32 combinations on each axis switch exactly one path for reading and one for writing, through the same line in opposite directions. Whether each path reaches a drive wire is decided on the core board, which is not part of this simulation.
+- **The clear pulse is short:** about 43 ns at IC34 pin 5, where the data sheet asks for at least 40 ns. The figure depends on the switching level of IC35, *assumed* 1.5 V.
+
+## How to drive it
+
+This follows from the simulation; nobody has tried it, and the supply voltages of the module are still unknown.
+
+1. Set the cycle type with A5, A6, A9 and A10 (table below). A4 is high.
+2. Put the address on A13–A22. It has to be stable from 7 to 32 ns after the start edge (23 to 48 ns with maximum delays); after that it is held.
+3. Give A24 a pulse of at least 40 ns. It has to be low again before the clear ends, about 985 ns after the start edge in a full cycle, otherwise the board starts again by itself.
+4. Wait for the end of the cycle.
+
+| Cycle | A5 | A6 | A9 | A10 | Start edge to end |
+|---|---|---|---|---|---|
+| read and write back | L | L | H | H | 973 ns |
+| read only | H | L | L | H | 524 ns |
+| write only | L | H | L | H | 531 ns |
+| not usable | L | L | L | H | read and write switches overlap by about 200 ns, a source works against a sink |
+
+With A9 and A10 both high and A6 high nothing is read or written; the window then ends by the pulse of IC34 itself. With A5 and A6 both high the board does not start. The cycle names are *assumed*, the switching behind them is calculated. Where the levels come from on the card edge is listed in [what follows from joining the two boards](module_equations.md#card-edge-inputs); for A24 no source has been found yet.
+
+## What the factory changes did
+
+With the original wiring put back in a copy of the netlist:
+
+- **Wire at IC33:** the write switches conduct for 227 ns instead of 167 ns. With maximum delays it is 205 ns instead of 94 ns. *Assumed:* slow parts left too little write current, and the wire fixed that.
+- **Wire at IC30:** no difference in the cycle, if IC30 pin 5 was fed from IC34 Q̄ before (*assumed*). Its reason stays open.
 
 ## Equations of the joined boards
 
@@ -55,21 +89,40 @@ Delays in ns, typical / maximum, at 5 V and 25 °C:
 |---|---|---|---|
 | 7404 | 12 / 22 | 8 / 15 | TI SN7404, SDLS029C |
 | 74H04 | 6 / 10 | 6.5 / 10 | TI TTL Data Book, p. 6-3 |
+| 74H00 | 5.9 / 10 | 6.2 / 10 | TI TTL Data Book, p. 6-3 |
 | 7411 | – / 27 | – / 19 | National DM7411 (1989) |
 | 74H11 | 7.6 / 12 | 8.8 / 12 | TI TTL Data Book, p. 6-11 |
 | 7437 | 13 / 22 | 8 / 15 | TI TTL Data Book, p. 6-21 |
-| 74121, A to Q and Q̄ | 45 / 70 | 50 / 80 | TI TTL Data Book, p. 6-66 |
-| 74121, B to Q and Q̄ | 35 / 55 | 40 / 65 | TI TTL Data Book, p. 6-66 |
+| 74H50 | 6.8 / 11 | 6.2 / 11 | TI TTL Data Book, p. 6-41 |
+| 7442, 2 levels | 10 / 25 | 14 / 25 | TI TTL Data Book, p. 7-17 |
+| 7442, 3 levels | 17 / 30 | 17 / 30 | TI TTL Data Book, p. 7-17 |
+| 7475, D to Q | 16 / 30 | 14 / 25 | TI TTL Data Book, p. 7-37 |
+| 7475, enable to Q | 16 / 30 | 7 / 15 | TI TTL Data Book, p. 7-37 |
 
-TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, pages dated 10/76. The pulse width of the 74121 is tw = ln 2 · R · C ≈ 0.7 · R · C (p. 6-64).
+| Type | From | Delay | Source |
+|---|---|---|---|
+| 74121 | A to Q, Q̄ | 45 / 70, 50 / 80 | TI TTL Data Book, p. 6-66 |
+| 74121 | B to Q, Q̄ | 35 / 55, 40 / 65 | TI TTL Data Book, p. 6-66 |
+| 74122 | A to Q, Q̄ | 22 / 33, 30 / 40 | TI TTL Data Book, p. 6-78 |
+| 74122 | B to Q, Q̄ | 19 / 28, 27 / 36 | TI TTL Data Book, p. 6-78 |
+| 74122 | clear to Q, Q̄ | 18 / 27, 30 / 40 | TI TTL Data Book, p. 6-78 |
+| SN75325 | source on, off | 35 / 50 | TI Memory Interface Data Book, p. 200 |
+| SN75325 | sink on, off | 20 / 45 | TI Memory Interface Data Book, p. 200 |
+| SN75453B | on, off | 16 / 25, 18 / 25 | TI Interface Circuits Data Book, p. 4-57 |
+
+TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, pages dated 10/76. The pulse width of the 74121 is tw = ln 2 · R · C ≈ 0.7 · R · C (p. 6-64), that of the 74122 tw = 0.32 · R · C · (1 + 0.7 / R) with R in kΩ and C in pF (p. 6-81).
 
 ## Limits
 
 - **Pulse width at 100 pF:** Fairchild's DM74121 data sheet gives the formula for capacitors above 1000 pF and refers to curves below that. At TI's test point of 100 pF and 10 kΩ it gives 693 ns, against 600–800 ns in the table, so ±15 % is realistic.
+- **Pulse width of IC34:** the 74122 formula also holds above 1000 pF only. *Assumed:* 24.7 pF are added to C23, so that the formula gives the 45 ns the data sheet lists without a capacitor. It then also fits the other test point (1000 pF) and the curve on p. 6-81. The width only matters when the clear does not come.
+- **Clear pulse:** calculated with a switching level of 1.5 V and the middle of the short-circuit current of IC29 (p. 6-39). With 2.0 V, the highest level a TTL input may need, it would be about 20 ns.
 - **VCC_TIM:** set to 4.7 V (*assumed*). That is just below the 4.75 V minimum of the 74 series; the delays used are those for 5 V.
 - **R29:** the board file says 2.9 kΩ, the part *measured* 2.966 kΩ in circuit. With the measured value the pulse is about 5 ns longer.
 - **IC36:** no legible type, taken as a 74121 from its wiring. Its [diode test](driver_board.md#parts) differs from IC31, so the part itself may be faulty.
-- **Inputs:** IC29 pin 6, IC34 Q and `A1_TRIG_B1` come from outside the simulated part and are set by hand.
+- **IC33:** the 7411 has only maximum delays on file, used for both columns. A 74H11 would start `STROBE_A` 19 ns earlier and make it 9 ns longer.
+- **Maximum delays:** all parts at their limit at once is the worst case, not a likely one.
+- **Contacts:** what the core board puts on them is set by hand.
 
 ## Checking it
 
@@ -83,7 +136,7 @@ node tools/module_equations.js --check                                          
 
 A git hook (`.githooks/pre-commit`) does this by itself at every commit that touches the schematics, the driver board or these files, and shows which equations changed. It has to be switched on once per clone: `git config core.hooksPath .githooks`.
 
-`check_sim_probe.js` compares the simulated times with sums written out from the data sheet values (14 checks, all passing on 25 December 2026). It shows that the simulation adds up correctly, not that the board behaves this way. `module_equations.js` compares every shortened equation with the full truth table of its gates.
+`check_sim_probe.js` compares the simulated times with sums written out from the data sheet values (56 checks, all passing on 25 December 2026): the whole cycle, the other cycle types, all addresses, and that broken limits are reported. It shows that the simulation adds up correctly, not that the board behaves this way. `module_equations.js` compares every shortened equation with the full truth table of its gates.
 
 ## Why not Verilog
 
@@ -91,4 +144,4 @@ The maintainer suggested a hardware description language such as Verilog. It wou
 
 ## Next
 
-The plan is to add IC34 with its clear path, IC31 with delay line 1 and strobe B, so that a whole cycle runs without inputs set by hand. After that it can replace the hand-written logic of the interactive model. The core board can follow the same way once it is traced; the functions of its ICs are already in the part library, their delays are not.
+The simulation can now replace the hand-written logic of the interactive model. The core board can follow the same way once it is traced; the functions of its ICs are already in the part library, the delays of 74H01, 74H74 and SN7524 are not.
