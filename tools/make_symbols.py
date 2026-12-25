@@ -18,7 +18,11 @@ Core board parts, where the pin functions come from:
   2N4919    onsemi data sheet 2N4918/D, case 77, style 1: E C B
   2N1132    Central Semiconductor data sheet of the sister type 2N1131, TO-39:
             E B C; no 2N1132 data sheet seen
-None of these is cross-checked against the core board yet: its copper is not traced.
+The wiring traced on the core board so far fits these pinouts.
+
+The core board schematic is drawn by function, so some of its parts are also
+there split into units: SN7524, SN75453, R_Array_?_Units, CARD_EDGE_96_Units.
+The block symbols of the same parts stay for the driver board and for lists.
 
 Usage: python3 make_symbols.py [out.kicad_sym]
 
@@ -186,6 +190,65 @@ def block(name, desc, fp, left, right, ref="IC"):
                   ref_at=(-half, top + P + 1.27), val_at=(-half, bot - P - 1.27))
 
 
+def multi(name, ref, desc, footprint, units, pin_names=False, pin_numbers=True):
+    """Symbol split into units; units = [(body, pins), ...], one entry per unit."""
+    s = symbol(name, ref, name, desc, footprint, "", "", pin_names, pin_numbers, (0, 7.62), (0, -7.62))
+    head = s[:s.index(f'\t\t(symbol "{name}_0_1"')]
+    return head + "".join(f'\t\t(symbol "{name}_{i}_1"\n{body}{pins}\t\t)\n'
+                          for i, (body, pins) in enumerate(units, 1)) + "\t\t(embedded_fonts no)\n\t)\n"
+
+
+def sn7524_units():
+    """Two amplifiers and the supply and reference pins."""
+    def amp(a1, a2, s, w):
+        return (poly([(-5.08, 6.35), (-5.08, -6.35), (6.35, 0), (-5.08, 6.35)], "background"),
+                pin(a1, "A1", I, -7.62, 2.54, 0) + pin(a2, "A2", I, -7.62, -2.54, 0)
+                + pin(s, "S", I, 0, -7.62, 90, 4.09) + pin(w, "W", O, 10.16, 0, 180, 3.81))
+    supply = (rect(-7.62, 10.16, 7.62, -10.16),
+              pin(5, "+Vref", I, -10.16, 7.62, 0) + pin(4, "-Vref", I, -10.16, 0, 0)
+              + pin(1, "Cext", PS, -10.16, -7.62, 0) + pin(16, "VCC+", PW, 10.16, 7.62, 180)
+              + pin(8, "VCC-", PW, 10.16, 2.54, 180) + pin(9, "GND1", PW, 10.16, -2.54, 180)
+              + pin(13, "GND2", PW, 10.16, -5.08, 180) + pin(10, "NC", PS, 10.16, -7.62, 180))
+    desc, fp = TYPES["7524"][:2]
+    return multi("SN7524", "IC", desc, fp, [amp(2, 3, 15, 14), amp(6, 7, 11, 12), supply], pin_names=True)
+
+
+def sn75453_units():
+    """Two OR gates with open collector and the supply pins."""
+    def gate(a, b, y):
+        return (arc((-3.81, -3.81), (-2.589, 0), (-3.81, 3.81)) + arc((3.81, 0), (2.186, 2.609), (-0.612, 3.81))
+                + arc((-0.612, -3.81), (2.186, -2.59), (3.81, 0))
+                + poly([(-3.81, 3.81), (-0.612, 3.81)]) + poly([(-3.81, -3.81), (-0.612, -3.81)]),
+                pin(a, "A", I, -7.62, 2.54, 0, 4.62) + pin(b, "B", I, -7.62, -2.54, 0, 4.62)
+                + pin(y, "Y", OC, 7.62, 0, 180, 3.81))
+    supply = (rect(-5.08, 5.08, 5.08, -5.08),
+              pin(8, "VCC", PW, 0, 10.16, 270, 5.08) + pin(4, "GND", PW, 0, -10.16, 90, 5.08))
+    desc, fp = TYPES["75453"][:2]
+    return multi("SN75453", "IC", desc, fp, [gate(2, 1, 3), gate(6, 7, 5), supply])
+
+
+def resistor_array_units(n):
+    """The resistor array with one unit per resistor. Pin 1 of the bus is on every
+    resistor, the last unit holds the other bus pins."""
+    total = n + n // 4 + 1
+    bus = list(range(1, total + 1, 5))
+    free = [i for i in range(1, total + 1) if i not in bus]
+    units = [(rect(-1.016, 2.54, 1.016, -2.54, "none"),
+              pin(num, f"R{i}", PS, 0, 5.08, 270) + pin(1, "COM", PS, 0, -5.08, 90)) for i, num in enumerate(free, 1)]
+    rest = bus[1:]
+    units.append((rect(-1.27, 0, len(rest) * 5.08 - 3.81, -1.27),
+                  "".join(pin(num, "COM", PS, i * 5.08, 2.54, 270) for i, num in enumerate(rest))))
+    return multi(f"R_Array_{n}_Units", "RN", f"{n} resistors on a common bus wire, one unit per resistor; "
+                 f"bus on pins {', '.join(map(str, bus))}", f"umacore:R_Array_{n}_Bussed_P2.54mm_Standing", units)
+
+
+def card_edge_units():
+    """The card edge with one unit per contact; the contact number shows in the box."""
+    return multi("CARD_EDGE_96_Units", "P", "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front",
+                 "umacore:con-edge-96", [(rect(-6.35, 1.016, 0, -1.016), pin(i, f"P1.{i}", PS, 2.54, 0, 180))
+                                         for i in range(1, 97)], pin_names=True, pin_numbers=False)
+
+
 def diode_array(common):
     """Eight diodes on a common bus bar (core board matrices CL-X00, CL-Y00).
     common = "K" (cathodes on the bus) or "A" (anodes on the bus). Pin 1 is the bus,
@@ -320,6 +383,8 @@ def main():
     parts.append(block("CARD_EDGE_96", "Card edge 2x48: odd pins on the back, even pins on the front",
                        "umacore:con-edge-96", [(i, "~", PS) for i in range(1, 97, 2)],
                        [(i, "~", PS) for i in range(2, 97, 2)], ref="P"))
+    # core board parts split into units
+    parts += [sn7524_units(), sn75453_units(), resistor_array_units(4), resistor_array_units(8), card_edge_units()]
     parts.append(")\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write("".join(parts))

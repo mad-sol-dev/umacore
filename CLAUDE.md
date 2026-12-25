@@ -74,6 +74,9 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 - `kicad/driver_board/driver_board.kicad_pcb` is the primary record: the traced copper.
   The schematic `kicad/driver_board/driver_board.kicad_sch` is hand-edited by the
   maintainer and is the reference for netlist checks.
+- `kicad/core_board/core_board.kicad_sch` was generated from the copper once and
+  is hand-edited since: never regenerate it, add connections one by one. A wire
+  needs copper on the board; assumed links are dashed orange graphics.
 - Scripts read the file on disk, not the open editor. Save in KiCad first.
   Close the schematic editor before a script writes a schematic.
 - `*.lck` files mean KiCad has the project open.
@@ -99,6 +102,7 @@ Run what the change touches:
 |---|---|
 | board copper or net names | `python3 tools/board_nets.py kicad/driver_board/driver_board.kicad_pcb` (copper vs. stored nets; works on `kicad/core_board/core_board.kicad_pcb` too) |
 | core board copper | `python3 tools/check_core_board.py kicad/core_board/core_board.kicad_pcb` (copper against the assumed structure of the ten bits; must show 0 conflicts, "open" is a place to look at) |
+| core board copper or schematic | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/core.net kicad/core_board/core_board.kicad_sch` then `python3 tools/check_core_schematic.py /tmp/core.net kicad/core_board/core_board.kicad_pcb` (pin by pin; after new tracks the "COPPER ONLY" lines are what to add to the schematic) |
 | board, anything visible | `python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb` (regenerates `docs/net_highlight/`) |
 | schematic or the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |

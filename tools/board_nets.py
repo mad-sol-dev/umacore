@@ -375,8 +375,8 @@ def build_groups(items):
                 dsu.union(i, j)
 
     # pads touching a zone fill: pad centre inside the fill (solid connection)
-    # or a fill vertex on the pad (thermal spoke ends); other-net pads keep the
-    # zone clearance and do not match
+    # or a fill vertex on the pad (thermal spoke ends) or a fill edge that reaches
+    # into the pad; other-net pads keep the zone clearance and do not match
     zones = [i for i, it in enumerate(items) if it.kind == "zone"]
     for i, it in enumerate(items):
         if it.kind != "pad":
@@ -387,7 +387,9 @@ def build_groups(items):
             if not it.on(z.layer):
                 continue
             if point_in_poly(it.c, z.poly) or any(
-                    x0 <= v[0] <= x1 and y0 <= v[1] <= y1 and it.hit(v, ZONE_TOL) for v in z.poly):
+                    x0 <= v[0] <= x1 and y0 <= v[1] <= y1 and it.hit(v, ZONE_TOL) for v in z.poly) or (
+                    z.bbox[0] <= x1 and x0 <= z.bbox[2] and z.bbox[1] <= y1 and y0 <= z.bbox[3]
+                    and z.dist(it.c) < min(it.w, it.h) / 2):
                 dsu.union(i, zi)
     return dsu, grid
 
