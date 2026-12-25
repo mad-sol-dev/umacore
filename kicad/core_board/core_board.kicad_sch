@@ -9107,7 +9107,7 @@
 		)
 	)
 	(symbol
-		(lib_id "umacore:D_Array_8_CommonK")
+		(lib_id "umacore:D_Array_8_CommonA")
 		(at 302.26 55.88 0)
 		(unit 1)
 		(in_bom yes)
@@ -9122,7 +9122,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK"
+		(property "Value" "D_Array_8_CommonA"
 			(at 302.26 67.31 0)
 			(effects
 				(font
@@ -9130,7 +9130,7 @@
 				)
 			)
 		)
-		(property "Footprint" "umacore:D_Array_8_CommonK_P2.54mm_Standing"
+		(property "Footprint" "umacore:D_Array_8_CommonA_P2.54mm_Standing"
 			(at 302.26 55.88 0)
 			(hide yes)
 			(effects
@@ -9148,7 +9148,7 @@
 				)
 			)
 		)
-		(property "Description" "8 diodes, cathodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonK_P2.54mm_Standing / _P5.08mm_Standing"
+		(property "Description" "8 diodes, anodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonA_P2.54mm_Standing / _P5.08mm_Standing"
 			(at 302.26 55.88 0)
 			(hide yes)
 			(effects
@@ -9167,7 +9167,7 @@
 		)
 	)
 	(symbol
-		(lib_id "umacore:D_Array_8_CommonA")
+		(lib_id "umacore:D_Array_8_CommonK")
 		(at 302.26 91.44 0)
 		(unit 1)
 		(in_bom yes)
@@ -9182,7 +9182,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonA"
+		(property "Value" "D_Array_8_CommonK"
 			(at 302.26 102.87 0)
 			(effects
 				(font
@@ -9190,7 +9190,7 @@
 				)
 			)
 		)
-		(property "Footprint" "umacore:D_Array_8_CommonA_P2.54mm_Standing"
+		(property "Footprint" "umacore:D_Array_8_CommonK_P2.54mm_Standing"
 			(at 302.26 91.44 0)
 			(hide yes)
 			(effects
@@ -9208,7 +9208,7 @@
 				)
 			)
 		)
-		(property "Description" "8 diodes, anodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonA_P2.54mm_Standing / _P5.08mm_Standing"
+		(property "Description" "8 diodes, cathodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonK_P2.54mm_Standing / _P5.08mm_Standing"
 			(at 302.26 91.44 0)
 			(hide yes)
 			(effects
@@ -9227,7 +9227,7 @@
 		)
 	)
 	(symbol
-		(lib_id "umacore:D_Array_8_CommonK")
+		(lib_id "umacore:D_Array_8_CommonA")
 		(at 302.26 127 0)
 		(unit 1)
 		(in_bom yes)
@@ -9242,7 +9242,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK"
+		(property "Value" "D_Array_8_CommonA"
 			(at 302.26 138.43 0)
 			(effects
 				(font
@@ -9250,7 +9250,7 @@
 				)
 			)
 		)
-		(property "Footprint" "umacore:D_Array_8_CommonK_P2.54mm_Standing"
+		(property "Footprint" "umacore:D_Array_8_CommonA_P2.54mm_Standing"
 			(at 302.26 127 0)
 			(hide yes)
 			(effects
@@ -9268,7 +9268,7 @@
 				)
 			)
 		)
-		(property "Description" "8 diodes, cathodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonK_P2.54mm_Standing / _P5.08mm_Standing"
+		(property "Description" "8 diodes, anodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonA_P2.54mm_Standing / _P5.08mm_Standing"
 			(at 302.26 127 0)
 			(hide yes)
 			(effects
@@ -9287,7 +9287,7 @@
 		)
 	)
 	(symbol
-		(lib_id "umacore:D_Array_8_CommonA")
+		(lib_id "umacore:D_Array_8_CommonK")
 		(at 302.26 162.56 0)
 		(unit 1)
 		(in_bom yes)
@@ -9302,7 +9302,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonA"
+		(property "Value" "D_Array_8_CommonK"
 			(at 302.26 173.99 0)
 			(effects
 				(font
@@ -9310,7 +9310,7 @@
 				)
 			)
 		)
-		(property "Footprint" "umacore:D_Array_8_CommonA_P2.54mm_Standing"
+		(property "Footprint" "umacore:D_Array_8_CommonK_P2.54mm_Standing"
 			(at 302.26 162.56 0)
 			(hide yes)
 			(effects
@@ -9328,7 +9328,7 @@
 				)
 			)
 		)
-		(property "Description" "8 diodes, anodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonA_P2.54mm_Standing / _P5.08mm_Standing"
+		(property "Description" "8 diodes, cathodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonK_P2.54mm_Standing / _P5.08mm_Standing"
 			(at 302.26 162.56 0)
 			(hide yes)
 			(effects

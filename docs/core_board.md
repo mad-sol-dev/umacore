@@ -56,7 +56,7 @@ Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 ## Open
 
 - Trace the tracks in KiCad and draw the schematic alongside, since unconnected pins show where tracks are still missing.
-- The diode matrices are next: which bar goes to which contact ([diode matrices](core_plane.md#diode-matrices)).
+- The diode matrices are traced; one pair of bars, CL-X2 and CL-X3, does not fit its contacts yet ([bars and contacts](core_plane.md#bars-and-contacts)).
 - The pinout of the card edge and the supply voltages.
 - Why there are 20 inhibit driver channels for ten I lines, two per line.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).

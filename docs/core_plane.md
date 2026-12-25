@@ -132,7 +132,7 @@ Wire length (*assumed*): on the mirrored path the wires on A59 run almost the fu
 
 ## Diode matrices
 
-Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts through two diodes. The tracks from the bars to the contacts are partly drawn in KiCad, see [bars and contacts](#bars-and-contacts-drawn-so-far).
+Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts through two diodes. All these tracks are drawn in KiCad, see [bars and contacts](#bars-and-contacts).
 
 <table><tr>
 <td align="center" valign="top"><a href="../photos/core_plane/diode_matrix_cl_y00.jpg"><img src="../photos/core_plane/diode_matrix_cl_y00.jpg" width="200"></a><br><sub>CL-Y00: two blocks of four bars with standing diodes; the fingers <code>WR</code> come in from the left</sub></td>
@@ -141,14 +141,14 @@ Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts thr
 | Item | Finding | Source |
 |---|---|---|
 | Bars | 8 bars per matrix, 8 standing diodes per bar; in KiCad `CL-X0`–`CL-X7` and `CL-Y0`–`CL-Y7` | *read* by the maintainer (KiCad placement) |
-| Diode pitch, CL-X00 | 5.08 mm along the full height, four wire-end pitches: one bar reaches every fourth `WL` end | *read* by the maintainer (KiCad placement); the "every fourth" *assumed* |
-| Diode pitch, CL-Y00 | two blocks of four bars, upper and lower half, diodes at 2.54 mm: one bar reaches every second `WR` end within one half | *read* by the maintainer (KiCad placement); the "every second" *assumed* |
-| Bars and groups | 8 bars = 4 groups × (source bar, sink bar). The two bars of a group reach the same 8 wire ends, each end has one diode in each | *assumed* |
+| Diode pitch, CL-X00 | 5.08 mm along the full height, four wire-end pitches: one bar reaches every fourth `WL` end | pitch *read* by the maintainer (KiCad placement), the "every fourth" *traced* |
+| Diode pitch, CL-Y00 | two blocks of four bars, upper and lower half, diodes at 2.54 mm: one bar reaches every second `WR` end within one half | pitch *read* by the maintainer (KiCad placement), the "every second" *traced* |
+| Bars and groups | 8 bars = 4 groups × (source bar, sink bar). The two bars of a group reach the same 8 wire ends, each end has one diode in each | *traced* |
 | Diode side | at a source contact the diodes have their anode on the bar (current flows from the bar into the wire), at a sink contact the cathode | *assumed* |
 | Four groups per line switch | the four wire ends of one line switch lie in four different groups. CL-X00: neighbouring ends `WL1`–`WL4` (A44), one per position modulo 4. CL-Y00: `WR1`, `WR2`, `WR31`, `WR32` (A59) are odd and even in the upper and in the lower half, so in four different groups | *assumed* |
 | First readings | a bar with the cathodes on it goes to A36; one bar goes to A42, the next to A41, then two contacts are skipped. A35, named once, carries VCC_TIM on the driver board; A37 is expected there | *read* by the maintainer, first look |
-| Anode and cathode bars | the anodes sit on the bar at CL-X0, CL-X2, CL-X4, CL-X6 and CL-Y1, CL-Y3, CL-Y5, CL-Y7 (`D_Array_8_CommonA` in KiCad), the cathodes at the other eight (`D_Array_8_CommonK`); from the diode bands | *read* by the maintainer |
-| Fits the expectation | four anode and four cathode bars per matrix, alternating; the anode bars should go to the source contacts, the cathode bars to the sink contacts | *assumed* |
+| Anode and cathode bars | the anodes sit on the bar at CL-X0, CL-X2, CL-X4, CL-X6 and CL-Y0, CL-Y2, CL-Y5, CL-Y7 (`D_Array_8_CommonA` in KiCad), the cathodes at the other eight (`D_Array_8_CommonK`); from the diode bands | *read* by the maintainer |
+| Fits the expectation | four anode and four cathode bars per matrix, in pairs of one each; the anode bars should go to the source contacts, the cathode bars to the sink contacts. True for all but CL-X2 and CL-X3 | *assumed* |
 | KiCad parts | both kinds have footprint, symbol and 3D model in the umacore library; pad and pin 1 is the bar, 2–9 the free diode ends | *traced* (KiCad library) |
 
 Group contacts and what each bar should carry. Net names from the driver board, set 2 likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
@@ -164,20 +164,20 @@ Group contacts and what each bar should carry. Net names from the driver board, 
 | A42 | `A42_GRP1_2_SRC` | anode | net *traced*, diode side *assumed* |
 | A43 | `A43_GRP1_2_SNK` | cathode | net *traced*, diode side *assumed* |
 
-### Bars and contacts drawn so far
+### Bars and contacts
 
-| Contact | Bar | Diode side at the bar fits the contact | Source |
-|---|---|---|---|
-| A38 sink, A39 source | CL-X5, CL-X4 | yes | *traced* |
-| A42 source, A43 sink | CL-X3, CL-X2 | **no**, both the other way round | *traced* |
-| A60 sink, A61 source | CL-Y3, CL-Y2 | **no**, both the other way round | *traced* |
-| A62 sink, A63 source | CL-Y1, CL-Y0 | **no**, both the other way round | *assumed* (Claude, component-side scan: the last piece lies hidden under the core plane, but the three tracks to A61, A62 and A63 keep their order) |
-| A64 sink, A65 source | CL-Y4, CL-Y5 | yes | *traced* |
-| A66 sink, A67 source | CL-Y6, CL-Y7 | yes | *traced* |
+| Contact | Bar | Wire ends | Diode side at the bar fits the contact | Source |
+|---|---|---|---|---|
+| A36 sink, A37 source | CL-X1, CL-X0 | `WL1`, `WL5` … `WL29` | yes | *traced* |
+| A42 source, A43 sink | CL-X3, CL-X2 | `WL2`, `WL6` … `WL30` | **no**, both the other way round | *traced* |
+| A38 sink, A39 source | CL-X5, CL-X4 | `WL3`, `WL7` … `WL31` | yes | *traced* |
+| A40 source, A41 sink | CL-X6, CL-X7 | `WL4`, `WL8` … `WL32`, the last one through the wire link CL-X_00 | yes | *traced* |
+| A60 sink, A61 source | CL-Y3, CL-Y2 | `WR2`, `WR4` … `WR16` | yes | *traced* |
+| A62 sink, A63 source | CL-Y1, CL-Y0 | `WR1`, `WR3` … `WR15` | yes | *traced* |
+| A64 sink, A65 source | CL-Y4, CL-Y5 | `WR17`, `WR19` … `WR31` | yes | *traced* |
+| A66 sink, A67 source | CL-Y6, CL-Y7 | `WR18`, `WR20` … `WR32`, the last one through the wire link CL-Y_00 | yes | *traced* |
 
-All four bars of the upper block CL-Y0–CL-Y3 disagree in the same way, the lower block agrees. One cause would explain that better than single swapped tracks: anodes and cathodes of the upper block read the wrong way round, and the same at CL-X2 and CL-X3 (*assumed*). A look at the diode bands there decides it.
-
-In the drawing A43 also touches CL-X0; whether the track is right is open.
+The nets and tracks are *traced*, the diode side is the maintainer's reading of the bands. The upper block CL-Y0–CL-Y3 was first drawn with anodes and cathodes swapped; the maintainer corrected it from the bands (*read*), and since then it fits. CL-X2 and CL-X3 are the only pair left that does not. Either their bands are drawn the wrong way round as well, or the tracks to A42 and A43 are swapped; the bands decide it.
 
 ## Wire ends and pad names
 
@@ -217,5 +217,5 @@ In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`
 - The copper path inside the plane: the logic and the photos from the left both give the turn into the other half. Still open: the order within a finger pair (nested or crossed in the bundle). An electrical cross-check, not needed: `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path; the mirrored path expects about 0.6 Ω less.
 - Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.
 - I and S: the tracks to the SN75453 and SN7524 are drawn, except the link of I8 through CL-I1. The resistance from `WIN9` to `WIP9` would show whether one pair is one winding.
-- The diode matrices: the diode bands at CL-Y0–CL-Y3, CL-X2 and CL-X3 ([bars and contacts](#bars-and-contacts-drawn-so-far)); the tracks still missing to A36, A37, A40, A41, A62 and A63 and to the wire ends `WL`; then a check in `tools/` of the rules in [diode matrices](#diode-matrices); a diode test from a few wire ends to the group contacts, both polarities, confirms it on the board.
+- The diode matrices: the diode bands at CL-X2 and CL-X3 ([bars and contacts](#bars-and-contacts)); a check in `tools/` of the rules in [diode matrices](#diode-matrices); a diode test from a few wire ends to the group contacts, both polarities, confirms it on the board.
 - The round-trip column of the first measurement sheet: its values lie 0.3–0.5 Ω above the sum of two one-way values. With 0.28 Ω test leads a round trip should read below that sum, as the finger-to-finger values do; the second probe point is not recorded.
