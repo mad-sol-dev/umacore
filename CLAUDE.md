@@ -128,6 +128,11 @@ and the README. `grep -rn` for the old value finds them.
 Each IC is described once, in `LIB` in `docs/sim_probe.html`: no second part
 library and no second simulator.
 
+`/umacare` (`.claude/skills/umacare/`) is the caretaker: it looks for statements
+that newer commits have overtaken, repairs the clear ones in its own commit and
+lists the rest. Only the maintainer starts it. Project knowledge belongs in this
+file, not in the skill.
+
 A check that prints nothing or "all OK" proves only as much as its claims
 cover. When adding a claim to `check_model_nets.py`, make it fail once on
 purpose to see that it can.
