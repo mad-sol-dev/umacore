@@ -77276,7 +77276,7 @@
 				)
 			)
 		)
-		(property "Value" "R?"
+		(property "Value" "1k 1%"
 			(at 551.18 167.8 0)
 			(show_name no)
 			(do_not_autoplace no)

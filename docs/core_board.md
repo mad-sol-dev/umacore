@@ -68,6 +68,17 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 
 The equations of all signals that cross the two boards are derived by a script, see [what follows from joining the two boards](module_equations.md); the list there also shows which contacts have no source yet.
 
+**When the sense strobe comes** (*calculated*). The pulse of IC5 is set by R12, R13 and C3. R12 reads 0.9975 kΩ and 1.0010 kΩ with the leads swapped, R13 0.8291 kΩ (*measured* by the maintainer in circuit, 26 December 2026); R12 is one of the 1 % resistors, so 1.00 kΩ. With C3 = 47 pF (*assumed* from the marking) the pulse is ln 2 × 1.83 kΩ × 47 pF ≈ 60 ns. Counted from the start edge on A24, with typical delays:
+
+| Step | Time |
+|---|---|
+| both read currents on ([one cycle](netlist_simulation.md#one-cycle)) | 229 ns |
+| A7 rises 188 ns, IC5 follows after 35 ns and ends its pulse 60 ns later | 283 ns |
+| sense strobe, through IC3C and IC2E, about 60 ns long | 295 to 355 ns |
+| read currents off | 395 ns |
+
+So the sense amplifiers look 65 to 125 ns after both currents have been switched on, and are done 40 ns before they go off. At these small values a 74121 can be off by about a third (70 to 150 ns at the test point 80 pF / 2 kΩ in the data sheet); that moves the strobe by about 20 ns either way and it still fits. With all delays at their maximum at once it would come too late: it would start at 465 ns, and the read currents go off at 469 ns.
+
 Read this way P1.64 low means read and restore, P1.64 high means write new data. Since A70 is P1.64 as well, clear and clock cannot meet in the same cycle: with P1.64 low the clock gate is shut. P1.66 only pulses when reading. Whoever reads has to take the word from the card edge before the cycle ends; P1.66 may be the pulse for that.
 
 ## Open
@@ -101,7 +112,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | Q2 | Motorola 2N4919, also "339" (rest of that line not read); TO-126, screwed down | power transistor | pass transistor of the drive voltage, see [temperature compensation](#temperature-compensation) |
 | CR2 | 1N4003 | rectifier diode | from the collector of Q2 back to A68 (*traced*), protects Q2 when A68 drops first |
 | RT1 | no marking found; silkscreen "RT1" | barrel-shaped body with radial leads, lead pitch about 2.5 mm (pitch *measured* by the maintainer), lying at the top edge of the core plane; two tinned tracks run from it to the right, towards IC31 (*read* by the maintainer) | presumably an NTC for temperature compensation (*assumed*) |
-| C1, C3 | "CM05ED470J03", "47 ±5% 500V" (*read* by the maintainer) | dipped mica capacitor, 47 pF ±5 %, 500 V (pF from the usual mica marking, *assumed*) | C1 compensates IC31, between pins 6 and 7; C3 sets the pulse of IC5 together with R12 (both *traced*) |
+| C1, C3 | "CM05ED470J03", "47 ±5% 500V" (*read* by the maintainer) | dipped mica capacitor, 47 pF ±5 %, 500 V (pF from the usual mica marking, *assumed*) | C1 compensates IC31, between pins 6 and 7; C3 sets the pulse of IC5 together with R12 and R13 (both *traced*) |
 | C2 | hermetically sealed, value not read (*read* by the maintainer) | tantalum capacitor (*read* by the maintainer) | buffer at A68, the input of IC31; the value follows from the circuit if it is ever needed, so it stays soldered in |
 | L1, L3 | green cylindrical body, the same colour bands on both: broad silver, grey, a faint greenish one, red, silver (Claude's reading of the scan, *assumed*; the faint band also seen by the maintainer) | inductor, probably 8.2 µH ±10 %, taking the faint band as gold = decimal point (*assumed*). In circuit at 1 kHz: L1 1 µH, 0.65 Ω; L3 7.1 µH, 0.716 Ω (*measured* by the maintainer); at 1 kHz the reactance is far below the resistance, so the inductances are only a rough check | L1 filters +5V for the sense amplifiers, L3 the supply of their threshold dividers from A69 (both *traced*) |
 | RN1–RN3 | "CGW", "RN55D", "1210F" (Claude's reading of the maintainer's photo of RN2, *assumed*; RN1 and RN3 not in the photo) | 4 (RN1) or 8 (RN2, RN3) standing metal film resistors on a common bus wire, 121 Ω ±1 % each (*assumed*, from the marking) | presumably the termination of the sense lines at the SN7524 inputs (*assumed*) |

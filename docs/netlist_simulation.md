@@ -59,7 +59,7 @@ This follows from the simulation; nobody has tried it, and the supply voltages o
 | write only | L | H | L | H | 531 ns |
 | not usable | L | L | L | H | read and write switches overlap by about 200 ns, a source works against a sink |
 
-With A9 and A10 both high and A6 high nothing is read or written; the window then ends by the pulse of IC34 itself. With A5 and A6 both high the board does not start. The cycle names are *assumed*, the switching behind them is calculated. Where the levels come from on the card edge is listed in [what follows from joining the two boards](module_equations.md#card-edge-inputs); for A24 no source has been found yet.
+With A9 and A10 both high and A6 high nothing is read or written; the window then ends by the pulse of IC34 itself. With A5 and A6 both high the board does not start. The cycle names are *assumed*, the switching behind them is calculated. Where the levels come from on the card edge is listed in [what follows from joining the two boards](module_equations.md#card-edge-inputs); A24 comes from P1.69.
 
 ## What the factory changes did
 
@@ -75,7 +75,7 @@ The maintainer's question was whether the two boards can be put together so that
 The equations follow from *traced* connections. What they mean is *assumed*:
 
 - **Read data is only there during the cycle.** The clear of the register is `D:IC34.Q@4 OR P1.11 OR P1.64`, active low. For a read P1.64 and P1.11 are low, so only the cycle window of IC34 keeps the clear off. About three gates after P1.67 has risen at the end of the cycle, the register is cleared again. No schematic shows this alone: the window is made on the driver board, the gate sits on the core board. The clear reaches all ten bits (*measured* and *traced*, [control logic](core_board.md#control-logic)).
-- **The strobe of the sense amplifiers** is `/C:IC5.Q@2 & C:IC5.Q@8`: a pulse of about six gates that starts when the pulse of IC5 on the core board ends. When that is depends on R12 there, whose value is not known yet.
+- **The strobe of the sense amplifiers** is `/C:IC5.Q@2 & C:IC5.Q@8`: a pulse of about six gates that starts when the pulse of IC5 on the core board ends. With R12 and R13 measured the strobe comes about 295 to 355 ns after the start edge, inside the time in which both read currents flow (229 to 395 ns, all *calculated*, see [control logic](core_board.md#control-logic)).
 - **Inhibit** has the same equation for every bit: on where the register holds a 0, from three gates after the IC36 pulse starts until ten gates after it ends. The write switches on strobe A conduct from seven gates after the start until three after the end. So the inhibit current surrounds the write current whatever the pulse width is, as long as the gates are about equally fast.
 - **P1.3 puts the word on the card edge.** All ten output gates get A1, which is P1.3 behind two inverters. The same signal has to be high for the cycle to start and for both strobes, so P1.3 looks like a module select (*assumed*).
 - **P1.66** is `NOT(/D:IC18.Q@1 & D:IC18.Q@7)`: low for about six gates after the pulse of IC18 on the driver board has ended, perhaps "data valid".
