@@ -79,7 +79,7 @@ The equations follow from *traced* connections. What they mean is *assumed*:
 - **Inhibit** has the same equation for every bit: on where the register holds a 0, from three gates after the IC36 pulse starts until ten gates after it ends. The write switches on strobe A conduct from seven gates after the start until three after the end. So the inhibit current surrounds the write current whatever the pulse width is, as long as the gates are about equally fast.
 - **P1.3 puts the word on the card edge.** All ten output gates get A1, which is P1.3 behind two inverters. The same signal has to be high for the cycle to start and for both strobes, so P1.3 looks like a module select (*assumed*).
 - **P1.66** is `NOT(/D:IC18.Q@1 & D:IC18.Q@7)`: low for about six gates after the pulse of IC18 on the driver board has ended, perhaps "data valid".
-- **What is missing** falls out as well: the only contact left with inputs but no source is A70. A17, A18 and the cycle start A24 come straight from the card edge, P1.47, P1.49 and P1.69, and the inhibit gate A12 goes out on P1.31 as well.
+- **What is missing** falls out as well: no contact is left with inputs but no source. A70 was the last one, it is P1.64 behind two inverters of the core board. A17, A18 and the cycle start A24 come straight from the card edge, P1.47, P1.49 and P1.69, and the inhibit gate A12 goes out on P1.31 as well.
 
 This is a derivation, not a proof that the module works: a connection drawn wrong gives a correctly derived wrong equation, and time is only counted in gates.
 

@@ -61,18 +61,16 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 |---|---|---|
 | Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches all ten sense amplifiers | a pulse of about six gate delays that starts when the IC5 pulse ends |
 | Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches all ten flip-flops (IC17 *traced*, IC13 to IC16 *measured* by the maintainer, continuity, 26 December 2026) | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
-| IC1 pin 8 | NOT(A25) OR (A70 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge at the start of a write |
+| Read or write, A70 | P1.64 behind two inverters, IC2A and IC2F (part of the track runs hidden under IC3). Goes to IC5, to the clock gate IC3A and over A70 to IC18 on the driver board | low = read: IC5 can make the sense strobe and IC18 the pulse on P1.66; high = write: the clock gate is open instead |
+| IC1 pin 8 | NOT(A25) OR (P1.64 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge at the start of a write |
 | Output enable, A1 | P1.3 behind two inverters of the driver board (A4 to A1). Reaches all ten output gates IC18 to IC20 (A1 to IC18 pin 1 *measured* by the maintainer, continuity, 26 December 2026; the tracks to IC20 pins 4 and 10 run hidden under IC20) | puts the register on the card edge while P1.3 is high. With P1.3 low the driver board also starts no cycle and blocks its strobes, so P1.3 looks like a module select |
 | P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
 
 The equations of all signals that cross the two boards are derived by a script, see [what follows from joining the two boards](module_equations.md); the list there also shows which contacts have no source yet.
 
-Read this way P1.64 low means read and restore, P1.64 high means write new data. A70 has to agree with it: with P1.64 low and A70 high, a full cycle would clear and clock the register at the same time. Whoever reads has to take the word from the card edge before the cycle ends; P1.66 may be the pulse for that.
+Read this way P1.64 low means read and restore, P1.64 high means write new data. Since A70 is P1.64 as well, clear and clock cannot meet in the same cycle: with P1.64 low the clock gate is shut. P1.66 only pulses when reading. Whoever reads has to take the word from the card edge before the cycle ends; P1.66 may be the pulse for that.
 
 ## Open
-
-- No source found yet for A70, an input on both boards.
-- IC31 pin 5 (reference bypass of the LM300) has no track so far.
 
 - The pinout of the card edge and the supply voltages.
 - Why there are 20 inhibit driver channels for ten I lines, two per line.
@@ -136,7 +134,7 @@ The SN75325 on the driver board only switch; the current follows from the drive 
 - Q2 (2N4919), screwed down, as the pass transistor carrying the drive current.
 - Q1 (2N1132) as the driver stage between IC31 and Q2.
 
-The loop is closed in copper (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). The output is taken between J21 and R11 and goes to A73, so this regulator makes VCC2 for the drivers on the driver board (*traced*; part of the track runs hidden under R11). IC31 pin 5 has no track so far.
+The loop is closed in copper (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). The output is taken between J21 and R11 and goes to A73, so this regulator makes VCC2 for the drivers on the driver board (*traced*; part of the track runs hidden under R11). IC31 pin 5 (reference bypass) is not connected, as the maintainer confirmed on the board (26 December 2026). That is a normal way to use the LM300: the pin only takes an optional capacitor against noise. The data sheet gives the output noise for both cases, 0.005 % without and 0.002 % with 0.1 µF (typical), and its circuits with an external PNP transistor leave the pin open. C1 with 47 pF between pins 6 and 7 is the value of those circuits, too.
 
 What the values give:
 

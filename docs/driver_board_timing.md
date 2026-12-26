@@ -59,7 +59,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 | A6 | IC35A → IC30A → IC34 A2, IC31 B; out on A26 | high | high: IC31 gets no edge, no read current |
 | A5 and A6 | | | both high: IC34 cannot start at all |
 | A9, A10 | IC32E/D → IC27 pin 9 (A27), IC27 pin 10 | high | both high: IC36 after delay line 1, end of cycle after delay line 3 |
-| A70 | IC18 A1/A2 | high | low: IC18 runs; high or open: IC18 blocked |
+| A70 | IC18 A1/A2; on the core board it is P1.64 behind two inverters | high | low: IC18 runs; high or open: IC18 blocked |
 | +5V | R25/R26 → IC33 pin 2 | | below about 3.7 V: both strobes blocked |
 
 With every input open nothing happens, since A5 and A6 then block IC34. With A5 and A6 both low and A9/A10 not both high, IC31 and IC36 start together and strobe A and strobe B overlap, source and sink of the same lines on at once; that setting is presumably not used.
@@ -94,7 +94,7 @@ IC31 timing: R22 + R24, 2.995 + 1.241 kΩ *measured*, 4.24 kΩ, C21 100 pF (assu
 
 *Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33, 1.83 kΩ (*measured* taken out, 19 December 2026; colour bands *read* as brown, black or grey, red, gold, so *assumed* 1.8 kΩ ±5 %), and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
 
-*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 low would enable it only in some cycles. R33 and C16 fit this: with the same K = 0.6–0.8 as for IC31 and IC36, the IC18 pulse is about 110–145 ns (the data sheet formula tw ≈ 0.7 · R · C gives 127 ns). It starts with stage 12 of delay line 1, about 120 ns after IC31, so it lies inside the read pulse of about 290 ns; A71 follows six stages later. The strobe of the sense amplifiers is made on the core board, though, by a monoflop of its own started from A7 ([control logic](core_board.md#control-logic)); A71 and A72 more likely form a pulse for the card edge there.
+*Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 is P1.64 behind two inverters of the core board (*traced*), so IC18 runs only while P1.64 is low, probably when reading. R33 and C16 fit this: with the same K = 0.6–0.8 as for IC31 and IC36, the IC18 pulse is about 110–145 ns (the data sheet formula tw ≈ 0.7 · R · C gives 127 ns). It starts with stage 12 of delay line 1, about 120 ns after IC31, so it lies inside the read pulse of about 290 ns; A71 follows six stages later. The strobe of the sense amplifiers is made on the core board, though, by a monoflop of its own started from A7 ([control logic](core_board.md#control-logic)); A71 and A72 more likely form a pulse for the card edge there.
 
 ## Delay line 3 (IC36 → IC25, IC26, IC32A)
 

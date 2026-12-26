@@ -63,6 +63,7 @@ COMMON = {
     "clear, all CLR_N": ["IC1.3"] + [f"{i}.{p}" for i in FFS for p in ("1", "13")],
     "clock, all CLK": ["IC1.8"] + [f"{i}.{p}" for i in FFS for p in ("3", "11")],
     "output enable": ["IC18.1", "IC18.4"] + [f"{i}.{p}" for i in ("IC19", "IC20") for p in ("1", "4", "10", "13")],
+    "read or write, A70": ["A70.1", "IC2.12", "IC3.1", "IC5.3", "IC5.4"],
     "inhibit gate from A12": ["A12.1"] + [f"{i}.{p}" for i in DRIVERS for p in ("1", "7")],
     "negative supply from A32": ["L2.1"] + [f"{i}.8" for i in SENSE],
     "sense supply behind L1": ["L1.2"] + [f"{i}.16" for i in SENSE],

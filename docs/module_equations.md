@@ -6,7 +6,7 @@
 
 ## How to read it
 
-- `D:` is the driver board, `C:` the core board; `P1.n` is a contact of the card edge, `A70` a contact between the boards that has no source yet.
+- `D:` is the driver board, `C:` the core board; `P1.n` is a contact of the card edge, an `A` number alone is a contact between the boards that has no source.
 - `/x` is NOT x, `&` binds before OR.
 - `x@4` is x four gates earlier; the real delays differ from type to type. A pulse made only by gate delays shows up as one signal with two different numbers.
 - `Q` is the output of a monoflop, `Q1`, `Q2` … those of latches and flip-flops. An equation stops there: when they switch is given by the equations of their inputs.
@@ -71,7 +71,7 @@
 | `IC5.5 (B)` | `D:IC31.Q@12` |
 | `IC6.11 (strobe 2), IC6.15 (strobe 1), IC8.11 (strobe 2), IC8.15 (strobe 1), IC9.11 (strobe 2), IC9.15 (strobe 1), IC11.11 (strobe 2), IC11.15 (strobe 1), IC12.11 (strobe 2), IC12.15 (strobe 1)` | `/C:IC5.Q@2 & C:IC5.Q@8` |
 | `IC13.1 (clear 1), IC13.13 (clear 2), IC14.1 (clear 1), IC14.13 (clear 2), IC15.1 (clear 1), IC15.13 (clear 2), IC16.1 (clear 1), IC16.13 (clear 2), IC17.1 (clear 1), IC17.13 (clear 2)` | `D:IC34.Q@4 OR P1.11 OR P1.64` |
-| `IC13.3 (clock 1), IC13.11 (clock 2), IC14.3 (clock 1), IC14.11 (clock 2), IC15.3 (clock 1), IC15.11 (clock 2), IC16.3 (clock 1), IC16.11 (clock 2), IC17.3 (clock 1), IC17.11 (clock 2)` | `/D:IC34.Q@3 & /P1.5 OR A70 & /D:IC34.Q@5 & /P1.11 & P1.21` |
+| `IC13.3 (clock 1), IC13.11 (clock 2), IC14.3 (clock 1), IC14.11 (clock 2), IC15.3 (clock 1), IC15.11 (clock 2), IC16.3 (clock 1), IC16.11 (clock 2), IC17.3 (clock 1), IC17.11 (clock 2)` | `/D:IC34.Q@3 & /P1.5 OR /D:IC34.Q@5 & /P1.11 & P1.21 & P1.64` |
 | `IC13.4 (preset 1)` | `/C:IC6.Q2@1` |
 | `IC13.10 (preset 2)` | `/C:IC6.Q1@1` |
 | `IC14.4 (preset 1)` | `/C:IC8.Q2@1` |
@@ -90,6 +90,7 @@
 | `A1_TRIG_B1, IC34.3 (B1)` | `P1.3` |
 | `A12_DL3_TAP` | `/D:IC36.Q@2 & /D:IC36.Q@9` |
 | `C22.1` | `/D:IC31.Q@13 & /D:IC36.Q@13 OR /D:IC36.Q@13 & P1.21 & P1.23` |
+| `IC18.3 (A1), IC18.4 (A2)` | `P1.64` |
 | `IC18.5 (B)` | `D:IC31.Q@12` |
 | `IC19.4 (enable 3 4), IC19.13 (enable 1 2), IC20.4 (enable 3 4), IC20.13 (enable 1 2), IC21.4 (enable 3 4), IC21.13 (enable 1 2)` | `/D:IC34.Q@1` |
 | `IC31.5 (B), IC34.2 (A2)` | `D:IC34.Q@2 OR P1.11` |
@@ -174,7 +175,6 @@ Contacts between the boards without a partner on the other side, or with inputs 
 | `A8` | – | – | P1.19 | not used by the driver board |
 | `A11` | – | – | P1.29 | not used by the driver board |
 | `A28` | – | – | P1.83, P1.84 | not used by the driver board |
-| `A70` | `A70_IC18_EN` | IC18.3, IC18.4 | IC3.1 | inputs, but no source |
 
 ## Outputs that end open
 
@@ -190,7 +190,6 @@ The equations stop at these, and not because of a monoflop, latch or flip-flop.
 
 | Name | Why |
 |---|---|
-| `A70` | contact without a source |
 | `D:IC33.2` | no logic source, only D:C25, D:R25, D:R26 |
 | `D:IC35.5` | no logic source, only D:C22, D:CR19, D:R27 |
 

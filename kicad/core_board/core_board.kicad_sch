@@ -12411,17 +12411,6 @@
 		)
 		(uuid "2878d461-6e5c-4295-b814-d1a25d0f7c3f")
 	)
-	(text "A73: its track ends at a via"
-		(exclude_from_sim no)
-		(at 752 166 0)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-			(justify left)
-		)
-		(uuid "30996a03-88d6-431f-a8da-65148b095b8a")
-	)
 	(text "ADR2_L0_IN"
 		(exclude_from_sim no)
 		(at 694.34 113.1 0)
@@ -12885,17 +12874,6 @@
 		)
 		(uuid "c2131301-6d84-4806-947f-c4ddd6a01bef")
 	)
-	(text "A70: no source found yet"
-		(exclude_from_sim no)
-		(at 462 101.28 0)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-			(justify left)
-		)
-		(uuid "c57ab554-4c3a-4133-9098-eec6a152fe90")
-	)
 	(text "ADR2_L2_IN"
 		(exclude_from_sim no)
 		(at 694.34 97.86 0)
@@ -13108,6 +13086,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "017ac4df-9ef6-4894-9c13-d4d4acf05c00")
+	)
+	(junction
+		(at 474.98 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "03146b92-29b3-401a-ba80-3dff7bee1c6c")
 	)
 	(junction
 		(at 275.59 198.12)
@@ -18359,6 +18343,16 @@
 	)
 	(wire
 		(pts
+			(xy 474.98 91.44) (xy 474.98 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cb3e837-a5de-499e-8a9b-e2cde506778a")
+	)
+	(wire
+		(pts
 			(xy 468.63 228.6) (xy 683.26 228.6)
 		)
 		(stroke
@@ -19646,6 +19640,16 @@
 			(type default)
 		)
 		(uuid "6dad67d3-0001-473d-b841-2f3c957245a4")
+	)
+	(wire
+		(pts
+			(xy 584.2 139.7) (xy 584.2 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dc22b20-3867-4016-a513-be2e40bc2173")
 	)
 	(wire
 		(pts
@@ -21576,6 +21580,16 @@
 			(type default)
 		)
 		(uuid "9dd52d42-f3f6-432e-b494-ffc9686d4a83")
+	)
+	(wire
+		(pts
+			(xy 474.98 139.7) (xy 584.2 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9df0e3ed-edb5-4f5f-8261-a1484766fe37")
 	)
 	(wire
 		(pts
