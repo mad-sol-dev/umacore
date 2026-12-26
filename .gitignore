@@ -5,6 +5,7 @@ _to_delete/
 # KiCad local state and backups
 *.lck
 *-backups/
+*.bak
 *.kicad_prl
 fp-info-cache
 \#auto_saved_files\#

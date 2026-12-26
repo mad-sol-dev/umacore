@@ -29,7 +29,11 @@ Click an image for the full-size version.
 | Item | Value |
 |---|---|
 | Bottom copper | Fabri-Tek logo, 185-0327-00 REV 00E, 130-1528-00 REV F (`photos/driver_board_part_number.png`) |
-| Printed | 190-1357-00 REV 00P (the "5" not certain), HK1267, 185-0327-01 REV (letter not legible) (`photos/driver_board_top_dirty.jpg`) |
+| Bottom copper, second mark | "UCI" and "1" in a broken triangle, maker not known (same photo) |
+| Ink stamp, solder side | octagon with FTI, R, I, 4, MECH, LOT ACCEPT; an inspection stamp, *assumed* from the words (same photo) |
+| Printed | 190-1357-00 REV 00P (the "5" not certain, it may be a 3 and is entered as 190-1337-00 in KiCad), HK1267, 185-0327-01 REV (letter not legible) (`photos/driver_board_top_cleaned.jpg`) |
+
+Logo, UCI mark, stamp and numbers are drawn on the KiCad board as well. The logo and the marks are redrawn, not traced; their footprints are in `kicad/driver_board/umacore.pretty/`. The stamp is there at its original size too, for printing and mirrored for making a rubber stamp: [`kicad/stamp/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad/stamp).
 
 ## Condition
 

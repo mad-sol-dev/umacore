@@ -14,7 +14,7 @@ A magnetic core memory module from the control of an old NC milling machine. The
 
 The aim is to understand the module well enough to bring it back to life and eventually make it visibly do something. What is still stored in it is probably just a few numbers from a machine tool, so reading that out is secondary. One idea is to use it as the frame buffer of an LED matrix: draw a picture, pull the plug, and the picture is still there days later. If that ever gets built, it should be with period-appropriate logic rather than a modern microcontroller.
 
-The driver board is traced and will be rebuilt as a replica; old-stock parts are being bought ([parts sourcing](docs/parts_sourcing.md)). The work now is checking the tracing against measurements on the board, measuring the remaining part values and settling the board-to-board contacts; the core board is being traced in KiCad.
+The driver board is traced and will be rebuilt as a replica; old-stock parts are being bought ([parts sourcing](docs/parts_sourcing.md)). The work now is checking the tracing against measurements on the board, measuring the remaining part values and settling the board-to-board contacts; the core board is traced in KiCad as well, with no missing connection known.
 
 Help is welcome, especially with:
 

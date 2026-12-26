@@ -45,6 +45,7 @@ import io
 import json
 import math
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -215,6 +216,8 @@ def load(path):
         frot = frot[0] if frot else 0.0
         props = {p[1]: p[2] for p in findall(fp, "property") if len(p) >= 3}
         ref = props.get("Reference", "?")
+        if re.match(r"G\d", ref):               # logos and marks in the copper belong to no net
+            continue
         for pd in findall(fp, "pad"):
             num, shape = pd[1], pd[3]
             layers = expand_layers(find(pd, "layers")[1:], copper)
@@ -253,6 +256,8 @@ def load(path):
     for s in findall(root, "segment"):
         a, b = xy(find(s, "start")), xy(find(s, "end"))
         w, lay, n = float(find(s, "width")[1]), find(s, "layer")[1], net_of(s)
+        if not n:                               # drawn marks; board_nets.py reports loose tracks
+            continue
         nets[n]["t"][(lay, w)].append(f"M{P(a)}L{P(b)}")
         nets[n]["raw"]["tracks"].append(("seg", a, None, b, w, lay))
         nets[n]["len"] += math.hypot(b[0] - a[0], b[1] - a[1])

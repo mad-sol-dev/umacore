@@ -41,8 +41,8 @@
 
 Reverse engineering of a Fabri-Tek "UMACORE" magnetic core memory module
 (FTI PN 999-3925-00, 1973) from a Vickers UMAC NC control. Two boards: the
-driver board (traced in KiCad) and the core board (tracing under way). Aim: bring
-it back to life, later use it as a non-volatile frame buffer, built with
+driver board and the core board, both traced in KiCad. Aim: bring it back to
+life, later use it as a non-volatile frame buffer, built with
 period-appropriate logic. Reading out the old content is secondary. Not an aim: a modern
 microcontroller replacement.
 
