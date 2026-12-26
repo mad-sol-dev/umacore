@@ -59,10 +59,10 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 
 | Signal | Made from (*traced*) | Job (*assumed*) |
 |---|---|---|
-| Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches IC6 so far | a pulse of about six gate delays that starts when the IC5 pulse ends |
+| Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches eight of the ten sense amplifiers; bit 6 (IC11 pin 15) and bit 8 (IC12 pin 15) are missing so far | a pulse of about six gate delays that starts when the IC5 pulse ends |
 | Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches IC17 so far | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
 | IC1 pin 8 | NOT(A25) OR (A70 AND A27 AND NOT A26); the track runs along under the flip-flops and ends open | clock: takes over the data from the card edge at the start of a write |
-| P1.66 | NAND of A71 and IC1 pin 5, whose track ends open | with A72 on pin 5, a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
+| P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
 
 The equations of all signals that cross the two boards are derived by a script, see [what follows from joining the two boards](module_equations.md); the list there also shows which contacts have no source yet.
 
@@ -70,8 +70,9 @@ Read this way P1.64 low means read and restore, P1.64 high means write new data.
 
 ## Open
 
-- Sources not found yet: A70 (an input on both boards), the common enable of the output gates (IC18–IC20), and the inputs A17, A18 and A24 of the driver board. A73 (VCC2) ends at a via.
-- Track ends that probably belong together: A72 and IC1 pin 5 (*assumed*: both run between the tracks of A71 and A73).
+- Sources not found yet: A70 (an input on both boards) and the inputs A17, A18 and A24 of the driver board. A73 (VCC2) ends at a via.
+- Enable of the output gates IC18–IC20: nine of the ten share one net without a source. The tenth, bit 6 at IC20 pin 10, is joined to A1 (*traced*), which is P1.3 behind two inverters of the driver board. Probably A1 feeds all ten and the piece from IC20 pin 10 to pin 13 is still missing (*assumed*). The register would then be on the card edge while P1.3 is high.
+- Register clock and clear: the clock from IC1 pin 8 reaches no flip-flop yet, the clear is missing at IC13 to IC16.
 
 - Trace the tracks in KiCad and draw the schematic alongside, since unconnected pins show where tracks are still missing.
 - The diode matrices are traced; one pair of bars, CL-X2 and CL-X3, does not fit its contacts yet ([bars and contacts](core_plane.md#bars-and-contacts)).
@@ -126,7 +127,7 @@ The core board carries the card-edge connector to the backplane, P1 in KiCad (Cl
 
 ## Temperature compensation
 
-*Assumed* throughout: Claude's reasoning from how such memories usually work, not traced on this module.
+The connections of the regulator are *traced*; what they are for is *assumed*, Claude's reasoning from how such memories usually work.
 
 The switching threshold of ferrite cores drops as they warm up. In a coincident-current memory the selected core gets the full current and has to switch, while every other core on the same X or Y line gets half the current and must not. If the stack warms up and the current stays the same, half-selected cores start to switch and data is lost; if it is cold, the full current may not be enough. So the drive current is usually reduced as the temperature rises.
 
@@ -135,13 +136,15 @@ The SN75325 on the driver board only switch; the current follows from the drive 
 - RT1, a barrel-shaped part with radial leads at the top edge of the core plane, presumably an NTC (resistance not measured).
 - IC31, an LM300: a voltage regulator of the LM100/LM200/LM300 family, which drives an external pass transistor for larger currents; here the set point and control amplifier.
 - Q2 (2N4919), screwed down, as the pass transistor carrying the drive current.
-- Q1 (2N1132) possibly as a driver stage between IC31 and Q2.
+- Q1 (2N1132) as the driver stage between IC31 and Q2.
 
-This is the usual pattern for such memories, not something traced on this module. Checks that need no desoldering: measure RT1 at room temperature and while gently warming it; later, in operation, watch the drive voltage while warming RT1.
+The loop is closed in copper (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). Still missing: the track from the collector of Q2 to A73. IC31 pin 5 has no track so far.
+
+Checks that need no desoldering: measure RT1 at room temperature and while gently warming it; later, in operation, watch the drive voltage while warming RT1.
 
 ## KiCad project and scans
 
-The project is `kicad/core_board/`, drawn from the component side. Most tracks are drawn; what is missing lies mainly under the ICs, above all the lines that run to all ten bits (strobe, clock, clear), see [control logic](#control-logic).
+The project is `kicad/core_board/`, drawn from the component side. Most tracks are drawn; what is missing lies mainly under the ICs, above all the clock and clear lines of the data register, see [control logic](#control-logic).
 
 - **Tracks:** the solder side was converted from the scan with [pcbscan](https://github.com/mad-sol-dev/pcbscan) and is being corrected by hand. `tools/check_core_board.py` compares the copper with the regular structure of the ten data bits and lists the links that are still open.
 - **Schematic:** `core_board.kicad_sch`, drawn by function. It started as a draft generated by Claude from the copper and is edited by hand from now on. Wires are joined in copper on the board (*traced*). Dashed orange lines are graphics without a connection and show *assumed* links, so an open pin is a place where a track is still missing. `tools/check_core_schematic.py` compares schematic and copper pin by pin.

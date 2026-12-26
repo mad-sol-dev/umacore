@@ -46,18 +46,18 @@
 
 | Contact | Output | Equation |
 |---|---|---|
-| `P1.9` | open collector | `NOT(C:IC18.1 & C:IC20.12)` |
-| `P1.10` | open collector | `NOT(C:IC18.1 & C:IC20.2)` |
-| `P1.15` | open collector | `NOT(C:IC20.9 & C:IC20.10)` |
-| `P1.17` | open collector | `NOT(C:IC18.1 & C:IC20.5)` |
-| `P1.53` | open collector | `NOT(C:IC18.1 & C:IC19.2)` |
-| `P1.54` | open collector | `NOT(C:IC18.1 & C:IC19.12)` |
-| `P1.55` | open collector | `NOT(C:IC18.1 & C:IC19.9)` |
-| `P1.56` | open collector | `NOT(C:IC18.1 & C:IC19.5)` |
-| `P1.66` |  | `NOT(C:IC1.5 & D:IC18.Q@7)` |
+| `P1.9` | open collector | `NOT(/C:IC17.Q1@1 & C:IC18.1)` |
+| `P1.10` | open collector | `NOT(/C:IC17.Q2@1 & C:IC18.1)` |
+| `P1.15` | open collector | `NOT(/C:IC16.Q1@1 & P1.3)` |
+| `P1.17` | open collector | `NOT(/C:IC16.Q2@1 & C:IC18.1)` |
+| `P1.53` | open collector | `NOT(/C:IC15.Q1@1 & C:IC18.1)` |
+| `P1.54` | open collector | `NOT(/C:IC15.Q2@1 & C:IC18.1)` |
+| `P1.55` | open collector | `NOT(/C:IC14.Q1@1 & C:IC18.1)` |
+| `P1.56` | open collector | `NOT(/C:IC14.Q2@1 & C:IC18.1)` |
+| `P1.66` |  | `NOT(/D:IC18.Q@1 & D:IC18.Q@7)` |
 | `P1.67` |  | `/D:IC34.Q@1` |
-| `P1.78` | open collector | `NOT(C:IC18.1 & C:IC18.2)` |
-| `P1.79` | open collector | `NOT(C:IC18.1 & C:IC18.5)` |
+| `P1.78` | open collector | `NOT(/C:IC13.Q1@1 & C:IC18.1)` |
+| `P1.79` | open collector | `NOT(/C:IC13.Q2@1 & C:IC18.1)` |
 
 ## Core board: strobe, clear, clock, register
 
@@ -65,16 +65,17 @@
 |---|---|
 | `IC5.3 (A1), IC5.4 (A2)` | `P1.64` |
 | `IC5.5 (B)` | `D:IC31.Q@12` |
-| `IC6.11 (strobe 2), IC6.15 (strobe 1)` | `/C:IC5.Q@2 & C:IC5.Q@8` |
+| `IC6.11 (strobe 2), IC6.15 (strobe 1), IC8.11 (strobe 2), IC8.15 (strobe 1), IC9.11 (strobe 2), IC9.15 (strobe 1), IC11.11 (strobe 2), IC12.11 (strobe 2)` | `/C:IC5.Q@2 & C:IC5.Q@8` |
 | `IC13.4 (preset 1)` | `/C:IC7.11` |
 | `IC13.10 (preset 2)` | `/C:IC7.13` |
 | `IC14.4 (preset 1)` | `/C:IC8.Q2@1` |
-| `IC14.10 (preset 2)` | `/C:IC7.3` |
+| `IC14.10 (preset 2)` | `/C:IC8.Q1@1` |
 | `IC15.4 (preset 1)` | `/C:IC10.11` |
 | `IC15.10 (preset 2)` | `/C:IC10.13` |
 | `IC16.4 (preset 1)` | `/C:IC10.3` |
 | `IC16.10 (preset 2)` | `/C:IC10.5` |
 | `IC17.1 (clear 1), IC17.13 (clear 2)` | `D:IC34.Q@4 OR P1.11 OR P1.64` |
+| `IC17.4 (preset 1)` | `/C:IC10.9` |
 
 ## Driver board: monoflops and latches
 
@@ -164,7 +165,6 @@ Contacts between the boards without a partner on the other side, or with inputs 
 
 | Contact | Net on the driver board | Driver board | Core board | Finding |
 |---|---|---|---|---|
-| `A1` | `A1_TRIG_B1` | IC33.1, IC34.3, IC35.10 | – | ends on the core board |
 | `A8` | – | – | P1.19 | not used by the driver board |
 | `A11` | – | – | P1.29 | not used by the driver board |
 | `A17` | `A17_ADR1_G1_IN` | IC19.3 | – | inputs, but no source |
@@ -172,7 +172,6 @@ Contacts between the boards without a partner on the other side, or with inputs 
 | `A24` | `A24_CYC_START` | IC34.4, R31.2 | – | inputs, but no source |
 | `A28` | – | – | P1.84 | not used by the driver board |
 | `A70` | `A70_IC18_EN` | IC18.3, IC18.4 | IC3.1 | inputs, but no source |
-| `A72` | `A72_IC18_Q_N` | IC18.1 | – | ends on the core board |
 | `A73` | `VCC2` | C10.1, C11.1, C12.1, C14.1 +37 | – | ends on the core board |
 
 ## Outputs that end open
@@ -191,26 +190,14 @@ The equations stop at these, and not because of a monoflop, latch or flip-flop.
 | Name | Why |
 |---|---|
 | `A70` | contact without a source |
-| `C:IC1.5` | open pin |
-| `C:IC7.3` | open pin |
 | `C:IC7.11` | open pin |
 | `C:IC7.13` | open pin |
 | `C:IC10.3` | open pin |
 | `C:IC10.5` | open pin |
+| `C:IC10.9` | open pin |
 | `C:IC10.11` | open pin |
 | `C:IC10.13` | open pin |
 | `C:IC18.1` | net without a source |
-| `C:IC18.2` | open pin |
-| `C:IC18.5` | open pin |
-| `C:IC19.2` | open pin |
-| `C:IC19.5` | open pin |
-| `C:IC19.9` | open pin |
-| `C:IC19.12` | open pin |
-| `C:IC20.2` | open pin |
-| `C:IC20.5` | open pin |
-| `C:IC20.9` | open pin |
-| `C:IC20.10` | open pin |
-| `C:IC20.12` | open pin |
 | `D:IC33.2` | no logic source, only D:C25, D:R25, D:R26 |
 | `D:IC35.5` | no logic source, only D:C22, D:CR19, D:R27 |
 
