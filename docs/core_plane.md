@@ -146,23 +146,23 @@ Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts thr
 | Bars and groups | 8 bars = 4 groups × (source bar, sink bar). The two bars of a group reach the same 8 wire ends, each end has one diode in each | *traced* |
 | Diode side | at a source contact the diodes have their anode on the bar (current flows from the bar into the wire), at a sink contact the cathode | *assumed* |
 | Four groups per line switch | the four wire ends of one line switch lie in four different groups. CL-X00: neighbouring ends `WL1`–`WL4` (A44), one per position modulo 4. CL-Y00: `WR1`, `WR2`, `WR31`, `WR32` (A59) are odd and even in the upper and in the lower half, so in four different groups | *assumed* |
-| First readings | a bar with the cathodes on it goes to A36; one bar goes to A42, the next to A41, then two contacts are skipped. A35, named once, carries VCC_TIM on the driver board; A37 is expected there | *read* by the maintainer, first look |
+| First readings | a bar with the cathodes on it goes to A36; one bar goes to A42, the next to A41, then two contacts are skipped. A35, named once, carries VCC_TIM on the driver board; it is A37 there (*traced*, see [bars and contacts](#bars-and-contacts)) | *read* by the maintainer, first look |
 | Anode and cathode bars | the anodes sit on the bar at CL-X0, CL-X3, CL-X4, CL-X6 and CL-Y0, CL-Y2, CL-Y5, CL-Y7 (`D_Array_8_CommonA` in KiCad), the cathodes at the other eight (`D_Array_8_CommonK`); from the diode bands | *read* by the maintainer |
 | Fits the expectation | four anode and four cathode bars per matrix, in pairs of one each; the anode bars should go to the source contacts, the cathode bars to the sink contacts. True for all 16 bars | bars *read* by the maintainer, contacts *traced* |
 | KiCad parts | both kinds have footprint, symbol and 3D model in the umacore library; pad and pin 1 is the bar, 2–9 the free diode ends | *traced* (KiCad library) |
 
-Group contacts and what each bar should carry. Net names from the driver board, set 2 likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
+Group contacts and what each bar carries. Net names from the driver board, set 2 likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
 
 | Contact | Driver board net | Diode side at the bar | Source |
 |---|---|---|---|
-| A36 | `A36_GRP1_3_SNK` | cathode | net *traced*, diode side *assumed* |
-| A37 | `A37_GRP1_3_SRC` | anode | net *traced*, diode side *assumed* |
-| A38 | `A38_GRP1_1_SNK` | cathode | net *traced*, diode side *assumed* |
-| A39 | `A39_GRP1_1_SRC` | anode | net *traced*, diode side *assumed* |
-| A40 | `A40_GRP1_0_SRC` | anode | net *traced*, diode side *assumed* |
-| A41 | `A41_GRP1_0_SNK` | cathode | net *traced*, diode side *assumed* |
-| A42 | `A42_GRP1_2_SRC` | anode | net *traced*, diode side *assumed* |
-| A43 | `A43_GRP1_2_SNK` | cathode | net *traced*, diode side *assumed* |
+| A36 | `A36_GRP1_3_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
+| A37 | `A37_GRP1_3_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A38 | `A38_GRP1_1_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
+| A39 | `A39_GRP1_1_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A40 | `A40_GRP1_0_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A41 | `A41_GRP1_0_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
+| A42 | `A42_GRP1_2_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A43 | `A43_GRP1_2_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
 
 ### Bars and contacts
 
@@ -186,7 +186,7 @@ Along the top edge of the core plane the silkscreen names the wire ends I0–I9 
 The copper supports this:
 
 - All ten S pairs run from RN1–RN3 straight to pins 2/3 and 6/7 of the five SN7524, the differential inputs (TI Memory Interface Data Book 1977, p. 42): RN1 to IC6, RN2 to IC8 and IC9, RN3 to IC11 and IC12 (*traced*).
-- The I pads run in bundles up to the SN75453 row. One pad of each pair is joined to the outputs (pins 3 and 5) of its own driver, IC21–IC30 (*traced*); for I8 the link through CL-I1 is still open.
+- The I pads run in bundles up to the SN75453 row. One pad of each pair is joined to the outputs (pins 3 and 5) of its own driver, IC21–IC30 (*traced*), for I8 through the wire link CL-I1.
 
 The I pairs being twisted had first suggested sense lines, but that was only a guess (the maintainer).
 

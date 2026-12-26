@@ -4,7 +4,8 @@ mounted reversed in a plated slot as a replacement for the 963846.
 
 Dimensions from TE customer drawing 87003 rev. J (body, tails, beams),
 slot width from the maintainer's estimate. Pad and slot sizes are
-parameters below; rerun after changing them.
+parameters below. Do not rerun over the footprint in umacore.pretty: it has
+been edited in KiCad since, with other pad and slot sizes.
 
 Footprint only:   python3 tools/make_te87003.py
 With STEP model:  uv run --no-project --python 3.12 --with cadquery \

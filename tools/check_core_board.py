@@ -6,9 +6,8 @@ regular structure of its ten data bits, and list what is still missing.
 Usage:
     python3 tools/check_core_board.py kicad/core_board/core_board.kicad_pcb
 
-The structure below is a reading by Claude (assumed): most of it shows in the
-copper drawn so far, the rest is filled in by analogy with the other bits. Per
-link the script prints
+The structure below is a reading by Claude (assumed), written before all tracks
+were drawn; by now the copper shows every link of it. Per link the script prints
     ok      the copper joins the two ends
     open    not joined yet: a track is missing, or the reading is wrong
 and as CONFLICT every piece of copper that joins two signals which have to

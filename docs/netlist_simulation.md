@@ -146,4 +146,4 @@ The maintainer suggested a hardware description language such as Verilog. It wou
 
 ## Next
 
-The simulation can now replace the hand-written logic of the interactive model. The core board can follow the same way once it is traced; the functions of its ICs are already in the part library, the delays of 74H01, 74H74 and SN7524 are not.
+The simulation can now replace the hand-written logic of the interactive model. The core board is traced now and can follow the same way; the functions of its ICs are already in the part library, the delays of 74H01, 74H74 and SN7524 are not.

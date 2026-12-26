@@ -37,7 +37,7 @@ button,select,input{font:inherit;color:inherit}
 <p class="lede">With ten address bits the board selects one of 1024 cores and sends two currents in turn through the two wires that cross in that core: first the read current, then the write current in the opposite direction. Drag the time marker or press play.</p>
 <div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ve">assumed</span> a reading, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
 <div class="legend"><span>Lines and boxes:</span><span><i class="sw" style="background:var(--rd)"></i>read path active</span><span><i class="sw" style="background:var(--wr)"></i>write path active</span><span><i class="sw" style="background:var(--ink)"></i>trigger, enable, clear active</span><span><i class="sw" style="background:var(--bad)"></i>conflict</span><span><i class="sw" style="background:var(--line)"></i>idle</span></div>
-<p class="sub" style="max-width:none">Every line drawn on the driver board stands for a traced connection; small gates in between (IC27, IC30, IC32D–F, IC35) are not drawn as blocks. The blocks on the core board are assumed.</p>
+<p class="sub" style="max-width:none">Every line drawn on the driver board stands for a traced connection; small gates in between (IC27, IC30, IC32D–F, IC35) are not drawn as blocks. The blocks on the core board are traced too, but not simulated.</p>
 </div></header>
 
 <style>
@@ -375,9 +375,9 @@ function draw(){
   txt(gx,gy+32*cs+14,'wires X, set 1 →','sm');txt(gx+32*cs+4,gy+96,'Y','sm');txt(gx+32*cs+4,gy+110,'set 2','sm');
   const hit=el('rect',{x:gx,y:gy,width:32*cs,height:32*cs,fill:'transparent',style:'cursor:crosshair'});
   hit.addEventListener('click',e=>{const p=bd.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(bd.getScreenCTM().inverse());S.x=Math.max(0,Math.min(31,Math.floor((q.x-gx)/cs)));S.y=Math.max(0,Math.min(31,Math.floor((q.y-gy)/cs)));$('xa').value=S.x;$('ya').value=S.y;upd();});
-  blk('sns',838,48,146,46,'Sense amps','assumed');
-  blk('reg',838,102,146,46,'Data register','assumed');
-  blk('inh',838,156,146,46,'Inhibit','assumed');
+  blk('sns',838,48,146,46,'Sense amps','traced');
+  blk('reg',838,102,146,46,'Data register','traced');
+  blk('inh',838,156,146,46,'Inhibit','traced');
   /* timing */
   blk('ctl',10,290,100,150,TX.ctl,'');
   B.ctlT=[...Array(8)].map((_,j)=>txt(j<4?18:62,330+(j%4)*18,'','sm'));
@@ -404,7 +404,7 @@ function draw(){
 
 /* ---------- block texts ---------- */
 const INFO={
- in:['Address','A13–A22',`Ten address bits come in on contacts A13–A22. Five bits select the wire of set 1, five the wire of set 2. <span class="tag t-ab">traced</span> Which bit sits on which contact is in the netlist; which set is X and which is Y is open.`],
+ in:['Address','A13–A22',`Ten address bits come in on contacts A13–A22. Five bits select the wire of set 1, five the wire of set 2. <span class="tag t-ab">traced</span> Which bit sits on which contact is in the netlist. Set 1 reaches the X wires of the core plane, set 2 the Y wires <span class="tag t-ge">measured</span>.`],
  lat:['Latches','IC19, IC20, IC21 (7475)',`Hold the address while IC34 runs: IC28A turns IC34 Q into the enable, which is then low. Afterwards they are transparent again, also while current flows, so the address has to stay stable from outside. <span class="tag t-ab">traced</span>`],
  dec:['Decoders','IC13 IC14 IC15 IC16 (7442)',`Turn 2 + 3 + 3 + 2 bits into one active line each: IC13 selects the group of set 1 (1 of 4), IC14 the line of set 1 (1 of 8), IC15 and IC16 the same for set 2. The upper inputs are tied to GND. <span class="tag t-ab">traced</span>`],
  g1:['Group switches, set 1','IC1/IC7 (SN75325)',`Each decoder output goes to the source select of one chip and the sink select of the other. Source (Q) on: current in the read direction, enabled through IC32 pin 4, stage 13 of delay line 1. Sink (S) on: write direction, through strobe A. <span class="tag t-ab">traced</span>`],
