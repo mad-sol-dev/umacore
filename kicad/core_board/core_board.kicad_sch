@@ -12655,17 +12655,6 @@
 		)
 		(uuid "6c94c2e6-1d78-48eb-a44e-4251bbf536cf")
 	)
-	(text "A43 (sink) runs to a bar with anodes, A42 (source) to one with cathodes: check the diode bands at CL-X2 / CL-X3, then the tracks to A42 / A43."
-		(exclude_from_sim no)
-		(at 520 489 0)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-			(justify left)
-		)
-		(uuid "6e745166-9924-4347-8d44-d31f04606744")
-	)
 	(text "Wires: joined in copper on the board (traced)."
 		(exclude_from_sim no)
 		(at 182 19 0)
@@ -12709,17 +12698,6 @@
 			(justify left)
 		)
 		(uuid "801170e3-7550-4fc0-a2ac-86a16fbb4fea")
-	)
-	(text "OUT_EN: probably fed from A1, see IC20 pin 10 (assumed)."
-		(exclude_from_sim no)
-		(at 612 33 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "81c10f69-4747-44a4-95ce-edfd5cedb22d")
 	)
 	(text "I3 winding"
 		(exclude_from_sim no)
@@ -14886,16 +14864,12 @@
 		(uuid "ff37c9f2-da71-4cbe-9f02-047925570e43")
 	)
 	(no_connect
+		(at 734.06 43.18)
+		(uuid "2a621eb8-6980-4870-92e2-9490690ff804")
+	)
+	(no_connect
 		(at 670.56 43.18)
 		(uuid "3401ccd6-c0a3-469f-890a-e2473e46ca4c")
-	)
-	(no_connect
-		(at 718.82 45.72)
-		(uuid "45212417-3ee5-4618-98a4-2f772ef09829")
-	)
-	(no_connect
-		(at 718.82 43.18)
-		(uuid "5b9554e2-0234-422d-9238-0b5244b1f52d")
 	)
 	(no_connect
 		(at 685.8 43.18)
@@ -14903,7 +14877,11 @@
 	)
 	(no_connect
 		(at 718.82 40.64)
-		(uuid "8f3ba832-9497-4244-a0b8-48cd0b30c2bf")
+		(uuid "958f0227-8ade-4c5c-879a-fc4cbe33f221")
+	)
+	(no_connect
+		(at 718.82 43.18)
+		(uuid "9f2ebcb5-8308-4989-800e-f8da36e4dae7")
 	)
 	(no_connect
 		(at 767.08 43.18)
@@ -14914,8 +14892,8 @@
 		(uuid "abba8a42-233b-44f4-892a-904d5b45d5e4")
 	)
 	(no_connect
-		(at 734.06 43.18)
-		(uuid "c3c659ec-1eee-4cfb-9b7f-49b4447e321f")
+		(at 718.82 45.72)
+		(uuid "b5529851-a796-4e01-a642-5bb2b43b1c41")
 	)
 	(no_connect
 		(at 782.32 43.18)
@@ -31772,7 +31750,7 @@
 		)
 	)
 	(symbol
-		(lib_id "umacore:D_Array_8_CommonA")
+		(lib_id "umacore:D_Array_8_CommonK")
 		(at 562.61 505.46 0)
 		(mirror y)
 		(unit 1)
@@ -31793,7 +31771,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonA"
+		(property "Value" "D_Array_8_CommonK"
 			(at 562.61 505.46 0)
 			(hide yes)
 			(show_name no)
@@ -31804,7 +31782,7 @@
 				)
 			)
 		)
-		(property "Footprint" "umacore:D_Array_8_CommonA_P5.08mm_Standing"
+		(property "Footprint" "umacore:D_Array_8_CommonK_P5.08mm_Standing"
 			(at 562.61 505.46 0)
 			(hide yes)
 			(show_name no)
@@ -31826,7 +31804,7 @@
 				)
 			)
 		)
-		(property "Description" "8 diodes, anodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonA_P2.54mm_Standing / _P5.08mm_Standing"
+		(property "Description" "8 diodes, cathodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonK_P2.54mm_Standing / _P5.08mm_Standing"
 			(at 562.61 505.46 0)
 			(hide yes)
 			(show_name no)
@@ -84246,7 +84224,7 @@
 		)
 	)
 	(symbol
-		(lib_id "umacore:D_Array_8_CommonK")
+		(lib_id "umacore:D_Array_8_CommonA")
 		(at 608.33 505.46 0)
 		(unit 1)
 		(body_style 1)
@@ -84266,7 +84244,7 @@
 				)
 			)
 		)
-		(property "Value" "D_Array_8_CommonK"
+		(property "Value" "D_Array_8_CommonA"
 			(at 608.33 505.46 0)
 			(hide yes)
 			(show_name no)
@@ -84277,7 +84255,7 @@
 				)
 			)
 		)
-		(property "Footprint" "umacore:D_Array_8_CommonK_P5.08mm_Standing"
+		(property "Footprint" "umacore:D_Array_8_CommonA_P5.08mm_Standing"
 			(at 608.33 505.46 0)
 			(hide yes)
 			(show_name no)
@@ -84299,7 +84277,7 @@
 				)
 			)
 		)
-		(property "Description" "8 diodes, cathodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonK_P2.54mm_Standing / _P5.08mm_Standing"
+		(property "Description" "8 diodes, anodes on a common bus bar (pin 1), free ends pins 2-9; footprints umacore:D_Array_8_CommonA_P2.54mm_Standing / _P5.08mm_Standing"
 			(at 608.33 505.46 0)
 			(hide yes)
 			(show_name no)

@@ -182,7 +182,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 *Assumed:* a shunt regulator, 80.6 Ω plus a Zener of about 4.6 V, so that the monoflops and their timing resistors get a supply that does not follow +5 V. The breakdown was measured in the 15 V diode test of an EEVblog 121GW, which drives about 3–5 mA into 4.6 V (15.5 V open, 4.7 mA into a short, about 2.2 kΩ plus a PTC inside; [manual](https://www.eevblog.com/files/EEVblog-121GW-Manual.pdf), [review](https://lygte-info.dk/review/DMMEEVBlog%20121GW%20UK.html)). *Assumed:* a 4.7 V Zener, whose nominal voltage is given at a higher test current (around 20 mA); at its working current VCC_TIM would then sit at about 4.7–4.8 V, around the 4.75 V minimum of 74-series TTL (4.5 V for the 54 series). A reading at 5, 20 and 50 mA from a current-limited supply through a series resistor would settle it.
 
-*Assumed:* A31/A68 carries well above 5 V. IC28, IC31, IC33 and IC36 together draw some tens of mA; from +5 V, 80.6 Ω above a 4.6 V Zener would pass only about 5 mA. Something like +12 V or +15 V would give 90–130 mA through R13 and 0.7–1.4 W in it, which fits its 2.5 W rating. Still open: what the backplane carries on A31/A68 and on A35/A69.
+*Assumed:* A31/A68 carries well above 5 V. IC28, IC31, IC33 and IC36 together draw some tens of mA; from +5 V, 80.6 Ω above a 4.6 V Zener would pass only about 5 mA. Something like +12 V or +15 V would give 90–130 mA through R13 and 0.7–1.4 W in it, which fits its 2.5 W rating. The currents on the core board point to a lower value, 9 to 10 V ([temperature compensation](core_board.md#temperature-compensation)); that would leave 55 to 67 mA through R13. Still open: what the backplane carries on A31/A68 and on A35/A69.
 
 ## Decoupling
 
