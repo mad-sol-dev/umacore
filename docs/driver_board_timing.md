@@ -2,7 +2,7 @@
 
 [← Findings and hypotheses](driver_board_findings.md)
 
-Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
 The reasoning and the measurements behind the [short description of one cycle](driver_board_findings.md#one-memory-cycle). *Traced* refers to the state of 22 December 2026. Times are counted in stages, one gate or inverter each, about 10 ns.
 

@@ -2,7 +2,7 @@
 
 [← Documentation](README.md)
 
-Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
 The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) explains one memory cycle, but its logic is written by hand: each signal is a formula, the pulse widths are sliders in ns, and every gate has the same delay. A check compares its connections with the schematic; how the parts behave is not checked. The maintainer asked for a simulation that does not skip over parts, takes real component values, and is easy to verify.
 

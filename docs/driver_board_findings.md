@@ -2,7 +2,7 @@
 
 [← Circuit structure](driver_board_circuit.md)
 
-Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
 What the driver board seems to do in one memory cycle, and what is still open. The connections are traced; what they mean is Claude's reading, as the board has not been powered yet. The reasoning, the measurements and the delay lines stage by stage are in [timing in detail](driver_board_timing.md).
 

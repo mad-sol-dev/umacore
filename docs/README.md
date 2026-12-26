@@ -38,4 +38,5 @@ The pages say where a statement comes from:
 - *measured*: by the maintainer, on the board
 - *traced*: from the KiCad project (board and schematic)
 - *read*: marking read off the part by the maintainer
+- *calculated*: simulated from the netlist or worked out from part and data sheet values, not checked on the board
 - *assumed*: Claude's reading, not confirmed

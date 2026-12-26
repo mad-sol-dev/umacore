@@ -2,7 +2,7 @@
 
 [← Overview](../README.md)
 
-Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
 The core board holds the memory itself: the core plane with its 10 240 ferrite cores (*assumed*, counted on photos), and the electronics that read and write it. The [driver board](driver_board.md) sits on top of it and supplies the drive currents. The core board is only partly traced yet, so most of this page is a reading of the parts, the photos and the scans, not a confirmed circuit.
 

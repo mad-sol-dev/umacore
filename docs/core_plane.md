@@ -2,7 +2,7 @@
 
 [← Core board](core_board.md)
 
-Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read* and *assumed* stand for: [markers](README.md#markers).
+Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
 The details of the core plane: which wire runs where, how that is known, and what was measured. A short explanation of how the plane works is on the [core board](core_board.md#how-the-core-plane-works) page.
 

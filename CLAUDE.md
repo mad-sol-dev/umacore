@@ -4,10 +4,12 @@
 
 1. **Every statement in the docs says where it comes from:** *measured* (by the
    maintainer, on the board), *traced* (from the KiCad project), *read* (marking
-   read off the part by the maintainer), *assumed* (Claude's reading, not
-   confirmed). A session never writes *measured* or *read* on its own; only the
-   maintainer measures and reads. Inside a table, the marker goes on the row,
-   not on the table.
+   read off the part by the maintainer), *calculated* (simulated from the
+   netlist or worked out from part and data sheet values, not checked on the
+   board; name any *assumed* value it depends on), *assumed* (Claude's reading,
+   not confirmed). A session never writes *measured* or *read* on its own; only
+   the maintainer measures and reads. Inside a table, the marker goes on the
+   row, not on the table.
 2. **One fact, every place.** When a part type, value, net name or reading
    changes, it is changed everywhere it appears, in one commit: board,
    schematic, `docs/*.md`, `docs/driver_board_model.html`,
@@ -116,6 +118,12 @@ The hook `.githooks/pre-commit` runs `sim_netlist.py`, `check_sim_probe.js` and
 `module_equations.js` on the staged files and adds what it refreshed (once per
 clone: `git config core.hooksPath .githooks`). Commit with `git add` and
 `git commit`, without naming paths. The other checks are still run by hand.
+
+The hook does not touch the simulated times quoted in the docs. When the
+expected values in `check_sim_probe.js` change, correct those times in the same
+commit: `netlist_simulation.md`, `driver_board_findings.md`,
+`driver_board_timing.md`, `driver_board_model.html` (text and the IC34 slider)
+and the README. `grep -rn` for the old value finds them.
 
 Each IC is described once, in `LIB` in `docs/sim_probe.html`: no second part
 library and no second simulator.
