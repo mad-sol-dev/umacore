@@ -4,7 +4,7 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-The core board holds the memory itself: the core plane with its 10 240 ferrite cores (*assumed*, counted on photos), and the electronics that read and write it. The [driver board](driver_board.md) sits on top of it and supplies the drive currents. Most of its tracks are traced by now, what is missing is listed under [open points](#open). What the circuits are for is mostly a reading, not confirmed on the running board.
+The core board holds the memory itself: the core plane with its 10 240 ferrite cores (*assumed*, counted on photos), and the electronics that read and write it. The [driver board](driver_board.md) sits on top of it and supplies the drive currents. Its tracks are traced except for a few places listed under [open points](#open). What the circuits are for is mostly a reading, not confirmed on the running board.
 
 <img src="../photos/module_overview.jpg" width="700" alt="Core plane with the shield removed">
 
@@ -62,6 +62,7 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 | Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches all ten sense amplifiers | a pulse of about six gate delays that starts when the IC5 pulse ends |
 | Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches all ten flip-flops (IC17 *traced*, IC13 to IC16 *measured* by the maintainer, continuity, 26 December 2026) | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
 | IC1 pin 8 | NOT(A25) OR (A70 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge at the start of a write |
+| Output enable, A1 | P1.3 behind two inverters of the driver board (A4 to A1). Reaches all ten output gates IC18 to IC20 (A1 to IC18 pin 1 *measured* by the maintainer, continuity, 26 December 2026; the tracks to IC20 pins 4 and 10 run hidden under IC20) | puts the register on the card edge while P1.3 is high. With P1.3 low the driver board also starts no cycle and blocks its strobes, so P1.3 looks like a module select |
 | P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
 
 The equations of all signals that cross the two boards are derived by a script, see [what follows from joining the two boards](module_equations.md); the list there also shows which contacts have no source yet.
@@ -71,10 +72,8 @@ Read this way P1.64 low means read and restore, P1.64 high means write new data.
 ## Open
 
 - No source found yet for A70, an input on both boards.
-- **Enable of the output gates IC18–IC20.** Nine of the ten share one net without a source. The tenth, bit 6 at IC20 pin 10, is joined to A1 in KiCad, which is P1.3 behind two inverters of the driver board. There is no continuity from A1 to IC18 pin 1 (*measured* by the maintainer, 26 December 2026), so A1 does not feed the nine. A line of its own for a single bit makes little sense: perhaps pin 10 belongs to the other nine and A1 ends somewhere else (*assumed*); the solder side has no track at pin 10, and on the parts side the track from A1 disappears under IC20. Continuity from IC20 pin 10 to IC18 pin 1 and to A1 decides it.
 - IC31 pin 5 (reference bypass of the LM300) has no track so far.
 
-- Trace the tracks in KiCad and draw the schematic alongside, since unconnected pins show where tracks are still missing.
 - The pinout of the card edge and the supply voltages.
 - Why there are 20 inhibit driver channels for ten I lines, two per line.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
@@ -92,7 +91,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | IC6, IC8, IC9, IC11, IC12 | SN7524N | 5 × dual sense amplifier | reading the cores |
 | IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | the inhibit drivers, one per bit, see [wire ends](core_plane.md#wire-ends-and-pad-names) |
 | IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | data register, see [control logic](#control-logic) |
-| IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | output gates to the card edge, one per bit |
+| IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | output gates to the card edge, one per bit, enabled by A1 |
 | IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | IC2: control logic; IC7, IC10: between sense amplifiers and data register |
 | IC4 | SN7404N | hex inverter | all six in a row: delay that sets the length of the sense strobe |
 | IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | control logic: clock gate, sense strobe |
@@ -155,7 +154,7 @@ Checks that need no desoldering: measure RT1 at room temperature and while gentl
 
 ## KiCad project and scans
 
-The project is `kicad/core_board/`, drawn from the component side. Most tracks are drawn; what is missing lies mainly under the ICs, see [open points](#open).
+The project is `kicad/core_board/`, drawn from the component side. The tracks are drawn except for a few places, see [open points](#open).
 
 - **Tracks:** the solder side was converted from the scan with [pcbscan](https://github.com/mad-sol-dev/pcbscan) and is being corrected by hand. `tools/check_core_board.py` compares the copper with the regular structure of the ten data bits and lists the links that are still open.
 - **Schematic:** `core_board.kicad_sch`, drawn by function. It started as a draft generated by Claude from the copper and is edited by hand from now on. Wires are joined in copper on the board (*traced*). Dashed orange lines are graphics without a connection and show *assumed* links, so an open pin is a place where a track is still missing. `tools/check_core_schematic.py` compares schematic and copper pin by pin, and the part types.

@@ -6797,14 +6797,17 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "umacore:Q4"
+		(symbol "umacore:FABRI_0514-00"
+			(pin_names
+				(hide yes)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "IC"
-				(at -5.08 3.81 0)
+			(property "Reference" "TR"
+				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6813,8 +6816,8 @@
 					)
 				)
 			)
-			(property "Value" "Q4"
-				(at -5.08 -6.35 0)
+			(property "Value" "0514-00"
+				(at 0 -6.858 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -6823,7 +6826,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "umacore:L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin_board"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6845,7 +6848,7 @@
 					)
 				)
 			)
-			(property "Description" "Transistor, type and pinout unknown"
+			(property "Description" "Pulse transformer 1:1, windings 1-2 and 3-4, pins 1 and 4 like ends"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6856,24 +6859,203 @@
 					)
 				)
 			)
-			(symbol "Q4_0_1"
-				(rectangle
-					(start -5.08 2.54)
-					(end 5.08 -5.08)
+			(symbol "FABRI_0514-00_0_1"
+				(polyline
+					(pts
+						(xy -2.54 5.08) (xy -2.54 3.048)
+					)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type background)
+						(type none)
+					)
+				)
+				(arc
+					(start -2.54 3.048)
+					(mid -1.778 2.286)
+					(end -2.54 1.524)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.54 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -2.54 1.524)
+					(mid -1.778 0.762)
+					(end -2.54 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -2.54 0)
+					(mid -1.778 -0.762)
+					(end -2.54 -1.524)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -2.54 -1.524)
+					(mid -1.778 -2.286)
+					(end -2.54 -3.048)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -3.048) (xy -2.54 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 3.175) (xy -0.635 -3.175)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 3.175) (xy 0.635 -3.175)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 5.08) (xy 2.54 3.048)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 2.54 1.524)
+					(mid 1.778 2.286)
+					(end 2.54 3.048)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 2.54 0)
+					(mid 1.778 0.762)
+					(end 2.54 1.524)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 2.54 -1.524)
+					(mid 1.778 -0.762)
+					(end 2.54 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 -2.286)
+					(radius 0.254)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 2.54 -3.048)
+					(mid 1.778 -2.286)
+					(end 2.54 -1.524)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -3.048) (xy 2.54 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 			)
-			(symbol "Q4_1_1"
+			(symbol "FABRI_0514-00_1_1"
 				(pin passive line
-					(at -7.62 0 0)
+					(at -5.08 5.08 0)
 					(length 2.54)
-					(name "1"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6889,9 +7071,9 @@
 					)
 				)
 				(pin passive line
-					(at -7.62 -2.54 0)
+					(at -5.08 -5.08 0)
 					(length 2.54)
-					(name "2"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6907,9 +7089,9 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at 5.08 5.08 180)
 					(length 2.54)
-					(name "3"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6925,9 +7107,9 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -2.54 180)
+					(at 5.08 -5.08 180)
 					(length 2.54)
-					(name "4"
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7445,7 +7627,7 @@
 		(uuid "79f530b7-25df-4cf8-9d71-3c52d43f3c3b")
 	)
 	(junction
-		(at 553.72 558.8)
+		(at 547.37 551.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7b1b8d9a-a92f-4458-98c5-a2b21f7c20ba")
@@ -8444,16 +8626,6 @@
 	)
 	(wire
 		(pts
-			(xy 553.72 558.8) (xy 553.72 563.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d784d51-93e2-4107-9de0-1a29c28ba257")
-	)
-	(wire
-		(pts
 			(xy 505.46 612.14) (xy 509.27 612.14)
 		)
 		(stroke
@@ -9304,7 +9476,7 @@
 	)
 	(wire
 		(pts
-			(xy 551.18 566.42) (xy 551.18 561.34)
+			(xy 548.64 563.88) (xy 548.64 561.34)
 		)
 		(stroke
 			(width 0)
@@ -9664,7 +9836,7 @@
 	)
 	(wire
 		(pts
-			(xy 533.4 556.26) (xy 533.4 563.88)
+			(xy 532.13 548.64) (xy 532.13 551.18)
 		)
 		(stroke
 			(width 0)
@@ -10224,7 +10396,7 @@
 	)
 	(wire
 		(pts
-			(xy 534.67 563.88) (xy 533.4 563.88)
+			(xy 532.13 551.18) (xy 534.67 551.18)
 		)
 		(stroke
 			(width 0)
@@ -10681,6 +10853,16 @@
 			(type default)
 		)
 		(uuid "5a6c7da2-9426-431d-9a7b-2540ade5faf8")
+	)
+	(wire
+		(pts
+			(xy 544.83 561.34) (xy 548.64 561.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ade0ced-6578-4a6c-a881-d4609ad247e0")
 	)
 	(wire
 		(pts
@@ -11574,16 +11756,6 @@
 	)
 	(wire
 		(pts
-			(xy 553.72 563.88) (xy 549.91 563.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "780666db-e519-4dee-bb7f-27bbeb0fadab")
-	)
-	(wire
-		(pts
 			(xy 433.07 566.42) (xy 435.61 566.42)
 		)
 		(stroke
@@ -12061,6 +12233,16 @@
 			(type default)
 		)
 		(uuid "893ab690-18f9-47a3-86f4-db9c4ce89101")
+	)
+	(wire
+		(pts
+			(xy 547.37 551.18) (xy 547.37 544.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "896cf31e-7990-4962-b4a0-8161cb871b21")
 	)
 	(wire
 		(pts
@@ -13081,6 +13263,16 @@
 			(type default)
 		)
 		(uuid "a5698210-19b4-412e-8c30-534b951b9f85")
+	)
+	(wire
+		(pts
+			(xy 544.83 551.18) (xy 547.37 551.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a59a175f-69d6-47fe-8ede-a657e53c765b")
 	)
 	(wire
 		(pts
@@ -14504,7 +14696,7 @@
 	)
 	(wire
 		(pts
-			(xy 553.72 516.89) (xy 553.72 551.18)
+			(xy 547.37 516.89) (xy 547.37 537.21)
 		)
 		(stroke
 			(width 0)
@@ -14984,16 +15176,6 @@
 	)
 	(wire
 		(pts
-			(xy 551.18 561.34) (xy 549.91 561.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea56ddc4-8940-4659-83ed-b72f8220be5f")
-	)
-	(wire
-		(pts
 			(xy 814.07 67.31) (xy 814.07 69.85)
 		)
 		(stroke
@@ -15144,7 +15326,7 @@
 	)
 	(wire
 		(pts
-			(xy 553.72 558.8) (xy 562.61 558.8)
+			(xy 547.37 551.18) (xy 556.26 551.18)
 		)
 		(stroke
 			(width 0)
@@ -15594,7 +15776,7 @@
 	)
 	(wire
 		(pts
-			(xy 438.15 516.89) (xy 553.72 516.89)
+			(xy 438.15 516.89) (xy 547.37 516.89)
 		)
 		(stroke
 			(width 0)
@@ -15723,7 +15905,7 @@
 		(uuid "4289d0fe-b2a7-431a-958c-42c4f4bb8387")
 	)
 	(label "Net-(CR18-Pad1)"
-		(at 562.61 558.8 0)
+		(at 556.26 551.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -32475,7 +32657,7 @@
 	)
 	(symbol
 		(lib_id "umacore:D")
-		(at 553.72 554.99 270)
+		(at 547.37 541.02 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -32485,16 +32667,6 @@
 		(dnp no)
 		(uuid "39c31deb-a5bc-4a3e-81d2-f2402922716d")
 		(property "Reference" "CR18"
-			(at 556.26 554.99 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N4150"
 			(at 549.91 541.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32504,8 +32676,18 @@
 				)
 			)
 		)
+		(property "Value" "1N4150"
+			(at 543.56 527.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "umacore:D_DO-41_SOD81_P12.70mm_Horizontal"
-			(at 553.72 554.99 0)
+			(at 547.37 541.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32516,7 +32698,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 553.72 554.99 0)
+			(at 547.37 541.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32527,7 +32709,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 553.72 554.99 0)
+			(at 547.37 541.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43432,91 +43614,6 @@
 		)
 	)
 	(symbol
-		(lib_id "umacore:Q4")
-		(at 542.29 561.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "84cce3c1-cb04-4b3f-85e1-b388800be557")
-		(property "Reference" "TR1"
-			(at 542.29 557.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0514-00"
-			(at 542.29 567.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "umacore:L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin_board"
-			(at 542.29 561.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 542.29 561.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 542.29 561.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cc8d2ebe-7a20-4df8-a4b0-8d3ae10be33c")
-		)
-		(pin "2"
-			(uuid "cfb45405-b2d1-4b90-a73b-0d3a8b3cdf5c")
-		)
-		(pin "3"
-			(uuid "aac6b078-7f72-450d-9982-66cfbc280f01")
-		)
-		(pin "4"
-			(uuid "9c31bf02-4305-499e-bd8e-e95210c195a3")
-		)
-		(instances
-			(project "driver_board"
-				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
-					(reference "TR1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "umacore:CONTACT_R")
 		(at 965.2 210.82 0)
 		(unit 1)
@@ -44928,7 +45025,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 551.18 566.42 0)
+		(at 548.64 563.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -44938,7 +45035,7 @@
 		(dnp no)
 		(uuid "8ca42cc8-997c-4270-9f47-da77c05eee32")
 		(property "Reference" "#PWR06"
-			(at 551.18 572.77 0)
+			(at 548.64 570.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44949,7 +45046,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 551.18 570.23 0)
+			(at 548.64 567.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -44959,7 +45056,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 551.18 566.42 0)
+			(at 548.64 563.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44970,7 +45067,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 551.18 566.42 0)
+			(at 548.64 563.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44981,7 +45078,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 551.18 566.42 0)
+			(at 548.64 563.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45702,6 +45799,92 @@
 			(project "driver_board"
 				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
 					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "umacore:FABRI_0514-00")
+		(at 539.75 556.26 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94bdba45-85e4-48e9-b0dc-b6a63a79c5a0")
+		(property "Reference" "TR1"
+			(at 539.75 566.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0514-00"
+			(at 539.75 563.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "umacore:L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin_board"
+			(at 539.75 556.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 532.13 556.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Pulse Transformer, 1:1"
+			(at 539.75 556.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "129f857a-36d2-4600-9516-bcb2598aad28")
+		)
+		(pin "1"
+			(uuid "811edc64-c9dc-4668-8abf-374c0eb44284")
+		)
+		(pin "4"
+			(uuid "ed9d72cd-42b6-4709-a206-1e883116f5f7")
+		)
+		(pin "3"
+			(uuid "a64b303c-f0c7-42ed-9bbc-31fbb21055c3")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "TR1")
 					(unit 1)
 				)
 			)
@@ -52587,7 +52770,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 533.4 556.26 0)
+		(at 532.13 548.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -52598,7 +52781,7 @@
 		(fields_autoplaced yes)
 		(uuid "ca7cff74-5bcd-4019-9727-a6bbc7d6a418")
 		(property "Reference" "#PWR0160"
-			(at 533.4 560.07 0)
+			(at 532.13 552.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52609,7 +52792,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 533.4 551.18 0)
+			(at 532.13 543.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -52619,7 +52802,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 533.4 556.26 0)
+			(at 532.13 548.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52630,7 +52813,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 533.4 556.26 0)
+			(at 532.13 548.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52641,7 +52824,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 533.4 556.26 0)
+			(at 532.13 548.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60081,5 +60264,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

@@ -10,7 +10,7 @@
 - `/x` is NOT x, `&` binds before OR.
 - `x@4` is x four gates earlier; the real delays differ from type to type. A pulse made only by gate delays shows up as one signal with two different numbers.
 - `Q` is the output of a monoflop, `Q1`, `Q2` … those of latches and flip-flops. An equation stops there: when they switch is given by the equations of their inputs.
-- Gate outputs with 10 or more loads keep their name (`A12_DL3_TAP`, `STROBE_A`, `STROBE_B`).
+- Gate outputs with 10 or more loads keep their name (`A1_TRIG_B1`, `A12_DL3_TAP`, `STROBE_A`, `STROBE_B`).
 - The label in brackets names the input of a monoflop, latch or flip-flop and, where a package holds several, which of them: `IC17.1 (clear 1)` is the clear of the flip-flop with the output `C:IC17.Q1`.
 
 ## Card edge, inputs
@@ -49,19 +49,19 @@
 
 | Contact | Output | Equation |
 |---|---|---|
-| `P1.9` | open collector | `NOT(/C:IC17.Q1@1 & C:IC18.1)` |
-| `P1.10` | open collector | `NOT(/C:IC17.Q2@1 & C:IC18.1)` |
-| `P1.15` | open collector | `NOT(/C:IC16.Q1@1 & P1.3)` |
-| `P1.17` | open collector | `NOT(/C:IC16.Q2@1 & C:IC18.1)` |
+| `P1.9` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC17.Q1@1)` |
+| `P1.10` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC17.Q2@1)` |
+| `P1.15` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC16.Q1@1)` |
+| `P1.17` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC16.Q2@1)` |
 | `P1.31` |  | `/D:IC36.Q@2 & /D:IC36.Q@9` |
-| `P1.53` | open collector | `NOT(/C:IC15.Q1@1 & C:IC18.1)` |
-| `P1.54` | open collector | `NOT(/C:IC15.Q2@1 & C:IC18.1)` |
-| `P1.55` | open collector | `NOT(/C:IC14.Q1@1 & C:IC18.1)` |
-| `P1.56` | open collector | `NOT(/C:IC14.Q2@1 & C:IC18.1)` |
+| `P1.53` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC15.Q1@1)` |
+| `P1.54` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC15.Q2@1)` |
+| `P1.55` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC14.Q1@1)` |
+| `P1.56` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC14.Q2@1)` |
 | `P1.66` |  | `NOT(/D:IC18.Q@1 & D:IC18.Q@7)` |
 | `P1.67` |  | `/D:IC34.Q@1` |
-| `P1.78` | open collector | `NOT(/C:IC13.Q1@1 & C:IC18.1)` |
-| `P1.79` | open collector | `NOT(/C:IC13.Q2@1 & C:IC18.1)` |
+| `P1.78` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC13.Q1@1)` |
+| `P1.79` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC13.Q2@1)` |
 
 ## Core board: strobe, clear, clock, register
 
@@ -87,17 +87,17 @@
 
 | Point | Equation |
 |---|---|
+| `A1_TRIG_B1, IC34.3 (B1)` | `P1.3` |
 | `A12_DL3_TAP` | `/D:IC36.Q@2 & /D:IC36.Q@9` |
 | `C22.1` | `/D:IC31.Q@13 & /D:IC36.Q@13 OR /D:IC36.Q@13 & P1.21 & P1.23` |
 | `IC18.5 (B)` | `D:IC31.Q@12` |
 | `IC19.4 (enable 3 4), IC19.13 (enable 1 2), IC20.4 (enable 3 4), IC20.13 (enable 1 2), IC21.4 (enable 3 4), IC21.13 (enable 1 2)` | `/D:IC34.Q@1` |
 | `IC31.5 (B), IC34.2 (A2)` | `D:IC34.Q@2 OR P1.11` |
 | `IC34.1 (A1)` | `D:IC34.Q@2 OR P1.5` |
-| `IC34.3 (B1)` | `P1.3` |
 | `IC34.5 (clear)` | `/D:IC35.5` |
 | `IC36.3 (A1), IC36.4 (A2)` | `/D:IC34.Q@3 & /P1.5 & /P1.21 OR /D:IC34.Q@3 & /P1.5 & /P1.23 OR D:IC31.Q@12 & P1.21 & P1.23` |
-| `STROBE_A` | `NOT(D:IC33.2 & D:IC34.Q@2 & D:IC36.Q@2 & D:IC36.Q@6 & P1.3)` |
-| `STROBE_B` | `NOT(D:IC31.Q@1 & D:IC33.2 & D:IC34.Q@2 & P1.3)` |
+| `STROBE_A` | `NOT(A1_TRIG_B1@2 & D:IC33.2 & D:IC34.Q@2 & D:IC36.Q@2 & D:IC36.Q@6)` |
+| `STROBE_B` | `NOT(A1_TRIG_B1@2 & D:IC31.Q@1 & D:IC33.2 & D:IC34.Q@2)` |
 
 ## Driver switches
 
@@ -191,7 +191,6 @@ The equations stop at these, and not because of a monoflop, latch or flip-flop.
 | Name | Why |
 |---|---|
 | `A70` | contact without a source |
-| `C:IC18.1` | net without a source |
 | `D:IC33.2` | no logic source, only D:C25, D:R25, D:R26 |
 | `D:IC35.5` | no logic source, only D:C22, D:CR19, D:R27 |
 

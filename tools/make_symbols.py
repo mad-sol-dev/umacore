@@ -147,10 +147,10 @@ def arc(start, mid, end):
             f'\t\t\t\t(fill\n\t\t\t\t\t(type none)\n\t\t\t\t)\n\t\t\t)\n')
 
 
-def circle(x, y, r):
+def circle(x, y, r, fill="none"):
     return (f'\t\t\t(circle\n\t\t\t\t(center {fmt(x)} {fmt(y)})\n\t\t\t\t(radius {fmt(r)})\n'
             f'\t\t\t\t(stroke\n\t\t\t\t\t(width 0.254)\n\t\t\t\t\t(type default)\n\t\t\t\t)\n'
-            f'\t\t\t\t(fill\n\t\t\t\t\t(type none)\n\t\t\t\t)\n\t\t\t)\n')
+            f'\t\t\t\t(fill\n\t\t\t\t\t(type {fill})\n\t\t\t\t)\n\t\t\t)\n')
 
 
 def symbol(name, ref, value, desc, footprint, body, pins, pin_names=True, pin_numbers=True,
@@ -310,6 +310,21 @@ def pnp(name, desc, footprint, e, b, c):
                   ref_at=(7.62, 1.27), val_at=(7.62, -1.27))
 
 
+def pulse_transformer():
+    """TR1 of the driver board: two windings 1:1, 1-2 and 3-4, drawn by the maintainer.
+    The dots mark the like ends, pins 1 and 4 (measured by the maintainer, 21 December 2026)."""
+    body = "".join(arc((-2.54, y), (-1.778, y - 0.762), (-2.54, y - 1.524)) for y in (3.048, 1.524, 0, -1.524))
+    body += "".join(arc((2.54, y - 1.524), (1.778, y - 0.762), (2.54, y)) for y in (3.048, 1.524, 0, -1.524))
+    body += "".join(poly([(x, y), (x, y - 2.032)]) for x in (-2.54, 2.54) for y in (5.08, -3.048))
+    body += poly([(-0.635, 3.175), (-0.635, -3.175)]) + poly([(0.635, 3.175), (0.635, -3.175)])
+    body += circle(-2.54, 2.286, 0.254, "outline") + circle(2.54, -2.286, 0.254, "outline")
+    pins = (pin(1, "~", PS, -5.08, 5.08, 0) + pin(2, "~", PS, -5.08, -5.08, 0)
+            + pin(3, "~", PS, 5.08, 5.08, 180) + pin(4, "~", PS, 5.08, -5.08, 180))
+    return symbol("FABRI_0514-00", "TR", "0514-00", "Pulse transformer 1:1, windings 1-2 and 3-4, pins 1 and 4 like ends",
+                  "umacore:L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin_board", body, pins,
+                  pin_names=False, ref_at=(0, 6.35), val_at=(0, -6.858))
+
+
 def link(name, ref, desc, footprint, closed):
     """Two pins with a bridge (closed) or an open contact."""
     bar = poly([(-1.524, 0), (1.524, 0)]) if closed else poly([(-1.524, 1.27), (1.524, 1.27)])
@@ -345,6 +360,7 @@ def main():
         parts.append(symbol(nm, "A", "contact", "Board-to-board spring contact", "", circ,
                             pin(1, "~", PS, x, 0, ang, 1.905), pin_names=False, pin_numbers=False,
                             ref_at=(-x, 0), val_at=(0, -1.905)))
+    parts.append(pulse_transformer())
     # diode arrays of the core board matrices
     parts.append(diode_array("K"))
     parts.append(diode_array("A"))
