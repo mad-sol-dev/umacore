@@ -53,7 +53,7 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | trigger and tap logic |
 | IC28 | SN7437N | quad NAND buffer | driver strobes, latch enable |
 | IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |
-| IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32); purpose not known |
+| IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32, the negative supply of the sense amplifiers on the core board, *traced*) |
 | CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
 | CR17 | not read | Zener diode; *measured* taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown | VCC_TIM to GND; with R13 *assumed* a shunt regulator |
 | CR18 | 1N4150 | switching diode | TR1 → A32 |

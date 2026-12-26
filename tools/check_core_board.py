@@ -50,13 +50,15 @@ EDGE = {
     8: ("8", "IC20.2", "IC20.3", "10"), 9: ("7", "IC20.12", "IC20.11", "9"),
 }
 SENSE = ("IC6", "IC8", "IC9", "IC11", "IC12")        # SN7524, two bits each
-# inverter between sense amplifier and PRE_N: input, output (bits 8, 9: not known which)
+# inverter between sense amplifier and PRE_N: input, output
 INV = {0: ("IC7.13", "IC7.12"), 1: ("IC7.11", "IC7.10"), 2: ("IC7.3", "IC7.4"), 3: ("IC7.5", "IC7.6"),
-       4: ("IC10.13", "IC10.12"), 5: ("IC10.11", "IC10.10"), 6: ("IC10.3", "IC10.4"), 7: ("IC10.5", "IC10.6")}
+       4: ("IC10.13", "IC10.12"), 5: ("IC10.11", "IC10.10"), 6: ("IC10.3", "IC10.4"), 7: ("IC10.5", "IC10.6"),
+       8: ("IC10.1", "IC10.2"), 9: ("IC10.9", "IC10.8")}
 
 FFS = ("IC13", "IC14", "IC15", "IC16", "IC17")
 DRIVERS = [f"IC{n}" for n in range(21, 31)]
 FEED = "A31.1"
+LINKS = ("CL-I1",)                                    # wire link in the inhibit line of bit 8
 COMMON = {
     "clear, all CLR_N": ["IC1.3"] + [f"{i}.{p}" for i in FFS for p in ("1", "13")],
     "clock, all CLK": ["IC1.8"] + [f"{i}.{p}" for i in FFS for p in ("3", "11")],
@@ -65,7 +67,7 @@ COMMON = {
     "negative supply from A32": ["L2.1"] + [f"{i}.8" for i in SENSE],
     "sense supply behind L1": ["L1.2"] + [f"{i}.16" for i in SENSE],
     "GND": ["A2.1"] + [f"{i}.7" for i in ("IC1", "IC2", "IC3", "IC4", "IC5", "IC7", "IC10", "IC18", "IC19", "IC20") + FFS]
-           + [f"{i}.4" for i in DRIVERS] + [f"{i}.{p}" for i in SENSE for p in ("9", "13")],
+           + [f"{i}.4" for i in DRIVERS] + [f"{i}.{p}" for i in SENSE for p in ("4", "9", "13")],   # pin 4: assumed from IC12
     "+5V": ["A29.1"] + [f"{i}.14" for i in ("IC1", "IC2", "IC3", "IC4", "IC10", "IC18", "IC19", "IC20") + FFS]
            + [f"{i}.8" for i in DRIVERS],
 }
@@ -82,6 +84,11 @@ def main():
     for i, it in enumerate(items):
         if it.kind == "pad":
             group[f"{it.ref}.{it.num}"].add(dsu.find(i))
+    for link in LINKS:                               # a fitted wire link joins its two sides
+        both = group[f"{link}.1"] | group[f"{link}.2"]
+        for pads in group.values():
+            if pads & both:
+                pads |= both
 
     def joined(a, b):
         for p in (a, b):
@@ -102,14 +109,12 @@ def main():
         e_in, g_in, g_out, e_out = EDGE[bit]
         either = lambda part, a, b: (joined(f"{part}.1", a) and joined(f"{part}.2", b)
                                      or joined(f"{part}.2", a) and joined(f"{part}.1", b))
-        inv = INV.get(bit)
+        inv = INV[bit]
         links = [
             ("in", f"{d} - P1.{e_in}", joined(d, f"P1.{e_in}")),
             ("sense", f"WSA{bit}/WSB{bit} - {sa}/{sb}", joined(f"WSA{bit}.1", sa) and joined(f"WSB{bit}.1", sb)),
-            ("inv", f"{w} - {inv[0] if inv else 'IC10.1 or IC10.9'}",
-             joined(w, inv[0]) if inv else joined(w, "IC10.1") or joined(w, "IC10.9")),
-            ("set", f"{inv[1] if inv else 'IC10.2 or IC10.8'} - {pre}",
-             joined(pre, inv[1]) if inv else joined(pre, "IC10.2") or joined(pre, "IC10.8")),
+            ("inv", f"{w} - {inv[0]}", joined(w, inv[0])),
+            ("set", f"{inv[1]} - {pre}", joined(pre, inv[1])),
             ("drive", f"{q} - {drv}.2/6", joined(q, f"{drv}.2") and joined(q, f"{drv}.6")),
             ("coil", f"{drv}.3/5 - {hot}", joined(f"{drv}.3", hot) and joined(f"{drv}.5", hot)),
             ("R par", f"{r_par} across {hot} and {cold}", either(r_par, hot, cold)),

@@ -38,14 +38,14 @@ The latched bits feed four 7442 decoders, with the unused high inputs tied to gr
 | IC15 | IC21 2Q, 1Q, IC20 4Q (3 bit) | 0–7 | IC5 + IC11 (0–3), IC4 + IC10 (4–7) |
 | IC16 | IC21 4Q, 3Q (2 bit) | 0–3 | IC6 + IC12 |
 
-That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. *Assumed:* IC13/IC14 drive one axis (X or Y) and IC15/IC16 the other. On the core board, the line switch contacts of set 1 (A44–A51) reach the wires of the left diode matrix CL-X00 and those of set 2 (A52–A59) the wires of the right one, CL-Y00 (*measured* by the maintainer, continuity; see [core plane wiring](core_plane.md#the-four-kinds-of-wire)). The group contacts are not measured yet.
+That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. *Assumed:* IC13/IC14 drive one axis (X or Y) and IC15/IC16 the other. On the core board, the line switch contacts of set 1 (A44–A51) reach the wires of the left diode matrix CL-X00 and those of set 2 (A52–A59) the wires of the right one, CL-Y00 (*measured* by the maintainer, continuity; see [core plane wiring](core_plane.md#the-four-kinds-of-wire)). The group contacts A36–A43 and A60–A67 go to the diode bars there (*traced*, see [bars and contacts](core_plane.md#bars-and-contacts)).
 
 ## Drive switches (SN75325)
 
 The twelve SN75325 work in pairs. Each decoder output goes to a source-select input of one chip and a sink-select input of its partner, so one address selects one line end as source in one chip and as sink in the other. Which of the two is switched on is set by the source strobe S1 and the sink strobe S2, i.e. the direction of the current (read or write).
 
 - **Line switches** (IC2/IC8, IC3/IC9, IC4/IC10, IC5/IC11): each output pin pair drives one connector line, the sink output directly, the source output through a diode (CR1–CR16). 16 lines on A44–A59.
-- **Group switches** (IC1/IC7, IC6/IC12): outputs go straight to the connector, A36–A43 and A60–A67. No diodes on this board; *assumed:* the diode matrix of the plane is on the core board.
+- **Group switches** (IC1/IC7, IC6/IC12): outputs go straight to the connector, A36–A43 and A60–A67. No diodes on this board; the diode matrices of the plane are on the core board (*traced*).
 
 Supply of the drivers: VCC1 (pin 9) on +5 V, VCC2 (pin 16) on the drive supply (A73). Node R (pin 13) of every driver goes through its own resistor R1–R12 (270 Ω, see [parts](driver_board.md#parts)) to VCC2, and Rint (pin 12) is left open everywhere. Per the data sheet this is the external base-drive setting for source currents above 375 mA. The source collectors (pin 1) are tied together per switch group and fed from VCC2 through two resistors in parallel: a large RCL resistor (7–8 mm diameter, marked 33.2 Ω) and a small one next to it. The small ones differ from group to group. *Assumed:* they were selected at test to trim the drive current of each group.
 

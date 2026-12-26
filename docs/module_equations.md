@@ -32,6 +32,8 @@
 | `P1.41` | A16 | `D:IC20.2 (D 1)` | `A16_ADR1_L2_IN` |
 | `P1.43` | – | `C:IC15.12 (D 2)` | – |
 | `P1.45` | – | `C:IC15.2 (D 1)` | – |
+| `P1.47` | A17 | `D:IC19.3 (D 2)` | `A17_ADR1_G1_IN` |
+| `P1.49` | A18 | `D:IC19.2 (D 1)` | `A18_ADR1_G0_IN` |
 | `P1.51` | A19 | `D:IC21.3 (D 2)` | `A19_ADR2_L0_IN` |
 | `P1.57` | A20 | `D:IC21.2 (D 1)` | `A20_ADR2_L1_IN` |
 | `P1.59` | A21 | `D:IC21.6 (D 3)` | `A21_ADR2_G1_IN` |
@@ -39,6 +41,7 @@
 | `P1.63` | – | `C:IC14.2 (D 1)` | – |
 | `P1.64` | – | `C:IC2.1` | – |
 | `P1.65` | – | `C:IC14.12 (D 2)` | – |
+| `P1.69` | A24 | `D:IC34.4 (B2)` | `A24_CYC_START` |
 | `P1.77` | – | `C:IC13.12 (D 2)` | – |
 | `P1.81` | – | `C:IC13.2 (D 1)` | – |
 
@@ -50,6 +53,7 @@
 | `P1.10` | open collector | `NOT(/C:IC17.Q2@1 & C:IC18.1)` |
 | `P1.15` | open collector | `NOT(/C:IC16.Q1@1 & P1.3)` |
 | `P1.17` | open collector | `NOT(/C:IC16.Q2@1 & C:IC18.1)` |
+| `P1.31` |  | `/D:IC36.Q@2 & /D:IC36.Q@9` |
 | `P1.53` | open collector | `NOT(/C:IC15.Q1@1 & C:IC18.1)` |
 | `P1.54` | open collector | `NOT(/C:IC15.Q2@1 & C:IC18.1)` |
 | `P1.55` | open collector | `NOT(/C:IC14.Q1@1 & C:IC18.1)` |
@@ -65,18 +69,19 @@
 |---|---|
 | `IC5.3 (A1), IC5.4 (A2)` | `P1.64` |
 | `IC5.5 (B)` | `D:IC31.Q@12` |
-| `IC6.11 (strobe 2), IC6.15 (strobe 1), IC8.11 (strobe 2), IC8.15 (strobe 1), IC9.11 (strobe 2), IC9.15 (strobe 1), IC11.11 (strobe 2), IC12.11 (strobe 2)` | `/C:IC5.Q@2 & C:IC5.Q@8` |
+| `IC6.11 (strobe 2), IC6.15 (strobe 1), IC8.11 (strobe 2), IC8.15 (strobe 1), IC9.11 (strobe 2), IC9.15 (strobe 1), IC11.11 (strobe 2), IC11.15 (strobe 1), IC12.11 (strobe 2), IC12.15 (strobe 1)` | `/C:IC5.Q@2 & C:IC5.Q@8` |
 | `IC13.1 (clear 1), IC13.13 (clear 2), IC14.1 (clear 1), IC14.13 (clear 2), IC15.1 (clear 1), IC15.13 (clear 2), IC16.1 (clear 1), IC16.13 (clear 2), IC17.1 (clear 1), IC17.13 (clear 2)` | `D:IC34.Q@4 OR P1.11 OR P1.64` |
 | `IC13.3 (clock 1), IC13.11 (clock 2), IC14.3 (clock 1), IC14.11 (clock 2), IC15.3 (clock 1), IC15.11 (clock 2), IC16.3 (clock 1), IC16.11 (clock 2), IC17.3 (clock 1), IC17.11 (clock 2)` | `/D:IC34.Q@3 & /P1.5 OR A70 & /D:IC34.Q@5 & /P1.11 & P1.21` |
-| `IC13.4 (preset 1)` | `/C:IC7.11` |
-| `IC13.10 (preset 2)` | `/C:IC7.13` |
+| `IC13.4 (preset 1)` | `/C:IC6.Q2@1` |
+| `IC13.10 (preset 2)` | `/C:IC6.Q1@1` |
 | `IC14.4 (preset 1)` | `/C:IC8.Q2@1` |
 | `IC14.10 (preset 2)` | `/C:IC8.Q1@1` |
-| `IC15.4 (preset 1)` | `/C:IC10.11` |
-| `IC15.10 (preset 2)` | `/C:IC10.13` |
-| `IC16.4 (preset 1)` | `/C:IC10.3` |
-| `IC16.10 (preset 2)` | `/C:IC10.5` |
-| `IC17.4 (preset 1)` | `/C:IC10.9` |
+| `IC15.4 (preset 1)` | `/C:IC9.Q2@1` |
+| `IC15.10 (preset 2)` | `/C:IC9.Q1@1` |
+| `IC16.4 (preset 1)` | `/C:IC11.Q1@1` |
+| `IC16.10 (preset 2)` | `/C:IC11.Q2@1` |
+| `IC17.4 (preset 1)` | `/C:IC12.Q2@1` |
+| `IC17.10 (preset 2)` | `/C:IC12.Q1@1` |
 
 ## Driver board: monoflops and latches
 
@@ -108,7 +113,7 @@ When each switch conducts. SN75325: drive lines, SN75453: inhibit lines and TR1.
 | `C:IC26.3, C:IC26.5` | WIP5 | sink | `/A12_DL3_TAP@1 & /C:IC15.Q1@1` |
 | `C:IC27.3, C:IC27.5` | WIP6 | sink | `/A12_DL3_TAP@1 & /C:IC16.Q1@1` |
 | `C:IC28.3, C:IC28.5` | WIP7 | sink | `/A12_DL3_TAP@1 & /C:IC16.Q2@1` |
-| `C:IC29.3, C:IC29.5` | nothing yet | sink | `/A12_DL3_TAP@1 & /C:IC17.Q2@1` |
+| `C:IC29.3, C:IC29.5` | CL-I1, WIP8 | sink | `/A12_DL3_TAP@1 & /C:IC17.Q2@1` |
 | `C:IC30.3, C:IC30.5` | WIP9 | sink | `/A12_DL3_TAP@1 & /C:IC17.Q1@1` |
 | `D:IC1.2` | A42 (GRP1_2_SRC) | source | `/D:IC19.Q1@2 & D:IC19.Q2@2 & D:IC31.Q@14` |
 | `D:IC1.15` | A37 (GRP1_3_SRC) | source | `D:IC19.Q1@2 & D:IC19.Q2@2 & D:IC31.Q@14` |
@@ -168,10 +173,7 @@ Contacts between the boards without a partner on the other side, or with inputs 
 |---|---|---|---|---|
 | `A8` | – | – | P1.19 | not used by the driver board |
 | `A11` | – | – | P1.29 | not used by the driver board |
-| `A17` | `A17_ADR1_G1_IN` | IC19.3 | – | inputs, but no source |
-| `A18` | `A18_ADR1_G0_IN` | IC19.2 | – | inputs, but no source |
-| `A24` | `A24_CYC_START` | IC34.4, R31.2 | – | inputs, but no source |
-| `A28` | – | – | P1.84 | not used by the driver board |
+| `A28` | – | – | P1.83, P1.84 | not used by the driver board |
 | `A70` | `A70_IC18_EN` | IC18.3, IC18.4 | IC3.1 | inputs, but no source |
 | `A73` | `VCC2` | C10.1, C11.1, C12.1, C14.1 +37 | – | ends on the core board |
 
@@ -190,13 +192,6 @@ The equations stop at these, and not because of a monoflop, latch or flip-flop.
 | Name | Why |
 |---|---|
 | `A70` | contact without a source |
-| `C:IC7.11` | open pin |
-| `C:IC7.13` | open pin |
-| `C:IC10.3` | open pin |
-| `C:IC10.5` | open pin |
-| `C:IC10.9` | open pin |
-| `C:IC10.11` | open pin |
-| `C:IC10.13` | open pin |
 | `C:IC18.1` | net without a source |
 | `D:IC33.2` | no logic source, only D:C25, D:R25, D:R26 |
 | `D:IC35.5` | no logic source, only D:C22, D:CR19, D:R27 |

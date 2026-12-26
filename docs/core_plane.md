@@ -59,7 +59,7 @@ The wires differ in colour: black, copper and green (*read* by the maintainer).
 | Path | contact A44–A51 → board track → collector pad `WB1`–`WB8` at the bottom edge → four black wires per pad → up and down through the mat columns in a zigzag → out at the top of the last column, down in the channel between the two combs on the left → CL-X00 wire ends | *read* by the maintainer from photos |
 | Contact to collector pad | A51 → `WB1`: 0.255 Ω, no more than the test leads, so the track adds next to nothing | *measured* by the maintainer |
 | Contact to collector pad, other end | A44 → `WB8` | *read* by the maintainer |
-| Contacts in between | A45 → `WB7` … A50 → `WB2`, in order | *assumed* |
+| Contacts in between | A45 → `WB7` … A50 → `WB2`, in order | *traced* |
 | Wire ends per contact, odd | `WL1`, `WL3` on A44; `WL5`, `WL7` on A45; … `WL29`, `WL31` on A51 | *measured* by the maintainer |
 | Four wires per collector pad | four black wires leave each `WB` pad | *read* by the maintainer |
 | Columns per collector pad | the 16 columns of the left strip of pair 5 go to `WB1`–`WB4`, those of the right strip to `WB5`–`WB8`, four neighbouring columns each | *assumed* (Claude, photos) |
@@ -67,7 +67,7 @@ The wires differ in colour: black, copper and green (*read* by the maintainer).
 | Resistance | 2.16–2.44 Ω; `WL2`–`WL8` read 2.16–2.28 Ω, `WL25`–`WL32` 2.24–2.36 Ω | *measured* by the maintainer |
 | Higher at the bottom | the wires leave the plane at the top left and run down to their ends, so the lower ends have the longer wire | *assumed* |
 | Driver board side | A44–A51 are LINE1_7 … LINE1_0 ([circuit](driver_board_circuit.md#net-names)) | *traced* |
-| Collector pad and driver line | `WB`*n* carries LINE1_(*n*−1), from the two lines above | *assumed* |
+| Collector pad and driver line | `WB`*n* carries LINE1_(*n*−1), from the lines above | *traced* |
 
 <table><tr>
 <td align="center" valign="top"><a href="../photos/core_plane/top_comb.jpg"><img src="../photos/core_plane/top_comb.jpg" width="300"></a><br><sub>Top comb: the black wires of each strip bend up into the comb</sub></td>
@@ -201,7 +201,7 @@ Which label belongs to which pads was read by Claude from a screenshot of the sc
 | I3, I2, I1, I0 | round pads at x 102.5 + 104.5, 106.5 + 108.3, 110.3 + 112.3, 114.3 + 116.0 | *assumed* |
 | S1, S0 | RN1 pins 2+3, 4+5 | *assumed* |
 
-In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`WIP0` … `WIN9`/`WIP9` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WSA0`/`WSB0` … `WSA9`/`WSB9` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. The other wire ends have names by position only, no nets yet: `WL1`–`WL32` next to the left diode matrix, `WR1`–`WR32` next to the right one, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane (with the net of their via).
+In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`WIP0` … `WIN9`/`WIP9` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WSA0`/`WSB0` … `WSA9`/`WSB9` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. The other wire ends are named by position: `WL1`–`WL32` next to the left diode matrix, `WR1`–`WR32` next to the right one, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane. Each has the net of the copper it sits on.
 
 ## Notes on measuring the plane
 

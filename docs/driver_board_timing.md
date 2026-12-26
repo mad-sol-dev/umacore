@@ -166,9 +166,9 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 *Measured by the maintainer* (22 December 2026): with 3–4 shorted, a square-wave step on 1–2 gives the same spike as with the test leads shorted alone, at the same trigger setting. *Assumed:* the leakage inductance of TR1 is smaller than that of the test setup and was not resolved; coupling this tight suggests a bifilar winding.
 
-*Traced* circuit with the *measured* winding sense: IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, so pin 4 goes negative together with pin 1; CR18 (cathode on pin 4, anode on A32) conducts and pulls A32 down from the start of strobe B. When IC22 switches off, pin 4 swings positive and CR18 blocks. What A32 does on the core board is open.
+*Traced* circuit with the *measured* winding sense: IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, so pin 4 goes negative together with pin 1; CR18 (cathode on pin 4, anode on A32) conducts and pulls A32 down from the start of strobe B. When IC22 switches off, pin 4 swings positive and CR18 blocks. On the core board A32 goes through L2 to the negative supply (pin 8) of the five sense amplifiers SN7524 (*traced*), so TR1 seems to make that supply as a pulse during the read (*assumed*).
 
-*Assumed*, for a replacement: 1:1, pins 1 and 4 like ends, about 1.2 mH per winding (a few hundred µH should also do, the magnetising current at 1.18 mH only reaches about 1.2 mA), at least 5 µVs, wound bifilar on a small high-permeability ferrite core, about 0.2 Ω per winding, four pins on a 6.35 × 6.35 mm grid. The load on A32 is not known yet.
+*Assumed*, for a replacement: 1:1, pins 1 and 4 like ends, about 1.2 mH per winding (a few hundred µH should also do, the magnetising current at 1.18 mH only reaches about 1.2 mA), at least 5 µVs, wound bifilar on a small high-permeability ferrite core, about 0.2 Ω per winding, four pins on a 6.35 × 6.35 mm grid. The load on A32 is the negative supply of five SN7524 (*traced*); its current is not worked out yet.
 
 ## VCC_TIM, the supply of the timing parts
 

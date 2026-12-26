@@ -4,7 +4,7 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-The core board holds the memory itself: the core plane with its 10 240 ferrite cores (*assumed*, counted on photos), and the electronics that read and write it. The [driver board](driver_board.md) sits on top of it and supplies the drive currents. The core board is only partly traced yet, so most of this page is a reading of the parts, the photos and the scans, not a confirmed circuit.
+The core board holds the memory itself: the core plane with its 10 240 ferrite cores (*assumed*, counted on photos), and the electronics that read and write it. The [driver board](driver_board.md) sits on top of it and supplies the drive currents. Most of its tracks are traced by now, what is missing is listed under [open points](#open). What the circuits are for is mostly a reading, not confirmed on the running board.
 
 <img src="../photos/module_overview.jpg" width="700" alt="Core plane with the shield removed">
 
@@ -23,7 +23,7 @@ flowchart LR
   INH -->|I lines| CORE
 ```
 
-*The likely signal path (assumed). The register and its connections are a guess from the parts; the logic ICs around it are left out.*
+*The signal path. From the sense amplifiers through the register to the inhibit drivers it is traced; the logic ICs around it are left out.*
 
 A supply section with IC31, Q1 and Q2 probably sets the drive voltage, see [temperature compensation](#temperature-compensation).
 
@@ -59,9 +59,9 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 
 | Signal | Made from (*traced*) | Job (*assumed*) |
 |---|---|---|
-| Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches eight of the ten sense amplifiers; bit 6 (IC11 pin 15) and bit 8 (IC12 pin 15) are missing so far | a pulse of about six gate delays that starts when the IC5 pulse ends |
-| Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches IC17 (*traced*) and IC13 to IC16 (*assumed*, to be rung out) | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
-| IC1 pin 8 | NOT(A25) OR (A70 AND A27 AND NOT A26); the track runs along under the flip-flops, its joints to IC13 to IC17 are *assumed*, to be rung out | clock: takes over the data from the card edge at the start of a write |
+| Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches all ten sense amplifiers | a pulse of about six gate delays that starts when the IC5 pulse ends |
+| Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches all ten flip-flops (IC17 *traced*, IC13 to IC16 *measured* by the maintainer, continuity, 26 December 2026) | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
+| IC1 pin 8 | NOT(A25) OR (A70 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge at the start of a write |
 | P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
 
 The equations of all signals that cross the two boards are derived by a script, see [what follows from joining the two boards](module_equations.md); the list there also shows which contacts have no source yet.
@@ -70,11 +70,11 @@ Read this way P1.64 low means read and restore, P1.64 high means write new data.
 
 ## Open
 
-- Sources not found yet: A70 (an input on both boards) and the inputs A17, A18 and A24 of the driver board. A73 (VCC2) ends at a via.
-- Enable of the output gates IC18–IC20: nine of the ten share one net without a source. The tenth, bit 6 at IC20 pin 10, is joined to A1 (*traced*), which is P1.3 behind two inverters of the driver board. A line for a single bit makes little sense, so either a piece of track is missing and A1 feeds all ten, or the track to pin 10 is wrong. Against all ten speaks the load: ten 74H inputs of 2 mA plus two inputs on the driver board are more than the 20 mA of the 74H04 that drives A1 (calculated with the usual 74H figures, *assumed*, not looked up). A continuity check from A1 to IC18 pin 1 decides it.
-- **To ring out: clock and clear of the data register.** The joints lie hidden under the ICs. They are drawn in KiCad because the space leaves no other way (*assumed*, by the maintainer and Claude): at IC13 to IC15 the clock track passes 1.5 to 1.7 mm from pin 3, at IC13 to IC16 the clear track the same distance from pin 13, and every other way crosses +5V. The solder side joins pin 3 to 11 and pin 1 to 13 of each IC. Continuity checks, one per line, no core wires involved:
-  - clock: IC1 pin 8 to pin 3 of IC13, IC14, IC15, IC16 and IC17. The photos show the track up to the edge of IC16 only; its way on under IC16 to IC17 is *assumed* too, so IC17 matters most.
-  - clear: IC1 pin 3 to pin 13 of IC13, IC14, IC15 and IC16
+- No source found yet for A70, an input on both boards. A73 (VCC2) ends at a via.
+- **Enable of the output gates IC18–IC20.** Nine of the ten share one net without a source. The tenth, bit 6 at IC20 pin 10, is joined to A1 in KiCad, which is P1.3 behind two inverters of the driver board. There is no continuity from A1 to IC18 pin 1 (*measured* by the maintainer, 26 December 2026), so A1 does not feed the nine. A line of its own for a single bit makes little sense: perhaps pin 10 belongs to the other nine and A1 ends somewhere else (*assumed*); the solder side has no track at pin 10, and on the parts side the track from A1 disappears under IC20. Continuity from IC20 pin 10 to IC18 pin 1 and to A1 decides it.
+- **Reference return of the sense amplifiers.** At IC12 the inverting reference input (pin 4) goes to GND. At IC6, IC8, IC9 and IC11 it only reaches its capacitor (C25, C29, C31, C35), so a link is missing (*assumed*); pin 13 on the opposite side of each IC is on GND. Continuity from pin 4 to GND, once per IC, decides it.
+- **Bit 8:** the feed resistor R38 does not reach `WIN8` yet, so its inhibit winding has no supply.
+- IC31 pin 5 (reference bypass of the LM300) has no track so far.
 
 - Trace the tracks in KiCad and draw the schematic alongside, since unconnected pins show where tracks are still missing.
 - The pinout of the card edge and the supply voltages.
@@ -92,25 +92,25 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
 | IC6, IC8, IC9, IC11, IC12 | SN7524N | 5 × dual sense amplifier | reading the cores |
-| IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | probably the inhibit drivers, see [wire ends](core_plane.md#wire-ends-and-pad-names) |
+| IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | the inhibit drivers, one per bit, see [wire ends](core_plane.md#wire-ends-and-pad-names) |
 | IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | data register, see [control logic](#control-logic) |
-| IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | logic |
+| IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | output gates to the card edge, one per bit |
 | IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | IC2: control logic; IC7, IC10: between sense amplifiers and data register |
 | IC4 | SN7404N | hex inverter | all six in a row: delay that sets the length of the sense strobe |
 | IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | control logic: clock gate, sense strobe |
 | IC5 | SN74121N (as far as legible) | monoflop | delay from A7 to the sense strobe |
 | IC1 | "9H00/74H00", second line "PC F 73" (*read* by the maintainer from the photo) | 74H00, quad NAND | control logic: clear, clock, P1.66 |
-| IC15 | TI SN74H74N | dual D flip-flop | probably the data register, with IC13, IC14, IC16, IC17 (*assumed*) |
+| IC15 | TI SN74H74N | dual D flip-flop | data register, with IC13, IC14, IC16, IC17 |
 | IC31 | LM300; 8-pin round metal can, partly hidden behind a capacitor | LM300 voltage regulator | set point of the drive voltage (*assumed*, see [temperature compensation](#temperature-compensation)) |
-| Q1 | 2N1132 | PNP transistor, TO-39 metal can | not known yet |
-| Q2 | Motorola 2N4919, also "339" (rest of that line not read); TO-126, screwed down | power transistor | not known yet |
-| CR2 | 1N4003 | rectifier diode | not known yet |
+| Q1 | 2N1132 | PNP transistor, TO-39 metal can | driver stage between IC31 and Q2, see [temperature compensation](#temperature-compensation) |
+| Q2 | Motorola 2N4919, also "339" (rest of that line not read); TO-126, screwed down | power transistor | pass transistor of the drive voltage, see [temperature compensation](#temperature-compensation) |
+| CR2 | 1N4003 | rectifier diode | from the collector of Q2 back to A68 (*traced*), protects Q2 when A68 drops first |
 | RT1 | no marking found; silkscreen "RT1" | barrel-shaped body with radial leads, lead pitch about 2.5 mm (pitch *measured* by the maintainer), lying at the top edge of the core plane; two tinned tracks run from it to the right, towards IC31 (*read* by the maintainer) | presumably an NTC for temperature compensation (*assumed*) |
-| C1, C3 | "CM05ED470J03", "47 ±5% 500V" (*read* by the maintainer) | dipped mica capacitor, 47 pF ±5 %, 500 V (pF from the usual mica marking, *assumed*) | not known yet |
+| C1, C3 | "CM05ED470J03", "47 ±5% 500V" (*read* by the maintainer) | dipped mica capacitor, 47 pF ±5 %, 500 V (pF from the usual mica marking, *assumed*) | C1 compensates IC31, between pins 6 and 7; C3 sets the pulse of IC5 together with R12 (both *traced*) |
 | C2 | hermetically sealed, value not read (*read* by the maintainer) | tantalum capacitor (*read* by the maintainer) | buffer at A68, the input of IC31; the value follows from the circuit if it is ever needed, so it stays soldered in |
-| L1, L3 | green cylindrical body, the same colour bands on both: broad silver, grey, a faint greenish one, red, silver (Claude's reading of the scan, *assumed*; the faint band also seen by the maintainer) | inductor, probably 8.2 µH ±10 %, taking the faint band as gold = decimal point (*assumed*). In circuit at 1 kHz: L1 1 µH, 0.65 Ω; L3 7.1 µH, 0.716 Ω (*measured* by the maintainer); at 1 kHz the reactance is far below the resistance, so the inductances are only a rough check | not known yet |
+| L1, L3 | green cylindrical body, the same colour bands on both: broad silver, grey, a faint greenish one, red, silver (Claude's reading of the scan, *assumed*; the faint band also seen by the maintainer) | inductor, probably 8.2 µH ±10 %, taking the faint band as gold = decimal point (*assumed*). In circuit at 1 kHz: L1 1 µH, 0.65 Ω; L3 7.1 µH, 0.716 Ω (*measured* by the maintainer); at 1 kHz the reactance is far below the resistance, so the inductances are only a rough check | L1 filters +5V for the sense amplifiers, L3 the supply of their threshold dividers from A69 (both *traced*) |
 | RN1–RN3 | "CGW", "RN55D", "1210F" (Claude's reading of the maintainer's photo of RN2, *assumed*; RN1 and RN3 not in the photo) | 4 (RN1) or 8 (RN2, RN3) standing metal film resistors on a common bus wire, 121 Ω ±1 % each (*assumed*, from the marking) | presumably the termination of the sense lines at the SN7524 inputs (*assumed*) |
-| L2 | silkscreen "L2"; green cylindrical body without colour bands | presumably a 0 Ω link, judged by the shape (the maintainer's assumption, not measured) | link |
+| L2 | silkscreen "L2"; green cylindrical body without colour bands | presumably a 0 Ω link, judged by the shape (the maintainer's assumption, not measured) | link from A32 to the negative supply of the five SN7524 (*traced*) |
 | CL-I1, CL-X_00, CL-Y_00 | three white wire links (names in KiCad: it needs a digit at the end, and reads CL-X00 as the diode array CL-X0, hence the underscore); silkscreen beside them "C?-I" (partly under the wire), "CL-X00", "CL-Y00" (Claude's reading of the scan, *assumed*) | wire links | perhaps "current loop": places to clip a current probe around the inhibit, X and Y current (*assumed*) |
 | J1–J20, J22 | — | via jumpers, ring 1.63 mm and drilled-out hole 0.8 mm (*measured* by the maintainer); in some the plating is drilled out, which separates the two sides (*read* by the maintainer): drilled J2, J4, J5, J7, J9, J11, J13, J15, J17, J19; plated J1, J3, J6, J8, J10, J12, J14, J16, J18, J20, J22 | presumably option links, set at the factory (*assumed*) |
 
