@@ -66,6 +66,8 @@
 | `IC5.3 (A1), IC5.4 (A2)` | `P1.64` |
 | `IC5.5 (B)` | `D:IC31.Q@12` |
 | `IC6.11 (strobe 2), IC6.15 (strobe 1), IC8.11 (strobe 2), IC8.15 (strobe 1), IC9.11 (strobe 2), IC9.15 (strobe 1), IC11.11 (strobe 2), IC12.11 (strobe 2)` | `/C:IC5.Q@2 & C:IC5.Q@8` |
+| `IC13.1 (clear 1), IC13.13 (clear 2), IC14.1 (clear 1), IC14.13 (clear 2), IC15.1 (clear 1), IC15.13 (clear 2), IC16.1 (clear 1), IC16.13 (clear 2), IC17.1 (clear 1), IC17.13 (clear 2)` | `D:IC34.Q@4 OR P1.11 OR P1.64` |
+| `IC13.3 (clock 1), IC13.11 (clock 2), IC14.3 (clock 1), IC14.11 (clock 2), IC15.3 (clock 1), IC15.11 (clock 2), IC16.3 (clock 1), IC16.11 (clock 2), IC17.3 (clock 1), IC17.11 (clock 2)` | `/D:IC34.Q@3 & /P1.5 OR A70 & /D:IC34.Q@5 & /P1.11 & P1.21` |
 | `IC13.4 (preset 1)` | `/C:IC7.11` |
 | `IC13.10 (preset 2)` | `/C:IC7.13` |
 | `IC14.4 (preset 1)` | `/C:IC8.Q2@1` |
@@ -74,7 +76,6 @@
 | `IC15.10 (preset 2)` | `/C:IC10.13` |
 | `IC16.4 (preset 1)` | `/C:IC10.3` |
 | `IC16.10 (preset 2)` | `/C:IC10.5` |
-| `IC17.1 (clear 1), IC17.13 (clear 2)` | `D:IC34.Q@4 OR P1.11 OR P1.64` |
 | `IC17.4 (preset 1)` | `/C:IC10.9` |
 
 ## Driver board: monoflops and latches
@@ -180,7 +181,6 @@ Gates that are connected at the input but lead nowhere: a missing track, a test 
 
 | Output | Equation |
 |---|---|
-| `C:IC1.8` | `/D:IC34.Q@3 & /P1.5 OR A70 & /D:IC34.Q@5 & /P1.11 & P1.21` |
 | `D:IC26.8` | `D:IC36.Q@12` |
 
 ## Signals without a logic source
