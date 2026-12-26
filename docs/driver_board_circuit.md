@@ -84,7 +84,7 @@ The board nets are named after the structure above where it follows from copper 
 | GND | ground pins of all ICs | A2, A3, A34 |
 | +5V | VCC of the TTL parts, VCC1 of the SN75325 | A29 |
 | VCC_TIM | supply of the timing parts, through R13 from A31/A68 | A35, A69 |
-| VCC2 | driver supply, pin 16 of all SN75325 | A73 |
+| VCC2 | driver supply, pin 16 of all SN75325; made by the [regulator](core_board.md#temperature-compensation) on the core board (*traced*) | A73 |
 | ADR1_G0, G1 / ADR1_L0…L2 | latched address bits, set 1 (decoders IC13 / IC14) | |
 | ADR2_L0…L2 / ADR2_G0, G1 | latched address bits, set 2 (decoders IC15 / IC16) | |
 | A13_ADR…_IN … A22_ADR…_IN | the same bits before the latches | A13–A22 |
@@ -107,7 +107,7 @@ The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59
 |---|---|
 | A2, A3, A34 | GND |
 | A29 | +5V |
-| A73 | VCC2, driver supply |
+| A73 | VCC2, driver supply, from the regulator on the core board (*traced*) |
 | A31, A68 | feed of VCC_TIM through R13 |
 | A35, A69 | VCC_TIM |
 | A13–A22 | address in |

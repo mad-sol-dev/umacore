@@ -70,10 +70,8 @@ Read this way P1.64 low means read and restore, P1.64 high means write new data.
 
 ## Open
 
-- No source found yet for A70, an input on both boards. A73 (VCC2) ends at a via.
+- No source found yet for A70, an input on both boards.
 - **Enable of the output gates IC18–IC20.** Nine of the ten share one net without a source. The tenth, bit 6 at IC20 pin 10, is joined to A1 in KiCad, which is P1.3 behind two inverters of the driver board. There is no continuity from A1 to IC18 pin 1 (*measured* by the maintainer, 26 December 2026), so A1 does not feed the nine. A line of its own for a single bit makes little sense: perhaps pin 10 belongs to the other nine and A1 ends somewhere else (*assumed*); the solder side has no track at pin 10, and on the parts side the track from A1 disappears under IC20. Continuity from IC20 pin 10 to IC18 pin 1 and to A1 decides it.
-- **Reference return of the sense amplifiers.** At IC12 the inverting reference input (pin 4) goes to GND. At IC6, IC8, IC9 and IC11 it only reaches its capacitor (C25, C29, C31, C35), so a link is missing (*assumed*); pin 13 on the opposite side of each IC is on GND. Continuity from pin 4 to GND, once per IC, decides it.
-- **Bit 8:** the feed resistor R38 does not reach `WIN8` yet, so its inhibit winding has no supply.
 - IC31 pin 5 (reference bypass of the LM300) has no track so far.
 
 - Trace the tracks in KiCad and draw the schematic alongside, since unconnected pins show where tracks are still missing.
@@ -139,7 +137,7 @@ The SN75325 on the driver board only switch; the current follows from the drive 
 - Q2 (2N4919), screwed down, as the pass transistor carrying the drive current.
 - Q1 (2N1132) as the driver stage between IC31 and Q2.
 
-The loop is closed in copper (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). Still missing: the track from the collector of Q2 to A73. IC31 pin 5 has no track so far.
+The loop is closed in copper (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). The output is taken between J21 and R11 and goes to A73, so this regulator makes VCC2 for the drivers on the driver board (*traced*; part of the track runs hidden under R11). IC31 pin 5 has no track so far.
 
 What the values give:
 
@@ -149,9 +147,9 @@ What the values give:
 | Current of one drive line | about 130 to 190 mA at 6 V through the source resistor pairs R14–R21 of the driver board, with 1.5 to 2.2 V *assumed* for the switches and one diode | calculated |
 | The same from the base resistors R1–R12 (270 Ω) of the drivers | about 140 to 180 mA at 6 V, from the formula in the SN75325 data sheet with 0.8 to 1.5 V *assumed* at the source output | calculated |
 | Inhibit current through 47 Ω | 240 to 310 mA if A31 carries the 12 to 15 V *assumed* so far, about 180 mA at 9 V | calculated |
-| Threshold of the sense amplifiers | 41 mV from the 1118 Ω / 10 Ω dividers at 4.6 V on A69; the data sheet of the SN7524 allows 15 to 40 mV | calculated |
+| Threshold of the sense amplifiers | 41 mV from the 1118 Ω / 10 Ω dividers at 4.6 V on A69; the data sheet of the SN7524 allows 15 to 40 mV. The other reference input, pin 4, is on GND at all five (IC12 *traced*, the other four *measured* by the maintainer, continuity, 26 December 2026) | calculated |
 
-The regulator and the two sets of resistors on the driver board agree with each other. The inhibit current does not: it should be about as large as the current of one drive line. So A31 may carry nearer 9 to 10 V than 12 to 15 V (the LM300 needs at least 8.5 V at its input), or the drive voltage is made in another way (*assumed*); the missing track to A73 and the voltage on A31 will tell.
+The regulator and the two sets of resistors on the driver board agree with each other. The inhibit current does not: it should be about as large as the current of one drive line. So A31 may carry nearer 9 to 10 V than 12 to 15 V (*assumed*; the LM300 needs at least 8.5 V at its input, which is A68 and joined to A31 on the driver board). The voltage on A31 will tell.
 
 Checks that need no desoldering: measure RT1 at room temperature and while gently warming it; later, in operation, watch the drive voltage while warming RT1.
 
@@ -165,7 +163,7 @@ The project is `kicad/core_board/`, drawn from the component side. Most tracks a
 - **Pins and holes:** A1–A73 and H1–H4 are taken over from the driver board, transposed because the two boards sit back to back.
 - **Scans:** both sides at 1200 dpi, kept locally because they are too large for the repository. The board lay on its pins and parts on the scanner glass, which shrinks it across the scan line and leaves it slightly trapezoidal; `tools/rectify_scan.py` maps a scan to true scale from the four board corners. The rectified solder side is embedded as reference image for [pcbscan](https://github.com/mad-sol-dev/pcbscan).
 - **ICs:** placed from the hole pattern in the scans, positions corrected and numbered by the maintainer.
-- **Resistors and capacitors:** placed from the scans, with the values the maintainer entered; positions and pitches are still to be checked. The maintainer marked 16 positions as not fitted, in KiCad as DNP: C7–C16 (one per inhibit line), C5, C22, C26, C33 and C37 (on the negative supply of the sense amplifiers, *traced* except C26, *assumed*) and R10.
+- **Resistors and capacitors:** placed from the scans, with the values the maintainer entered; positions and pitches are still to be checked. The maintainer marked 16 positions as not fitted, in KiCad as DNP: C7–C16 (one per inhibit line), C5, C22, C26, C33 and C37 (on the negative supply of the sense amplifiers, *traced*) and R10.
 - **Placed by the maintainer:** the diode matrices, IC31 (LM300), Q1 (2N1132, TO-39), Q2 (2N4919, TO-126), CR2 and the solder pads for the wire ends of the core plane.
 - **RT1:** placed by Claude on the two leads visible in the solder-side scan, a placeholder footprint with 2.5 mm pitch (*assumed*, position to be checked).
 - **Diode arrays:** the silkscreen names the left matrix CL-X00 and the right one CL-Y00 (*read* by the maintainer). In KiCad CL-X0–CL-X7 are on the left, CL-X0 next to the core plane; CL-Y0–CL-Y3 in the upper and CL-Y4–CL-Y7 in the lower row on the right, each row counted from the core plane outwards. This numbering is Claude's choice, not printed on the board. The same two labels stand right beside two white wire links, which are CL-X_00 and CL-Y_00 in KiCad; whether the print means the matrices or the links is open. In these pages CL-X00 and CL-Y00 stand for the matrices.

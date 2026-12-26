@@ -175,7 +175,6 @@ Contacts between the boards without a partner on the other side, or with inputs 
 | `A11` | – | – | P1.29 | not used by the driver board |
 | `A28` | – | – | P1.83, P1.84 | not used by the driver board |
 | `A70` | `A70_IC18_EN` | IC18.3, IC18.4 | IC3.1 | inputs, but no source |
-| `A73` | `VCC2` | C10.1, C11.1, C12.1, C14.1 +37 | – | ends on the core board |
 
 ## Outputs that end open
 
