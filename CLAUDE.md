@@ -108,6 +108,7 @@ Run what the change touches:
 | net names at the contacts, either schematic; `docs/data/signal_names.csv` | export both netlists with `kicad-cli` as in the row above (driver board: `-o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch`), then `python3 tools/check_signal_names.py --core /tmp/core.net --driver /tmp/sch.net` (contacts against the list of names; one board alone: give only its option) |
 | either board, anything visible; `docs/data/signal_names.csv`; `docs/module_nets.html` | `python3 tools/net_highlight.py` (both boards, regenerates `docs/net_highlight/`; with `--stills` also the pictures in the docs), then open the page once |
 | front tracks of the driver board moved | `python3 tools/align_photo.py` (puts the photo of the driver board under them, `docs/net_highlight/driver_board_parts.jpg`) |
+| lettering or outlines on the silkscreen of the driver board, parts moved, footprints updated from the library | `python3 tools/check_silkscreen.py kicad/driver_board/driver_board.kicad_pcb` (must end with "all OK"; needs KiCad's `pcbnew`; `--outlines` also lists where outlines run over solder mask openings) |
 | either board (copper, values, net names), either schematic, `docs/net_highlight/signal_pins.json` | the checks of the simulation, table in `simulation/CLAUDE.md` |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then `check_model_nets.py` as in `simulation/CLAUDE.md` |
