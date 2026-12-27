@@ -8180,6 +8180,17 @@
 		)
 		(uuid "2d48758c-a4a3-4e8c-a2ce-fcf70c229353")
 	)
+	(text "P1.11"
+		(exclude_from_sim no)
+		(at 21.336 374.904 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "319a3283-d978-485a-a9d3-6d6bf1b6e101")
+	)
 	(text "5"
 		(exclude_from_sim no)
 		(at 269.24 479.298 0)
@@ -8292,6 +8303,17 @@
 			(justify top)
 		)
 		(uuid "3ef22906-daea-4bf1-b229-e67a3b52982a")
+	)
+	(text "Original track from IC34 pin 6,\ncut at the factory"
+		(exclude_from_sim no)
+		(at 90.17 360.68 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify right top)
+		)
+		(uuid "3f538935-0aab-45c7-9c28-d96ab79f1c20")
 	)
 	(text "SEQ_A and SEQ_B both high: the write pulse starts after delay line 1, otherwise with the cycle (traced).\nP1: contact of the card edge, reached through the core board."
 		(exclude_from_sim no)
@@ -8671,6 +8693,17 @@
 		)
 		(uuid "78b39194-1e70-401a-b6e3-925dadcf1dd2")
 	)
+	(text "Factory wire from IC28 pin 3"
+		(exclude_from_sim no)
+		(at 96.52 352.044 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify right top)
+		)
+		(uuid "7bff7ecb-432b-4d68-90bf-990e547ccdcc")
+	)
 	(text "From the core board"
 		(exclude_from_sim no)
 		(at 548.64 436.372 0)
@@ -8944,17 +8977,6 @@
 		)
 		(uuid "9eddd763-2bef-4b37-94b7-6fd8d50fc78c")
 	)
-	(text "Track cut at the factory"
-		(exclude_from_sim no)
-		(at 391.16 374.904 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left top)
-		)
-		(uuid "9fbc65ff-75ff-468e-9ec2-09194e4045e9")
-	)
 	(text "2"
 		(exclude_from_sim no)
 		(at 665.48 464.058 0)
@@ -8998,17 +9020,6 @@
 			(justify left top)
 		)
 		(uuid "a5835081-94ee-4637-863b-6fff408c43a2")
-	)
-	(text "P1.11"
-		(exclude_from_sim no)
-		(at 21.336 369.824 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right top)
-		)
-		(uuid "a65851ce-0eba-4ffd-8194-59e26f91ff62")
 	)
 	(text "6"
 		(exclude_from_sim no)
@@ -9492,6 +9503,17 @@
 		)
 		(uuid "f655d2f3-354d-497f-b5e9-02b48efdf48b")
 	)
+	(text "Original track to IC30 pins 2 and 5,\ncut at the factory"
+		(exclude_from_sim no)
+		(at 391.16 375.92 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "f741335a-5d8f-4c80-bbc3-ba9642b17493")
+	)
 	(text "Switches"
 		(exclude_from_sim no)
 		(at 496.57 24.892 0)
@@ -9707,6 +9729,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "28ac4b14-e8d5-4d7a-beec-ed07abe88ab0")
+	)
+	(junction
+		(at 114.3 353.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2b8d9094-b16a-45d2-8f12-a3b4095f3144")
 	)
 	(junction
 		(at 485.14 101.6)
@@ -11315,6 +11343,16 @@
 	)
 	(wire
 		(pts
+			(xy 25.4 373.38) (xy 63.5 373.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17bb825d-6a19-45bf-ac5f-8f046611488b")
+	)
+	(wire
+		(pts
 			(xy 980.44 99.06) (xy 1000.76 99.06)
 		)
 		(stroke
@@ -11432,6 +11470,17 @@
 			(type default)
 		)
 		(uuid "1dfd3bd2-7acb-4f85-b816-9266f0dab250")
+	)
+	(polyline
+		(pts
+			(xy 112.268 361.95) (xy 114.3 363.22)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(uuid "1e3efc31-268b-4111-a21a-306018a42192")
 	)
 	(wire
 		(pts
@@ -11865,6 +11914,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 368.3) (xy 121.92 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ca6f0ec-3cd4-408f-8408-be2ba6c9d46c")
+	)
+	(wire
+		(pts
 			(xy 955.04 86.36) (xy 955.04 78.74)
 		)
 		(stroke
@@ -12245,16 +12304,6 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 347.98) (xy 116.84 347.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3de55d6b-6edb-4de1-9b6a-d4ad72721022")
-	)
-	(wire
-		(pts
 			(xy 185.42 58.42) (xy 185.42 68.58)
 		)
 		(stroke
@@ -12292,6 +12341,16 @@
 			(type default)
 		)
 		(uuid "3ed13bbb-1059-4f02-85f8-27f4cf294cc0")
+	)
+	(wire
+		(pts
+			(xy 114.3 347.98) (xy 114.3 353.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f088cce-d855-432c-b273-a121a61b1f40")
 	)
 	(wire
 		(pts
@@ -12452,16 +12511,6 @@
 			(type default)
 		)
 		(uuid "43223b2a-1b93-41e3-a1a1-ed309e4b2400")
-	)
-	(wire
-		(pts
-			(xy 121.92 373.38) (xy 116.84 373.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4354fdc5-c92d-4319-8a5b-ef8895f7a32b")
 	)
 	(wire
 		(pts
@@ -12805,6 +12854,16 @@
 	)
 	(wire
 		(pts
+			(xy 78.74 373.38) (xy 121.92 373.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e8f32f9-af79-475a-86df-ac3f9aa37c14")
+	)
+	(wire
+		(pts
 			(xy 721.36 124.46) (xy 731.52 124.46)
 		)
 		(stroke
@@ -12882,6 +12941,17 @@
 			(type default)
 		)
 		(uuid "51cfd8cf-4ff8-4774-a5c8-a15f1a8ed9c3")
+	)
+	(polyline
+		(pts
+			(xy 419.608 374.65) (xy 421.64 373.38)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(uuid "51d8fb3b-3b27-4a3a-af3a-b6c2e4bc9ee5")
 	)
 	(wire
 		(pts
@@ -13735,6 +13805,16 @@
 	)
 	(wire
 		(pts
+			(xy 121.92 347.98) (xy 114.3 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70553e31-692e-4e5e-958e-6249d1ff50e2")
+	)
+	(wire
+		(pts
 			(xy 721.36 134.62) (xy 728.98 134.62)
 		)
 		(stroke
@@ -13842,6 +13922,16 @@
 			(type default)
 		)
 		(uuid "7404a9a6-fc41-4e64-98be-3905bf1184e5")
+	)
+	(wire
+		(pts
+			(xy 114.3 353.06) (xy 109.22 353.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "741006fd-0da9-4098-98cb-cd87b678037e")
 	)
 	(wire
 		(pts
@@ -14493,6 +14583,17 @@
 		)
 		(uuid "86b1b898-fbe0-4243-a8bd-9c42b16adcf3")
 	)
+	(polyline
+		(pts
+			(xy 112.268 364.49) (xy 114.3 363.22)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(uuid "86b59534-107e-4596-bf2e-cf16c0863eea")
+	)
 	(wire
 		(pts
 			(xy 797.56 180.34) (xy 816.61 180.34)
@@ -14983,6 +15084,17 @@
 		)
 		(uuid "96bdd933-f2b6-4edd-be1d-26a2b1f13332")
 	)
+	(polyline
+		(pts
+			(xy 409.575 371.475) (xy 413.385 375.285)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(uuid "96d7b965-e08a-4412-8800-2a6c49c095d2")
+	)
 	(wire
 		(pts
 			(xy 911.86 205.74) (xy 944.88 205.74)
@@ -15363,6 +15475,17 @@
 			(type default)
 		)
 		(uuid "a3a460c0-0c8b-4431-bbbf-39dba4927077")
+	)
+	(polyline
+		(pts
+			(xy 409.575 375.285) (xy 413.385 371.475)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(uuid "a3d75973-321a-4d32-9e34-d260990744b7")
 	)
 	(wire
 		(pts
@@ -15996,6 +16119,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 353.06) (xy 114.3 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba5dfb8e-e406-404e-98a7-a7b7221f0458")
+	)
+	(wire
+		(pts
 			(xy 137.16 474.98) (xy 167.64 474.98)
 		)
 		(stroke
@@ -16053,16 +16186,6 @@
 			(type default)
 		)
 		(uuid "bcd88aa8-d344-4efe-8d42-331c6f92e642")
-	)
-	(wire
-		(pts
-			(xy 25.4 368.3) (xy 63.5 368.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bce03fd0-4204-44ae-b3ca-c3b497b1e3d5")
 	)
 	(wire
 		(pts
@@ -16564,6 +16687,17 @@
 		)
 		(uuid "cc1d0646-a23e-4edd-bcf1-2c44fb0b03c5")
 	)
+	(polyline
+		(pts
+			(xy 91.44 363.22) (xy 114.3 363.22)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 194 90 0 1)
+		)
+		(uuid "cc6c77cc-31e0-46a1-8566-aa732baf7d4d")
+	)
 	(wire
 		(pts
 			(xy 355.6 373.38) (xy 350.52 373.38)
@@ -16733,6 +16867,17 @@
 			(type default)
 		)
 		(uuid "d47dfb07-523f-4e4c-a461-a4d2cc2c6dfd")
+	)
+	(polyline
+		(pts
+			(xy 419.608 372.11) (xy 421.64 373.38)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(uuid "d4b1c14d-adca-4720-8acb-f9c26d05b9b5")
 	)
 	(wire
 		(pts
@@ -16933,6 +17078,17 @@
 			(type default)
 		)
 		(uuid "db387fad-3b96-428f-89be-b3af7700b7d0")
+	)
+	(polyline
+		(pts
+			(xy 391.16 373.38) (xy 421.64 373.38)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 194 90 0 1)
+		)
+		(uuid "dc0dc1e3-efdd-447a-b19f-2285c185b164")
 	)
 	(wire
 		(pts
@@ -17573,16 +17729,6 @@
 			(type default)
 		)
 		(uuid "f041c2e7-919b-4391-a150-8eefb4e66fed")
-	)
-	(wire
-		(pts
-			(xy 78.74 368.3) (xy 121.92 368.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f0979601-bb72-4d07-8ea9-d52655d97f6f")
 	)
 	(wire
 		(pts
@@ -18254,16 +18400,6 @@
 		)
 		(uuid "20f5c52c-2688-4bca-9ed3-224468f417fd")
 	)
-	(label "READ_EN"
-		(at 83.82 368.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "23850993-8bac-4896-8903-509e33537132")
-	)
 	(label "X_LINE7_SEL_N"
 		(at 166.37 200.66 0)
 		(effects
@@ -18684,6 +18820,16 @@
 		)
 		(uuid "7a811983-75b1-4aca-bdc5-aa1a26379a5a")
 	)
+	(label "READ_EN"
+		(at 83.82 373.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7dbcaaca-b7d1-4d01-928d-545eb31fd95d")
+	)
 	(label "CYCLE_START"
 		(at 269.24 375.92 0)
 		(effects
@@ -18883,6 +19029,16 @@
 			(justify left bottom)
 		)
 		(uuid "a3ed269a-6f5d-44e6-a3d3-a11e34092342")
+	)
+	(label "READ_EN_N"
+		(at 30.48 373.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a4a9ebda-b48e-4c78-b206-71332e0fe68b")
 	)
 	(label "Y_LINE2_SEL_N"
 		(at 737.87 99.06 0)
@@ -19093,16 +19249,6 @@
 			(justify left bottom)
 		)
 		(uuid "ded7e6c9-b553-4887-bda0-cc6e3c1a6c46")
-	)
-	(label "READ_EN_N"
-		(at 30.48 368.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "df071cdd-8bb8-4de9-9e65-e4111caae2b5")
 	)
 	(label "X_LINE3_SEL_N"
 		(at 166.37 119.38 0)
@@ -19856,6 +20002,30 @@
 	)
 	(global_label "LATCH_EN"
 		(shape passive)
+		(at 109.22 353.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9866f8bc-13a4-4625-8f5e-32b76746daf3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 109.22 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "LATCH_EN"
+		(shape passive)
 		(at 347.98 96.52 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19998,30 +20168,6 @@
 			)
 		)
 	)
-	(global_label "LATCH_EN"
-		(shape passive)
-		(at 116.84 347.98 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a50dda23-0c47-4367-ba2b-f7bd2f3c4068")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 116.84 347.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "STROBE_EN"
 		(shape passive)
 		(at 474.98 337.82 0)
@@ -20107,30 +20253,6 @@
 		(uuid "b7a89638-54df-4fb1-9329-41097d0bbfe7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 581.66 358.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "LATCH_EN"
-		(shape passive)
-		(at 116.84 373.38 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b9925b7c-7222-42ff-a053-915998a93981")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 116.84 373.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24305,7 +24427,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CONTACT_L")
-		(at 22.86 368.3 0)
+		(at 22.86 373.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24315,7 +24437,7 @@
 		(dnp no)
 		(uuid "1cf4b162-6e10-4458-b6a5-be46b4532947")
 		(property "Reference" "A6"
-			(at 21.336 368.3 0)
+			(at 21.336 373.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24326,7 +24448,7 @@
 			)
 		)
 		(property "Value" "TE 87003-2"
-			(at 22.86 370.205 0)
+			(at 22.86 375.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24337,7 +24459,7 @@
 			)
 		)
 		(property "Footprint" "umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"
-			(at 22.86 368.3 0)
+			(at 22.86 373.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24348,7 +24470,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.te.com/usa-en/product-87003-2.html"
-			(at 22.86 368.3 0)
+			(at 22.86 373.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24359,7 +24481,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 368.3 0)
+			(at 22.86 373.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49100,7 +49222,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS04")
-		(at 71.12 368.3 0)
+		(at 71.12 373.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -49110,7 +49232,7 @@
 		(dnp no)
 		(uuid "b7ab4341-9220-4d7a-98d4-587ea4b74d9d")
 		(property "Reference" "IC35"
-			(at 71.12 362.966 0)
+			(at 71.12 368.046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -49120,7 +49242,7 @@
 			)
 		)
 		(property "Value" "SN74H04N"
-			(at 71.12 373.38 0)
+			(at 71.12 378.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49131,7 +49253,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm_Socket_w_IC"
-			(at 71.12 368.3 0)
+			(at 71.12 373.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49142,7 +49264,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 368.3 0)
+			(at 71.12 373.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49153,7 +49275,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 71.12 368.3 0)
+			(at 71.12 373.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49733,6 +49855,7 @@
 	(symbol
 		(lib_id "74xx:74LS00")
 		(at 129.54 370.84 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)

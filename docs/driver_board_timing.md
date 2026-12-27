@@ -150,7 +150,9 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 *Measured:* the track from IC34 pin 6 (Q̄) is cut, and a second blue wire, glued down like the first, runs from IC28 pin 3 to IC30 pin 5. The maintainer takes both wires for changes made by the manufacturer, not for repairs in the field; the core board has similar ones.
 
-*Traced:* IC34 Q̄ now drives nothing. IC28 pin 3 is NOT(IC34 Q) from IC28A, the latch enable; through the wire it also reaches IC30 pin 5, the input of IC30B that forms A25 = A5 OR IC34 Q. Both IC30 gates therefore take IC34 Q through IC28A. What the cut track fed before the change is not known. If it was IC30 pin 5 (*assumed*), the change makes no difference to the cycle in the [simulation](netlist_simulation.md#what-the-factory-changes-did). In the KiCad layout both wires are drawn as tracks, so that a replica needs no wires (the maintainer's choice).
+*Traced:* IC34 Q̄ now drives nothing. IC28 pin 3 is NOT(IC34 Q) from IC28A, the latch enable; through the wire it also reaches IC30 pin 5, the input of IC30B that forms A25 = A5 OR IC34 Q. Both IC30 gates therefore take IC34 Q through IC28A.
+
+*Traced:* before the change both gates took Q̄ straight from IC34. The other end of the cut track lies about 1.4 mm from the stub of pin 6; from there it runs on the component side to a via under IC29 and on the solder side to IC30 pins 5 and 2 (nets `/IC34_QN_CUT` and `LATCH_EN` in the KiCad board). That track is still in use, the wire on pin 5 feeds pin 2 through it. With typical delays the change makes no difference to the cycle in the [simulation](netlist_simulation.md#what-the-factory-changes-did) (*calculated*). Its reason is open. In the KiCad layout both wires are drawn as tracks, so that a replica needs no wires (the maintainer's choice).
 
 ## TR1, the pulse transformer
 

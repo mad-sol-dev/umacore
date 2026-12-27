@@ -19,12 +19,12 @@ const engine = html.match(/\/\*ENGINE-START\*\/([\s\S]*?)\/\*ENGINE-END\*\//)[1]
 const api = new Function(engine + '; return {build, simulate, currentPaths, limits, walkChain, findEdge, PROBE};')();
 
 const net = c => NL.parts[c].pads['1'];          // net of a contact
-/* change: function that edits the settings; levels: {A5:'H', A24:'L 100:H'} */
-function run(levels, change) {
+/* change: function that edits the settings; levels: {A5:'H', A24:'L 100:H'}; nl: a changed netlist */
+function run(levels, change, nl = NL) {
   const S = {corner:'typ', ovr:{}, res:{}, cap:{}, model:{}, wave:{}, sup:Object.assign({}, api.PROBE.supplies)};
   for (const [c, w] of Object.entries(levels || {})) S.wave[net(c)] = w;
   if (change) change(S);
-  const C = api.build(NL, S), R = api.simulate(C, 4000), paths = api.currentPaths(C, R, NL), lim = api.limits(C, R);
+  const C = api.build(nl, S), R = api.simulate(C, 4000), paths = api.currentPaths(C, R, nl), lim = api.limits(C, R);
   const t = (n, v, from) => { const e = api.findEdge(R, n, v, from || 0); return e ? e.t : null; };
   return {C, R, paths, lim, t, broken:lim.filter(l => !l.ok).map(l => l.what)};
 }
@@ -145,6 +145,16 @@ expect('+5V at 3.5 V: IC33 pin 2 undefined', m.C.nets.get('SUPPLY_SENSE').v, 'X'
 expect('+5V at 3.5 V: no valid WRITE_STROBE_N', m.t('WRITE_STROBE_N', 0), null);
 m = run({}, S => { S.res.R27 = 60; });
 expect('R27 at 60 ohm: clear pulse too short is reported', m.broken.join(), 'IC34: clear pulse long enough');
+
+/* ---- wiring before the second factory change: IC30 pins 2 and 5 on Q̄ of IC34 instead of IC28 pin 3 */
+const old = JSON.parse(JSON.stringify(NL));
+for (const p of ['2', '5']) old.parts.IC30.pads[p] = old.parts.IC34.pads['6'];
+m = run({}, null, old);
+expect('original wiring at IC30: READ_STROBE_N falls', m.t('READ_STROBE_N', 0), 100 + 27 + 5.9 + 35 + 8);   // IC34 B to Q̄, IC30, IC31 B to Q, IC28B
+expect('  same end of the cycle as today', m.t(Q34, 0), r.t(Q34, 0));
+m = run({}, S => { S.corner = 'max'; }, old);
+expect('  with maximum delays READ_STROBE_N falls', m.t('READ_STROBE_N', 0), 100 + 36 + 10 + 55 + 15);      // today 223
+expect('  data sheet limits broken', m.broken.length, 0);
 
 console.log(bad ? `${bad} of ${count} FAILED` : `all ${count} OK`);
 process.exit(bad ? 1 : 0);

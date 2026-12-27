@@ -66,7 +66,7 @@ With A9 and A10 both high and A6 high nothing is read or written; the window the
 With the original wiring put back in a copy of the netlist:
 
 - **Wire at IC33:** the write switches conduct for 227 ns instead of 167 ns. With maximum delays it is 205 ns instead of 94 ns. *Assumed:* slow parts left too little write current, and the wire fixed that.
-- **Wire at IC30:** no difference in the cycle, if IC30 pin 5 was fed from IC34 Q̄ before (*assumed*). Its reason stays open.
+- **Wire at IC30:** IC30 pins 2 and 5 were fed from IC34 Q̄ before (*traced*, see [timing in detail](driver_board_timing.md#the-second-factory-change-at-ic34ic30)). With typical delays read, write and the end of the cycle come at the same times; with maximum delays the read strobe came 7 ns earlier. Neither breaks a data sheet limit. The reason for the change stays open.
 
 ## Equations of the joined boards
 
@@ -138,7 +138,7 @@ node tools/module_equations.js --check                                          
 
 A git hook (`.githooks/pre-commit`) does this by itself at every commit that touches the schematics, the driver board or these files, and shows which equations changed. It has to be switched on once per clone: `git config core.hooksPath .githooks`.
 
-`check_sim_probe.js` compares the simulated times with sums written out from the data sheet values (56 checks, all passing on 25 December 2026): the whole cycle, the other cycle types, all addresses, and that broken limits are reported. It shows that the simulation adds up correctly, not that the board behaves this way. `module_equations.js` compares every shortened equation with the full truth table of its gates.
+`check_sim_probe.js` compares the simulated times with sums written out from the data sheet values (60 checks, all passing on 27 December 2026): the whole cycle, the other cycle types, all addresses, and that broken limits are reported. It shows that the simulation adds up correctly, not that the board behaves this way. `module_equations.js` compares every shortened equation with the full truth table of its gates.
 
 ## Why not Verilog
 
