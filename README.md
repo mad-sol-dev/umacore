@@ -53,7 +53,7 @@ Done so far:
 
 Open:
 
-- Values on the driver board that are still uncertain: R25 (faded bands, only measured in circuit) and the TTL family of IC33: it works as a triple 3-input AND, but whether it is a 7411, 74H11 or 74LS11 is open ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
+- Values on the driver board that are still uncertain: R25 (faded bands, only measured in circuit), C21, C23 and C24 (not measured, *assumed* 100 pF), C5 (marked 33 µF, measured 22.59 µF) and the TTL family of IC33: it works as a triple 3-input AND, but whether it is a 7411, 74H11 or 74LS11 is open ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
 - The supply voltages. The contacts of the card edge ([table](docs/module.md#the-card-edge)) and the 73 contacts between the boards ([connector summary](docs/driver_board_circuit.md#connector-summary)) are traced.
 - The core board: parts are placed and the tracks are drawn in KiCad, including the [control logic](docs/core_board.md#control-logic) around IC1–IC5; what is left is under [open points](docs/core_board.md#open). The path of all ten bits is closed from the sense amplifiers through the register to the card edge. The regulator of the drive voltage is closed in copper and feeds VCC2 of the driver board. The wiring of the core plane is mostly understood from measurements and photos ([core plane](docs/core_plane.md)); the diode matrices are traced and every bar fits its contact ([bars and contacts](docs/core_plane.md#bars-and-contacts)).

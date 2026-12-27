@@ -64,7 +64,8 @@ Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 ## Open
 
 - The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([table](module.md#the-card-edge)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured.
-- Why there are 20 inhibit driver channels for ten I lines, two per line.
+- Why there are 20 inhibit driver channels for ten I lines. In each of IC21 to IC30 both channels are in parallel, inputs and outputs (*traced*). Possibly because of the current: each channel then carries only about half of the [inhibit current](#temperature-compensation) (*assumed*).
+- The values of the large tantalum capacitors C2, C4, C6, C17, C18, C20 and C38. The maintainer has not taken them out, so they are neither read nor measured. All seven sit between a supply rail and GND (*traced*), none of them sets a time. KiCad has "C?" for them; the numbers in brackets there, for example "(0.08)", mean nothing.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
 
 ## Condition
@@ -73,7 +74,7 @@ Much better than the driver board, but several diodes in the diode matrices are 
 
 ## Parts
 
-The markings were read off the parts by the maintainer, the functions are Claude's reading (*assumed*). The values of the resistors and capacitors are in the KiCad board; most were read off the parts, some measured, and which ones is not recorded. Values that set times or currents get checked separately. Availability: [parts availability](parts_availability.md).
+The markings were read off the parts by the maintainer, the functions are Claude's reading (*assumed*). The values of the resistors and capacitors are in the KiCad board, except for the large tantalum capacitors ([open](#open)); most were read off the parts, some measured, and which ones is not recorded. Values that set times or currents get checked separately. Availability: [parts availability](parts_availability.md).
 
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
@@ -94,6 +95,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | RT1 | no marking found; silkscreen "RT1" | barrel-shaped body with radial leads, lead pitch about 2.5 mm (pitch *measured* by the maintainer), lying at the top edge of the core plane; two tinned tracks run from it to the right, towards IC31 (*read* by the maintainer) | presumably an NTC for temperature compensation (*assumed*) |
 | C1, C3 | "CM05ED470J03", "47 ±5% 500V" (*read* by the maintainer) | dipped mica capacitor, 47 pF ±5 %, 500 V (pF from the usual mica marking, *assumed*) | C1 compensates IC31, between pins 6 and 7; C3 sets the pulse of IC5 together with R12 and R13 (both *traced*) |
 | C2 | hermetically sealed, value not read (*read* by the maintainer) | tantalum capacitor (*read* by the maintainer) | buffer at A68, the input of IC31; the value follows from the circuit if it is ever needed, so it stays soldered in |
+| C4, C6, C17, C18, C20, C38 | value not read | large tantalum capacitors (*read* by the maintainer), left soldered in | buffers: C4, C17, C18 on `VIN_HIGH`, C6 and C38 on `VCC_SENSE`, C20 on +5V (nets *traced*) |
 | L1, L3 | green cylindrical body, the same colour bands on both: broad silver, grey, a faint greenish one, red, silver (Claude's reading of the scan, *assumed*; the faint band also seen by the maintainer) | inductor, probably 8.2 µH ±10 %, taking the faint band as gold = decimal point (*assumed*). In circuit at 1 kHz: L1 1 µH, 0.65 Ω; L3 7.1 µH, 0.716 Ω (*measured* by the maintainer); at 1 kHz the reactance is far below the resistance, so the inductances are only a rough check | L1 filters +5V for the sense amplifiers, L3 the supply of their threshold dividers from A69 (both *traced*) |
 | RN1–RN3 | "CGW", "RN55D", "1210F" (Claude's reading of the maintainer's photo of RN2, *assumed*; RN1 and RN3 not in the photo) | 4 (RN1) or 8 (RN2, RN3) standing metal film resistors on a common bus wire, 121 Ω ±1 % each (*assumed*, from the marking) | presumably the termination of the sense lines at the SN7524 inputs (*assumed*) |
 | L2 | silkscreen "L2"; green cylindrical body without colour bands | presumably a 0 Ω link, judged by the shape (the maintainer's assumption, not measured) | link from A32 to the negative supply of the five SN7524 (*traced*) |
