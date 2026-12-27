@@ -14,7 +14,7 @@ The details of the core plane: which wire runs where, how that is known, and wha
 
 ## Reading this page
 
-- **Directions** are those of the KiCad view of the component side: card-edge connector at the bottom, CL-X00 on the left, CL-Y00 on the right, I9 top left.
+- **Directions** are those of the KiCad view of the component side: card-edge connector at the top, CL-X00 on the left, CL-Y00 on the right, I9 top left.
 - **Wire ends** are counted from the top, like the KiCad pads `WL1`–`WL32` (left) and `WR1`–`WR32` (right); that the maintainer's measurement sheet counts the same way is *assumed*.
 - **Resistances** are raw meter readings, one way from a wire end to its connector contact unless stated: not corrected for the test leads, which read 0.28 Ω, and with some uncertainty from the probe contact on the partly oxidised tinned pads (*measured* by the maintainer).
 - **Data:** the measurement sheets, as far as they are filled in, are in [`docs/data/`](data/) as CSV; an empty cell means not measured.

@@ -194,7 +194,7 @@ Before a replica is ordered, the contact pattern is checked on a printed or mill
 
 ## Replica
 
-The driver board will be replicated. The original probably still works, but its component side is corroded and taking out CR17 already lifted a track. The KiCad layout is kept clean for that, with the wires, added tracks and cuts of the original worked in, and the schematic derived from the same file.
+The driver board will be replicated. The original probably still works, but its component side is corroded and taking out CR17 already lifted a track. The KiCad layout is kept clean for that, with the wires, added tracks and cuts of the original worked in. The first schematic was generated from that layout; since then the maintainer edits it by hand, and Claude changes it by script when asked to ([circuit](driver_board_circuit.md#schematics)).
 
 If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Spring contacts](#spring-contacts)).
 
