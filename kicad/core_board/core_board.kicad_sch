@@ -12529,9 +12529,9 @@
 		)
 		(uuid "4ed1d607-a560-4c2e-a976-0621fa184a7b")
 	)
-	(text "Nothing found yet"
+	(text "Unconnected Pins"
 		(exclude_from_sim no)
-		(at 612 166 0)
+		(at 629.78 169.81 0)
 		(effects
 			(font
 				(size 2 2)
@@ -15108,23 +15108,23 @@
 		(uuid "01c91e57-713f-4ea4-b6f3-87d542319487")
 	)
 	(no_connect
-		(at 787.4 181.61)
+		(at 668.02 196.85)
 		(uuid "09ad3e67-7dba-49a8-8290-8f663a8e035d")
 	)
 	(no_connect
-		(at 787.4 186.69)
+		(at 694.69 181.61)
 		(uuid "103ee53b-2af1-4438-8725-49088de58e2e")
 	)
 	(no_connect
-		(at 746.76 186.69)
+		(at 680.72 196.85)
 		(uuid "10cb4942-467b-4733-9e8e-a9cf001efceb")
 	)
 	(no_connect
-		(at 807.72 181.61)
+		(at 680.72 177.8)
 		(uuid "17432a53-efba-43c4-95c8-0ff573995eed")
 	)
 	(no_connect
-		(at 767.08 191.77)
+		(at 708.66 189.23)
 		(uuid "17a96917-772f-47d9-9bd1-0806e8fa0cb3")
 	)
 	(no_connect
@@ -15140,11 +15140,11 @@
 		(uuid "21b1e601-8acf-4e0d-9e31-96df68163a36")
 	)
 	(no_connect
-		(at 706.12 176.53)
+		(at 638.81 193.04)
 		(uuid "22e9b691-c5eb-4ee4-a237-b8359c1bb874")
 	)
 	(no_connect
-		(at 767.08 181.61)
+		(at 668.02 193.04)
 		(uuid "232874f0-fbc9-4f7b-baad-79a6274277de")
 	)
 	(no_connect
@@ -15152,7 +15152,7 @@
 		(uuid "23fa7364-5448-4c61-acea-f3e97f32422f")
 	)
 	(no_connect
-		(at 665.48 176.53)
+		(at 638.81 189.23)
 		(uuid "24d9f895-4128-4b00-b717-f9f1e2144916")
 	)
 	(no_connect
@@ -15164,39 +15164,39 @@
 		(uuid "26a6c169-4815-4875-b992-f97377abe8ac")
 	)
 	(no_connect
-		(at 665.48 191.77)
+		(at 694.69 193.04)
 		(uuid "285c1564-45e9-4ef1-bf63-d174e8a3bb6f")
 	)
 	(no_connect
-		(at 624.84 176.53)
+		(at 638.81 177.8)
 		(uuid "2aa8cfb3-b412-46b9-bc8c-cb10da880ec8")
 	)
 	(no_connect
-		(at 746.76 176.53)
+		(at 654.05 177.8)
 		(uuid "3b3b8229-b8a1-465d-8fff-0d7e43714a0c")
 	)
 	(no_connect
-		(at 787.4 176.53)
+		(at 654.05 185.42)
 		(uuid "3f3d45ce-340a-4bdc-9ec4-63b24242ca61")
 	)
 	(no_connect
-		(at 726.44 186.69)
+		(at 680.72 193.04)
 		(uuid "4249b7c0-44d6-4dd5-b16d-8872c0592d62")
 	)
 	(no_connect
-		(at 807.72 191.77)
+		(at 708.66 196.85)
 		(uuid "45e7eea4-5c76-4127-8cc8-e2a99221033b")
 	)
 	(no_connect
-		(at 726.44 170.18)
+		(at 736.6 177.8)
 		(uuid "4612bfd8-484c-492a-aab6-db04798affa6")
 	)
 	(no_connect
-		(at 706.12 181.61)
+		(at 668.02 181.61)
 		(uuid "49621ef4-a955-4839-a1bf-b1978ec54f56")
 	)
 	(no_connect
-		(at 726.44 191.77)
+		(at 708.66 181.61)
 		(uuid "49b93b04-49bd-466c-b6ec-eba3460ab42e")
 	)
 	(no_connect
@@ -15204,15 +15204,15 @@
 		(uuid "4c0a4be1-d996-4231-b284-1684f9cbb3aa")
 	)
 	(no_connect
-		(at 624.84 181.61)
+		(at 654.05 193.04)
 		(uuid "51844c45-36fa-4f62-9db9-75f770417906")
 	)
 	(no_connect
-		(at 685.8 176.53)
+		(at 638.81 185.42)
 		(uuid "539d9bed-1960-44c3-940a-137c33ce97df")
 	)
 	(no_connect
-		(at 665.48 196.85)
+		(at 721.36 181.61)
 		(uuid "6682585f-6033-40c8-b723-b1bd87b2ba0b")
 	)
 	(no_connect
@@ -15220,15 +15220,15 @@
 		(uuid "6a0f59d2-501a-4d20-b3f3-4229cafec8c6")
 	)
 	(no_connect
-		(at 624.84 186.69)
+		(at 680.72 181.61)
 		(uuid "6ac2f78a-8a3b-4e91-a863-aea0474a8d4c")
 	)
 	(no_connect
-		(at 624.84 196.85)
+		(at 721.36 177.8)
 		(uuid "7148c7b4-1c22-43a8-b5f7-651e8e9a7083")
 	)
 	(no_connect
-		(at 807.72 176.53)
+		(at 654.05 189.23)
 		(uuid "77b22c9f-48ea-4106-b463-d8aec0fcc691")
 	)
 	(no_connect
@@ -15236,7 +15236,7 @@
 		(uuid "83c36fd4-619a-44f3-a41c-a50baa53def4")
 	)
 	(no_connect
-		(at 645.16 181.61)
+		(at 654.05 196.85)
 		(uuid "8b25a70b-4a2e-4b10-94b9-0b8f675974fa")
 	)
 	(no_connect
@@ -15244,15 +15244,15 @@
 		(uuid "8c05b84d-a847-45ab-b010-5973a431097f")
 	)
 	(no_connect
-		(at 685.8 191.77)
+		(at 694.69 196.85)
 		(uuid "903d66e0-28ae-4dcf-8f1e-bfdbb9600af7")
 	)
 	(no_connect
-		(at 746.76 181.61)
+		(at 668.02 189.23)
 		(uuid "91f787a8-b0fb-493c-a901-0e8f62594344")
 	)
 	(no_connect
-		(at 685.8 186.69)
+		(at 680.72 189.23)
 		(uuid "92ab99e6-fffb-4a7d-b73d-891975cff3b0")
 	)
 	(no_connect
@@ -15272,11 +15272,11 @@
 		(uuid "adf054a1-d015-47d6-b236-057063b2dc7e")
 	)
 	(no_connect
-		(at 726.44 181.61)
+		(at 668.02 185.42)
 		(uuid "b879eb63-7e5c-4076-a258-71ece9c9142d")
 	)
 	(no_connect
-		(at 645.16 176.53)
+		(at 638.81 181.61)
 		(uuid "bcf349f7-159b-41dd-a509-ac1d06eaa1fe")
 	)
 	(no_connect
@@ -15284,15 +15284,15 @@
 		(uuid "c0da2a35-4d96-4d0f-9443-8cd9373bacda")
 	)
 	(no_connect
-		(at 624.84 191.77)
+		(at 694.69 189.23)
 		(uuid "c9f3f6be-64f4-483e-bb61-7beec6389b0e")
 	)
 	(no_connect
-		(at 767.08 186.69)
+		(at 694.69 177.8)
 		(uuid "ca24a1e3-20bd-4d87-a4e2-09ea04db4d3e")
 	)
 	(no_connect
-		(at 706.12 191.77)
+		(at 708.66 177.8)
 		(uuid "cdb23240-44ba-45d3-8ad4-41472377cbc5")
 	)
 	(no_connect
@@ -15300,11 +15300,11 @@
 		(uuid "d3ba9771-62c1-4f89-8ccd-2a62a94cd314")
 	)
 	(no_connect
-		(at 746.76 191.77)
+		(at 708.66 185.42)
 		(uuid "d553d932-4490-4e31-837d-bfe525ae448e")
 	)
 	(no_connect
-		(at 726.44 176.53)
+		(at 638.81 196.85)
 		(uuid "e29890ca-a7fb-426c-8a5b-2f2a9fb44009")
 	)
 	(no_connect
@@ -15312,11 +15312,11 @@
 		(uuid "e654a461-0138-45dd-bcf0-817fdb6466ff")
 	)
 	(no_connect
-		(at 767.08 176.53)
+		(at 654.05 181.61)
 		(uuid "e9bff5f6-8be9-470f-aab6-3a78d3cfa308")
 	)
 	(no_connect
-		(at 787.4 193.04)
+		(at 708.66 193.04)
 		(uuid "ed8d791e-d258-4fbb-94d0-3ef4d6991548")
 	)
 	(no_connect
@@ -15324,11 +15324,11 @@
 		(uuid "ef63530e-f394-4688-9601-a3673a3e68a3")
 	)
 	(no_connect
-		(at 807.72 186.69)
+		(at 694.69 185.42)
 		(uuid "f26ab289-07eb-4977-ae41-b5751d7b20c8")
 	)
 	(no_connect
-		(at 645.16 186.69)
+		(at 680.72 185.42)
 		(uuid "f5f0e436-9b77-4303-980c-534ca588c1f3")
 	)
 	(no_connect
@@ -15336,7 +15336,7 @@
 		(uuid "f9396e27-4aa1-4f72-9794-7b6cc1703eab")
 	)
 	(no_connect
-		(at 685.8 181.61)
+		(at 668.02 177.8)
 		(uuid "ff15e83b-8a40-48d9-a9b5-58b050ffb465")
 	)
 	(wire
@@ -26966,7 +26966,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 723.9 181.61 0)
+		(at 665.48 185.42 0)
 		(unit 36)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26976,7 +26976,7 @@
 		(dnp no)
 		(uuid "03923117-7ea3-4b31-9aa2-ad79b695c5dc")
 		(property "Reference" "P1"
-			(at 723.9 181.61 0)
+			(at 665.48 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26987,7 +26987,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 723.9 181.61 0)
+			(at 665.48 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26998,7 +26998,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 723.9 181.61 0)
+			(at 665.48 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27009,7 +27009,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 723.9 181.61 0)
+			(at 665.48 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27020,7 +27020,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 723.9 181.61 0)
+			(at 665.48 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27718,7 +27718,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 683.26 176.53 0)
+		(at 636.27 185.42 0)
 		(unit 14)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27728,7 +27728,7 @@
 		(dnp no)
 		(uuid "0652e37b-7c64-444d-88e2-1f782398154a")
 		(property "Reference" "P1"
-			(at 683.26 176.53 0)
+			(at 636.27 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27739,7 +27739,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 683.26 176.53 0)
+			(at 636.27 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27750,7 +27750,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 683.26 176.53 0)
+			(at 636.27 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27761,7 +27761,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 683.26 176.53 0)
+			(at 636.27 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27772,7 +27772,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 683.26 176.53 0)
+			(at 636.27 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29649,7 +29649,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 642.62 181.61 0)
+		(at 651.51 196.85 0)
 		(unit 30)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29659,7 +29659,7 @@
 		(dnp no)
 		(uuid "0b4ab56d-e900-487a-9919-d3f89955ad37")
 		(property "Reference" "P1"
-			(at 642.62 181.61 0)
+			(at 651.51 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29670,7 +29670,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 642.62 181.61 0)
+			(at 651.51 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29681,7 +29681,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 642.62 181.61 0)
+			(at 651.51 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29692,7 +29692,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 642.62 181.61 0)
+			(at 651.51 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29703,7 +29703,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 642.62 181.61 0)
+			(at 651.51 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30672,7 +30672,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 683.26 191.77 0)
+		(at 692.15 196.85 0)
 		(unit 71)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30682,7 +30682,7 @@
 		(dnp no)
 		(uuid "0da72e7a-f0c4-41e6-9b4d-37052e85901a")
 		(property "Reference" "P1"
-			(at 683.26 191.77 0)
+			(at 692.15 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30693,7 +30693,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 683.26 191.77 0)
+			(at 692.15 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30704,7 +30704,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 683.26 191.77 0)
+			(at 692.15 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30715,7 +30715,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 683.26 191.77 0)
+			(at 692.15 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30726,7 +30726,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 683.26 191.77 0)
+			(at 692.15 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31789,7 +31789,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 622.3 181.61 0)
+		(at 651.51 193.04 0)
 		(unit 28)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31799,7 +31799,7 @@
 		(dnp no)
 		(uuid "11fa5389-a373-48a9-b12d-f75e48723e08")
 		(property "Reference" "P1"
-			(at 622.3 181.61 0)
+			(at 651.51 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31810,7 +31810,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 622.3 181.61 0)
+			(at 651.51 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31821,7 +31821,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 622.3 181.61 0)
+			(at 651.51 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31832,7 +31832,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 622.3 181.61 0)
+			(at 651.51 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31843,7 +31843,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 622.3 181.61 0)
+			(at 651.51 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33677,7 +33677,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 805.18 191.77 0)
+		(at 706.12 196.85 0)
 		(unit 80)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -33687,7 +33687,7 @@
 		(dnp no)
 		(uuid "1599339e-aa9e-4924-b1f5-a5c8645b0d95")
 		(property "Reference" "P1"
-			(at 805.18 191.77 0)
+			(at 706.12 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33698,7 +33698,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 805.18 191.77 0)
+			(at 706.12 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33709,7 +33709,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 805.18 191.77 0)
+			(at 706.12 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33720,7 +33720,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 805.18 191.77 0)
+			(at 706.12 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33731,7 +33731,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 805.18 191.77 0)
+			(at 706.12 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39608,7 +39608,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 662.94 196.85 0)
+		(at 718.82 181.61 0)
 		(unit 93)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -39618,7 +39618,7 @@
 		(dnp no)
 		(uuid "2d49994e-99c6-4802-900a-35f5e2c0bb15")
 		(property "Reference" "P1"
-			(at 662.94 196.85 0)
+			(at 718.82 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39629,7 +39629,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 662.94 196.85 0)
+			(at 718.82 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39640,7 +39640,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 662.94 196.85 0)
+			(at 718.82 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39651,7 +39651,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 662.94 196.85 0)
+			(at 718.82 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39662,7 +39662,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 662.94 196.85 0)
+			(at 718.82 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42362,7 +42362,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 784.86 193.04 0)
+		(at 706.12 193.04 0)
 		(unit 76)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -42372,7 +42372,7 @@
 		(dnp no)
 		(uuid "36f37fe0-b75c-43dc-9736-fbabc3b80d67")
 		(property "Reference" "P1"
-			(at 784.86 193.04 0)
+			(at 706.12 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42383,7 +42383,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 784.86 193.04 0)
+			(at 706.12 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42394,7 +42394,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 784.86 193.04 0)
+			(at 706.12 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42405,7 +42405,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 784.86 193.04 0)
+			(at 706.12 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42416,7 +42416,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 784.86 193.04 0)
+			(at 706.12 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43481,7 +43481,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 784.86 186.69 0)
+		(at 692.15 181.61 0)
 		(unit 60)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -43491,7 +43491,7 @@
 		(dnp no)
 		(uuid "38b1c5f2-485b-4c1d-8268-225e2fe21cec")
 		(property "Reference" "P1"
-			(at 784.86 186.69 0)
+			(at 692.15 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43502,7 +43502,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 784.86 186.69 0)
+			(at 692.15 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43513,7 +43513,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 784.86 186.69 0)
+			(at 692.15 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43524,7 +43524,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 784.86 186.69 0)
+			(at 692.15 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43535,7 +43535,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 784.86 186.69 0)
+			(at 692.15 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46668,7 +46668,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 683.26 181.61 0)
+		(at 665.48 177.8 0)
 		(unit 32)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -46678,7 +46678,7 @@
 		(dnp no)
 		(uuid "449db5e8-1a96-4abd-9588-6185ba6ac652")
 		(property "Reference" "P1"
-			(at 683.26 181.61 0)
+			(at 665.48 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46689,7 +46689,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 683.26 181.61 0)
+			(at 665.48 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46700,7 +46700,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 683.26 181.61 0)
+			(at 665.48 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46711,7 +46711,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 683.26 181.61 0)
+			(at 665.48 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46722,7 +46722,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 683.26 181.61 0)
+			(at 665.48 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49184,7 +49184,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 622.3 176.53 0)
+		(at 636.27 177.8 0)
 		(unit 6)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -49194,7 +49194,7 @@
 		(dnp no)
 		(uuid "4fd56d22-7504-439c-a503-3994e626a54c")
 		(property "Reference" "P1"
-			(at 622.3 176.53 0)
+			(at 636.27 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49205,7 +49205,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 622.3 176.53 0)
+			(at 636.27 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49216,7 +49216,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 622.3 176.53 0)
+			(at 636.27 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49227,7 +49227,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 622.3 176.53 0)
+			(at 636.27 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49238,7 +49238,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 622.3 176.53 0)
+			(at 636.27 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56074,7 +56074,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 683.26 186.69 0)
+		(at 678.18 189.23 0)
 		(unit 48)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -56084,7 +56084,7 @@
 		(dnp no)
 		(uuid "60cb6143-826e-4eda-aa4a-84cfea79657f")
 		(property "Reference" "P1"
-			(at 683.26 186.69 0)
+			(at 678.18 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56095,7 +56095,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 683.26 186.69 0)
+			(at 678.18 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56106,7 +56106,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 683.26 186.69 0)
+			(at 678.18 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56117,7 +56117,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 683.26 186.69 0)
+			(at 678.18 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56128,7 +56128,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 683.26 186.69 0)
+			(at 678.18 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58720,7 +58720,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 723.9 191.77 0)
+		(at 706.12 181.61 0)
 		(unit 73)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -58730,7 +58730,7 @@
 		(dnp no)
 		(uuid "6a090596-82ba-4350-af7c-4b60723d738c")
 		(property "Reference" "P1"
-			(at 723.9 191.77 0)
+			(at 706.12 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58741,7 +58741,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 723.9 191.77 0)
+			(at 706.12 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58752,7 +58752,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 723.9 191.77 0)
+			(at 706.12 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58763,7 +58763,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 723.9 191.77 0)
+			(at 706.12 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58774,7 +58774,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 723.9 191.77 0)
+			(at 706.12 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59839,7 +59839,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 744.22 181.61 0)
+		(at 665.48 189.23 0)
 		(unit 37)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -59849,7 +59849,7 @@
 		(dnp no)
 		(uuid "6b799fd7-1085-4257-bc52-ca9ecbba0aca")
 		(property "Reference" "P1"
-			(at 744.22 181.61 0)
+			(at 665.48 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59860,7 +59860,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 744.22 181.61 0)
+			(at 665.48 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59871,7 +59871,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 744.22 181.61 0)
+			(at 665.48 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59882,7 +59882,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 744.22 181.61 0)
+			(at 665.48 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59893,7 +59893,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 744.22 181.61 0)
+			(at 665.48 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60515,7 +60515,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 764.54 181.61 0)
+		(at 665.48 193.04 0)
 		(unit 38)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -60525,7 +60525,7 @@
 		(dnp no)
 		(uuid "6d183fc1-344d-4a39-8352-9fd7732c001c")
 		(property "Reference" "P1"
-			(at 764.54 181.61 0)
+			(at 665.48 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60536,7 +60536,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 764.54 181.61 0)
+			(at 665.48 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60547,7 +60547,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 764.54 181.61 0)
+			(at 665.48 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60558,7 +60558,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 764.54 181.61 0)
+			(at 665.48 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60569,7 +60569,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 764.54 181.61 0)
+			(at 665.48 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63880,7 +63880,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 784.86 176.53 0)
+		(at 651.51 185.42 0)
 		(unit 24)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -63890,7 +63890,7 @@
 		(dnp no)
 		(uuid "761d9eac-f61f-4794-bf59-0d96d085b32e")
 		(property "Reference" "P1"
-			(at 784.86 176.53 0)
+			(at 651.51 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63901,7 +63901,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 784.86 176.53 0)
+			(at 651.51 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63912,7 +63912,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 784.86 176.53 0)
+			(at 651.51 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63923,7 +63923,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 784.86 176.53 0)
+			(at 651.51 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63934,7 +63934,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 784.86 176.53 0)
+			(at 651.51 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66382,7 +66382,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 662.94 176.53 0)
+		(at 636.27 189.23 0)
 		(unit 13)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -66392,7 +66392,7 @@
 		(dnp no)
 		(uuid "7d876557-3b5c-4c9c-af6d-51a21d228c8c")
 		(property "Reference" "P1"
-			(at 662.94 176.53 0)
+			(at 636.27 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66403,7 +66403,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 662.94 176.53 0)
+			(at 636.27 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66414,7 +66414,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 662.94 176.53 0)
+			(at 636.27 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66425,7 +66425,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 662.94 176.53 0)
+			(at 636.27 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66436,7 +66436,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 662.94 176.53 0)
+			(at 636.27 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67343,7 +67343,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 622.3 186.69 0)
+		(at 678.18 181.61 0)
 		(unit 44)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -67353,7 +67353,7 @@
 		(dnp no)
 		(uuid "7f86068f-2bb7-4b01-aa99-78563a334076")
 		(property "Reference" "P1"
-			(at 622.3 186.69 0)
+			(at 678.18 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67364,7 +67364,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 622.3 186.69 0)
+			(at 678.18 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67375,7 +67375,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 622.3 186.69 0)
+			(at 678.18 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67386,7 +67386,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 622.3 186.69 0)
+			(at 678.18 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67397,7 +67397,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 622.3 186.69 0)
+			(at 678.18 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68069,7 +68069,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 805.18 186.69 0)
+		(at 692.15 185.42 0)
 		(unit 62)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -68079,7 +68079,7 @@
 		(dnp no)
 		(uuid "80ec5ac0-ba99-4325-9926-678064bba06e")
 		(property "Reference" "P1"
-			(at 805.18 186.69 0)
+			(at 692.15 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68090,7 +68090,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 805.18 186.69 0)
+			(at 692.15 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68101,7 +68101,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 805.18 186.69 0)
+			(at 692.15 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68112,7 +68112,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 805.18 186.69 0)
+			(at 692.15 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68123,7 +68123,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 805.18 186.69 0)
+			(at 692.15 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70734,7 +70734,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 622.3 196.85 0)
+		(at 718.82 177.8 0)
 		(unit 82)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -70744,7 +70744,7 @@
 		(dnp no)
 		(uuid "859a65fd-1837-46db-b3b9-5a99d68df3b5")
 		(property "Reference" "P1"
-			(at 622.3 196.85 0)
+			(at 718.82 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70755,7 +70755,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 622.3 196.85 0)
+			(at 718.82 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70766,7 +70766,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 622.3 196.85 0)
+			(at 718.82 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70777,7 +70777,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 622.3 196.85 0)
+			(at 718.82 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70788,7 +70788,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 622.3 196.85 0)
+			(at 718.82 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73084,7 +73084,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 805.18 176.53 0)
+		(at 651.51 189.23 0)
 		(unit 26)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -73094,7 +73094,7 @@
 		(dnp no)
 		(uuid "8ca24a23-2c74-46ee-bef9-ec14a83b0215")
 		(property "Reference" "P1"
-			(at 805.18 176.53 0)
+			(at 651.51 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73105,7 +73105,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 805.18 176.53 0)
+			(at 651.51 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73116,7 +73116,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 805.18 176.53 0)
+			(at 651.51 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73127,7 +73127,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 805.18 176.53 0)
+			(at 651.51 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73138,7 +73138,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 805.18 176.53 0)
+			(at 651.51 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73525,7 +73525,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 805.18 181.61 0)
+		(at 678.18 177.8 0)
 		(unit 42)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -73535,7 +73535,7 @@
 		(dnp no)
 		(uuid "8d0cac6c-fc15-40c9-bcf6-7da4f03a56a3")
 		(property "Reference" "P1"
-			(at 805.18 181.61 0)
+			(at 678.18 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73546,7 +73546,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 805.18 181.61 0)
+			(at 678.18 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73557,7 +73557,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 805.18 181.61 0)
+			(at 678.18 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73568,7 +73568,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 805.18 181.61 0)
+			(at 678.18 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73579,7 +73579,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 805.18 181.61 0)
+			(at 678.18 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74042,7 +74042,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 703.58 181.61 0)
+		(at 665.48 181.61 0)
 		(unit 34)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -74052,7 +74052,7 @@
 		(dnp no)
 		(uuid "8dc80ff9-67d4-4fd1-bfd4-64eb4703e13d")
 		(property "Reference" "P1"
-			(at 703.58 181.61 0)
+			(at 665.48 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74063,7 +74063,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 703.58 181.61 0)
+			(at 665.48 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74074,7 +74074,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 703.58 181.61 0)
+			(at 665.48 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74085,7 +74085,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 703.58 181.61 0)
+			(at 665.48 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74096,7 +74096,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 703.58 181.61 0)
+			(at 665.48 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77324,7 +77324,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 723.9 186.69 0)
+		(at 678.18 193.04 0)
 		(unit 50)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -77334,7 +77334,7 @@
 		(dnp no)
 		(uuid "9803b4ee-5abe-4f1b-a9c3-f515e39360be")
 		(property "Reference" "P1"
-			(at 723.9 186.69 0)
+			(at 678.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77345,7 +77345,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 723.9 186.69 0)
+			(at 678.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77356,7 +77356,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 723.9 186.69 0)
+			(at 678.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77367,7 +77367,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 723.9 186.69 0)
+			(at 678.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77378,7 +77378,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 723.9 186.69 0)
+			(at 678.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78280,7 +78280,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 744.22 191.77 0)
+		(at 706.12 185.42 0)
 		(unit 74)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -78290,7 +78290,7 @@
 		(dnp no)
 		(uuid "9c0d5494-41bf-4681-b5c4-c1d69d7227ad")
 		(property "Reference" "P1"
-			(at 744.22 191.77 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78301,7 +78301,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 744.22 191.77 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78312,7 +78312,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 744.22 191.77 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78323,7 +78323,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 744.22 191.77 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78334,7 +78334,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 744.22 191.77 0)
+			(at 706.12 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78974,7 +78974,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 744.22 176.53 0)
+		(at 651.51 177.8 0)
 		(unit 20)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -78984,7 +78984,7 @@
 		(dnp no)
 		(uuid "9e5f41aa-cd63-4943-88e8-1c1c65a2e93f")
 		(property "Reference" "P1"
-			(at 744.22 176.53 0)
+			(at 651.51 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78995,7 +78995,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 744.22 176.53 0)
+			(at 651.51 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -79006,7 +79006,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 744.22 176.53 0)
+			(at 651.51 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -79017,7 +79017,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 744.22 176.53 0)
+			(at 651.51 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -79028,7 +79028,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 744.22 176.53 0)
+			(at 651.51 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -80593,7 +80593,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 703.58 176.53 0)
+		(at 636.27 193.04 0)
 		(unit 16)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -80603,7 +80603,7 @@
 		(dnp no)
 		(uuid "a1f014ec-87a3-4e16-98ef-82a8032271d6")
 		(property "Reference" "P1"
-			(at 703.58 176.53 0)
+			(at 636.27 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -80614,7 +80614,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 703.58 176.53 0)
+			(at 636.27 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -80625,7 +80625,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 703.58 176.53 0)
+			(at 636.27 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -80636,7 +80636,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 703.58 176.53 0)
+			(at 636.27 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -80647,7 +80647,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 703.58 176.53 0)
+			(at 636.27 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81149,7 +81149,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 662.94 191.77 0)
+		(at 692.15 193.04 0)
 		(unit 70)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -81159,7 +81159,7 @@
 		(dnp no)
 		(uuid "a29d682c-12fd-4082-bf5b-e8c02cb45722")
 		(property "Reference" "P1"
-			(at 662.94 191.77 0)
+			(at 692.15 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81170,7 +81170,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 662.94 191.77 0)
+			(at 692.15 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81181,7 +81181,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 662.94 191.77 0)
+			(at 692.15 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81192,7 +81192,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 662.94 191.77 0)
+			(at 692.15 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81203,7 +81203,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 662.94 191.77 0)
+			(at 692.15 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81767,7 +81767,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 784.86 181.61 0)
+		(at 665.48 196.85 0)
 		(unit 40)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -81777,7 +81777,7 @@
 		(dnp no)
 		(uuid "a3c419f4-8362-49ba-a3bb-d2960763e3af")
 		(property "Reference" "P1"
-			(at 784.86 181.61 0)
+			(at 665.48 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81788,7 +81788,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 784.86 181.61 0)
+			(at 665.48 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81799,7 +81799,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 784.86 181.61 0)
+			(at 665.48 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81810,7 +81810,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 784.86 181.61 0)
+			(at 665.48 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -81821,7 +81821,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 784.86 181.61 0)
+			(at 665.48 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -84532,7 +84532,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 764.54 186.69 0)
+		(at 692.15 177.8 0)
 		(unit 58)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -84542,7 +84542,7 @@
 		(dnp no)
 		(uuid "a99c02dd-508a-4656-9a73-05380427265e")
 		(property "Reference" "P1"
-			(at 764.54 186.69 0)
+			(at 692.15 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -84553,7 +84553,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 764.54 186.69 0)
+			(at 692.15 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -84564,7 +84564,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 764.54 186.69 0)
+			(at 692.15 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -84575,7 +84575,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 764.54 186.69 0)
+			(at 692.15 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -84586,7 +84586,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 764.54 186.69 0)
+			(at 692.15 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -85112,7 +85112,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 622.3 191.77 0)
+		(at 692.15 189.23 0)
 		(unit 68)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -85122,7 +85122,7 @@
 		(dnp no)
 		(uuid "a9f25a20-1b00-4ab9-9571-1b7a1c371595")
 		(property "Reference" "P1"
-			(at 622.3 191.77 0)
+			(at 692.15 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -85133,7 +85133,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 622.3 191.77 0)
+			(at 692.15 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -85144,7 +85144,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 622.3 191.77 0)
+			(at 692.15 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -85155,7 +85155,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 622.3 191.77 0)
+			(at 692.15 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -85166,7 +85166,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 622.3 191.77 0)
+			(at 692.15 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95305,7 +95305,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 764.54 191.77 0)
+		(at 706.12 189.23 0)
 		(unit 75)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -95315,7 +95315,7 @@
 		(dnp no)
 		(uuid "ca079938-4ff8-41be-9ae4-27f64e04e190")
 		(property "Reference" "P1"
-			(at 764.54 191.77 0)
+			(at 706.12 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95326,7 +95326,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 764.54 191.77 0)
+			(at 706.12 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95337,7 +95337,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 764.54 191.77 0)
+			(at 706.12 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95348,7 +95348,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 764.54 191.77 0)
+			(at 706.12 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95359,7 +95359,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 764.54 191.77 0)
+			(at 706.12 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -96654,7 +96654,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 703.58 191.77 0)
+		(at 706.12 177.8 0)
 		(unit 72)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -96664,7 +96664,7 @@
 		(dnp no)
 		(uuid "cd32b0ef-bb26-402d-a6bf-5d9ac179e629")
 		(property "Reference" "P1"
-			(at 703.58 191.77 0)
+			(at 706.12 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -96675,7 +96675,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 703.58 191.77 0)
+			(at 706.12 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -96686,7 +96686,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 703.58 191.77 0)
+			(at 706.12 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -96697,7 +96697,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 703.58 191.77 0)
+			(at 706.12 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -96708,7 +96708,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 703.58 191.77 0)
+			(at 706.12 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102568,7 +102568,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 642.62 186.69 0)
+		(at 678.18 185.42 0)
 		(unit 46)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -102578,7 +102578,7 @@
 		(dnp no)
 		(uuid "e3a8587d-eb28-448d-b7c9-afb9d9c76687")
 		(property "Reference" "P1"
-			(at 642.62 186.69 0)
+			(at 678.18 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102589,7 +102589,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 642.62 186.69 0)
+			(at 678.18 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102600,7 +102600,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 642.62 186.69 0)
+			(at 678.18 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102611,7 +102611,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 642.62 186.69 0)
+			(at 678.18 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102622,7 +102622,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 642.62 186.69 0)
+			(at 678.18 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102931,7 +102931,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 764.54 176.53 0)
+		(at 651.51 181.61 0)
 		(unit 22)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -102941,7 +102941,7 @@
 		(dnp no)
 		(uuid "e49ecf64-9643-49b3-aa86-d508b635b0de")
 		(property "Reference" "P1"
-			(at 764.54 176.53 0)
+			(at 651.51 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102952,7 +102952,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 764.54 176.53 0)
+			(at 651.51 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102963,7 +102963,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 764.54 176.53 0)
+			(at 651.51 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102974,7 +102974,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 764.54 176.53 0)
+			(at 651.51 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -102985,7 +102985,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 764.54 176.53 0)
+			(at 651.51 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -104545,7 +104545,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 723.9 176.53 0)
+		(at 636.27 196.85 0)
 		(unit 18)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -104555,7 +104555,7 @@
 		(dnp no)
 		(uuid "eac4e606-e3fb-40a9-8310-11d725a74a3f")
 		(property "Reference" "P1"
-			(at 723.9 176.53 0)
+			(at 636.27 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -104566,7 +104566,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 723.9 176.53 0)
+			(at 636.27 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -104577,7 +104577,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 723.9 176.53 0)
+			(at 636.27 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -104588,7 +104588,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 723.9 176.53 0)
+			(at 636.27 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -104599,7 +104599,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 723.9 176.53 0)
+			(at 636.27 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107149,7 +107149,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 642.62 176.53 0)
+		(at 636.27 181.61 0)
 		(unit 12)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -107159,7 +107159,7 @@
 		(dnp no)
 		(uuid "f28f5cd8-09ca-45e7-98fa-b65d2c7cca25")
 		(property "Reference" "P1"
-			(at 642.62 176.53 0)
+			(at 636.27 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107170,7 +107170,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 642.62 176.53 0)
+			(at 636.27 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107181,7 +107181,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 642.62 176.53 0)
+			(at 636.27 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107192,7 +107192,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 642.62 176.53 0)
+			(at 636.27 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107203,7 +107203,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 642.62 176.53 0)
+			(at 636.27 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -108868,7 +108868,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CONTACT_L")
-		(at 723.9 170.18 0)
+		(at 734.06 177.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -108878,7 +108878,7 @@
 		(dnp no)
 		(uuid "f4fea07a-a905-42d1-8b96-c5af2f4ba9b6")
 		(property "Reference" "A30"
-			(at 718.4 170.18 0)
+			(at 728.56 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -108888,7 +108888,7 @@
 			)
 		)
 		(property "Value" "contact"
-			(at 723.9 170.18 0)
+			(at 734.06 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -108899,7 +108899,7 @@
 			)
 		)
 		(property "Footprint" "umacore:Pin_Staked_Sword_0.81x1.68mm"
-			(at 723.9 170.18 0)
+			(at 734.06 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -108910,7 +108910,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 723.9 170.18 0)
+			(at 734.06 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -108921,7 +108921,7 @@
 			)
 		)
 		(property "Description" "Board-to-board spring contact"
-			(at 723.9 170.18 0)
+			(at 734.06 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -110520,7 +110520,7 @@
 	)
 	(symbol
 		(lib_id "umacore:CARD_EDGE_96_Units")
-		(at 744.22 186.69 0)
+		(at 678.18 196.85 0)
 		(unit 52)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -110530,7 +110530,7 @@
 		(dnp no)
 		(uuid "fa784527-aa42-4e73-8ee5-5d5cb57a3275")
 		(property "Reference" "P1"
-			(at 744.22 186.69 0)
+			(at 678.18 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -110541,7 +110541,7 @@
 			)
 		)
 		(property "Value" "CARD_EDGE_96"
-			(at 744.22 186.69 0)
+			(at 678.18 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -110552,7 +110552,7 @@
 			)
 		)
 		(property "Footprint" "umacore:con-edge-96"
-			(at 744.22 186.69 0)
+			(at 678.18 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -110563,7 +110563,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 744.22 186.69 0)
+			(at 678.18 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -110574,7 +110574,7 @@
 			)
 		)
 		(property "Description" "Card edge 2x48, one unit per contact: odd pins on the back, even pins on the front"
-			(at 744.22 186.69 0)
+			(at 678.18 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -112041,4 +112041,5 @@
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )
