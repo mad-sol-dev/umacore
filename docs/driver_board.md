@@ -4,7 +4,7 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-How the board works: [circuit structure](driver_board_circuit.md), [one cycle and findings](driver_board_findings.md), [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html).
+How the board works: [circuit structure](driver_board_circuit.md), [one cycle and findings](driver_board_findings.md), [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/simulation/interactive_model.html).
 
 ## Views
 
@@ -109,7 +109,7 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 | R31 | 1.2 kΩ ±5 % | *measured* 1.24 kΩ in circuit (22 December 2026); gold tolerance band on the maintainer's photo | pull-down on A24 | done |
 | R33 | 1.8 kΩ ±5 % | *read*; 1.83 kΩ *measured* taken out | timing of IC18 | done |
 
-*Measured by the maintainer* (22 December 2026): R30 read 859 Ω in circuit, which is what 1.21 kΩ in parallel with R29 gives. Diode test with R30 lifted: IC31 shows 0.668 V from pin 11 (+) to pin 14 and nothing the other way; IC36 shows nothing from pin 11 in either direction; pin 9 shows about 0.7 V on both. IC36 is to be checked before it is used again. Whether R29 is a 3.0 kΩ part just outside 1 % or a 2.94 kΩ part is open. For a new board take 3.0 kΩ, the nearest E24 value (*calculated*); the [simulation](netlist_simulation.md) of this board uses the measured 2.966 kΩ. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
+*Measured by the maintainer* (22 December 2026): R30 read 859 Ω in circuit, which is what 1.21 kΩ in parallel with R29 gives. Diode test with R30 lifted: IC31 shows 0.668 V from pin 11 (+) to pin 14 and nothing the other way; IC36 shows nothing from pin 11 in either direction; pin 9 shows about 0.7 V on both. IC36 is to be checked before it is used again. Whether R29 is a 3.0 kΩ part just outside 1 % or a 2.94 kΩ part is open. For a new board take 3.0 kΩ, the nearest E24 value (*calculated*); the [simulation](../simulation/netlist_simulation.md) of this board uses the measured 2.966 kΩ. Critical for the function: R14–R21 (they set the core current), R25/R26 (strobe enable), and the timing resistors R22, R24, R29, R30, R33.
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 

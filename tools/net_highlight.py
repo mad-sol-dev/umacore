@@ -40,7 +40,7 @@ page's default slider values, nothing moving) in headless Chromium.
 Which nets of the two boards belong together is worked out by the page from the contacts A1-A73.
 
 Model signals: docs/net_highlight/signal_pins.json maps the signals of the function model
-(docs/driver_board_model.html) to pins of the driver board such as "IC31.6"; this script looks up
+(simulation/interactive_model.html) to pins of the driver board such as "IC31.6"; this script looks up
 the net of each pin and writes the result into driver_board.js. Pins rather than net names, so
 that a net renamed in KiCad does not break the mapping.
 

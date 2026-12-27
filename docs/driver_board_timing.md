@@ -45,7 +45,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 pulse 13 units (estimate from R33 and C16).*
 
-*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns, without the trigger delays of the monoflops; the [simulation from the netlist](netlist_simulation.md#one-cycle) and the interactive model, with the delays of each type, give about 980 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) its pulse is about 1.9 µs, longer than the cycle, and the clear ends the window. The data sheet formula tw = 0.32 · R · C · (1 + 0.7/R) (R in kΩ, C in pF, tw in ns) alone would give 1.5 µs, but it is given for capacitors above 1000 pF; the curve for smaller ones (TI TTL Data Book, p. 6-81) shows about 2 µs.
+*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns, without the trigger delays of the monoflops; the [simulation from the netlist](../simulation/netlist_simulation.md#one-cycle) and the interactive model, with the delays of each type, give about 980 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) its pulse is about 1.9 µs, longer than the cycle, and the clear ends the window. The data sheet formula tw = 0.32 · R · C · (1 + 0.7/R) (R in kΩ, C in pF, tw in ns) alone would give 1.5 µs, but it is given for capacitors above 1000 pF; the curve for smaller ones (TI TTL Data Book, p. 6-81) shows about 2 µs.
 
 ## Inputs and outputs of the timing
 
@@ -146,7 +146,7 @@ Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS02
 | original, tap at stage 10 | from stage 12 to T + 2 | 19 stages, about 190 ns |
 | with the wire, tap at stage 4 | from stage 6 to T + 2 | 25 stages, about 250 ns |
 
-The wire therefore starts the write strobe six stages, about 60 ns, earlier and makes it as much longer. The [simulation](netlist_simulation.md#what-the-factory-changes-did) gives the same 60 ns with typical delays; with maximum delays the original wiring leaves the write switches on for only 98 ns, against 210 ns with the wire. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (the read strobe, delay line 1) time to die down, or keep the write strobe away from the trigger edge of IC36.
+The wire therefore starts the write strobe six stages, about 60 ns, earlier and makes it as much longer. The [simulation](../simulation/netlist_simulation.md#what-the-factory-changes-did) gives the same 60 ns with typical delays; with maximum delays the original wiring leaves the write switches on for only 98 ns, against 210 ns with the wire. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (the read strobe, delay line 1) time to die down, or keep the write strobe away from the trigger edge of IC36.
 
 To check once the board can be powered: IC28 pin 11 on the scope during a cycle, against IC36 pin 6.
 
@@ -160,7 +160,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 *Traced:* IC34 Q̄ now drives nothing. IC28 pin 3 is NOT(IC34 Q) from IC28A, the latch enable; through the wire it also reaches IC30 pin 5, the input of IC30B that forms A25 = A5 OR IC34 Q. Both IC30 gates therefore take IC34 Q through IC28A.
 
-*Traced:* before the change both gates took Q̄ straight from IC34. The other end of the cut track lies about 1.4 mm from the stub of pin 6; from there it runs on the component side to a via under IC29 and on the solder side to IC30 pins 5 and 2 (nets `/IC34_QN_CUT` and `LATCH_EN` in the KiCad board). That track is still in use, the wire on pin 5 feeds pin 2 through it. With typical delays the change makes no difference to the cycle in the [simulation](netlist_simulation.md#what-the-factory-changes-did) (*calculated*). Its reason is open. In the KiCad layout both wires are drawn as tracks, so that a replica needs no wires (the maintainer's choice).
+*Traced:* before the change both gates took Q̄ straight from IC34. The other end of the cut track lies about 1.4 mm from the stub of pin 6; from there it runs on the component side to a via under IC29 and on the solder side to IC30 pins 5 and 2 (nets `/IC34_QN_CUT` and `LATCH_EN` in the KiCad board). That track is still in use, the wire on pin 5 feeds pin 2 through it. With typical delays the change makes no difference to the cycle in the [simulation](../simulation/netlist_simulation.md#what-the-factory-changes-did) (*calculated*). Its reason is open. In the KiCad layout both wires are drawn as tracks, so that a replica needs no wires (the maintainer's choice).
 
 ## TR1, the pulse transformer
 

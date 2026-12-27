@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
-check_sim_probe.js - runs the simulation of docs/sim_probe.html without a browser
+check_sim_probe.js - runs the simulation of simulation/sim_probe.html without a browser
 and compares it with times added up by hand from the data sheet delays.
 
-Usage: node tools/check_sim_probe.js [docs/sim_probe.html]
+Usage: node simulation/tools/check_sim_probe.js [simulation/sim_probe.html]
 
 The expected values are written out as sums below, so they can be checked against
 the data sheet tables without reading the simulator. This proves that the simulator
@@ -14,15 +14,15 @@ with whole cycles: read a word and get it back, write a new one. What the cores 
 assumed core plane of the page (PROBE.plane), so these checks show that the logic closes the loop,
 not that the real plane fits it.
 
-The last part looks at docs/driver_board_model.html (in the same folder): it has to carry the
-same netlists and engine (tools/share_engine.js), and the times it shows have to be those of
+The last part looks at simulation/interactive_model.html (in the same folder): it has to carry the
+same netlists and engine (simulation/tools/share_engine.js), and the times it shows have to be those of
 the simulation.
 
 Written by Claude (Anthropic) for the maintainer.
 */
 'use strict';
 const fs = require('fs'), path = require('path');
-const PAGE = process.argv[2] || 'docs/sim_probe.html';
+const PAGE = process.argv[2] || 'simulation/sim_probe.html';
 const html = fs.readFileSync(PAGE, 'utf8');
 const read = id => JSON.parse(html.match(new RegExp(`<script id="${id}" type="application/json">([\\s\\S]*?)</script>`))[1]);
 const NL = read('netlist'), CORE = read('netlist-core');
@@ -303,7 +303,7 @@ expect('maximum delays: strobe too late, reported', m.broken.sort().join('; '), 
 }
 
 /* ---- the interactive model shows the same run */
-const model = fs.readFileSync(path.join(path.dirname(PAGE), 'driver_board_model.html'), 'utf8');
+const model = fs.readFileSync(path.join(path.dirname(PAGE), 'interactive_model.html'), 'utf8');
 const block = (s, a, b) => s.slice(s.indexOf(a) + a.length, s.indexOf(b, s.indexOf(a)));
 const NETBLOCK = id => [`<script id="${id}" type="application/json">`, '</script>'], ENGBLOCK = ['/*ENGINE-START*/', '/*ENGINE-END*/'];
 expect('model: same netlists as the simulation page', ['netlist', 'netlist-core'].map(id => block(model, ...NETBLOCK(id)) === block(html, ...NETBLOCK(id))).join(), 'true,true');
@@ -356,7 +356,7 @@ expect('model: address free again in a full cycle, read only, write only', [v0, 
   expect('model: write switches on, with the wire and with the original track', [len(v0), len(show({tap:10}, {}))].join(' '), [q + tw36 + 19 + 13 + 20 - tap - 27 - 8 - 35, q + tw36 + 19 + 13 + 20 - tap - 3 * two - 27 - 8 - 35].map(Math.round).join(' '));
 }
 { /* names and pins of the signals sent to the page of the nets */
-  const pins = JSON.parse(fs.readFileSync(path.join(path.dirname(PAGE), 'net_highlight/signal_pins.json'), 'utf8')), bad = [];
+  const pins = JSON.parse(fs.readFileSync(path.join(path.dirname(PAGE), '../docs/net_highlight/signal_pins.json'), 'utf8')), bad = [];
   for (const k in pins) { const m = k.match(/^c(\d)\.(\d+)$/), p = pins[k].pins && pins[k].pins[0];
     if (k[0] === '_' || k === 'a32') continue;                    // A32 hangs on TR1, the model shows its driver IC22
     const got = m ? (api.walkChain(v0.C, BOTH, 'DL' + m[1])[m[2] - 1] || {}).net : view.PIN[k] && NL.parts[view.PIN[k].split('.')[0]].pads[view.PIN[k].split('.')[1]];

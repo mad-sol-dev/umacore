@@ -19,7 +19,7 @@ Arguments: `$ARGUMENTS`
 - `report`: change nothing, only report.
 - a commit range (`abc123..def456`): use it instead of the default.
 
-`CLAUDE.md` says which pages exist, what the source markers mean, which files
+`CLAUDE.md` (and `simulation/CLAUDE.md` for that folder) says which pages exist, what the source markers mean, which files
 are generated and which checks to run. Read it first; this file only holds the
 procedure.
 
@@ -42,7 +42,8 @@ and what was believed before.
 ## 2. Where the old state is still told
 
 Search text files only: `README.md`, `CLAUDE.md`, `docs/*.md`, `docs/*.html`,
-`docs/data/README.md`, comments in `tools/`. Never grep `kicad/`, `*.svg` or
+`docs/data/README.md`, `simulation/*.md`, `simulation/*.html`, comments in `tools/`
+and `simulation/tools/`. Never grep `kicad/`, `*.svg` or
 `docs/net_highlight/*_board.js` with a loose pattern, their lines are huge.
 
 Read `README.md` in full, sentence by sentence: it is what visitors see first,
@@ -64,7 +65,7 @@ on another is a finding even if both are old. Do not forget part tables, figure
 captions, table rows of open points, and the text inside the HTML pages.
 
 A finding needs evidence: the file and line, or the output of a script in
-`tools/`, that shows the newer state. Check it yourself, a commit message alone
+`tools/` or `simulation/tools/`, that shows the newer state. Check it yourself, a commit message alone
 can be wrong. No evidence, no finding. The checks read the working copy: if KiCad
 files have uncommitted changes, say so in the report.
 

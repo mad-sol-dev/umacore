@@ -44,7 +44,7 @@ A core is a small ferrite ring. It can be magnetised in one of two directions an
 - **Reading:** the currents switch all ten cores to 0. A core that held a 1 gives a small pulse in the sense wire of its field.
 - **Writing:** the currents run the other way and would switch all ten cores to 1. Where a 0 belongs, the inhibit wire of that field cancels part of the current. As reading clears the word, it has to be written back afterwards.
 
-This is how such memories work in general; that this module does the same is *assumed*. The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) shows one cycle for a word of ten bits; the cores in it are a simple model (*assumed*), the rest is [simulated](netlist_simulation.md).
+This is how such memories work in general; that this module does the same is *assumed*. The [interactive model](https://mad-sol-dev.github.io/umacore/simulation/interactive_model.html) shows one cycle for a word of ten bits; the cores in it are a simple model (*assumed*), the rest is [simulated](../simulation/netlist_simulation.md).
 
 <img src="core_plane_model.svg" width="680" alt="Model of the core plane">
 
@@ -181,15 +181,15 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 | Output enable, A1 | P1.3 behind two inverters of the driver board (A4 to A1). Reaches all ten output gates IC18 to IC20 (A1 to IC18 pin 1 *measured* by the maintainer, continuity, 26 December 2026; the tracks to IC20 pins 4 and 10 run hidden under IC20) | puts the register on the card edge while P1.3 is high. With P1.3 low the driver board also starts no cycle and blocks its strobes, so P1.3 looks like a module select |
 | P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid". It is low from 360 to 415 ns after the start edge; the data outputs are settled by about 361 ns (*calculated*), so its end is the safe moment to take the word |
 
-**Write after a read:** the end of the read cycle clears the register, and if `READ_EN_N` and `WRITE_EN_N` stay low, raising `DATA_FROM_EDGE` (P1.64) afterwards gives no clock. The write cycle would then write only zeros. One order that works: both enables high, then `DATA_FROM_EDGE` high, then the enables low again (*calculated*, in the [simulation](netlist_simulation.md) too). After the enables have gone high, the next start edge has to wait about 1 µs, because `READ_EN_N` going high sets the monoflops of the driver board off once, without a current ([how to drive it](netlist_simulation.md#how-to-drive-it)). How the control did it is not known.
+**Write after a read:** the end of the read cycle clears the register, and if `READ_EN_N` and `WRITE_EN_N` stay low, raising `DATA_FROM_EDGE` (P1.64) afterwards gives no clock. The write cycle would then write only zeros. One order that works: both enables high, then `DATA_FROM_EDGE` high, then the enables low again (*calculated*, in the [simulation](../simulation/netlist_simulation.md) too). After the enables have gone high, the next start edge has to wait about 1 µs, because `READ_EN_N` going high sets the monoflops of the driver board off once, without a current ([how to drive it](../simulation/netlist_simulation.md#how-to-drive-it)). How the control did it is not known.
 
-Where the equations come from: [equations of the joined boards](netlist_simulation.md#equations-of-the-joined-boards). The signal names of the P1 contacts: [the card edge](module.md#the-card-edge).
+Where the equations come from: [equations of the joined boards](../simulation/netlist_simulation.md#equations-of-the-joined-boards). The signal names of the P1 contacts: [the card edge](module.md#the-card-edge).
 
 **When the sense strobe comes** (*calculated*). The pulse of IC5 is set by R12, R13 and C3. R12 reads 0.9975 kΩ and 1.0010 kΩ with the leads swapped, R13 0.8291 kΩ (*measured* by the maintainer in circuit, 26 December 2026); R12 is one of the 1 % resistors, so 1.00 kΩ. With C3 = 47 pF (*assumed* from the marking) the pulse is ln 2 × 1.83 kΩ × 47 pF ≈ 60 ns. Counted from the start edge on A24, with typical delays:
 
 | Step | Time |
 |---|---|
-| both read currents on ([one cycle](netlist_simulation.md#one-cycle)) | 229 ns |
+| both read currents on ([one cycle](../simulation/netlist_simulation.md#one-cycle)) | 229 ns |
 | A7 rises at 188 ns, IC5 Q̄ follows after 40 ns and ends its pulse 60 ns later | 288 ns |
 | sense strobe, through IC3C and IC2E, about 55 ns long | 300 to 355 ns |
 | word in the register | 341 ns |

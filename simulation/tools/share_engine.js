@@ -2,26 +2,26 @@
 /*
 share_engine.js - copies the simulator from the simulation page into the interactive model.
 
-docs/sim_probe.html holds the one part library, the one simulator and the netlists of the two boards.
-docs/driver_board_model.html shows the same run in another way and needs the same code. Both
+simulation/sim_probe.html holds the one part library, the one simulator and the netlists of the two boards.
+simulation/interactive_model.html shows the same run in another way and needs the same code. Both
 pages are also downloaded and opened alone, so they cannot load a common file; the model carries
 a copy instead, written by this script and never edited by hand:
   - the blocks <script id="netlist" type="application/json"> and <script id="netlist-core" ...>
   - everything between ENGINE-START and ENGINE-END
 
 Usage:
-    node tools/share_engine.js            write the copy into the model
-    node tools/share_engine.js --check    write nothing, exit 1 if the copy differs
+    node simulation/tools/share_engine.js            write the copy into the model
+    node simulation/tools/share_engine.js --check    write nothing, exit 1 if the copy differs
 
-Run it after every change to the netlists or the engine in docs/sim_probe.html; the hook
+Run it after every change to the netlists or the engine in simulation/sim_probe.html; the hook
 .githooks/pre-commit does so by itself.
 
 Written by Claude (Anthropic) for the maintainer.
 */
 'use strict';
 const fs = require('fs'), path = require('path');
-const docs = path.join(__dirname, '..', 'docs');
-const FROM = path.join(docs, 'sim_probe.html'), TO = path.join(docs, 'driver_board_model.html');
+const pages = path.join(__dirname, '..');
+const FROM = path.join(pages, 'sim_probe.html'), TO = path.join(pages, 'interactive_model.html');
 const BLOCKS = [
   ['netlist', /(<script id="netlist" type="application\/json">)([\s\S]*?)(<\/script>)/],
   ['netlist-core', /(<script id="netlist-core" type="application\/json">)([\s\S]*?)(<\/script>)/],
@@ -39,7 +39,7 @@ for (const [name, re] of BLOCKS) {
   page = page.replace(re, (m, start, text, end) => start + a[2] + end);
 }
 if (process.argv.includes('--check')) {
-  console.log(differs.length ? `the model is out of date: ${differs.join(', ')}. Run node tools/share_engine.js` : 'the model has the same netlists and engine as the simulation page');
+  console.log(differs.length ? `the model is out of date: ${differs.join(', ')}. Run node simulation/tools/share_engine.js` : 'the model has the same netlists and engine as the simulation page');
   process.exit(differs.length ? 1 : 0);
 }
 if (page !== old) fs.writeFileSync(TO, page);

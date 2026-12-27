@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """check_model_nets.py - check the connections drawn and described in the function model
-(docs/driver_board_model.html) against the netlist of the KiCad schematic. Its signals and times come from the
+(simulation/interactive_model.html) against the netlist of the KiCad schematic. Its signals and times come from the
 simulation and are checked by check_sim_probe.js.
 
 Usage:
     kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch
-    python3 tools/check_model_nets.py /tmp/sch.net
+    python3 simulation/tools/check_model_nets.py /tmp/sch.net
 
 Each claim lists pins that must sit on one net. The script prints OK or FAIL per claim, the full
 net for every claim, and the pin functions of the parts whose pinout the model relies on.

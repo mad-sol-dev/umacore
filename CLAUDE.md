@@ -12,15 +12,15 @@
    row, not on the table.
 2. **One fact, every place.** When a part type, value, net name or reading
    changes, it is changed everywhere it appears, in one commit: board,
-   schematic, `docs/*.md`, `docs/driver_board_model.html`,
+   schematic, `docs/*.md`, `simulation/`,
    `docs/net_highlight/signal_pins.json`, the checks in `tools/`, and the
    README status. Find the places with `grep -rn` first. A value that is
    decided in one file and open in another is the most common fault here
    (example: IC33 as 7411 vs. "series open").
 3. **Explore with anything, claim only with something versioned.** Throwaway
    scripts are fine for finding things. A statement marked *traced* or a
-   check that "passes" must come from a script in `tools/` (or the KiCad
-   project itself), not from `_local/`, which is not in the repository.
+   check that "passes" must come from a script in `tools/` or
+   `simulation/tools/` (or the KiCad project itself), not from `_local/`, which is not in the repository.
 4. **The repository is English.** Docs, commit messages, comments, script
    output, new files. The conversation with the maintainer stays German.
 5. **This file is an operating manual, not a status report.** The state lives
@@ -105,33 +105,23 @@ Run what the change touches:
 | board copper or net names | `python3 tools/board_nets.py kicad/driver_board/driver_board.kicad_pcb` (copper vs. stored nets; works on `kicad/core_board/core_board.kicad_pcb` too) |
 | core board copper | `python3 tools/check_core_board.py kicad/core_board/core_board.kicad_pcb` (copper against the assumed structure of the ten bits; must show 0 conflicts, "open" is a place to look at) |
 | core board copper or schematic | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/core.net kicad/core_board/core_board.kicad_sch` then `python3 tools/check_core_schematic.py /tmp/core.net kicad/core_board/core_board.kicad_pcb` (pin by pin, and the part types; after new tracks the "COPPER ONLY" lines are what to add to the schematic) |
-| net names at the contacts, either schematic; `docs/data/signal_names.csv` | export both netlists with `kicad-cli` as in the rows for the schematics, then `python3 tools/check_signal_names.py --core /tmp/core.net --driver /tmp/sch.net` (contacts against the list of names; one board alone: give only its option) |
+| net names at the contacts, either schematic; `docs/data/signal_names.csv` | export both netlists with `kicad-cli` as in the row above (driver board: `-o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch`), then `python3 tools/check_signal_names.py --core /tmp/core.net --driver /tmp/sch.net` (contacts against the list of names; one board alone: give only its option) |
 | either board, anything visible; `docs/data/signal_names.csv`; `docs/module_nets.html` | `python3 tools/net_highlight.py` (both boards, regenerates `docs/net_highlight/`; with `--stills` also the pictures in the docs), then open the page once |
 | front tracks of the driver board moved | `python3 tools/align_photo.py` (puts the photo of the driver board under them, `docs/net_highlight/driver_board_parts.jpg`) |
-| schematic or the diagram of the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
-| copper, values or net names of either board; `docs/sim_probe.html` | `python3 tools/sim_netlist.py --inline docs/sim_probe.html` (rewrites both netlists in the page), `node tools/share_engine.js` (copies netlists and simulator into the model), then `node tools/check_sim_probe.js` (simulation against sums by hand, times of the model against the simulation; expected values change with the timing parts R22–R30, C21–C24, on the core board R12, R13, C3, the delays in `LIB` and the assumed core plane `PROBE.plane`) |
-| `docs/driver_board_model.html`, `docs/net_highlight/signal_pins.json` | `node tools/check_sim_probe.js`, then open the page once |
+| either board (copper, values, net names), either schematic, `docs/net_highlight/signal_pins.json` | the checks of the simulation, table in `simulation/CLAUDE.md` |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
-| own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
-| either schematic; `LIB` or `VALUE_MODEL` in `docs/sim_probe.html` | `node tools/module_equations.js` (writes `docs/module_equations.md`, never edit that page by hand; read the diff, it shows what the change does to the logic; new findings go into `docs/netlist_simulation.md`) |
+| own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then `check_model_nets.py` as in `simulation/CLAUDE.md` |
 | either schematic, anything visible | `python3 tools/schematic_svg.py` (writes the pictures `docs/schematics/*.svg`; finds a block by its heading, list `BLOCKS` in the script; moving or resizing anything on the sheet can make KiCad write the elements in another order, so a huge diff is normal: leave pictures without a visible change out of the commit) |
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
 | common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
 
-The hook `.githooks/pre-commit` runs `sim_netlist.py`, `share_engine.js`,
-`check_sim_probe.js` and `module_equations.js` on the staged files and adds what it refreshed (once per
-clone: `git config core.hooksPath .githooks`). Commit with `git add` and
-`git commit`, without naming paths. The other checks are still run by hand.
-
-The hook does not touch the simulated times quoted in the docs. When the
-expected values in `check_sim_probe.js` change, correct those times in the same
-commit: `netlist_simulation.md`, `core_board.md` (control logic), `driver_board_findings.md`,
-`driver_board_timing.md`, `driver_board_model.html` (block texts and open points)
-and the README. `grep -rn` for the old value finds them.
-
-Each IC is described once, in `LIB` in `docs/sim_probe.html`: no second part
-library and no second simulator. The copy in `docs/driver_board_model.html` is
-written by `tools/share_engine.js`: never edit it there.
+The simulation has its own folder, `simulation/`, with its own rules in
+`simulation/CLAUDE.md`: read them before changing anything there. It takes the
+wiring from the KiCad files, so a change to a board or schematic reaches it.
+The hook `.githooks/pre-commit` refreshes and checks it at every commit that
+touches those files (once per clone: `git config core.hooksPath .githooks`).
+Commit with `git add` and `git commit`, without naming paths. The other checks
+are still run by hand.
 
 `/umacare` (`.claude/skills/umacare/`) is the caretaker: it looks for statements
 that newer commits have overtaken, repairs the clear ones in its own commit and
@@ -140,8 +130,8 @@ says when it is due, pass that on. Project knowledge belongs in this
 file, not in the skill.
 
 A check that prints nothing or "all OK" proves only as much as its claims
-cover. When adding a claim to `check_model_nets.py` or `check_sim_probe.js`,
-make it fail once on purpose to see that it can.
+cover. When adding a claim to a check, make it fail once on purpose to see that
+it can.
 
 ## Docs and site
 
@@ -151,15 +141,13 @@ make it fail once on purpose to see that it can.
   `driver_board_circuit.md` (traced circuit, open points),
   `driver_board_findings.md` (entry page: one cycle, open points),
   `driver_board_timing.md` (timing in detail, TR1 measurements),
-  `driver_board_model.html` (interactive cycle model of both boards; the name is older
-  than its content), `netlist_simulation.md` and `sim_probe.html` (one cycle of both
-  boards, simulated from the netlists, the cores as an assumed model), `module_equations.md` (generated check record: equations of the
-  joined boards; linked only from `netlist_simulation.md`), `module_nets.html` (nets on the
+  `module_nets.html` (nets on the
   copper, both boards; `driver_board_nets.html` only forwards to it),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
   plane wiring, measurements, diode matrices, model of the plane),
   `parts_availability.md`, `parts_sourcing.md`,
-  `how_this_came_about.md` (who did what).
+  `how_this_came_about.md` (who did what). The pages of the simulation are in
+  `simulation/`; four small HTML files in `docs/` forward from their old addresses.
 - Images in the docs are cropped, downscaled copies (about 1600 px, JPEG):
   photos in `photos/<topic>/` (core plane: `photos/core_plane/`), scan
   excerpts in `scans/` (exception: the solder side of the driver board, 4800 px).
@@ -168,9 +156,9 @@ make it fail once on purpose to see that it can.
 - Where a number in the model or the findings depends on an unknown part
   value (C21, C23, C24, C3 of the core board) or on the assumed core plane, say so.
 - Built by GitHub Pages with Jekyll from `main`. Mermaid via
-  `_includes/head-custom.html`. Local preview of `docs/`:
-  `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`
-  (also in `.claude/launch.json`).
+  `_includes/head-custom.html`. Local preview, run in the
+  repository root, as `docs/` and `simulation/` link to each other:
+  `python3 -m http.server 8765 --bind 127.0.0.1` (also in `.claude/launch.json`).
 
 ## Local only
 

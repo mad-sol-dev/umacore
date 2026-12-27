@@ -4,23 +4,23 @@ sim_netlist.py - export the netlists of both boards for the simulation page.
 
 Reads the .kicad_pcb files (the traced boards are the reference, not the schematics) and
 writes every footprint with its value and the net of each pad as JSON, one block per board.
-The simulation page (docs/sim_probe.html) builds its circuit from these blocks only; it holds
+The simulation page (simulation/sim_probe.html) builds its circuit from these blocks only; it holds
 no wiring of its own. It joins the two boards at the contacts A1-A73 itself (joinBoards in
 the page), so that the driver board can still be simulated alone. The "/" that KiCad puts in
 front of a local label is left out, so the page does not depend on how a net is labelled in
 the schematic. Parts marked as not fitted in KiCad carry "dnp".
 
-Two checks run on the way, using the copper geometry from board_nets.py:
+Two checks run on the way, using the copper geometry from tools/board_nets.py:
   - a copper group that carries pads with different net names (short or naming error)
   - a net name that spans several copper groups (joined by name only, e.g. a wire
     that is not drawn as copper)
 Both are written into the JSON as "checks" so that the page can show them.
 
 Usage:
-    python3 tools/sim_netlist.py --inline docs/sim_probe.html          both boards
-    python3 tools/sim_netlist.py --check docs/sim_probe.html           both boards
-    python3 tools/sim_netlist.py kicad/core_board/core_board.kicad_pcb --inline docs/sim_probe.html
-    python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb -o /tmp/netlist.json
+    python3 simulation/tools/sim_netlist.py --inline simulation/sim_probe.html          both boards
+    python3 simulation/tools/sim_netlist.py --check simulation/sim_probe.html           both boards
+    python3 simulation/tools/sim_netlist.py kicad/core_board/core_board.kicad_pcb --inline simulation/sim_probe.html
+    python3 simulation/tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb -o /tmp/netlist.json
 
 Without a board file both boards of the project are taken. --inline replaces the JSON blocks
 <script id="netlist"> (driver board) and <script id="netlist-core"> (core board) in the page,
@@ -38,10 +38,10 @@ import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 from board_nets import load_board, build_groups, natural_key, parse_sexpr, findall   # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOCKS = {"driver_board.kicad_pcb": "netlist", "core_board.kicad_pcb": "netlist-core"}     # board file -> id of its block
 BOARDS = [os.path.relpath(os.path.join(ROOT, "kicad", b, b + ".kicad_pcb")) for b in ("driver_board", "core_board")]
 
@@ -99,7 +99,7 @@ def netlist(board):
         "source": {
             "file": os.path.relpath(board),
             "sha1": hashlib.sha1(raw).hexdigest()[:12],
-            "tool": "tools/sim_netlist.py",
+            "tool": "simulation/tools/sim_netlist.py",
         },
         "parts": {r: parts[r] for r in sorted(parts, key=natural_key)},
         "nets": {n: sorted(v, key=natural_key) for n, v in sorted(net_pads.items(), key=lambda kv: natural_key(kv[0]))},
