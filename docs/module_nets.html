@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nets on the copper, both boards</title>
+<meta name="description" content="The traced copper of both boards of the UMACORE core memory module over their pictures; one net after another lights up on both boards, with its name, job and pins below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);
+  --rd:#3fd270;--wr:#5d9bff;--k:#f0b44a;--hf:#ffe6ea;--hb:#e4f2ff;--hp:#fff4e2;
+  --cu:.59;--net:.53;--sup:.19;--flow:.28}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif}
+.band{padding-block:clamp(16px,2.6vw,36px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.wrap.wide{max-width:1700px}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+p{max-width:72ch;margin:0 0 10px}
+.lede{color:var(--mut);font-size:17px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
+.tag{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.t-ve{color:var(--mut);border-style:dashed}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+
+.stage{position:relative;background:#0c0d0e;border-radius:10px;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 150px);margin:0 auto;touch-action:pan-y pinch-zoom}
+.stage.in{touch-action:none}   /* zoomed in: a finger pans the picture, else it scrolls the page */
+.stage.tall{max-height:none}
+#bd{display:block;width:100%;height:100%;cursor:grab}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sup{opacity:0;will-change:opacity;animation:breathe 5.2s ease-in-out infinite alternate}
+.sup .glow .F{stroke:#ff6f86}.sup .glow .B{stroke:#62b2ff}.sup .glow .zF{fill:#ff6f86}.sup .glow .zB{fill:#62b2ff}.sup .glow .pad{fill:#ffc27a}
+.sup .top{opacity:.6}.sup .top .F{stroke:var(--hf)}.sup .top .B{stroke:var(--hb)}.sup .top .zF{fill:var(--hf)}.sup .top .zB{fill:var(--hb)}.sup .top .pad{fill:var(--hp)}
+@keyframes breathe{from{opacity:calc(var(--sup)*.25)}to{opacity:var(--sup)}}
+/* supply flow: long soft streaks travel along each track; --o is the copper distance from the source,
+   --s one shift for all tracks set by a single timer, so every streak moves at the same speed and
+   runs on from one track into the next */
+#flow{opacity:var(--flow);filter:blur(1.4px)}
+#flow path{fill:none;stroke-linecap:round;stroke-dasharray:6 24;stroke-dashoffset:calc((var(--o) - var(--s,0)) * 1px)}
+#flow .in{stroke-dashoffset:calc((var(--o) + var(--s,0)) * 1px)}
+#flow .F{stroke:#ffe3e8}#flow .B{stroke:#e2f0ff}
+#bd.drag{cursor:grabbing}
+#base{pointer-events:none}
+[data-off]{display:none}
+.ttl text{font:500 4.6px Geist,system-ui,sans-serif;fill:#e9eaec}.ttl .side{font-weight:400;fill:#9a9fa6}
+/* from one board to the other: the contact is one pin, drawn as a line between its two ends */
+.link path{fill:none;stroke:#fff4e2;stroke-width:.7;stroke-dasharray:1.6 1.3;stroke-linecap:round;opacity:.9}
+.link circle{fill:none;stroke:#fff4e2;stroke-width:.6}
+.link text{font:500 4.4px 'Geist Mono',ui-monospace,monospace;fill:#fff;stroke:#0c0d0e;stroke-width:1.5;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+/* thin dark edge under the back copper, so the blue stands out against the light board */
+#baseBo{opacity:.85}#baseBo .B{stroke:#000}#baseBo .zB{fill:#000;stroke:#000}
+/* hit layer: invisible, a little wider than the copper, so a net is easy to catch with the pointer */
+#hit path{stroke:none;fill:none;pointer-events:stroke}#hit .zF,#hit .zB,#hit .pad{pointer-events:fill}
+.hl.hv{transition:opacity .7s ease-out}.hl.hv.show{transition:opacity .08s}
+#base .F{stroke:#c83434}#base .B{stroke:#4d7fc4}
+#base .zF{fill:#c83434}#base .zB{fill:#4d7fc4}
+#base .pad{fill:#c2a14d}
+#base{opacity:var(--cu);transition:opacity .5s}
+body.nocu #base{opacity:0}
+body.nocu .sup,body.nocu #flow{display:none}
+#dim{transition:opacity .5s;opacity:0}
+body.lit #dim{opacity:.22}
+.hl{opacity:0;transition:opacity .45s ease}
+.hl.show{opacity:1}
+.hl .F{stroke:var(--hf)}.hl .B{stroke:var(--hb)}
+.hl .zF{fill:var(--hf)}.hl .zB{fill:var(--hb)}
+.hl .pad,.hl .via{fill:var(--hp)}
+.hl .glow .F{stroke:#ff6f86}.hl .glow .B{stroke:#62b2ff}
+.hl .glow .zF{fill:#ff6f86}.hl .glow .zB{fill:#62b2ff}
+.hl .glow .pad,.hl .glow .via{fill:#ffc27a}
+.hl .flare{filter:url(#flare);opacity:0}
+.hl .flare path{stroke:#fff;fill:#fff}.hl .flare .F,.hl .flare .B{fill:none}
+.hl.show .flare{animation:flare 1.3s ease-out}
+@keyframes flare{0%{opacity:0}12%{opacity:calc(var(--net)*.95)}100%{opacity:0}}
+.hl.rd .F,.hl.rd .B,.hl.rd .glow .F,.hl.rd .glow .B{stroke:var(--rd)}.hl.rd .zF,.hl.rd .zB,.hl.rd .pad,.hl.rd .via,.hl.rd .glow path{fill:var(--rd)}
+.hl.wr .F,.hl.wr .B,.hl.wr .glow .F,.hl.wr .glow .B{stroke:var(--wr)}.hl.wr .zF,.hl.wr .zB,.hl.wr .pad,.hl.wr .via,.hl.wr .glow path{fill:var(--wr)}
+.hl.k .F,.hl.k .B,.hl.k .glow .F,.hl.k .glow .B{stroke:var(--k)}.hl.k .zF,.hl.k .zB,.hl.k .pad,.hl.k .via,.hl.k .glow path{fill:var(--k)}
+.hl.on .F,.hl.on .B,.hl.on .glow .F,.hl.on .glow .B{stroke:#e9eaec}.hl.on .zF,.hl.on .zB,.hl.on .pad,.hl.on .via,.hl.on .glow path{fill:#e9eaec}
+.hl .glow{filter:url(#glow);opacity:var(--net)}
+.hl .top{opacity:calc(.3 + .7*var(--net))}
+.hl .glow .F,.hl .glow .B{fill:none}
+
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;margin-top:12px;min-height:5.2em}
+.nm{font:500 clamp(22px,3vw,34px)/1.15 'Geist Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.nm small{display:inline-block;font:400 15px Geist,system-ui,sans-serif;color:var(--mut);margin-left:10px}
+.meta{color:var(--mut);font-size:14px;text-align:right;white-space:nowrap}
+.pins{grid-column:1/-1;color:var(--mut);font:14px/1.5 'Geist Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.pins b{color:var(--ink);font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.ctl button,.ctl select,.ctl input[type=search]{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:14px}
+.ctl button{cursor:pointer}
+.ctl button[aria-pressed=true]{border-color:var(--ink)}
+.ctl label{font-size:14px;color:var(--mut);display:inline-flex;gap:5px;align-items:center}
+.ctl input[type=search]{width:16em}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+details.disp{width:100%;font-size:14px}
+details.disp summary{cursor:pointer;color:var(--mut)}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 22px;margin-top:6px}
+.sl label{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.sl output{font:13px 'Geist Mono',ui-monospace,monospace;text-align:right}
+body.embed header,body.embed .ctl,body.embed .note{display:none}
+body.embed .band{padding:0}
+body.embed .stage{border-radius:0;max-height:none}
+body.embed .cap{padding:0 12px 8px}
+/* ?still=1: the board alone, nothing moving, for rendering images (tools/net_highlight.py --stills) */
+body.still{background:#0c0d0e}
+body.still header,body.still .ctl,body.still .note,body.still .cap{display:none}
+body.still .band{padding:0}body.still .wrap{max-width:none}body.still .stage{border-radius:0;max-height:none}
+body.still .hl,body.still #base,body.still #dim{transition:none}body.still .hl.show .flare{animation:none}
+body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{display:none}
+@media (prefers-reduced-motion:reduce){.hl,#base,#dim{transition:none}.hl.show .flare{animation:none}.sup{animation:none;opacity:calc(var(--sup)*.7)}#flow{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap wide">
+<h1>Nets on the copper</h1>
+<div class="intro"><p class="lede">The traced copper of both boards. One net after another lights up; a net that crosses from one board to the other lights up on both. Below the picture stand its name, its job and its pins.</p>
+<p class="lede"><b>Which side is this?</b> Both boards are seen from their component side. In the module they sit back to back, joined by the contacts A1 to A73. Here the stack is opened like a book: every contact lies mirrored to its partner on the other board, and a dashed line joins the two. P1, the row of gold fingers on the core board, plugs into the machine.</p></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap wide">
+<div class="stage" id="stage">
+<svg id="bd" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Copper of the core board and the driver board over their pictures">
+<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".5"/></filter>
+<filter id="flare" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<mask id="holes" maskUnits="userSpaceOnUse"><rect id="holesBg" fill="#fff"/><g id="holesP" fill="#000"></g></mask>
+<filter id="sglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".3"/></filter>
+<filter id="satCu"><feColorMatrix type="saturate" values="1"/></filter>
+</defs>
+<g id="photo"></g>
+<rect id="dim" fill="#000"/>
+<g id="base" stroke-linecap="round" stroke-linejoin="round" fill="none" mask="url(#holes)"><g id="baseBo"></g><g id="baseB"></g><g id="baseF"></g><g id="baseP"></g></g>
+<g id="hit" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></g>
+</svg>
+<div id="sups"></div>
+<svg id="flow" class="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="flowG" mask="url(#holes)"></g></svg>
+<svg id="hls" class="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g mask="url(#holes)">
+<g id="hlA" class="hl" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+<g id="hlB" class="hl" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+<g id="hov" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+<g id="simL"></g>
+</g>
+<g id="links"></g>
+<g id="ttl" class="ttl"></g>
+</svg>
+</div>
+<div class="cap" aria-live="polite">
+<div class="nm" id="nm">&nbsp;</div><div class="meta" id="meta"></div>
+<div class="pins" id="pins"></div>
+</div>
+<div class="ctl">
+<label>Show <select id="board"><option value="both" selected>both boards</option><option value="core">core board</option><option value="driver">driver board</option></select></label>
+<label>Background <select id="side"><option value="parts" selected>component side</option><option value="solder">solder side, seen through the board</option></select></label>
+<button type="button" id="play" aria-pressed="true">Pause</button>
+<button type="button" id="prev" aria-label="previous net">‹ Prev</button>
+<button type="button" id="next" aria-label="next net">Next ›</button>
+<label>Speed <select id="speed"><option value="4500">slow</option><option value="2600" selected>normal</option><option value="1300">fast</option></select></label>
+<label>Nets <select id="pool"><option value="cross">on both boards</option><option value="long" selected>long ones</option><option value="all">all</option></select></label>
+<label>Order <select id="order"><option value="shuffle" selected>shuffled</option><option value="name">by name</option><option value="size">by size</option></select></label>
+<input type="search" id="find" list="netlist" placeholder="net or pin, e.g. DIN0, P1.33, A13" aria-label="find a net by name or pin">
+<datalist id="netlist"></datalist>
+<label><input type="checkbox" id="cu" checked> all copper</label>
+<label><input type="checkbox" id="zoom"> zoom to net</label>
+<span id="simst" class="tag t-ve" hidden>model</span>
+<details class="disp"><summary>Display</summary><div class="sl">
+<label>Photo <input type="range" id="s-photo" min="0" max="200" value="100"><output></output></label>
+<label>Copper <input type="range" id="s-cu" min="0" max="100" value="59"><output></output></label>
+<label>Lit net <input type="range" id="s-glow" min="0" max="100" value="53"><output></output></label>
+<label>Supply glow <input type="range" id="s-sup" min="0" max="100" value="19"><output></output></label>
+<label>Supply flow <input type="range" id="s-flow" min="0" max="100" value="28"><output></output></label>
+<label>Photo saturation <input type="range" id="s-psat" min="0" max="150" value="97"><output></output></label>
+<label>Copper saturation <input type="range" id="s-csat" min="0" max="150" value="71"><output></output></label>
+</div></details>
+</div>
+<p class="note" id="note"></p>
+</div></main>
+
+<script src="net_highlight/core_board.js"></script>
+<script src="net_highlight/driver_board.js"></script>
+<script src="net_highlight/signal_names.js"></script>
+<script>
+'use strict';
+/* Claude: net highlight viewer for both boards. Data from tools/net_highlight.py: window.UMACORE_BOARDS.core and
+   .driver (geometry per net), window.UMACORE_NAMES (docs/data/signal_names.csv).
+   Model link: the page listens for {type:'umacore-sim', t, v:{signal:value}} on BroadcastChannel('umacore-sim')
+   and as window message (when embedded in an iframe). Signal keys and their pins: net_highlight/signal_pins.json.
+   URL: ?net=NAME &board=both|core|driver &side=parts|solder &nets=cross|all &layout=wide|tall &still=1 &embed=1 */
+const BD=window.UMACORE_BOARDS, NAMES=window.UMACORE_NAMES||{}, KEYS=['core','driver'], NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+if(Q.has('embed'))document.body.classList.add('embed');
+const STILL=Q.has('still');
+if(STILL)document.body.classList.add('embed','still');
+for(const [id,k] of [['board','board'],['side','side'],['pool','nets']]){const o=[...$(id).options].find(o=>o.value===Q.get(k));if(o)$(id).value=o.value}
+const svg=$('bd'), base=$('base'), mode=()=>$('board').value;
+const LONG=40;   /* mm, diagonal of the net's extent on one board: the tour shows nets at least that long */
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const isAuto=n=>!n||/^\/?(Net-\(|unconnected-)/.test(n);
+
+/* all nets of both boards in one list; b: board key */
+const N=[], first={};
+for(const b of KEYS){first[b]=N.length;for(const n of BD[b].nets)N.push(Object.assign(n,{b}))}
+/* nets that are one net in the assembled module: joined through every contact A1-A73 */
+const up=N.map((_,i)=>i), root=i=>up[i]===i?i:(up[i]=root(up[i]));
+{const at={};N.forEach((n,i)=>{if(n.n)for(const p of n.p){const m=/^(A\d+)\./.exec(p);if(m){if(at[m[1]]===undefined)at[m[1]]=i;else up[root(i)]=root(at[m[1]])}}})}
+const G=[], gOf=[];
+{const by={};N.forEach((n,i)=>{const q=root(i);if(by[q]===undefined){by[q]=G.length;G.push({ids:[]})}gOf[i]=by[q];G[by[q]].ids.push(i)})}
+const supOf={};for(const b of KEYS)for(const x of BD[b].supply)supOf[first[b]+x.i]=x;
+const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+for(const g of G){const ns=g.ids.map(i=>N[i]);
+  const named=ns.filter(n=>!isAuto(n.n)).sort((a,b)=>a.n.length-b.n.length||nat(a.n,b.n));
+  g.names=[...new Set(named.map(n=>n.n))];
+  g.name=g.names[0]||ns[0].n;
+  g.label=named.length?g.name:ns[0].l+(ns[0].n?`, ${BD[ns[0].b].title.toLowerCase()}`:'');
+  g.pins={};for(const b of KEYS)g.pins[b]=[...new Set(ns.filter(n=>n.b===b).flatMap(n=>n.p))].sort(nat);
+  g.all=KEYS.flatMap(b=>g.pins[b]);
+  g.supply=g.ids.some(i=>supOf[i]);
+  /* contacts with copper on both sides of the joint */
+  const has=(b,c)=>ns.some(n=>n.b===b&&!isAuto(n.n)&&n.p.some(p=>p.startsWith(c+'.')));
+  g.contacts=[...new Set(g.all.filter(p=>/^A\d+\./.test(p)).map(p=>p.split('.')[0]))].sort(nat);
+  g.cross=g.contacts.filter(c=>has('core',c)&&has('driver',c));
+  g.edge=g.pins.core.filter(p=>p.startsWith('P1.'))}
+{const seen={};for(const g of G)seen[g.name]=(seen[g.name]||0)+1;for(const g of G)g.key=seen[g.name]>1?N[g.ids[0]].b+':'+g.name:g.name}
+
+/* where the boards lie. Each contact has KiCad positions on both boards; there one board is the other one transposed
+   (they sit back to back). Opened like a book along the right edge of the core board (wide) or along its lower edge
+   (tall, for narrow screens), the driver board is just turned by 90 degrees and still seen from its component side. */
+const joint=(()=>{const c=BD.core.at,d=BD.driver.at,k=Object.keys(c).filter(a=>d[a]&&a[0]==='A'),m=f=>k.reduce((s,a)=>s+f(a),0)/k.length;
+  return{ox:m(a=>c[a][0]-d[a][1]),oy:m(a=>c[a][1]-d[a][0])}})();
+const GAP=7;
+let M={}, scene=[0,0,1,1], tall=false, vb=[0,0,1,1];
+const tf=(b,p)=>{const m=M[b];return[m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]]};
+const box=(b,v)=>{const p=tf(b,[v[0],v[1]]),q=tf(b,[v[2],v[3]]);return[Math.min(p[0],q[0]),Math.min(p[1],q[1]),Math.max(p[0],q[0]),Math.max(p[1],q[1])]};
+const viewBB=b=>{const v=BD[b].view;return[v[0],v[1],v[0]+v[2],v[1]+v[3]]};
+const join=(a,b)=>a?[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]:b.slice();
+const shown=b=>mode()==='both'||mode()===b;
+const setVB=()=>{const v=vb.map(v=>v.toFixed(3)).join(' ');for(const e of document.querySelectorAll('#stage svg'))e.setAttribute('viewBox',v);
+  $('stage').classList.toggle('in',vb[2]<scene[2]*.98)};
+function place(){
+  const id=[1,0,0,1,0,0];M={core:id,driver:id};
+  if(mode()==='both'){const v=viewBB('core');
+    M.driver=tall?[0,-1,1,0,joint.ox,2*(v[3]+GAP/2)-joint.oy]:[0,1,-1,0,2*(v[2]+GAP/2)-joint.ox,joint.oy]}
+  for(const e of document.querySelectorAll('#stage [data-b]')){const b=e.dataset.b;e.setAttribute('transform',`matrix(${M[b].join(' ')})`);e.toggleAttribute('data-off',!shown(b))}
+  let bb=null;for(const b of KEYS)if(shown(b))bb=join(bb,box(b,viewBB(b)));
+  const m=mode()==='both'?(tall?[6,15,6,9]:[3,15,3,9]):[0,0,0,0];   /* room for titles and lines: left, top, right, bottom */
+  scene=[bb[0]-m[0],bb[1]-m[1],bb[2]-bb[0]+m[0]+m[2],bb[3]-bb[1]+m[1]+m[3]];
+  for(const [k,v] of Object.entries({x:scene[0],y:scene[1],width:scene[2],height:scene[3]})){$('holes').setAttribute(k,v);$('holesBg').setAttribute(k,v)}
+  for(const [k,v] of Object.entries({x:scene[0]-500,y:scene[1]-500,width:scene[2]+1000,height:scene[3]+1000}))$('dim').setAttribute(k,v)
+  $('stage').style.aspectRatio=`${scene[2]}/${scene[3]}`;$('stage').classList.toggle('tall',tall&&mode()==='both');
+  document.documentElement.dataset.scene=scene[2].toFixed(2)+' '+scene[3].toFixed(2);
+  $('ttl').replaceChildren();
+  if(mode()==='both')for(const b of KEYS){const q=box(b,viewBB(b)),low=tall&&b==='driver';
+    const t=el('text',{x:q[0]+1,y:low?q[3]+6:scene[1]+6},$('ttl'));t.textContent=BD[b].title+' ';
+    const u=el('tspan',{class:'side'},t);u.textContent=photoOf(b).key==='parts'?'component side':'solder side, seen through the board'}
+  vb=scene.slice();setVB();
+}
+const photoOf=b=>BD[b].photos.find(p=>p.key===$('side').value)||BD[b].photos[0];
+const on=(parent,b)=>el('g',{'data-b':b,transform:`matrix(${(M[b]||[1,0,0,1,0,0]).join(' ')})`,...(shown(b)?{}:{'data-off':''})},parent);
+
+/* net geometry into a group; cls F/B for tracks and zones per layer */
+const LC=l=>l==='B.Cu'?'B':'F';
+/* part: 'B' back copper, 'F' front copper, 'P' pads and vias, undefined all of it */
+function draw(n,g,part){
+  for(const l of ['B.Cu','F.Cu']){if(part&&part!==LC(l))continue;
+    if(n.z[l])el('path',{d:n.z[l],class:'z'+LC(l)},g);
+    for(const [w,d] of (n.t[l]||[]))el('path',{d,class:LC(l),'stroke-width':w},g)}
+  if(part&&part!=='P')return;
+  if(n.pad)el('path',{d:n.pad,class:'pad'},g);
+  if(n.via)el('path',{d:n.via,class:'via pad'},g);
+}
+/* the nets of a group, each on its board */
+function drawAll(ids,parent){for(const b of KEYS){const l=ids.filter(i=>N[i].b===b);if(l.length){const g=on(parent,b);for(const i of l)draw(N[i],g)}}}
+const wider=(g,w)=>{for(const p of g.querySelectorAll('.F,.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+w).toFixed(2))};
+const EDGE=.06;   /* mm, width of the dark edge on each side of the back copper */
+for(const b of KEYS){
+  el('image',{preserveAspectRatio:'none'},on($('photo'),b));
+  /* drill holes: one mask over all copper layers, so tracks that end in a pad do not show through its hole */
+  el('path',{d:BD[b].nets.map(n=>n.h||'').join('')},on($('holesP'),b));
+  /* all copper as in KiCad: back layer below front layer, pads on top */
+  for(const part of ['B','F','P']){const g=on($('base'+part),b);for(const n of BD[b].nets)draw(n,g,part)}
+  const o=on($('baseBo'),b);for(const n of BD[b].nets)draw(n,o,'B');wider(o,2*EDGE);
+  for(const p of o.querySelectorAll('.zB'))p.setAttribute('stroke-width',2*EDGE);
+  /* one group per net and part for the pointer */
+  const h=on($('hit'),b);
+  for(const part of ['B','F','P'])BD[b].nets.forEach((n,i)=>draw(n,el('g',{'data-i':first[b]+i},h),part));wider(h,1);
+}
+/* one overlay per supply, each breathing with its own phase (opacity only, so the browser does not redraw the blur) */
+G.filter(g=>g.supply).forEach((x,k)=>{
+  const o=el('svg',{class:'ov sup','aria-hidden':'true'},$('sups'));o.style.animationDelay=(-k*1.9)+'s';
+  const at={'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'};
+  const mg=el('g',{mask:'url(#holes)'},o);
+  const g=el('g',{...at,class:'glow',filter:'url(#sglow)'},mg);drawAll(x.ids,g);wider(g,.35);drawAll(x.ids,el('g',{...at,class:'top'},mg))});
+const CALM=STILL||matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!CALM)for(const b of KEYS){const fg=on($('flowG'),b);
+  for(const sp of BD[b].supply)for(const [w,d,o,l] of sp.flow){const e=el('path',{d,class:l+(sp.dir==='in'?' in':''),'stroke-width':(w*.8).toFixed(3)},fg);e.style.setProperty('--o',o)}}
+/* one timer for the whole flow: --s grows by FLOW_V mm per second, period of the streak pattern 30 mm; 25 steps per
+   second are enough for a slow soft streak and leave the browser time for the rest */
+const FLOW_V=2.5;
+if(!CALM){let fs=0,last=0;
+  const tick=now=>{if(now-last>=39){fs=(fs+Math.min(.1,(now-last)/1000)*FLOW_V)%30;last=now;$('flow').style.setProperty('--s',fs.toFixed(3))}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)}
+
+/* narrow screens: boards one above the other */
+const wantTall=()=>Q.get('layout')?Q.get('layout')==='tall':innerWidth<820&&innerHeight>innerWidth*.8;
+tall=wantTall();
+function setPhotos(){for(const g of $('photo').children){const p=photoOf(g.dataset.b),im=g.firstChild;
+  /* a hidden board does not load its picture */
+  if(shown(g.dataset.b))for(const [k,v] of Object.entries({x:p.rect[0],y:p.rect[1],width:p.rect[2],height:p.rect[3],href:p.href}))if(im.getAttribute(k)!==String(v))im.setAttribute(k,v)}}
+setPhotos();place();
+
+/* tour order */
+const gSpan=g=>Math.max(...g.ids.filter(i=>shown(N[i].b)).map(i=>{const b=N[i].bb;return Math.hypot(b[2]-b[0],b[3]-b[1])}));
+const gShown=g=>g.ids.some(i=>shown(N[i].b));
+const real=()=>G.map((g,i)=>i).filter(i=>{const g=G[i];return N[g.ids[0]].n&&g.all.length>1&&!g.supply&&gShown(g)&&!g.ids.every(j=>N[j].n.startsWith('unconnected-'))});
+const pool=()=>{const v=$('pool').value;return real().filter(i=>v==='all'||(v==='cross'?G[i].cross.length:gSpan(G[i])>=LONG))};
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeOrder(kind){
+  const o=pool().slice(),mm=g=>g.ids.reduce((s,i)=>s+N[i].mm,0);
+  if(kind==='name')o.sort((a,b)=>nat(G[a].name,G[b].name));
+  else if(kind==='size')o.sort((a,b)=>G[b].all.length-G[a].all.length||mm(G[b])-mm(G[a]));
+  else{const r=mulberry(1973);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}}
+  return o;
+}
+let order=makeOrder('shuffle'), pos=-1;
+
+/* signals of the model, on the driver board; per group for the caption */
+const SIG=BD.driver.signals||{}, sigG={}, sigOf={};
+for(const [k,s] of Object.entries(SIG)){sigG[k]=[...new Set(s.nets.map(i=>gOf[first.driver+i]))];for(const i of sigG[k])(sigOf[i]=sigOf[i]||[]).push(s.label)}
+
+/* lit net: flare (white flash), glow and core */
+function lit(g,k){const ids=G[k].ids;
+  const flare=el('g',{class:'flare'},g), glow=el('g',{class:'glow'},g), top=el('g',{class:'top'},g);
+  for(const q of [flare,glow,top])drawAll(ids,q);
+  wider(glow,.6);wider(flare,1.6);
+}
+const groupBB=k=>{let bb=null;for(const i of G[k].ids)if(shown(N[i].b))bb=join(bb,box(N[i].b,N[i].bb));return bb};
+/* contacts of the lit net: a line from board to board, their names, the finger at the card edge */
+function links(k){
+  const L=$('links');L.replaceChildren();if(k===null)return;
+  const x=G[k],g=el('g',{class:'link'},L),used=[];
+  const text=(p,t)=>{if(used.some(q=>Math.abs(q[0]-p[0])<12&&Math.abs(q[1]-p[1])<5))return;used.push(p);el('text',{x:p[0].toFixed(2),y:p[1].toFixed(2)},g).textContent=t};
+  const both=mode()==='both',c0=box('core',viewBB('core'));
+  for(const c of x.contacts)for(const b of KEYS){if(!shown(b)||!BD[b].at[c])continue;const p=tf(b,BD[b].at[c]);el('circle',{cx:p[0],cy:p[1],r:2},g)}
+  if(both)for(const c of x.cross){const p=tf('core',BD.core.at[c]),q=tf('driver',BD.driver.at[c]),low=p[1]>(c0[1]+c0[3])/2;
+    let d;
+    if(!tall){const h=low?14:-24;d=`M${p}C${p[0]+20} ${p[1]+h} ${q[0]-20} ${q[1]+h} ${q}`}
+    else if(low)d=`M${p}L${q}`;
+    else{const s=p[0]<(c0[0]+c0[2])/2?c0[0]-3:c0[2]+3,r=9;d=`M${p}C${p[0]} ${p[1]-r} ${s} ${p[1]-r} ${s} ${p[1]+r}L${s} ${q[1]-r}C${s} ${q[1]+r} ${q[0]} ${q[1]+r} ${q}`}
+    el('path',{d},g)}
+  for(const c of x.contacts)for(const b of KEYS){if(!shown(b)||!BD[b].at[c])continue;const p=tf(b,BD[b].at[c]),v=box(b,viewBB(b));
+    const dx=p[0]-v[0]<8?8:v[2]-p[0]<8?-8:0,dy=dx?1.5:p[1]<(v[1]+v[3])/2?8:-5;text([p[0]+dx,p[1]+dy],c)}
+  if(shown('core'))for(const e of x.edge){const p=tf('core',BD.core.at[e]);text([p[0],p[1]-(both?7.5:-9)],e)}
+}
+/* highlight of the tour: two groups cross-fade */
+let cur=$('hlA'), alt=$('hlB');
+function show(k){
+  [cur,alt]=[alt,cur];
+  cur.replaceChildren();cur.setAttribute('class','hl');lit(cur,k);
+  alt.classList.remove('show');
+  document.body.classList.add('lit');
+  if(hovering)return;
+  links(k);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cur.classList.add('show')));
+  if($('zoom').checked){const bb=groupBB(k);if(bb){const m=8,a=scene[2]/scene[3],w=Math.max(bb[2]-bb[0]+2*m,25,a*Math.max(bb[3]-bb[1]+2*m,25)),h=w/a;
+    animVB(w>scene[2]?scene:[(bb[0]+bb[2])/2-w/2,(bb[1]+bb[3])/2-h/2,w,h])}}
+}
+let vbAnim=0;
+function animVB(to){const from=vb.slice(),t0=performance.now(),T=700;cancelAnimationFrame(vbAnim);
+  const f=now=>{const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;vb=from.map((v,i)=>v+(to[i]-v)*e);setVB();if(k<1)vbAnim=requestAnimationFrame(f)};vbAnim=requestAnimationFrame(f)}
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function caption(k){
+  const g=G[k],nm=NAMES[g.name],auto=isAuto(g.name),others=g.names.slice(1);
+  $('nm').innerHTML=esc(auto?g.label:g.name)+(auto&&g.name?`<small>${esc(g.name)}</small>`:others.length?`<small>also ${esc(others.join(', '))}</small>`:'');
+  const lay=[...new Set(g.ids.flatMap(i=>N[i].L))].sort().reverse().map(l=>l==='F.Cu'?'front':'back').join(' + ');
+  $('meta').textContent=`${g.all.length} pins · ${lay} · ${Math.round(g.ids.reduce((s,i)=>s+N[i].mm,0))} mm of track`;
+  const list=b=>g.pins[b].map(p=>/^(A\d|P1\.)/.test(p)?`<b>${p.replace(/^(A\d+)\.1$/,'$1')}</b>`:p).join(' ');
+  const rows=[];
+  if(nm&&nm[3])rows.push(`<span class="job">${esc(nm[3])}</span> <span class="tag t-ve">${esc(nm[4])}</span>`);
+  if(g.edge.length||g.cross.length){const way=[];
+    if(g.edge.length)way.push(`card edge ${g.edge.join(' ')}`,'core board');
+    else if(g.pins.core.length)way.push('core board');
+    if(g.cross.length)way.push(`contact ${g.cross.join(' ')}`,'driver board');
+    if(!g.supply)rows.push(`way: ${(nm&&nm[2]==='out'?way.reverse():way).join(nm&&nm[2]?' → ':' – ')}`)}
+  for(const b of KEYS)if(g.pins[b].length)rows.push(`${BD[b].title}: ${list(b)}`);
+  for(const i of g.ids)if(supOf[i])rows.push(`supply on the ${BD[N[i].b].title.toLowerCase()}: ${supOf[i].dir==='in'?'returns to':'fed from'} ${supOf[i].src.join(' ')}`);
+  if(sigOf[k])rows.push(`model: ${esc(sigOf[k].join('; '))} <span class="tag t-ve">assumed</span>`);
+  $('pins').innerHTML=rows.join('<br>');
+}
+function go(i){if(!order.length)return;pos=(i+order.length)%order.length;const k=order[pos];show(k);caption(k);writeURL()}
+function pick(k){if(!gShown(G[k])){$('board').value='both';setBoard()}let p=order.indexOf(k);if(p<0){order.splice(pos+1,0,k);p=pos+1}go(p)}
+
+/* tour timer */
+let playing=!Q.has('net'), timer=0;
+const interval=()=>+(Q.get('interval')||$('speed').value);
+function sched(){clearTimeout(timer);if(playing&&!simMode&&!hovering)timer=setTimeout(()=>{go(pos+1);sched()},interval())}
+function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';$('play').setAttribute('aria-pressed',p);sched()}
+$('play').onclick=()=>{if(simMode)leaveSim();setPlay(!playing)};
+$('next').onclick=()=>{if(simMode)leaveSim();go(pos+1);sched()};
+$('prev').onclick=()=>{if(simMode)leaveSim();go(pos-1);sched()};
+$('speed').onchange=sched;
+function reorder(){const k=order[pos];order=makeOrder($('order').value);pos=order.indexOf(k);if(pos<0&&k!==undefined&&gShown(G[k])){order.unshift(k);pos=0}
+  if(pos<0&&k!==undefined)go(0);sched();writeURL()}
+$('order').onchange=reorder;$('pool').onchange=reorder;
+function setBoard(){cancelAnimationFrame(vbAnim);setPhotos();place();reorder();if(pos>=0&&!simMode)show(order[pos])}
+$('board').onchange=setBoard;
+$('side').onchange=()=>{setPhotos();const v=vb.slice();place();vb=v;setVB();filters();writeURL()};
+addEventListener('resize',()=>{const t=wantTall();if(t!==tall){tall=t;place();if(pos>=0&&!simMode)links(order[pos])}});
+
+/* display sliders, also settable by URL: ?photo=&cu=&glow=&sup= (percent) */
+const SL={photo:'',cu:'--cu',glow:'--net',sup:'--sup',flow:'--flow',psat:'',csat:''};
+/* saturation and brightness of a picture in one SVG filter: Chrome drops a CSS filter list that mixes url() and brightness() on an SVG image */
+const satPh={};
+for(const b of KEYS){const f=satPh[b]=el('filter',{id:'satPh-'+b,'color-interpolation-filters':'sRGB'},svg.querySelector('defs'));
+  el('feColorMatrix',{type:'saturate',values:1},f);const c=el('feComponentTransfer',{},f);for(const x of 'RGB')el('feFunc'+x,{type:'linear',slope:1},c);
+  $('photo').querySelector(`[data-b=${b}] image`).style.filter=`url(#satPh-${b})`}
+function filters(){const cs=$('s-csat').value/100;
+  $('satCu').firstElementChild.setAttribute('values',cs);$('base').style.filter=cs===1?'':'url(#satCu)';
+  for(const b of KEYS){satPh[b].firstChild.setAttribute('values',$('s-psat').value/100);
+    for(const f of satPh[b].lastChild.children)f.setAttribute('slope',$('s-photo').value/100*photoOf(b).gain)}}
+for(const k in SL){const r=$('s-'+k);if(Q.has(k))r.value=Q.get(k);
+  const f=()=>{if(SL[k])document.documentElement.style.setProperty(SL[k],r.value/100);r.nextElementSibling.textContent=r.value+'%';filters()};
+  r.oninput=f;r.onchange=writeURL;f()}
+function writeURL(){if(Q.has('embed')||STILL)return;const u=new URLSearchParams();
+  if(pos>=0&&!simMode)u.set('net',G[order[pos]].key);
+  if(mode()!=='both')u.set('board',mode());
+  if($('side').value!=='parts')u.set('side',$('side').value);
+  if($('pool').value!=='long')u.set('nets',$('pool').value);
+  if(Q.has('layout'))u.set('layout',Q.get('layout'));
+  for(const k in SL){const r=$('s-'+k);if(r.value!==r.defaultValue)u.set(k,r.value)}
+  history.replaceState(null,'','?'+u.toString())}
+$('cu').onchange=()=>document.body.classList.toggle('nocu',!$('cu').checked);
+$('zoom').onchange=()=>{if(!$('zoom').checked)animVB(scene);else if(pos>=0)show(order[pos])};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '){e.preventDefault();$('play').click()}});
+
+/* find by net name (with or without KiCad's leading "/"), contact or pin; "core:" or "driver:" in front names the board */
+function find(q){q=q.trim();if(!q)return -1;
+  let k=G.findIndex(g=>g.key===q);if(k>=0)return k;
+  let b=null;const m=/^(core|driver):(.*)$/.exec(q);if(m){b=m[1];q=m[2]}
+  const s=q.replace(/^\//,''),u=q.toUpperCase().replace(/^A(\d+)$/,'A$1.1');
+  const inB=f=>{for(const x of b?[b]:['driver','core']){const i=N.findIndex(n=>n.b===x&&f(n));if(i>=0)return gOf[i]}return -1};
+  for(const f of [n=>n.n===q||n.n===s,n=>n.n&&n.p.includes(u),n=>n.n.toLowerCase().includes(s.toLowerCase())]){k=inB(f);if(k>=0)return k}
+  return -1}
+$('netlist').innerHTML=G.filter(g=>g.name).map(g=>`<option value="${esc(g.key)}">${esc(isAuto(g.name)?g.label:(NAMES[g.name]||[])[3]||'')}</option>`).join('');
+$('find').addEventListener('change',()=>{const k=find($('find').value);if(k>=0){if(simMode)leaveSim();setPlay(false);pick(k)}});
+
+/* click a trace; zoom and pan */
+let drag=null,moved=false;
+const toScene=(cx,cy)=>{const r=svg.getBoundingClientRect(),s=Math.max(vb[2]/r.width,vb[3]/r.height);
+  return[vb[0]+(cx-r.left-(r.width-vb[2]/s)/2)*s,vb[1]+(cy-r.top-(r.height-vb[3]/s)/2)*s,s]};
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:vb.slice()};moved=false;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4){moved=true;svg.classList.add('drag')}
+  if(moved&&(e.pointerType==='mouse'||$('stage').classList.contains('in'))){const s=toScene(0,0)[2];vb=[drag.vb[0]-dx*s,drag.vb[1]-dy*s,vb[2],vb[3]];setVB()}});
+svg.addEventListener('pointercancel',()=>{drag=null;svg.classList.remove('drag')});
+svg.addEventListener('pointerup',e=>{svg.classList.remove('drag');const was=drag;drag=null;if(moved||!was)return;
+  svg.releasePointerCapture(e.pointerId);
+  const k=netAt(e.clientX,e.clientY);
+  if(k!==null){if(simMode)leaveSim();setPlay(false);pick(k)}});
+
+/* hover: with the mouse over the boards the tour pauses, the net under the pointer lights up and goes
+   out again when the pointer leaves it; sweeping across a board lights a short trail of nets */
+let hovering=false, hovI=null, hovRaf=0;
+const hov=new Map();
+/* net under the pointer; for hover the supply nets are skipped (they glow anyway and run everywhere) */
+function netAt(x,y,noSupply){for(const e of document.elementsFromPoint(x,y)){const g=e.closest&&e.closest('#hit g[data-i]');
+  if(!g)continue;const i=+g.dataset.i,k=gOf[i];if(!N[i].n||noSupply&&G[k].supply)continue;return k}return null}
+function hovOn(i){let h=hov.get(i);
+  if(h){clearTimeout(h.t)}else{const g=el('g',{class:'hl hv'},$('hov'));lit(g,i);h={g,t:0};hov.set(i,h)}
+  links(i);h.g.classList.remove('show');requestAnimationFrame(()=>h.g.classList.add('show'))}
+function hovOff(i){const h=hov.get(i);if(!h)return;links(null);h.g.classList.remove('show');
+  h.t=setTimeout(()=>{h.g.remove();hov.delete(i)},800)}
+$('stage').addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||simMode)return;
+  hovering=true;clearTimeout(timer);links(null);cur.classList.remove('show');alt.classList.remove('show');document.body.classList.add('lit')});
+svg.addEventListener('pointermove',e=>{if(!hovering||(drag&&moved))return;const x=e.clientX,y=e.clientY;
+  cancelAnimationFrame(hovRaf);hovRaf=requestAnimationFrame(()=>{const k=netAt(x,y,true);if(k===hovI)return;
+    if(hovI!==null)hovOff(hovI);hovI=k;if(k!==null){hovOn(k);caption(k)}})});
+$('stage').addEventListener('pointerleave',()=>{if(!hovering)return;hovering=false;cancelAnimationFrame(hovRaf);
+  if(hovI!==null)hovOff(hovI);hovI=null;
+  if(!simMode&&pos>=0){const k=order[pos];show(k);caption(k)}sched()});
+svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(vbAnim);const [bx,by]=toScene(e.clientX,e.clientY),f=Math.exp(e.deltaY*.0015);
+  const w=Math.min(scene[2]*1.2,Math.max(6,vb[2]*f)),k=w/vb[2];vb=[bx-(bx-vb[0])*k,by-(by-vb[1])*k,w,vb[3]*k];setVB()},{passive:false});
+svg.addEventListener('dblclick',()=>animVB(scene));
+
+/* model link: light the nets of the active model signals */
+let simMode=false, simTimer=0;
+function onSim(m){
+  if(!m||m.type!=='umacore-sim')return;
+  if(!simMode){simMode=true;clearTimeout(timer);links(null);$('simst').hidden=false}
+  const by={};
+  for(const [k,v] of Object.entries(m.v||{})){const s=SIG[k];if(!s||!v)continue;(by[s.cls]=by[s.cls]||new Set());sigG[k].forEach(i=>by[s.cls].add(i))}
+  drawSim(by,m);
+  clearTimeout(simTimer);simTimer=setTimeout(()=>{$('simst').textContent='model (no update)'},4000);
+  $('simst').textContent=`model ${m.t} ns`;
+}
+const simLayers={};
+function drawSim(by,m){
+  for(const g of [$('hlA'),$('hlB')])g.classList.remove('show');
+  for(const cls of ['k','on','rd','wr']){
+    let g=simLayers[cls];if(!g){g=simLayers[cls]=el('g',{class:'hl show '+cls,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},$('simL'))}
+    const ids=[...(by[cls]||[])],key=ids.join(',');
+    if(g.dataset.key===key)continue;g.dataset.key=key;g.replaceChildren();
+    const glow=el('g',{class:'glow'},g),top=el('g',{class:'top'},g);
+    for(const i of ids){drawAll(G[i].ids,glow);drawAll(G[i].ids,top)}
+  }
+  const act=Object.entries(m.v||{}).filter(([k,v])=>v&&SIG[k]).map(([k])=>SIG[k].label);
+  document.body.classList.add('lit');
+  $('nm').textContent=`model at ${m.t} ns`;$('meta').textContent=`${act.length} signals active`;
+  $('pins').textContent=act.join(' · ')||'none';
+}
+function leaveSim(){simMode=false;for(const g of Object.values(simLayers)){g.replaceChildren();g.dataset.key=''}$('simst').hidden=true}
+try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
+window.addEventListener('message',e=>{if(e.origin===location.origin||location.protocol==='file:')onSim(e.data)});
+
+{const crossing=G.filter(g=>g.cross.length&&!g.supply).length;
+$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); they are left out of the tour. With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photo, aligned by the maintainer in KiCad. <a href="driver_board_model.html">Function model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
+
+/* start */
+const startNet=Q.get('net');
+if(startNet){const k=find(startNet);if(k>=0){pick(k);setPlay(false)}else{playing=!STILL;if(playing)go(0)}}
+else if(STILL)playing=false;
+else go(0);
+setPlay(playing);
+</script>
+</body>
+</html>

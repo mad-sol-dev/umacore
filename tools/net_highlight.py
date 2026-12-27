@@ -1,46 +1,53 @@
 #!/usr/bin/env python3
 """
-net_highlight.py - copper geometry per net of a KiCad board, for the net highlight page
-(docs/driver_board_nets.html) and for a poster.
+net_highlight.py - copper geometry per net of both KiCad boards, for the page "Nets on the copper"
+(docs/module_nets.html) and for a poster.
 
-Reads the .kicad_pcb file directly (parser shared with board_nets.py, no KiCad installation
-needed) and writes:
+Reads the .kicad_pcb files directly (parser shared with board_nets.py, no KiCad installation
+needed) and writes into docs/net_highlight/:
 
-  <out>/nets.js       board geometry as SVG path data grouped by net, in board millimetres
-                      (tracks, arcs, vias, pads with their drill holes, zone fills, copper
-                      polygons), the pad list of every net and the model signal mapping
-                      resolved to nets; loaded by the page with a <script> tag, so the page
-                      also works when opened from disk
-  <out>/backlit.jpg   the reference photo, taken from the image the maintainer keeps on a
-                      user layer of the board (default User.2), so photo and copper line up
-                      exactly as in the KiCad editor
+  driver_board.js     board geometry as SVG path data grouped by net, in board millimetres
+  core_board.js       (tracks, arcs, vias, pads with their drill holes, zone fills, copper
+                      polygons) and the pad list of every net; loaded by the page with a
+                      <script> tag, so the page also works when opened from disk
+  signal_names.js     what docs/data/signal_names.csv says about each name (card edge, job)
+  <board>_<side>.jpg  the backgrounds, taken from the reference images the maintainer keeps on the
+                      user layers of the boards, so picture and copper line up as in KiCad
 
 Usage:
-    python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb
+    python3 tools/net_highlight.py                      both boards
+    python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb        one of them
+    python3 tools/net_highlight.py --stills             also the still images (list STILLS)
     python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb \\
         --poster _local/driver_board_poster.svg --hires stitched/driver_board_backlit_rectified.jpg --pdf
 
-Re-run after every change to the board (save it in pcbnew first; the file on disk is read).
-Positions are read from the file every time, so moving the board and its reference image in
+Re-run after every change to a board (save it in pcbnew first; the file on disk is read).
+Positions are read from the file every time, so moving a board and its reference image in
 KiCad needs no change here.
+
+Another background: put the new picture on a user layer in KiCad, align it there, and name the
+layer in BOARDS below (or exchange the picture on the same layer). Nothing else changes.
 
 Alignment: the image is placed as KiCad places it: centre at (at x y), size =
 pixels / ppi * 25.4 mm * scale, ppi from the PNG pHYs chunk or 300 if there is none (KiCad's
 default). --hires takes a larger photo of the same board (any of the 8 rotations/mirrorings),
 finds the orientation that matches the embedded image and puts it on the same rectangle.
 
-Stills: --stills renders the images in STILLS below from the page itself (docs/driver_board_nets.html
-?still=1, with the page's default slider values, nothing moving) in headless Chromium.
+Stills: --stills renders the images in STILLS below from the page itself (?still=1, with the
+page's default slider values, nothing moving) in headless Chromium.
+
+Which nets of the two boards belong together is worked out by the page from the contacts A1-A73.
 
 Model signals: docs/net_highlight/signal_pins.json maps the signals of the function model
-(docs/driver_board_model.html) to pins such as "IC31.6"; this script looks up the net of each
-pin on the board and writes the result into nets.js. Pins rather than net names, so that a net
-renamed in KiCad does not break the mapping.
+(docs/driver_board_model.html) to pins of the driver board such as "IC31.6"; this script looks up
+the net of each pin and writes the result into driver_board.js. Pins rather than net names, so
+that a net renamed in KiCad does not break the mapping.
 
 Written by Claude (Anthropic).
 """
 import argparse
 import base64
+import csv
 import io
 import json
 import math
@@ -59,28 +66,42 @@ from board_nets import (parse_sexpr, find, findall, xy, net_of, rotate,   # noqa
                         expand_layers, natural_key, arc_points, Pad, Via, Track, ZoneFill)
 import heapq   # noqa: E402
 
-# Supply nets: left out of the tour on the page, they glow and flow instead. Value: where the
-# current comes from (pins), and 'out' (flows away from them) or 'in' (returns to them).
-# Default source: the edge contacts (A..) on the net. Claude's choice, assumed: VCC_TIM is fed
-# through R13 (from A31/A68), its contacts A35/A69 are taken as outputs; GND returns to A2/A3/A34.
-SUPPLY = {
-    "GND": (None, "in"),
-    "+5V": (None, "out"),
-    "VCC2": (None, "out"),
-    "VCC_TIM": (["R13.2"], "out"),
-    "VIN_HIGH": (None, "out"),
+# The two boards.
+# photos: key, text on the page, user layer of the reference image, brightness on the page.
+#   The first one is the default. "solder" pictures are mirrored, so they lie under the copper as
+#   seen from the component side.
+# supply: supply nets, left out of the tour on the page, they glow and flow instead. Value: where
+#   the current comes from (pins), and 'out' (flows away from them) or 'in' (returns to them).
+#   No pins: the card edge P1 if the net reaches it, else the contacts A1-A73. Claude's choice,
+#   assumed: on the driver board VCC_TIM is fed through R13 (from A31/A68), its contacts A35/A69 are
+#   taken as outputs; GND returns to its contacts. On the core board VCC2 comes from the regulator
+#   through J21, VEE_SENSE through L2 from A32.
+BOARDS = {
+    "core": dict(
+        path="kicad/core_board/core_board.kicad_pcb", title="Core board",
+        photos=[("parts", "component side", "User.3", 1.0),
+                ("solder", "solder side", "User.1", 1.0)],
+        supply={"GND": (None, "in"), "+5V": (None, "out"), "VIN_HIGH": (None, "out"),
+                "VIN_HIGH_A68": (None, "out"), "VCC2": (["J21.2"], "out"), "VCC_TIM": (None, "out"),
+                "VCC_TIM_A69": (None, "out"), "VEE": (None, "out"), "VEE_SENSE": (["L2.1"], "out")}),
+    "driver": dict(
+        path="kicad/driver_board/driver_board.kicad_pcb", title="Driver board",
+        photos=[("parts", "component side, light from behind", "User.2", 0.5),
+                ("solder", "solder side", "User.1", 1.0)],
+        supply={"GND": (None, "in"), "+5V": (None, "out"), "VCC2": (None, "out"),
+                "VCC_TIM": (["R13.2"], "out"), "VIN_HIGH": (None, "out")}),
 }
 
-# Still images rendered by --stills into <out>: file name, width in pixels, lit net (None: none).
-# The net for the start page preview is the maintainer's choice.
+# Still images rendered by --stills into docs/net_highlight/: file name, width in pixels, board
+# (core, driver, both), lit net (None: none), further options of the page.
 STILLS = [
-    ("driver_board_copper.jpg", 2400, None),            # driver board page, full size
-    ("driver_board_copper_small.jpg", 1040, None),      # driver board page, shown at 520 px
-    ("driver_board_srccol_ic1_ic7.jpg", 1000, "/SRCCOL_IC1_IC7"),   # start page preview, shown at 500 px
+    ("driver_board_copper.jpg", 2400, "driver", None, {}),            # driver board page, full size
+    ("driver_board_copper_small.jpg", 1040, "driver", None, {}),      # driver board page, shown at 520 px
 ]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+PAGE = os.path.join(REPO, "docs", "module_nets.html")
 
 
 def f2(v):
@@ -194,6 +215,41 @@ def board_image(root, layer):
         mm = 25.4 / ppi * scale
         return dict(png=png, px=(w, h), x=cx - w * mm / 2, y=cy - h * mm / 2, w=w * mm, h=h * mm, ppi=ppi, scale=scale)
     raise SystemExit(f"no image on layer {layer} in the board file")
+
+
+def bare(name):
+    """Net name without KiCad's leading "/" of a local label."""
+    return name[1:] if name.startswith("/") and not name.startswith("/Net-(") else name
+
+
+def board_view(nets, outline, m=1.0):
+    """Outline and all pads (the tongue of the card edge lies outside the drawn outline), plus a margin."""
+    bbs = [e["bb"] for e in nets.values()] + ([outline] if outline else [])
+    x0, y0 = min(b[0] for b in bbs) - m, min(b[1] for b in bbs) - m
+    return [round(v, 3) for v in (x0, y0, max(b[2] for b in bbs) + m - x0, max(b[3] for b in bbs) + m - y0)]
+
+
+def web_photo(img, view, max_px, keep):
+    """The part of a reference image inside `view`, clipped to the image, as RGB; and where it lies.
+    Outside the rectangles `keep` (the board) the scanner background is painted dark."""
+    from PIL import Image, ImageChops
+    ref = Image.open(io.BytesIO(img["png"])).convert("RGBA")
+    k = ref.width / img["w"]
+    x0, y0 = max(view[0], img["x"]), max(view[1], img["y"])
+    x1, y1 = min(view[0] + view[2], img["x"] + img["w"]), min(view[1] + view[3], img["y"] + img["h"])
+    px = [round((x0 - img["x"]) * k), round((y0 - img["y"]) * k), round((x1 - img["x"]) * k), round((y1 - img["y"]) * k)]
+    cut = ref.crop(px)
+    mask = Image.new("L", cut.size, 0)
+    for a0, b0, a1, b1 in keep:
+        mask.paste(255, tuple(round(v) for v in ((a0 - img["x"]) * k - px[0], (b0 - img["y"]) * k - px[1],
+                                                 (a1 - img["x"]) * k - px[0], (b1 - img["y"]) * k - px[1])))
+    cut.putalpha(ImageChops.multiply(cut.getchannel("A"), mask))
+    im = Image.new("RGBA", cut.size, (12, 13, 14, 255))
+    im.alpha_composite(cut)
+    if im.width > max_px:
+        im = im.resize((max_px, round(im.height * max_px / im.width)), Image.LANCZOS)
+    rect = [img["x"] + px[0] / k, img["y"] + px[1] / k, (px[2] - px[0]) / k, (px[3] - px[1]) / k]
+    return im.convert("RGB"), [round(v, 3) for v in rect]
 
 
 def load(path):
@@ -335,6 +391,7 @@ def supply_flow(raw, sources):
     adj = defaultdict(list)
 
     def link(u, v, d):
+        d = max(0.0, d)       # rounding can give -1e-16, and the search below would never end
         adj[u].append((v, d))
         adj[v].append((u, d))
     for i, t in enumerate(tr):
@@ -392,7 +449,7 @@ def supply_flow(raw, sources):
     return out
 
 
-def export_nets(nets, copper, pinnet, signals):
+def export_nets(nets, copper, pinnet, signals, supplies):
     order = sorted(nets, key=natural_key)
     idx = {n: i for i, n in enumerate(order)}
     out = []
@@ -402,7 +459,7 @@ def export_nets(nets, copper, pinnet, signals):
         for (lay, w), ds in sorted(e["t"].items(), key=lambda kv: (kv[0][0], -kv[0][1])):
             t.setdefault(lay, []).append([round(w, 3), "".join(ds)])
         out.append(dict(
-            n=n, l=label(n, e["pads"]),
+            n=bare(n), l=bare(label(n, e["pads"])),
             p=sorted(set(e["pads"]), key=natural_key),   # edge contacts: same number front and back
             L=[x for x in copper if x in e["layers"]],
             mm=round(e["len"], 1),
@@ -410,13 +467,15 @@ def export_nets(nets, copper, pinnet, signals):
             pad="".join(e["pad"]), via="".join(e["via"]), h="".join(e["hole"]),
             bb=[round(v, 2) for v in e["bb"]]))
     supply = []
-    for name, (src, direction) in SUPPLY.items():
-        if name not in nets:
+    byname = {bare(n): n for n in nets}
+    for name, (src, direction) in supplies.items():
+        if name not in byname:
+            print("supply net not on the board:", name)
             continue
-        e = nets[name]
-        src = src or [p for p in e["pads"] if p.split(".")[0][:1] == "A" and p.split(".")[0][1:].isdigit()]
+        e = nets[byname[name]]
+        src = src or [p for p in e["pads"] if p.startswith("P1.")] or [p for p in e["pads"] if re.match(r"A\d+\.", p)]
         flow = supply_flow(e["raw"], set(src))
-        supply.append(dict(n=name, i=idx[name], dir=direction, src=sorted(set(src), key=natural_key), flow=flow))
+        supply.append(dict(n=name, i=idx[byname[name]], dir=direction, src=sorted(set(src), key=natural_key), flow=flow))
         print(f"supply {name}: from {', '.join(sorted(set(src), key=natural_key))} ({direction}), "
               f"{len(flow)} of {len(e['raw']['tracks'])} tracks reached")
     sig_out, missing = {}, []
@@ -507,18 +566,30 @@ def chromium():
     return shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
 
 
-def render_stills(out, view):
+def scene_size(board):
+    """Width and height of the picture on the page, in mm; the page prints them for the console."""
+    exe = chromium()
+    r = subprocess.run([exe, "--headless", "--disable-gpu", "--allow-file-access-from-files",
+                        "--virtual-time-budget=8000", "--window-size=1600,900", "--dump-dom",
+                        "file://" + PAGE + f"?still=1&board={board}"], capture_output=True, text=True, timeout=300)
+    m = re.search(r'data-scene="([\d.]+) ([\d.]+)"', r.stdout)
+    if not m:
+        raise SystemExit("the page did not report its size\n" + r.stderr[-1500:])
+    return float(m.group(1)), float(m.group(2))
+
+
+def render_stills(out):
     """Screenshots of the page in still mode, one per entry of STILLS."""
-    from urllib.parse import quote
+    from urllib.parse import urlencode
     from PIL import Image
     exe = chromium()
     if not exe:
         print("no chromium found, stills skipped")
         return
-    page = os.path.join(REPO, "docs", "driver_board_nets.html")
-    for name, px, net in STILLS:
-        h = math.ceil(px * view[3] / view[2])
-        url = "file://" + page + "?still=1" + (f"&net={quote(net)}" if net else "")
+    size = {b: scene_size(b) for b in sorted({s[2] for s in STILLS})}
+    for name, px, board, net, opt in STILLS:
+        h = math.ceil(px * size[board][1] / size[board][0])
+        url = "file://" + PAGE + "?" + urlencode(dict(still=1, board=board, layout="wide", **({"net": net} if net else {}), **opt))
         with tempfile.TemporaryDirectory() as td:
             png = os.path.join(td, "still.png")
             r = subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
@@ -555,15 +626,100 @@ def svg_to_pdf(svg_path, pdf_path, w_mm, h_mm):
 
 
 # ---------------------------------------------------------------- main
+def signal_names(out):
+    """docs/data/signal_names.csv for the page: name -> card edge, group, direction, function, source."""
+    with open(os.path.join(REPO, "docs", "data", "signal_names.csv"), newline="") as f:
+        rows = {r["name"]: [r["card_edge"], r["group"], r["direction"], r["function"], r["source"]] for r in csv.DictReader(f)}
+    dst = os.path.join(out, "signal_names.js")
+    with open(dst, "w") as f:
+        f.write("/* generated by tools/net_highlight.py from docs/data/signal_names.csv - do not edit */\nwindow.UMACORE_NAMES=")
+        json.dump(rows, f, separators=(",", ":"))
+        f.write(";\n")
+    print(f"wrote {dst} ({len(rows)} names)")
+
+
+def export_board(key, a):
+    cfg = BOARDS[key]
+    path = os.path.join(REPO, cfg["path"])
+    root, copper, nets, pinnet, outline = load(path)
+    signals = {}
+    if key == "driver":
+        with open(a.signals or os.path.join(a.out, "signal_pins.json")) as f:
+            signals = json.load(f)
+    print(f"--- {cfg['path']}")
+    nets_out, sig_out, missing, supply = export_nets(nets, copper, pinnet, signals, cfg["supply"])
+    view = board_view(nets, outline)
+    # the board: its outline and the tongue of the card edge, which is not in the drawn outline
+    keep = [outline]
+    tongue = [p.c for e in nets.values() for p in e["raw"]["pads"] if p.ref == "P1"]
+    if tongue:
+        keep.append((min(c[0] for c in tongue) - 1.6, view[1], max(c[0] for c in tongue) + 1.6, outline[1] + 1))
+    photos = []
+    for side, text, layer, gain in cfg["photos"]:
+        img = board_image(root, layer)
+        web, rect = web_photo(img, view, a.photo_px, keep)
+        name = f"{key}_board_{side}.jpg"
+        with open(os.path.join(a.out, name), "wb") as f:
+            f.write(jpeg_bytes(web, a.photo_quality))
+        photos.append(dict(key=side, label=text, href="net_highlight/" + name, rect=rect, gain=gain, layer=layer))
+        print(f"wrote {name} from {layer} ({web.width}x{web.height}, {os.path.getsize(os.path.join(a.out, name)) // 1024} kB)")
+    # where the contacts to the other board and the card edge are, for the lines and labels on the page
+    at = {}
+    for e in nets.values():
+        for p in e["raw"]["pads"]:
+            if re.fullmatch(r"A\d+|P1", p.ref):
+                at[p.ref if p.ref != "P1" else f"P1.{p.num}"] = [round(p.c[0], 2), round(p.c[1], 2)]
+    data = dict(source=cfg["path"], title=cfg["title"], generated=date.today().isoformat(), view=view,
+                photos=photos, at=dict(sorted(at.items(), key=lambda kv: natural_key(kv[0]))),
+                nets=nets_out, signals=sig_out, supply=supply)
+    dst = os.path.join(a.out, f"{key}_board.js")
+    with open(dst, "w") as f:
+        f.write(f"/* generated by tools/net_highlight.py from {cfg['path']} - do not edit */\n")
+        f.write(f"(window.UMACORE_BOARDS=window.UMACORE_BOARDS||{{}}).{key}=")
+        json.dump(data, f, separators=(",", ":"))
+        f.write(";\n")
+    named = [n for n in nets_out if n["p"]]
+    print(f"wrote {dst} ({os.path.getsize(dst) // 1024} kB): {len(named)} nets with pads, "
+          f"{len(nets_out) - len(named)} without, {len(sig_out)} model signals")
+    for m in missing:
+        print("signal pin not on the board:", m)
+    return root, nets_out
+
+
+def write_poster(key, a, root, nets_out):
+    from PIL import Image
+    cfg = BOARDS[key]
+    img = board_image(root, a.image_layer or cfg["photos"][0][2])
+    photo = ref = Image.open(io.BytesIO(img["png"]))
+    if a.hires:
+        big = Image.open(a.hires)
+        t, c = match_orientation(big, ref)
+        if c < 0.9:
+            raise SystemExit(f"{a.hires} does not match the board image (best correlation {c:.3f})")
+        photo = big if t is None else big.transpose(t)
+        print(f"hires photo {big.width}x{big.height}, transform {t.name if t else 'none'}, correlation {c:.4f}")
+    b64 = base64.b64encode(jpeg_bytes(photo, 88)).decode()
+    title = f"Fabri-Tek UMACORE core memory module (1973), {cfg['title'].lower()}"
+    svg = poster_svg(dict(view=[img["x"], img["y"], img["w"], img["h"]]), nets_out, b64, a.poster_width, title)
+    with open(a.poster, "w") as f:
+        f.write(svg)
+    print(f"wrote {a.poster} ({os.path.getsize(a.poster) // 1024} kB)")
+    if a.pdf:
+        vb = [float(v) for v in svg.split('viewBox="')[1].split('"')[0].split()]
+        pdf = os.path.splitext(a.poster)[0] + ".pdf"
+        if svg_to_pdf(a.poster, pdf, a.poster_width, a.poster_width * vb[3] / vb[2]):
+            print(f"wrote {pdf} ({os.path.getsize(pdf) // 1024} kB)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("board")
-    ap.add_argument("--image-layer", default="User.2", help="layer of the reference photo in the board (default User.2)")
+    ap.add_argument("board", nargs="*", help="board files, any of those in BOARDS (default: both)")
     ap.add_argument("--out", default=os.path.join(REPO, "docs", "net_highlight"))
     ap.add_argument("--signals", default=None, help="model signal to pin mapping (default <out>/signal_pins.json)")
-    ap.add_argument("--photo-px", type=int, default=3000, help="width of the web photo in pixels")
-    ap.add_argument("--photo-quality", type=int, default=80)
-    ap.add_argument("--poster", help="write a poster SVG with the photo embedded")
+    ap.add_argument("--photo-px", type=int, default=2200, help="largest width of the web pictures in pixels")
+    ap.add_argument("--photo-quality", type=int, default=78)
+    ap.add_argument("--poster", help="write a poster SVG with the photo embedded (name one board)")
+    ap.add_argument("--image-layer", help="poster: layer of the reference photo (default: the first one in BOARDS)")
     ap.add_argument("--hires", help="larger photo of the same board for the poster (orientation found automatically)")
     ap.add_argument("--poster-width", type=float, default=600, help="poster width in mm (default 600)")
     ap.add_argument("--pdf", action="store_true", help="also write the poster as PDF (needs chromium)")
@@ -572,65 +728,23 @@ def main():
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = None
 
-    root, copper, nets, pinnet, outline = load(a.board)
-    img = board_image(root, a.image_layer)
-    sig_path = a.signals or os.path.join(a.out, "signal_pins.json")
-    signals = json.load(open(sig_path)) if os.path.exists(sig_path) else {}
-    nets_out, sig_out, missing, supply = export_nets(nets, copper, pinnet, signals)
-
-    board = dict(
-        source=os.path.relpath(os.path.abspath(a.board), REPO), generated=date.today().isoformat(),
-        view=[round(img["x"], 3), round(img["y"], 3), round(img["w"], 3), round(img["h"], 3)],
-        outline=outline, layers=copper,
-        photo=dict(href="net_highlight/backlit.jpg", layer=a.image_layer),
-        nets=nets_out, signals=sig_out, supply=supply)
-
+    names = {os.path.basename(c["path"]): k for k, c in BOARDS.items()}
+    for b in a.board:
+        if os.path.basename(b) not in names:
+            ap.error(f"{b} is not one of {', '.join(names)}")
+        if os.path.realpath(b) != os.path.realpath(os.path.join(REPO, BOARDS[names[os.path.basename(b)]]["path"])):
+            ap.error(f"{b} is not the board of this checkout")
+    keys = [names[os.path.basename(b)] for b in a.board] or list(BOARDS)
+    if a.poster and len(keys) != 1:
+        ap.error("--poster needs exactly one board")
     os.makedirs(a.out, exist_ok=True)
-    with open(os.path.join(a.out, "nets.js"), "w") as f:
-        f.write("/* generated by tools/net_highlight.py from " + board["source"] + " - do not edit */\n")
-        f.write("window.UMACORE_BOARD=")
-        json.dump(board, f, separators=(",", ":"))
-        f.write(";\n")
-    ref = Image.open(io.BytesIO(img["png"]))
-    web = ref.convert("RGB")
-    if web.width > a.photo_px:
-        web = web.resize((a.photo_px, round(web.height * a.photo_px / web.width)), Image.LANCZOS)
-    with open(os.path.join(a.out, "backlit.jpg"), "wb") as f:
-        f.write(jpeg_bytes(web, a.photo_quality))
-
-    named = [n for n in nets_out if n["p"]]
-    print(f"{len(named)} nets with pads, {len(nets_out) - len(named)} without; "
-          f"photo {img['px'][0]}x{img['px'][1]} px at {img['ppi']:.0f} ppi x {img['scale']}, "
-          f"{img['w']:.2f} x {img['h']:.2f} mm at ({img['x']:.2f}, {img['y']:.2f})")
-    print(f"wrote {a.out}/nets.js ({os.path.getsize(os.path.join(a.out, 'nets.js')) // 1024} kB), "
-          f"backlit.jpg ({os.path.getsize(os.path.join(a.out, 'backlit.jpg')) // 1024} kB), "
-          f"{len(sig_out)} model signals")
-    for m in missing:
-        print("signal pin not on the board:", m)
-
+    signal_names(a.out)
+    for key in keys:
+        root, nets_out = export_board(key, a)
+        if a.poster:
+            write_poster(key, a, root, nets_out)
     if a.stills:
-        render_stills(a.out, board["view"])
-
-    if a.poster:
-        photo = ref
-        if a.hires:
-            big = Image.open(a.hires)
-            t, c = match_orientation(big, ref)
-            if c < 0.9:
-                raise SystemExit(f"{a.hires} does not match the board image (best correlation {c:.3f})")
-            photo = big if t is None else big.transpose(t)
-            print(f"hires photo {big.width}x{big.height}, transform {t.name if t else 'none'}, correlation {c:.4f}")
-        b64 = base64.b64encode(jpeg_bytes(photo, 88)).decode()
-        title = "Fabri-Tek UMACORE core memory module (1973), driver board"
-        svg = poster_svg(board, nets_out, b64, a.poster_width, title)
-        with open(a.poster, "w") as f:
-            f.write(svg)
-        print(f"wrote {a.poster} ({os.path.getsize(a.poster) // 1024} kB)")
-        if a.pdf:
-            vb = [float(v) for v in svg.split('viewBox="')[1].split('"')[0].split()]
-            pdf = os.path.splitext(a.poster)[0] + ".pdf"
-            if svg_to_pdf(a.poster, pdf, a.poster_width, a.poster_width * vb[3] / vb[2]):
-                print(f"wrote {pdf} ({os.path.getsize(pdf) // 1024} kB)")
+        render_stills(a.out)
 
 
 if __name__ == "__main__":
