@@ -102,7 +102,8 @@ details.disp summary{cursor:pointer;color:var(--mut)}
 .sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 22px;margin-top:6px}
 .sl label{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center}
 .sl output{font:13px 'Geist Mono',ui-monospace,monospace;text-align:right}
-/* supply nets: moving (default), a steady highlight that follows the slider of the lit net, or off */
+/* supply nets: moving (default), a steady highlight that follows the slider of the lit net,
+   or no look of their own (off). Pointer and tour light them like every other net in all three */
 body.suplit .sup{animation:none;opacity:calc(var(--net)*.6)}
 body.suplit #flow,body.supoff #flow,body.supoff .sup{display:none}
 /* buttons on the picture */
@@ -190,7 +191,7 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 <label>Order <select id="order"><option value="shuffle" selected>shuffled</option><option value="name">by name</option><option value="size">by size</option></select></label>
 <input type="search" id="find" list="netlist" placeholder="net or pin, e.g. DIN0, P1.33, A13" aria-label="find a net by name or pin">
 <datalist id="netlist"></datalist>
-<label>Supply <select id="supply"><option value="flow" selected>animated</option><option value="lit">highlighted</option><option value="off">off</option></select></label>
+<label>Supply <select id="supply"><option value="flow" selected>animated</option><option value="lit">highlighted</option><option value="off">like other nets</option></select></label>
 <label><input type="checkbox" id="cu" checked> all copper</label>
 <label><input type="checkbox" id="zoom"> zoom to net</label>
 <span id="simst" class="tag t-ve" hidden>model</span>
@@ -344,7 +345,7 @@ setPhotos();place();
 /* tour order */
 const gSpan=g=>Math.max(...g.ids.filter(i=>shown(N[i].b)).map(i=>{const b=N[i].bb;return Math.hypot(b[2]-b[0],b[3]-b[1])}));
 const gShown=g=>g.ids.some(i=>shown(N[i].b));
-const real=()=>G.map((g,i)=>i).filter(i=>{const g=G[i];return N[g.ids[0]].n&&g.all.length>1&&!g.supply&&gShown(g)&&!g.ids.every(j=>N[j].n.startsWith('unconnected-'))});
+const real=()=>G.map((g,i)=>i).filter(i=>{const g=G[i];return N[g.ids[0]].n&&g.all.length>1&&gShown(g)&&!g.ids.every(j=>N[j].n.startsWith('unconnected-'))});
 const pool=()=>{const v=$('pool').value;return real().filter(i=>v==='all'||(v==='cross'?G[i].cross.length:gSpan(G[i])>=LONG))};
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function makeOrder(kind){
@@ -516,9 +517,11 @@ svg.addEventListener('pointerup',e=>{svg.classList.remove('drag');const was=drag
    out again when the pointer leaves it; sweeping across a board lights a short trail of nets */
 let hovering=false, hovI=null, hovRaf=0;
 const hov=new Map();
-/* net under the pointer; for hover the supply nets are skipped (they glow anyway and run everywhere) */
-function netAt(x,y,noSupply){for(const e of document.elementsFromPoint(x,y)){const g=e.closest&&e.closest('#hit g[data-i]');
-  if(!g)continue;const i=+g.dataset.i,k=gOf[i];if(!N[i].n||noSupply&&G[k].supply)continue;return k}return null}
+/* net under the pointer: a pad counts at once, else a signal goes before a supply net, whose wide copper
+   would hide the signals on the other side of the board */
+function netAt(x,y){let sup=null;for(const e of document.elementsFromPoint(x,y)){const g=e.closest&&e.closest('#hit g[data-i]');
+  if(!g)continue;const i=+g.dataset.i,k=gOf[i];if(!N[i].n)continue;
+  if(!G[k].supply||sup===null&&e.classList.contains('pad'))return k;if(sup===null)sup=k}return sup}
 function hovOn(i){let h=hov.get(i);
   if(h){clearTimeout(h.t)}else{const g=el('g',{class:'hl hv'},$('hov'));lit(g,i);h={g,t:0};hov.set(i,h)}
   links(i);h.g.classList.remove('show');requestAnimationFrame(()=>h.g.classList.add('show'))}
@@ -534,7 +537,7 @@ function wake(){clearTimeout(idleT);document.body.classList.remove('idle');
 $('stage').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverStart()});
 $('stage').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hoverStart();wake()},true);
 svg.addEventListener('pointermove',e=>{if(!hovering||(drag&&moved))return;const x=e.clientX,y=e.clientY;
-  cancelAnimationFrame(hovRaf);hovRaf=requestAnimationFrame(()=>{const k=netAt(x,y,true);if(k===hovI)return;
+  cancelAnimationFrame(hovRaf);hovRaf=requestAnimationFrame(()=>{const k=netAt(x,y);if(k===hovI)return;
     if(hovI!==null)hovOff(hovI);hovI=k;if(k!==null){hovOn(k);caption(k)}})});
 function hoverEnd(){if(!hovering)return;hovering=false;cancelAnimationFrame(hovRaf);
   if(hovI!==null)hovOff(hovI);hovI=null;
@@ -575,7 +578,7 @@ try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
 window.addEventListener('message',e=>{if(e.origin===location.origin||location.protocol==='file:')onSim(e.data)});
 
 {const crossing=G.filter(g=>g.cross.length&&!g.supply).length;
-$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); they are left out of the tour. “Supply” switches them to a steady highlight or off. With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset. The buttons on the picture reset the view, fill the browser window or the whole screen (Esc leaves); there the tour goes on once the mouse rests.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photos, aligned by the maintainer in KiCad, except the photo of the driver board, which <code>tools/align_photo.py</code> puts under the tracks. <a href="driver_board_model.html">Function model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
+$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); pointer and tour light them like every other net. “Supply” switches the glow to a steady highlight or off (“like other nets”). With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset. The buttons on the picture reset the view, fill the browser window or the whole screen (Esc leaves); there the tour goes on once the mouse rests.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photos, aligned by the maintainer in KiCad, except the photo of the driver board, which <code>tools/align_photo.py</code> puts under the tracks. <a href="driver_board_model.html">Function model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
 
 /* start */
 const startNet=Q.get('net');

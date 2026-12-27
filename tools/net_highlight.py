@@ -74,7 +74,7 @@ import heapq   # noqa: E402
 #   with its rectangle on the board (x, y, width, height in mm).
 #   The first one is the default. "solder" pictures are mirrored, so they lie under the copper as
 #   seen from the component side.
-# supply: supply nets, left out of the tour on the page, they glow and flow instead. Value: where
+# supply: supply nets, on the page they also glow and flow. Value: where
 #   the current comes from (pins), and 'out' (flows away from them) or 'in' (returns to them).
 #   No pins: the card edge P1 if the net reaches it, else the contacts A1-A73. Claude's choice,
 #   assumed: on the driver board VCC_TIM is fed through R13 (from A31/A68), its contacts A35/A69 are
