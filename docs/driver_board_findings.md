@@ -15,9 +15,9 @@ Reading a core memory clears the word, so it has to be written back. The driver 
 | Step | What happens | Timed by | Duration (*calculated*) |
 |---|---|---|---|
 | 1. Start | an edge on A24 starts the cycle; the address is held and the strobes are enabled | IC34 | until step 5 |
-| 2. Read | strobe B switches the read current on, first through one of the two drive wires, about 120 ns later also through the other | IC31 | about 300 ns |
+| 2. Read | the read strobe switches the read current on, first through one of the two drive wires, about 120 ns later also through the other | IC31 | about 300 ns |
 | 3. Hand-over | the end of the read pulse runs through a chain of inverters and starts the write pulse | delay line 1, IC36, first stages of delay line 3 | about 225 ns |
-| 4. Write back | strobe A switches the current in the opposite direction | IC36 | about 240 ns |
+| 4. Write back | the write strobe switches the current in the opposite direction | IC36 | about 240 ns |
 | 5. End | the end of the write pulse runs through a second chain and resets IC34; the address is released | delay line 3 | about 130 ns |
 
 ![Cycle sketch](driver_board_timing_cycle.svg)
@@ -38,7 +38,7 @@ The whole cycle takes about 970 ns. The durations come from the [simulation from
 
 ## Open points
 
-- IC33: series (7411, 74H11 or 74LS11); no marking is left, so only a test of the part out of circuit would tell. *Assumed:* not critical. Gate 1 enables the strobes long before they switch; gate 3 adds its delay to the start and the end of strobe A alike, and the 7411 (tPLH 27 ns, tPHL 19 ns max, National DM7411) and the 74H11 (7.6/8.8 ns typical, TI TTL Data Book p. 6-11) differ by 10–20 ns against a write pulse of about 250 ns. A replica can use either; the 74H11 matches the H series around it.
+- IC33: series (7411, 74H11 or 74LS11); no marking is left, so only a test of the part out of circuit would tell. *Assumed:* not critical. Gate 1 enables the strobes long before they switch; gate 3 adds its delay to the start and the end of the write strobe alike, and the 7411 (tPLH 27 ns, tPHL 19 ns max, National DM7411) and the 74H11 (7.6/8.8 ns typical, TI TTL Data Book p. 6-11) differ by 10–20 ns against a write pulse of about 250 ns. A replica can use either; the 74H11 matches the H series around it.
 - What A31/A68 carry; *assumed* well above 5 V (see [VCC_TIM](driver_board_timing.md#vcc_tim-the-supply-of-the-timing-parts)).
 
 To check once the board can be powered: IC34 pin 8 against IC35 pin 6 (does the clear end the window?), IC28 pins 6 and 11 against IC31 pin 6 and IC36 pin 6, and the voltage on IC33 pin 2.

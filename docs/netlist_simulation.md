@@ -29,8 +29,8 @@ Transistors inside the ICs, wiring delays, the real load of each output and the 
 |---|---|---|
 | IC34 Q rises, the window opens | 19 | 28 |
 | address held | 27 | 43 |
-| read switches on, axis 2 | 111 | 173 |
-| read switches on, axis 1 | 229 | 390 |
+| read switches on, Y | 111 | 173 |
+| read switches on, X | 229 | 390 |
 | read switches off, both axes | 395 | 469 |
 | IC36 starts the write pulse | 525 | 690 |
 | write switches on, both axes | 635 | 856 |
@@ -76,7 +76,7 @@ The equations follow from *traced* connections. What they mean is *assumed*:
 
 - **Read data is only there during the cycle.** The clear of the register is `D:IC34.Q@4 OR P1.11 OR P1.64`, active low. For a read P1.64 and P1.11 are low, so only the cycle window of IC34 keeps the clear off. About three gates after P1.67 has risen at the end of the cycle, the register is cleared again. No schematic shows this alone: the window is made on the driver board, the gate sits on the core board. The clear reaches all ten bits (*measured* and *traced*, [control logic](core_board.md#control-logic)).
 - **The strobe of the sense amplifiers** is `/C:IC5.Q@2 & C:IC5.Q@8`: a pulse of about six gates that starts when the pulse of IC5 on the core board ends. With R12 and R13 measured the strobe comes about 295 to 355 ns after the start edge, inside the time in which both read currents flow (229 to 395 ns, all *calculated*, see [control logic](core_board.md#control-logic)).
-- **Inhibit** has the same equation for every bit: on where the register holds a 0, from three gates after the IC36 pulse starts until ten gates after it ends. The write switches on strobe A conduct from seven gates after the start until three after the end. So the inhibit current surrounds the write current whatever the pulse width is, as long as the gates are about equally fast.
+- **Inhibit** has the same equation for every bit: on where the register holds a 0, from three gates after the IC36 pulse starts until ten gates after it ends. The write switches on the write strobe conduct from seven gates after the start until three after the end. So the inhibit current surrounds the write current whatever the pulse width is, as long as the gates are about equally fast.
 - **P1.3 puts the word on the card edge.** All ten output gates get A1, which is P1.3 behind two inverters. The same signal has to be high for the cycle to start and for both strobes, so P1.3 looks like a module select (*assumed*).
 - **P1.66** is `NOT(/D:IC18.Q@1 & D:IC18.Q@7)`: low for about six gates after the pulse of IC18 on the driver board has ended, perhaps "data valid".
 - **What is missing** falls out as well: no contact is left with inputs but no source. A70 was the last one, it is P1.64 behind two inverters of the core board. A17, A18 and the cycle start A24 come straight from the card edge, P1.47, P1.49 and P1.69, and the inhibit gate A12 goes out on P1.31 as well.
@@ -122,7 +122,7 @@ TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, page
 - **VCC_TIM:** set to 4.7 V (*assumed*). That is just below the 4.75 V minimum of the 74 series; the delays used are those for 5 V.
 - **R29:** the board file says 2.9 kΩ, the part *measured* 2.966 kΩ in circuit. With the measured value the pulse is about 5 ns longer.
 - **IC36:** no legible type, taken as a 74121 from its wiring. Its [diode test](driver_board.md#parts) differs from IC31, so the part itself may be faulty.
-- **IC33:** the 7411 has only maximum delays on file, used for both columns. A 74H11 would start `STROBE_A` 19 ns earlier and make it 9 ns longer.
+- **IC33:** the 7411 has only maximum delays on file, used for both columns. A 74H11 would start `WRITE_STROBE_N` 19 ns earlier and make it 9 ns longer.
 - **Maximum delays:** all parts at their limit at once is the worst case, not a likely one.
 - **Contacts:** what the core board puts on them is set by hand.
 

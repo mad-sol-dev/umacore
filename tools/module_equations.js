@@ -219,7 +219,7 @@ for (const u of outputs.filter(x => x.sw)) {
   /* a source switch reaches its contact through a diode on the driver board */
   if (!c.length) for (const p of members.get(n)) if (/^D:CR\d/.test(p)) { const o = net(`${refOf(p)}.${numOf(p) === '1' ? 2 : 1}`); if (o) c.push(...members.get(o).filter(q => q[0] === 'D' && isContact(refOf(q).slice(2))).map(q => `${label(q)} through ${refOf(p).slice(2)}`)); }
   const other = members.get(n).filter(p => p !== u.pin && !role.has(p) && !isContact(refOf(p).slice(2)) && !/^[DC]:(R|C|CR|J)\d/.test(p)).map(refOf);
-  rows.sw.push([u.pin, c.length ? c.map(x => { const a = x.split(' ')[0]; return `${x} (${(drvName[a] || '').replace(/^A\d+_/, '')})`; }).join(', ') : [...new Set(other)].slice(0, 2).map(x => x.slice(2)).join(', ') || 'nothing yet', u.sw, equation(null, u.pin, u)]);
+  rows.sw.push([u.pin, c.length ? c.map(x => { const a = x.split(' ')[0]; return `${x} (${drvName[a] || ''})`; }).join(', ') : [...new Set(other)].slice(0, 2).map(x => x.slice(2)).join(', ') || 'nothing yet', u.sw, equation(null, u.pin, u)]);
 }
 
 /* contacts between the boards */

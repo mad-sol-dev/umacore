@@ -29,7 +29,7 @@ LINES = ['IC2', 'IC3', 'IC4', 'IC5', 'IC8', 'IC9', 'IC10', 'IC11']
 GROUPS = ['IC1', 'IC6', 'IC7', 'IC12']
 C = [
  # IC33 (7411)
- ('IC33 gate 1 pin 1 = A1_TRIG_B1 (A4 twice inverted)', ['IC33.1', 'A1.1', 'IC34.3', 'IC35.10']),
+ ('IC33 gate 1 pin 1 = MODULE_SEL_BUF (A4 twice inverted)', ['IC33.1', 'A1.1', 'IC34.3', 'IC35.10']),
  ('IC33 gate 1 pin 2 = divider R25/R26/C25', ['IC33.2', 'R25.1', 'R26.1', 'C25.2']),
  ('R25 to +5V', ['R25.2', '+5V']), ('R26 to GND', ['R26.2', 'GND']), ('C25 to GND', ['C25.1', 'GND']),
  ('IC33 gate 1 pin 13 = IC34 Q', ['IC33.13', 'IC34.8', 'IC28.1', 'IC28.2', 'IC35.9']),
@@ -38,9 +38,9 @@ C = [
  ('IC33 pin 11 = IC36 Q', ['IC33.11', 'IC36.6', 'IC25.1']),
  ('IC33 pin 8 to IC28 pin 12', ['IC33.8', 'IC28.12']),
  # strobes
- ('STROBE_B: IC28 pin 6 to S2 of all line drivers, S1 of IC6/IC12, IC22', ['IC28.6'] + [f'{d}.5' for d in LINES] + ['IC6.4', 'IC12.4', 'IC22.1', 'IC22.7']),
+ ('READ_STROBE_N: IC28 pin 6 to S2 of all line drivers, S1 of IC6/IC12, IC22', ['IC28.6'] + [f'{d}.5' for d in LINES] + ['IC6.4', 'IC12.4', 'IC22.1', 'IC22.7']),
  ('IC28 pin 5 = IC31 Q', ['IC28.5', 'IC31.6', 'IC23.1']),
- ('STROBE_A: IC28 pin 11 to S1 of all line drivers, S2 of all group drivers', ['IC28.11'] + [f'{d}.4' for d in LINES] + [f'{d}.5' for d in GROUPS]),
+ ('WRITE_STROBE_N: IC28 pin 11 to S1 of all line drivers, S2 of all group drivers', ['IC28.11'] + [f'{d}.4' for d in LINES] + [f'{d}.5' for d in GROUPS]),
  ('S1 of IC1/IC7 = IC32 pin 4 (IC32B)', ['IC32.4', 'IC1.4', 'IC7.4']),
  ('IC32B input, IC18 B and A7 = DL1 stage 12', ['IC32.3', 'IC24.8', 'IC18.5', 'A7.1']),
  # IC34 (74122) and its inputs

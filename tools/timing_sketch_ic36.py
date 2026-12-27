@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """timing_sketch_ic36.py - unit-delay sketch of delay line 3 (IC36 -> IC25/IC26), IC33 gate 3 (7411)
-and the IC28 pin 11 strobe (strobe A), with the factory wire (tap at stage 4) and in the original
+and the IC28 pin 11 strobe (write strobe), with the factory wire (tap at stage 4) and in the original
 layout (tap at stage 10).
 Usage: python3 timing_sketch_ic36.py ../docs/driver_board_timing_ic36.svg
 1 unit = one gate delay (about 10 ns). IC33 pin 12 (IC34 Q, A4, +5V divider) is taken as high.
@@ -29,7 +29,7 @@ W = LX + (T1 - T0) * U + 20
 H = 40 + 34 + len(taps) * RH + 22 + 34 + len(gates) * RH + 22 + 56
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
      'font-family="DejaVu Sans Mono, monospace" font-size="12">', f'<rect width="{W}" height="{H}" fill="#fff"/>',
-     '<text x="10" y="22" font-size="15" font-weight="bold">Delay line 3 (IC36 → IC25/IC26), IC33 gate 3 and strobe A (IC28 pin 11)</text>']
+     '<text x="10" y="22" font-size="15" font-weight="bold">Delay line 3 (IC36 → IC25/IC26), IC33 gate 3 and write strobe (IC28 pin 11)</text>']
 def x(t): return LX + (t - T0) * U
 def panel(y, title, rows):
     o.append(f'<text x="10" y="{y + 18}" font-weight="bold" font-size="13">{title}</text>')
@@ -57,7 +57,7 @@ def panel(y, title, rows):
             o.append(f'<text x="{x(t) - 4}" y="{y + 12}" fill="#777" font-size="10">{"T" if t == T else t}</text>')
     return y + 22
 y = panel(40, "Taps of the delay line (traced; number of inverter stages after IC36 Q in brackets)", taps)
-y = panel(y, "IC33 pin 8 = IC36 Q AND tap; IC28 pin 11 = strobe A, low = on (tap stage in brackets)", gates)
+y = panel(y, "IC33 pin 8 = IC36 Q AND tap; IC28 pin 11 = write strobe, low = on (tap stage in brackets)", gates)
 o.append(f'<text x="10" y="{y + 4}" fill="#555">1 unit = one gate delay (about 10 ns); IC36 pulse T = {T} units (estimate, C24 assumed 100 pF like C25).</text>')
 o.append(f'<text x="10" y="{y + 20}" fill="#555">IC33 pin 12 taken as high. Unit-delay sketch by Claude from the traced board, not a measurement.</text>')
 o.append('</svg>')

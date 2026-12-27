@@ -54,7 +54,7 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC18, IC31, IC36 | not legible, grey plastic, only "73" visible | 74121 monoflop, identified by its wiring | *assumed:* IC31 read pulse, IC36 write pulse, IC18 window on A71/A72; IC36: see the diode test in the resistor notes |
 | IC17, IC23–IC26 | Sprague US7404A, U97404A | 7404, hex inverter | inverter delay lines |
 | IC32, IC35 | SN74H04N | 74H04, hex inverter | logic around the delay lines and the control inputs |
-| IC33 | none left | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open, see [findings](driver_board_findings.md#open-points) | enables the strobes, sets the start of strobe A |
+| IC33 | none left | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open, see [findings](driver_board_findings.md#open-points) | enables the strobes, sets the start of the write strobe |
 | IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | trigger and tap logic |
 | IC28 | SN7437N | quad NAND buffer | driver strobes, latch enable |
 | IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |

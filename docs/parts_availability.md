@@ -36,7 +36,7 @@ As of December 2026, checked at Mouser by Claude. Old stock bought so far, and o
 Notes on the replacements, in case they are used:
 
 - The 74H series was the fast, power-hungry TTL of the time. 74S comes closest; 74LS is slower and drives less, so 74S is the better choice in the timing path.
-- For IC33 Mouser has only the 74LS11. It sits in the path of both strobes, so its longer delay shifts them; measure strobe A after swapping. Old stock 74H11 (the fast original series) is available at e44.
+- For IC33 Mouser has only the 74LS11. It sits in the path of both strobes, so its longer delay shifts them; measure the write strobe after swapping. Old stock 74H11 (the fast original series) is available at e44.
 - The 74LS37 drives considerably less than the 7437 buffer. IC28 drives the strobes of all twelve SN75325 plus IC22 and the six latch enables (*traced*), so an old-stock 7437 is the safer choice.
 - With a 74LS122 the pulse width can differ for the same RC values. The 74122 is the cycle monoflop that holds the address, so measure its pulse after swapping.
 - For the 74H50 the 7450 is the direct replacement: the TTL Data Book shows both in one pin diagram. They differ only at the expander inputs X/X̄ (pins 11, 12: the 7450 takes a 7460, the 74H50 a 74H60/74H62), and on IC29 these pins are unconnected (*traced*). The 7450 is standard TTL, slower than the 74H50. IC29 starts IC36 (*traced*), which *assumed* sets the write pulse, so measure when IC36 fires after swapping. The 7451 and 74S51 fit too: the data book marks their pins 11 and 12 "make no external connection", which IC29 meets, and all other pins match the 74H50. The 74LS51 does not: it has 2-wide 3-input gates and a different pinout.

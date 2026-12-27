@@ -19,13 +19,13 @@ The reasoning and the measurements behind the [short description of one cycle](d
 
 | Strobe | Logic | Switches |
 |---|---|---|
-| IC28 pin 6, `STROBE_B` | NAND(IC31 Q, IC33 pin 12) | S2 (sink) of all eight line switches, S1 (source) of group switches IC6/IC12, IC22 inputs 1A/2B (→ TR1 → A32) |
-| IC32 pin 4, `S1_IC1_IC7` | delay line 1, stage 13 | S1 (source) of group switches IC1/IC7 |
-| IC28 pin 11, `STROBE_A` | NAND(IC33 pin 8, IC33 pin 12) | S1 (source) of all eight line switches, S2 (sink) of all four group switches |
+| IC28 pin 6, `READ_STROBE_N` | NAND(IC31 Q, IC33 pin 12) | S2 (sink) of all eight line switches, S1 (source) of group switches IC6/IC12, IC22 inputs 1A/2B (→ TR1 → A32) |
+| IC32 pin 4, `READ_STROBE_X_SRC_N` | delay line 1, stage 13 | S1 (source) of group switches IC1/IC7 |
+| IC28 pin 11, `WRITE_STROBE_N` | NAND(IC33 pin 8, IC33 pin 12) | S1 (source) of all eight line switches, S2 (sink) of all four group switches |
 
-A current path needs a group switch and a line switch of the same set (set 1: IC1/IC7 with IC2/IC8, IC3/IC9; set 2: IC6/IC12 with IC4/IC10, IC5/IC11). Strobe B and IC32 pin 4 therefore make one current direction, strobe A the other. IC32 pin 4 is not gated by IC33, but set 1 only carries current together with the line sinks on strobe B.
+A current path needs a group switch and a line switch of the same axis (X: IC1/IC7 with IC2/IC8, IC3/IC9; Y: IC6/IC12 with IC4/IC10, IC5/IC11). The read strobe and IC32 pin 4 therefore make one current direction, the write strobe the other. IC32 pin 4 is not gated by IC33, but X only carries current together with the line sinks on the read strobe.
 
-*Traced:* IC33 pin 12 (gate 1) = AND(IC34 Q, A1_TRIG_B1, divider). A1_TRIG_B1 is A4 through two inverters of IC35; the same net is B1 of IC34 and goes out on A1. The divider is R25 (330 Ω, see [parts](driver_board.md#parts)) from +5V and R26 (390 Ω) to GND, with C25 to GND, on pin 2. Both strobes can only be on while IC34 Q is high, A4 is high and the divider is high.
+*Traced:* IC33 pin 12 (gate 1) = AND(IC34 Q, `MODULE_SEL_BUF`, divider). `MODULE_SEL_BUF` is A4 through two inverters of IC35; the same net is B1 of IC34 and goes out on A1. The divider is R25 (330 Ω, see [parts](driver_board.md#parts)) from +5V and R26 (390 Ω) to GND, with C25 to GND, on pin 2. Both strobes can only be on while IC34 Q is high, A4 is high and the divider is high.
 
 *Assumed:* the divider is a coarse supply check. IC33 runs on VCC_TIM, the divider on +5V. At 5.0 V it puts 2.71 V on pin 2 (calculated); below about 3.7 V on +5V the pin drops under the 2.0 V input high level, and the strobes stay off while +5V is missing or low.
 
@@ -34,12 +34,12 @@ A current path needs a group switch and a line switch of the same set (set 1: IC
 *Assumed:* a core memory cycle in two halves, inside a window set by IC34:
 
 1. IC34 starts. Its Q closes the address latches (IC28A, enable low while Q is high), enables both strobes through IC33 gate 1 and, through IC28A and IC30A, starts IC31 two gates later.
-2. Read: IC31 drives strobe B for its whole pulse. Set 2 is on from the start, set 1 only from stage 13 of delay line 1 (about 120 ns later) to the end. Why, is open; one reason could be to keep the switching noise of the two half-currents apart.
+2. Read: IC31 drives the read strobe for its whole pulse. Y is on from the start, X only from stage 13 of delay line 1 (about 120 ns later) to the end. Why, is open; one reason could be to keep the switching noise of the two half-currents apart.
 3. Hand-over: about 12 stages after the end of the read pulse, IC29 starts IC36.
-4. Write back: strobe A in the opposite direction, from stage 4 of delay line 3 to the end of the IC36 pulse.
+4. Write back: the write strobe in the opposite direction, from stage 4 of delay line 3 to the end of the IC36 pulse.
 5. End: with A9 = A10 = high, IC29 1Y is NOT(stage 12 of delay line 3). It rises about 13 stages after the IC36 pulse; C22 (470 pF) and R27 turn that edge into a short pulse, CR19 clamps the negative one, IC35 (5 → 6) inverts it onto the clear input of IC34 (pin 5, active low). The window closes and the latches open again.
 
-In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of delay line 3) through IC27D and rises once the later of the two pulses has passed stage 11. A9/A10 would select the full read/restore cycle; the other setting would start IC31 and IC36 together with the cycle. Since both are started by an OR with IC34 Q, A6 held high would keep IC31 from starting and A5 held high IC36; together with A9/A10 that would give read-only and write-only cycles. In this setting, with A5 and A6 both low, strobe A and strobe B would be on at the same time, source and sink of the same lines together; that setting is presumably not used.
+In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of delay line 3) through IC27D and rises once the later of the two pulses has passed stage 11. A9/A10 would select the full read/restore cycle; the other setting would start IC31 and IC36 together with the cycle. Since both are started by an OR with IC34 Q, A6 held high would keep IC31 from starting and A5 held high IC36; together with A9/A10 that would give read-only and write-only cycles. In this setting, with A5 and A6 both low, the write strobe and the read strobe would be on at the same time, source and sink of the same lines together; that setting is presumably not used.
 
 ![Cycle sketch](driver_board_timing_cycle.svg)
 
@@ -49,7 +49,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 ## Inputs and outputs of the timing
 
-*Traced:* IC34 (74122) starts on the rising edge of B1·B2·NOT(A1·A2). B1 is A4 through two inverters of IC35 (`A1_TRIG_B1`), B2 is A24 with R31 to GND, A1 is A25 = A5 OR IC34 Q (IC30B), A2 is A26 = A6 OR IC34 Q (IC30A). Q high therefore also blocks retriggering during the cycle. Open TTL inputs read as high; A24 is held low by R31.
+*Traced:* IC34 (74122) starts on the rising edge of B1·B2·NOT(A1·A2). B1 is A4 through two inverters of IC35 (`MODULE_SEL_BUF`), B2 is A24 with R31 to GND, A1 is A25 = A5 OR IC34 Q (IC30B), A2 is A26 = A6 OR IC34 Q (IC30A). Q high therefore also blocks retriggering during the cycle. Open TTL inputs read as high; A24 is held low by R31.
 
 | Contact | Goes to | Open reads | Effect |
 |---|---|---|---|
@@ -62,7 +62,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 | A70 | IC18 A1/A2; on the core board it is P1.64 behind two inverters | high | low: IC18 runs; high or open: IC18 blocked |
 | +5V | R25/R26 → IC33 pin 2 | | below about 3.7 V: both strobes blocked |
 
-With every input open nothing happens, since A5 and A6 then block IC34. With A5 and A6 both low and A9/A10 not both high, IC31 and IC36 start together and strobe A and strobe B overlap, source and sink of the same lines on at once; that setting is presumably not used.
+With every input open nothing happens, since A5 and A6 then block IC34. With A5 and A6 both low and A9/A10 not both high, IC31 and IC36 start together and the write strobe and the read strobe overlap, source and sink of the same lines on at once; that setting is presumably not used.
 
 | Output | Source |
 |---|---|
@@ -72,7 +72,7 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 | A23 | IC34 Q inverted (IC35D) |
 | A25, A26 | A5 OR IC34 Q, A6 OR IC34 Q |
 | A27 | A9 buffered (IC32E, IC32D) |
-| A32 | TR1 secondary through CR18 (anode at A32); pulled down from the start of strobe B, while IC22 drives TR1 (strobe B on and A4 high) |
+| A32 | TR1 secondary through CR18 (anode at A32); pulled down from the start of the read strobe, while IC22 drives TR1 (the read strobe on and A4 high) |
 | A71, A72 | IC18 Q after six inverters of IC17, IC18 Q̄ |
 
 *Assumed:* A24 carries the start edge and is a short pulse. Both B inputs could do it, but A4 also enables the strobes and so has to stay high for the whole cycle. A level on A24 that is still high when the clear ends would start IC34 again, since a rising clear triggers a 74122 whose other inputs are active (TI function table).
@@ -83,7 +83,7 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 | Stage | Inverter (in → out) | Output also goes to |
 |---|---|---|
-| 0 | IC31 Q | IC28 pin 5 (strobe B, below) |
+| 0 | IC31 Q | IC28 pin 5 (the read strobe, below) |
 | 1–6 | IC23 A, F, B, E, C, D | |
 | 7–10 | IC24 A, F, B, E | |
 | 11 | IC24C (5 → 6) | IC27 pin 13 (IC27D), IC29 2D (start of IC36) |
@@ -92,7 +92,7 @@ With every input open nothing happens, since A5 and A6 then block IC34. With A5 
 
 IC31 timing: R22 + R24, 2.995 + 1.241 kΩ *measured*, 4.24 kΩ, C21 100 pF (assumed like C25); about 255–340 ns, within 2 % of IC36. IC31 Q̄ is not used.
 
-*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it, and the net name `A70_IC18_EN` is to be read as active low. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33, 1.83 kΩ (*measured* taken out, 19 December 2026; colour bands *read* as brown, black or grey, red, gold, so *assumed* 1.8 kΩ ±5 %), and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
+*Traced:* IC18 (74121) is started on B by stage 12 of delay line 1, so about 12 stages after IC31. A1/A2 come from A70. A 74121 starts on a rising B only while an A input is low, so IC18 runs with A70 low; A70 high or open blocks it. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72. Timing by R33, 1.83 kΩ (*measured* taken out, 19 December 2026; colour bands *read* as brown, black or grey, red, gold, so *assumed* 1.8 kΩ ±5 %), and C16, a mica capacitor marked CM05FDD 101J03 (*read* taken out, 19 December 2026), i.e. 100 pF ±5 %, 99.3 pF *measured* taken out.
 
 *Assumed:* IC18 and A71/A72 time something on the core board, where the sense amplifiers are; A70 is P1.64 behind two inverters of the core board (*traced*), so IC18 runs only while P1.64 is low, probably when reading. R33 and C16 fit this: with the same K = 0.6–0.8 as for IC31 and IC36, the IC18 pulse is about 110–145 ns (the data sheet formula tw ≈ 0.7 · R · C gives 127 ns). It starts with stage 12 of delay line 1, about 120 ns after IC31, so it lies inside the read pulse of about 290 ns; A71 follows six stages later. The strobe of the sense amplifiers is made on the core board, though, by a monoflop of its own started from A7 ([control logic](core_board.md#control-logic)); A71 and A72 go to one gate there that drives P1.66 on the card edge (*traced*).
 
@@ -127,22 +127,22 @@ Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS02
 
 ## IC33 and the factory wire
 
-*Traced:* IC33 is a 7411, three AND gates with three inputs each. Its marking is not legible; the maintainer identified it from the circuit: as a hex inverter, pin 10 would be an output tied to the output IC25 pin 10, two outputs against each other, so pins 9 and 10 have to be inputs. Whether it is a 7411, 74H11 or 74LS11 is open. Gate 3 has inputs 9, 10 and 11 and output 8. Pins 9 and 10 are joined by a printed track and take the tap of delay line 3; pin 11 is IC36 Q. Pin 8 drives IC28 pin 12 (strobe A). Gate 1 (pins 1, 2, 13 → 12) enables both strobes, see below. Gate 2 (pins 3–6) is not used.
+*Traced:* IC33 is a 7411, three AND gates with three inputs each. Its marking is not legible; the maintainer identified it from the circuit: as a hex inverter, pin 10 would be an output tied to the output IC25 pin 10, two outputs against each other, so pins 9 and 10 have to be inputs. Whether it is a 7411, 74H11 or 74LS11 is open. Gate 3 has inputs 9, 10 and 11 and output 8. Pins 9 and 10 are joined by a printed track and take the tap of delay line 3; pin 11 is IC36 Q. Pin 8 drives IC28 pin 12 (the write strobe). Gate 1 (pins 1, 2, 13 → 12) enables both strobes, see below. Gate 2 (pins 3–6) is not used.
 
 *Measured:* the track from IC26 pin 10 to IC33 pin 9 is cut next to IC26. A blue wire on the solder side runs from IC25 pin 10 to IC33 pin 10, fixed with dots of adhesive like the rest of the factory work; the maintainer takes it for a change made by the manufacturer.
 
-*Traced:* the wire moves the tap from stage 10 to stage 4. Both are even stages, so the tap is a copy of IC36 Q, delayed. Gate 3 is high from the moment the tap rises until IC36 Q falls: the start of strobe A is set by the tap, the end by the IC36 pulse. IC25 pin 10 is the only output on the pins 9/10 node; IC25C (pin 5) continues the delay line from the same output, so the later taps do not change.
+*Traced:* the wire moves the tap from stage 10 to stage 4. Both are even stages, so the tap is a copy of IC36 Q, delayed. Gate 3 is high from the moment the tap rises until IC36 Q falls: the start of the write strobe is set by the tap, the end by the IC36 pulse. IC25 pin 10 is the only output on the pins 9/10 node; IC25C (pin 5) continues the delay line from the same output, so the later taps do not change.
 
 ![Timing sketch](driver_board_timing_ic36.svg)
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_ic36.py`), not a measurement.*
 
-| Layout | Strobe A (IC28 pin 11), counted from the start of the IC36 pulse | Length with T = 29 stages |
+| Layout | Write strobe (IC28 pin 11), counted from the start of the IC36 pulse | Length with T = 29 stages |
 |---|---|---|
 | original, tap at stage 10 | from stage 12 to T + 2 | 19 stages, about 190 ns |
 | with the wire, tap at stage 4 | from stage 6 to T + 2 | 25 stages, about 250 ns |
 
-The wire therefore starts strobe A six stages, about 60 ns, earlier and makes it as much longer. The [simulation](netlist_simulation.md#what-the-factory-changes-did) gives the same 60 ns with typical delays; with maximum delays the original wiring leaves the write switches on for only 94 ns, against 205 ns with the wire. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (strobe B, delay line 1) time to die down, or keep strobe A away from the trigger edge of IC36.
+The wire therefore starts the write strobe six stages, about 60 ns, earlier and makes it as much longer. The [simulation](netlist_simulation.md#what-the-factory-changes-did) gives the same 60 ns with typical delays; with maximum delays the original wiring leaves the write switches on for only 94 ns, against 205 ns with the wire. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (the read strobe, delay line 1) time to die down, or keep the write strobe away from the trigger edge of IC36.
 
 To check once the board can be powered: IC28 pin 11 on the scope during a cycle, against IC36 pin 6.
 
@@ -166,7 +166,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 *Measured by the maintainer* (22 December 2026): with 3–4 shorted, a square-wave step on 1–2 gives the same spike as with the test leads shorted alone, at the same trigger setting. *Assumed:* the leakage inductance of TR1 is smaller than that of the test setup and was not resolved; coupling this tight suggests a bifilar winding.
 
-*Traced* circuit with the *measured* winding sense: IC22 pulls pin 1 low against pin 2 (+5V) while strobe B is on and A4 is high. Pin 3 is on GND, so pin 4 goes negative together with pin 1; CR18 (cathode on pin 4, anode on A32) conducts and pulls A32 down from the start of strobe B. When IC22 switches off, pin 4 swings positive and CR18 blocks. On the core board A32 goes through L2 to the negative supply (pin 8) of the five sense amplifiers SN7524 (*traced*), so TR1 seems to make that supply as a pulse during the read (*assumed*).
+*Traced* circuit with the *measured* winding sense: IC22 pulls pin 1 low against pin 2 (+5V) while the read strobe is on and A4 is high. Pin 3 is on GND, so pin 4 goes negative together with pin 1; CR18 (cathode on pin 4, anode on A32) conducts and pulls A32 down from the start of the read strobe. When IC22 switches off, pin 4 swings positive and CR18 blocks. On the core board A32 goes through L2 to the negative supply (pin 8) of the five sense amplifiers SN7524 (*traced*), so TR1 seems to make that supply as a pulse during the read (*assumed*).
 
 *Assumed*, for a replacement: 1:1, pins 1 and 4 like ends, about 1.2 mH per winding (a few hundred µH should also do, the magnetising current at 1.18 mH only reaches about 1.2 mA), at least 5 µVs, wound bifilar on a small high-permeability ferrite core, about 0.2 Ω per winding, four pins on a 6.35 × 6.35 mm grid. The load on A32 is the negative supply of five SN7524 (*traced*); its current is not worked out yet.
 

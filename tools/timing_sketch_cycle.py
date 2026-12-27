@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """timing_sketch_cycle.py - unit-delay sketch of one cycle with A9 = A10 = high (assumed):
 IC34 opens the window and starts IC31, delay line 1, IC18, IC36 started from the end of delay line 1,
-strobe A through IC33 (7411), and the clear of IC34 from the end of delay line 3 (IC29 1Y, C22, IC35).
+write strobe through IC33 (7411), and the clear of IC34 from the end of delay line 3 (IC29 1Y, C22, IC35).
 Usage: python3 timing_sketch_cycle.py ../docs/driver_board_timing_cycle.svg
 1 unit = one gate delay (about 10 ns for a 7404). Monoflop trigger delays are left out; IC31 starts two gates (IC28A, IC30A) after IC34 Q; the IC34
 pulse is taken as longer than the cycle, so the clear ends it. A4 and the +5V divider on IC33 are
@@ -39,18 +39,18 @@ en = dly(Q34, 1)                                 # IC33 gate 1: IC34 Q AND A4 AN
 strobeB = inv({t: Q31[t] & en[t] for t in ts})   # IC28B: NAND(IC31 Q, IC33 pin 12)
 g3 = dly({t: Q36[t] & chain(4, Q36)[t] for t in ts}, 1)   # IC33 gate 3: IC36 Q AND stage 4
 strobeA = inv({t: g3[t] & en[t] for t in ts})    # IC28D: NAND(IC33 pin 8, IC33 pin 12)
-rows = [("IC34.8  Q, window", Q34, "#222"), ("IC31.6  Q", Q31, "#222"), ("IC28.6  strobe B (L = on)", strobeB, "#b5470b"),
+rows = [("IC34.8  Q, window", Q34, "#222"), ("IC31.6  Q", Q31, "#222"), ("IC28.6  read strobe (L = on)", strobeB, "#b5470b"),
         ("IC24.8  line 1, stage 12", d12, "#1f5fa8"), ("IC32.4  S1 IC1/IC7 (L = on)", s1_17, "#b5470b"),
         ("IC18.6  Q (estimate)", Q18, "#888"), ("A71  (IC17, +6 stages)", A71, "#1f5fa8"),
         ("IC29.6  trigger IC36", trig36, "#1f5fa8"), ("IC36.6  Q", Q36, "#222"),
-        ("IC33.8  Q AND stage 4", g3, "#1f5fa8"), ("IC28.11  strobe A (L = on)", strobeA, "#b5470b"),
+        ("IC33.8  Q AND stage 4", g3, "#1f5fa8"), ("IC28.11  write strobe (L = on)", strobeA, "#b5470b"),
         ("IC29.8  1Y", y1, "#1f5fa8"), ("IC35.6  clear IC34 (L)", clr, "#1f5fa8")]
 U = 9; LX = 230; RH = 26; AMP = 13
 W = LX + (T1 - T0) * U + 20; H = 70 + len(rows) * RH + 70
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
      'font-family="DejaVu Sans Mono, monospace" font-size="12">', f'<rect width="{W}" height="{H}" fill="#fff"/>',
      '<text x="10" y="22" font-size="15" font-weight="bold">One cycle as traced, A9 = A10 = high (assumed): IC34 window, IC31, then IC36</text>',
-     '<text x="10" y="42" fill="#555">strobe B: line sinks, group sources IC6/IC12 · S1 IC1/IC7: group sources set 1 · strobe A: line sources, all group sinks</text>']
+     '<text x="10" y="42" fill="#555">read strobe: line sinks, group sources IC6/IC12 · S1 IC1/IC7: X group sources · write strobe: line sources, all group sinks</text>']
 def x(t): return LX + (t - T0) * U
 y = 60
 for t in range(T0, T1 + 1):

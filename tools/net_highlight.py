@@ -68,7 +68,7 @@ SUPPLY = {
     "+5V": (None, "out"),
     "VCC2": (None, "out"),
     "VCC_TIM": (["R13.2"], "out"),
-    "A31_A68_VTIM_FEED": (None, "out"),
+    "VIN_HIGH": (None, "out"),
 }
 
 # Still images rendered by --stills into <out>: file name, width in pixels, lit net (None: none).

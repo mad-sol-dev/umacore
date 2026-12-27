@@ -19,14 +19,16 @@ and not included.
 
 `signal_names.csv` is the one list of names for every net that reaches the card edge
 or crosses between the two boards, plus the three strobes of the driver board.
-**Status: agreed by the maintainer (27 December 2026). In KiCad on the core board,
-schematic and board; the driver board still has its old names.** The columns
-`driver_board_net_now` and `core_board_net_now` hold the present names.
+**Status: agreed by the maintainer (27 December 2026), in KiCad on both boards,
+schematic and board.** The columns `driver_board_net_now` and `core_board_net_now` hold
+the names there. They differ from `name` at two pairs of contacts only: A31 and A68, A35
+and A69 are one net each on the driver board and two on the core board. The old names of
+the driver board are in `kicad/driver_board/net_names.csv`.
 `tools/check_signal_names.py` compares the schematics with this list.
 
 - The name says what the signal does, not which contact it uses; the contacts have their
   own columns. Both boards use the same name.
-- `_N` at the end means active low. X and Y are the two drive axes (set 1 and set 2).
+- `_N` at the end means active low. X and Y are the two drive axes.
 - Data bits are numbered like the I and S lines on the silkscreen. How the control
   numbered them is not known.
 - KiCad puts a `/` in front of a name that comes from a local label (`/DIN0`); it is not

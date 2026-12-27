@@ -144,10 +144,10 @@ button,select,input{font:inherit;color:inherit}
 </div>
 <div class="card">
 <h3>Address</h3>
-<div class="row"><span>Set 1 (wire X)</span><output id="xo"></output></div>
-<input type="range" id="xa" min="0" max="31" value="13" aria-label="Address set 1">
-<div class="row"><span>Set 2 (wire Y)</span><output id="yo"></output></div>
-<input type="range" id="ya" min="0" max="31" value="22" aria-label="Address set 2">
+<div class="row"><span>X address</span><output id="xo"></output></div>
+<input type="range" id="xa" min="0" max="31" value="13" aria-label="X address">
+<div class="row"><span>Y address</span><output id="yo"></output></div>
+<input type="range" id="ya" min="0" max="31" value="22" aria-label="Y address">
 <p class="sub">Or click a core in the plane.</p>
 </div>
 <div class="card">
@@ -213,7 +213,7 @@ ul.open li{margin:0 0 9px;font-size:15.5px}
 <ul class="open">
 <li><b>C23 and the IC34 window.</b> Both strobes are only enabled while IC34 Q is high. Normally the clear at the end of delay line 3 ends it; with C23 = 100 pF <span class="tag t-ve">assumed</span> (like C25) its own pulse is about 1.9 µs, longer than the cycle. Move the IC34 slider below the cycle length to see it. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">times assumed</span></li>
 <li><b>IC33 pin 2 and A4.</b> The strobe enable also needs A4 high and a divider R25/R26 from +5V, probably a check that +5V is present. The model takes both as high. <span class="tag t-ve">assumed</span></li>
-<li><b>Set 1 starts later.</b> In the read, group switches IC1/IC7 are only enabled by stage 13 of delay line 1, about 120 ns after set 2. In the write both sets start together. The purpose is not known. <span class="tag t-ab">traced</span></li>
+<li><b>X starts later.</b> In the read, group switches IC1/IC7 are only enabled by stage 13 of delay line 1, about 120 ns after Y. In the write both axes start together. The purpose is not known. <span class="tag t-ab">traced</span></li>
 <li><b>The core board.</b> Its sense amplifiers, data register and inhibit drivers are traced, but not part of this model. A7 starts the strobe there, A25, A26 and A27 go to the clear and clock of the register, A12 to the inhibit drivers; A70 comes from there. <span class="tag t-ab">traced</span></li>
 <li><b>Values.</b> C25, marked “100G”, is 100 pF <span class="tag t-ge">measured</span>; C21, C23 and C24 carry the same marking and are taken as 100 pF too; the pulse widths above are still estimates, since the 74121 factor K is. C16, marked CM05FDD 101J03 (100 pF ±5 %), is 99.3 pF <span class="tag t-ge">measured</span>. With R33 = 1.83 kΩ <span class="tag t-ge">measured</span> the IC18 pulse is estimated at 110–145 ns, inside the read pulse. VCC_TIM through R13 and CR17 is probably a Zener shunt regulator for the monoflops. <span class="tag t-ve">assumed</span></li>
 <li><b>Inputs.</b> Which levels A4, A5, A6, A9, A10 and A70 get from outside is unknown; the three cycle types are derived from the gate logic.</li>
@@ -295,7 +295,7 @@ const TX={
   ic34:(ts)=>`IC34: own time ${S.w34} ns`+(sim.tclr!==null?`, cleared at ${sim.tclr} ns`:''),
   ic18:(ts)=>`IC18: pulse width ${S.w18} ns (estimated); `+(sim.lv.A70?'blocked, A70 high':'enabled, A70 low'),
   ic29:(ts)=>`IC29: one gate, about ${ts} ns`,
-  ic33:(ts)=>`IC33: one gate, about ${ts} ns. Strobe A starts ${(S.tap+2)*ts} ns after IC36 (${S.tap} stages + IC33 + IC28)`,
+  ic33:(ts)=>`IC33: one gate, about ${ts} ns. The write strobe starts ${(S.tap+2)*ts} ns after IC36 (${S.tap} stages + IC33 + IC28)`,
   ic28:(ts)=>`IC28: one gate, about ${ts} ns`,
   ic32:(ts)=>`IC32B: stage 13, ${13*ts} ns after IC31`}
 };
@@ -304,13 +304,13 @@ const DL2=[['IC17A (1 → 2)'],['IC17F (13 → 12)'],['IC17B (3 → 4)'],['IC17E
 const DL3=[['IC25A (1 → 2)'],['IC25F (13 → 12)'],['IC25B (3 → 4)'],['IC25E (11 → 10)','→ IC33 (factory wire)'],['IC25C (5 → 6)'],['IC25D (9 → 8)'],['IC26A (1 → 2)','→ IC27 → A12'],['IC26F (13 → 12)'],['IC26B (3 → 4)'],['IC26E (11 → 10)','originally → IC33 (track cut)'],['IC26C (5 → 6)','→ IC27 → IC29 1C'],['IC32A (1 → 2)','→ IC29 1A, ends the cycle']];
 const OPT=[['L','L'],['H','H'],['o','open']];
 const IN=[
- ['A4','IC34 B1, strobe enable',OPT,`A4 goes through two inverters of IC35 to A1_TRIG_B1: B1 of IC34, IC33 pin 1 (enable of both strobes) and IC22 (TR1 → A32); the same net goes out on A1. Low: IC34 does not start, both strobes stay blocked. Open: a TTL input, reads as high. <span class="tag t-ab">traced</span> Probably held high for the whole cycle, since A4 also enables the strobes. <span class="tag t-ve">assumed</span>`],
+ ['A4','IC34 B1, strobe enable',OPT,`A4 goes through two inverters of IC35 to MODULE_SEL_BUF: B1 of IC34, IC33 pin 1 (enable of both strobes) and IC22 (TR1 → A32); the same net goes out on A1. Low: IC34 does not start, both strobes stay blocked. Open: a TTL input, reads as high. <span class="tag t-ab">traced</span> Probably held high for the whole cycle, since A4 also enables the strobes. <span class="tag t-ve">assumed</span>`],
  ['A24','IC34 B2, start',[['P','pulse'],['L','L'],['o','open']],`A24 goes to B2 of IC34, R31 (1.2 kΩ) pulls it to GND. The model starts the cycle with a short pulse on A24 at 0 ns. Low or open (R31 pulls it low): no start. <span class="tag t-ab">traced</span> That A24 and not A4 carries the start edge is assumed; both are B inputs. If A24 stayed high, IC34 would start again when the clear ends (74122 function table), so a short pulse is more likely. <span class="tag t-ve">assumed</span>`],
  ['A5','IC34 A1, IC29 2B',OPT,`A5 goes through IC35F to IC30B: A25 = A5 OR IC34 Q, to IC34 A1 and IC29 2B; also out on A25. High: IC36 does not start with the cycle (matters only when A9 and A10 are not both high). A5 and A6 both high: A1 and A2 of IC34 are high, IC34 cannot start. Open: reads as high. <span class="tag t-ab">traced</span>`],
  ['A6','IC34 A2, IC31 B',OPT,`A6 goes through IC35A to IC30A: A26 = A6 OR IC34 Q, to IC34 A2 and IC31 B; also out on A26. High: IC31 gets no rising edge, no read current. A5 and A6 both high: IC34 cannot start. Open: reads as high. <span class="tag t-ab">traced</span>`],
  ['A9','IC27, A27',OPT,`A9 goes through IC32E and IC32D to A27 and IC27 pin 9. A9 and A10 both high: IC36 starts at the end of delay line 1 (after the read), and the cycle ends after delay line 3. Otherwise IC36 starts with the cycle unless A5 is high. Open: reads as high. <span class="tag t-ab">traced</span>`],
  ['A10','IC27',OPT,`A10 goes to IC27 pin 10, together with A9, see there. Open: reads as high. <span class="tag t-ab">traced</span>`],
- ['A70','IC18 A1/A2',OPT,`A70 goes to A1 and A2 of IC18. A 74121 starts on a rising B only while an A input is low: A70 low lets IC18 start with stage 12 of delay line 1, and A71 and A72 pulse. High or open: IC18 stays off, A71 low, A72 high. The enable is active low, although the net is called A70_IC18_EN. On the core board A70 is P1.64 behind two inverters. <span class="tag t-ab">traced</span> Low probably means read. <span class="tag t-ve">assumed</span>`],
+ ['A70','IC18 A1/A2',OPT,`A70 goes to A1 and A2 of IC18. A 74121 starts on a rising B only while an A input is low: A70 low lets IC18 start with stage 12 of delay line 1, and A71 and A72 pulse. High or open: IC18 stays off, A71 low, A72 high. For IC18 the enable is active low. On the core board A70 is P1.64 behind two inverters. <span class="tag t-ab">traced</span> Low probably means read. <span class="tag t-ve">assumed</span>`],
  ['V5','divider at IC33 pin 2',[['ok','5.0 V'],['low','< 3.7 V']],`+5V goes through R25 (330 Ω) and R26 (390 Ω) to IC33 pin 2. At 5.0 V the pin sits at 2.71 V; below about 3.7 V it drops under the 2.0 V input high level, and IC33 blocks both strobes while IC28, IC31, IC33 and IC36 keep running on VCC_TIM. <span class="tag t-ab">calculated</span> A guard against a missing or low +5V. <span class="tag t-ve">assumed</span> The model keeps the other +5V parts running so that only this guard shows; without +5V at all, IC34 and the input inverters stop as well.`]];
 const PRE={rr:{A5:'L',A6:'L',A9:'H',A10:'H'},ro:{A5:'H',A6:'L',A9:'L',A10:'H'},wo:{A5:'L',A6:'H',A9:'L',A10:'H'}};
 /* ---------- block diagram ---------- */
@@ -350,17 +350,17 @@ function draw(){
   L('185,272 185,150','le');
   L('529.5,298 529.5,287 688,287 688,300 692,300','wire');L('634.5,298 634.5,292 681,292 681,314 692,314','trk');
   L('655,408 664,408','q18');L('739,408 745,408','a71l');L('655,431 745,431','a72l');P('M60,440 V470 H600 V462 a6,6 0 0 0 0,-12 V440','a70');
-  P('M840,280 V250 H590 V208 a6,6 0 0 0 0,-12 V158 a6,6 0 0 0 0,-12 V103 a6,6 0 0 0 0,-12 V62 M590,217 H580 M590,167 H580 M590,112 H580 M590,62 H580','str');txt(600,262,'STROBE_A, STROBE_B (IC28)','sm');
+  P('M840,280 V250 H590 V208 a6,6 0 0 0 0,-12 V158 a6,6 0 0 0 0,-12 V103 a6,6 0 0 0 0,-12 V62 M590,217 H580 M590,167 H580 M590,112 H580 M590,62 H580','str');txt(600,262,'read, write strobe (IC28)','sm');
   dot(474,410);dot(462,310);
   /* address path */
   blk('in',10,70,100,70,'Address','A13–A22');
   blk('lat',130,60,120,90,'Latches','IC19 IC20 IC21');
   blk('dec',270,20,120,210,'Decoders','');
-  B.decT=[['IC13','group S1',62],['IC14','line S1',107],['IC15','line S2',157],['IC16','group S2',202]].map(([a,b,y])=>{txt(280,y,a,'md');return txt(280,y+13,b,'sm')});
-  blk('g1',410,24,170,46,'IC1/IC7','groups, set 1');
-  blk('l1',410,74,170,46,'IC3/IC9','lines, set 1');
-  blk('l2',410,129,170,46,'IC5/IC11','lines, set 2');
-  blk('g2',410,179,170,46,'IC6/IC12','groups, set 2');
+  B.decT=[['IC13','group X',62],['IC14','line X',107],['IC15','line Y',157],['IC16','group Y',202]].map(([a,b,y])=>{txt(280,y,a,'md');return txt(280,y+13,b,'sm')});
+  blk('g1',410,24,170,46,'IC1/IC7','groups, X');
+  blk('l1',410,74,170,46,'IC3/IC9','lines, X');
+  blk('l2',410,129,170,46,'IC5/IC11','lines, Y');
+  blk('g2',410,179,170,46,'IC6/IC12','groups, Y');
   for(const id of ['g1','l1','l2','g2']){const b=B[id];b.src=el('rect',{x:b.x+b.w-64,y:b.y+24,width:28,height:16,rx:3,class:'chip'});b.snk=el('rect',{x:b.x+b.w-32,y:b.y+24,width:28,height:16,rx:3,class:'chip'});txt(b.x+b.w-50,b.y+36,'Q','chipt',null,'middle');txt(b.x+b.w-18,b.y+36,'S','chipt',null,'middle');}
   /* core board */
   el('rect',{x:600,y:8,width:392,height:232,rx:8,class:'dash'});
@@ -372,7 +372,7 @@ function draw(){
   B.yw=el('line',{x1:gx-4,y1:0,x2:gx+32*cs+4,y2:0,stroke:'var(--off)','stroke-width':2.4});
   B.sel=el('circle',{r:5,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':2});
   B.selt=txt(0,0,'','md');
-  txt(gx,gy+32*cs+14,'wires X, set 1 →','sm');txt(gx+32*cs+4,gy+96,'Y','sm');txt(gx+32*cs+4,gy+110,'set 2','sm');
+  txt(gx,gy+32*cs+14,'wires X →','sm');txt(gx+32*cs+4,gy+96,'Y','sm');
   const hit=el('rect',{x:gx,y:gy,width:32*cs,height:32*cs,fill:'transparent',style:'cursor:crosshair'});
   hit.addEventListener('click',e=>{const p=bd.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(bd.getScreenCTM().inverse());S.x=Math.max(0,Math.min(31,Math.floor((q.x-gx)/cs)));S.y=Math.max(0,Math.min(31,Math.floor((q.y-gy)/cs)));$('xa').value=S.x;$('ya').value=S.y;upd();});
   blk('sns',838,48,146,46,'Sense amps','traced');
@@ -396,40 +396,40 @@ function draw(){
   B.dl2L=txt(664,451,'','sm');
   {const g=dlg('out');B.o71=el('rect',{x:745,y:401,width:42,height:14,rx:3,class:'chip'},g);B.o71t=txt(766,412,'A71','chipt',g,'middle');B.o72=el('rect',{x:745,y:424,width:42,height:14,rx:3,class:'chip'},g);B.o72t=txt(766,435,'A72','chipt',g,'middle')}
   blk('ic28',790,280,100,150,'IC28','strobes');
-  B.sA=el('rect',{x:800,y:330,width:80,height:30,rx:4,class:'chip'});txt(840,350,'A write','chipt',null,'middle');
-  B.sB=el('rect',{x:800,y:370,width:80,height:30,rx:4,class:'chip'});txt(840,390,'B read','chipt',null,'middle');
+  B.sA=el('rect',{x:800,y:330,width:80,height:30,rx:4,class:'chip'});txt(840,350,'write','chipt',null,'middle');
+  B.sB=el('rect',{x:800,y:370,width:80,height:30,rx:4,class:'chip'});txt(840,390,'read','chipt',null,'middle');
   blk('vt',910,284,82,42,'VCC_TIM','R13 CR17');
   blk('outs',910,334,82,106,TX.dln.outs,'');B.outT=[...Array(10)].map((_,j)=>txt(j<5?917:954,370+(j%5)*15,'','sm'));
 }
 
 /* ---------- block texts ---------- */
 const INFO={
- in:['Address','A13–A22',`Ten address bits come in on contacts A13–A22. Five bits select the wire of set 1, five the wire of set 2. <span class="tag t-ab">traced</span> Which bit sits on which contact is in the netlist. Set 1 reaches the X wires of the core plane, set 2 the Y wires <span class="tag t-ge">measured</span>.`],
+ in:['Address','A13–A22',`Ten address bits come in on contacts A13–A22. Five bits select the X wire, five the Y wire. <span class="tag t-ab">traced</span> Which bit sits on which contact is in the netlist. One half reaches the X wires of the core plane, the other the Y wires <span class="tag t-ge">measured</span>.`],
  lat:['Latches','IC19, IC20, IC21 (7475)',`Hold the address while IC34 runs: IC28A turns IC34 Q into the enable, which is then low. Afterwards they are transparent again, also while current flows, so the address has to stay stable from outside. <span class="tag t-ab">traced</span>`],
- dec:['Decoders','IC13 IC14 IC15 IC16 (7442)',`Turn 2 + 3 + 3 + 2 bits into one active line each: IC13 selects the group of set 1 (1 of 4), IC14 the line of set 1 (1 of 8), IC15 and IC16 the same for set 2. The upper inputs are tied to GND. <span class="tag t-ab">traced</span>`],
- g1:['Group switches, set 1','IC1/IC7 (SN75325)',`Each decoder output goes to the source select of one chip and the sink select of the other. Source (Q) on: current in the read direction, enabled through IC32 pin 4, stage 13 of delay line 1. Sink (S) on: write direction, through strobe A. <span class="tag t-ab">traced</span>`],
- l1:['Line switches, set 1','IC3/IC9 (lines 0–3), IC2/IC8 (4–7)',`Sink on with strobe B (read), source on with strobe A (write). The source side runs through diodes CR1–CR8. <span class="tag t-ab">traced</span>`],
- l2:['Line switches, set 2','IC5/IC11 (0–3), IC4/IC10 (4–7)',`As set 1: sink with strobe B, source with strobe A, diodes CR9–CR16. <span class="tag t-ab">traced</span>`],
- g2:['Group switches, set 2','IC6/IC12 (SN75325)',`Source on with strobe B, together with the line sinks: set 2 gets the read current at once. Sink on with strobe A. <span class="tag t-ab">traced</span>`],
+ dec:['Decoders','IC13 IC14 IC15 IC16 (7442)',`Turn 2 + 3 + 3 + 2 bits into one active line each: IC13 selects the X group (1 of 4), IC14 the X line (1 of 8), IC16 and IC15 the same for Y. The upper inputs are tied to GND. <span class="tag t-ab">traced</span>`],
+ g1:['Group switches, X','IC1/IC7 (SN75325)',`Each decoder output goes to the source select of one chip and the sink select of the other. Source (Q) on: current in the read direction, enabled through IC32 pin 4, stage 13 of delay line 1. Sink (S) on: write direction, through the write strobe. <span class="tag t-ab">traced</span>`],
+ l1:['Line switches, X','IC3/IC9 (lines 0–3), IC2/IC8 (4–7)',`Sink on with the read strobe (read), source on with the write strobe (write). The source side runs through diodes CR1–CR8. <span class="tag t-ab">traced</span>`],
+ l2:['Line switches, Y','IC5/IC11 (0–3), IC4/IC10 (4–7)',`As X: sink with the read strobe, source with the write strobe, diodes CR9–CR16. <span class="tag t-ab">traced</span>`],
+ g2:['Group switches, Y','IC6/IC12 (SN75325)',`Source on with the read strobe, together with the line sinks: Y gets the read current at once. Sink on with the write strobe. <span class="tag t-ab">traced</span>`],
  sns:['Sense amplifiers','core board',`Detect the pulse a switching core induces in the sense wire. Not on this board. They have to be sampled at the right moment: their strobe comes from a monoflop on the core board (IC5 there), started from A7 while P1.64 is low; it reaches all five sense amplifiers. <span class="tag t-ab">traced</span> The model does not simulate this strobe.`],
  reg:['Data register','core board',`Reading clears the core, so the bit has to be held somewhere until it is written back. <span class="tag t-al">general</span> Five 74H74 on the core board, IC13–IC17 there <span class="tag t-ab">traced</span>.`],
- inh:['Inhibit drivers','core board',`During the write they drive a counter-current through the bit plane where a 0 belongs, so that the core there does not switch. Has to run together with strobe A. <span class="tag t-al">general</span> Ten SN75453 on the core board, IC21–IC30 there, gated by A12. <span class="tag t-ab">traced</span>`],
+ inh:['Inhibit drivers','core board',`During the write they drive a counter-current through the bit plane where a 0 belongs, so that the core there does not switch. Has to run together with the write strobe. <span class="tag t-al">general</span> Ten SN75453 on the core board, IC21–IC30 there, gated by A12. <span class="tag t-ab">traced</span>`],
  ctl:['Inputs','A4, A5, A6, A9, A10, A24, A70',`Set the levels in the “Input contacts” card. IC34 starts on the rising edge of B1·B2·NOT(A1·A2): B1 = A4, B2 = A24, A1 = A5 OR IC34 Q, A2 = A6 OR IC34 Q. IC31 starts on a rising edge of A6 OR IC34 Q (IC30A). IC36 starts through IC29: with A9 and A10 both high at the end of delay line 1, otherwise with A5 OR IC34 Q. A70 low lets IC18 start. Open TTL inputs read as high; R31 holds A24 low. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">meaning assumed</span>`],
  ic34:['IC34','74122, cycle monoflop',`Starts on the rising edge of B1·B2·NOT(A1·A2): A24 (B2) with A4 high (B1), unless A5 and A6 are both high. Since A1/A2 = A5/A6 OR Q, Q high also blocks retriggering. While Q is high, the latches hold the address and IC33 gate 1 enables both strobes; the rising edge also starts IC31 through IC30A. Normally the clear from IC35 pin 6 ends it, an edge pulse made by C22/R27 when IC29 1Y rises at the end of delay line 3. Own time set by R28 (47.5 kΩ) and C23, about 1.9 µs with 100 pF (assumed like C25). Q̄ (pin 6) drives nothing: its track is cut at the factory, and a second wire runs from IC28 pin 3 to IC30 pin 5, so both IC30 gates take IC34 Q through IC28A <span class="tag t-ge">measured</span>. <span class="tag t-ab">traced</span> <span class="tag t-ve">times assumed</span>`],
- ic31:['IC31','74121, read monoflop',`A1/A2 on GND <span class="tag t-ge">measured</span>, started on B. Q enables strobe B (IC28B) and runs into delay line 1. Timing by R22 + R24 (4.24 kΩ, measured) and C21, estimated 255–340 ns with C21 = 100 pF <span class="tag t-ve">assumed</span>. <span class="tag t-ab">traced</span>`],
+ ic31:['IC31','74121, read monoflop',`A1/A2 on GND <span class="tag t-ge">measured</span>, started on B. Q enables the read strobe (IC28B) and runs into delay line 1. Timing by R22 + R24 (4.24 kΩ, measured) and C21, estimated 255–340 ns with C21 = 100 pF <span class="tag t-ve">assumed</span>. <span class="tag t-ab">traced</span>`],
  ic29:['IC29','74H50, AND-OR-invert',`2Y = NOT(2A·2B + 2C·2D) starts IC36 on its falling edge: 2A = NOT(A9·A10) from IC27C, 2B = A25 = A5 OR IC34 Q, 2C = A9·A10 from IC32F, 2D = stage 11 of delay line 1. With A9 = A10 = high it follows stage 11 of delay line 1, otherwise A5 OR IC34 Q. 1Y ends the cycle: 1A = stage 12 of delay line 3 (IC32A), 1B = A9·A10, 1C = NAND of stage 11 of delay lines 1 and 3 (IC27D), 1D = NOT(A9·A10); its rising edge clears IC34 through C22 and IC35C. A9 and A10 reach IC29 through IC27 and IC32; that path is not drawn as a line. <span class="tag t-ab">traced</span>`],
- ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and to IC33 pin 11 (gate 3, strobe A). Timing by R29 + R30 (4.18 kΩ, measured and read) and C24, estimated 250–335 ns with C24 = 100 pF <span class="tag t-ve">assumed</span>. <span class="tag t-ab">traced</span>`],
- ic33:['IC33','7411, three AND gates with three inputs',`Gate 3: IC36 Q (pin 11) AND the tap of delay line 3 on pins 9/10, output pin 8 to strobe A. Strobe A therefore starts when the tap arrives and ends with the IC36 pulse. The tap is stage 4, through a wire glued in at the factory from IC25 pin 10 to pin 10; the original track from stage 10 to pin 9 is cut <span class="tag t-ge">measured</span>. Gate 1: IC34 Q (pin 13) AND A1_TRIG_B1 = A4 (pin 1) AND the divider R25/R26 from +5V (pin 2), enables both strobes. <span class="tag t-ab">traced</span> The marking is not legible; the maintainer identified the 7411 from the circuit: as a hex inverter, pin 10 would be an output tied to the output IC25 pin 10. Whether 7411, 74H11 or 74LS11 is open.`],
- ic32:['IC32B','stage 13 of delay line 1',`Inverts stage 12 of delay line 1 and drives S1, the source strobe, of IC1/IC7 (net S1_IC1_IC7): set 1 gets the read current about 13 stages after IC31 starts, set 2 at once. IC18 is fed from stage 12 directly, not from IC32B. The other gates of IC32: IC32A is stage 12 of delay line 3, IC32E/IC32D buffer A9 to A27 and IC27, IC32F turns NOT(A9·A10) into A9·A10 for IC29. <span class="tag t-ab">traced</span>`],
+ ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and to IC33 pin 11 (gate 3, the write strobe). Timing by R29 + R30 (4.18 kΩ, measured and read) and C24, estimated 250–335 ns with C24 = 100 pF <span class="tag t-ve">assumed</span>. <span class="tag t-ab">traced</span>`],
+ ic33:['IC33','7411, three AND gates with three inputs',`Gate 3: IC36 Q (pin 11) AND the tap of delay line 3 on pins 9/10, output pin 8 to the write strobe. The write strobe therefore starts when the tap arrives and ends with the IC36 pulse. The tap is stage 4, through a wire glued in at the factory from IC25 pin 10 to pin 10; the original track from stage 10 to pin 9 is cut <span class="tag t-ge">measured</span>. Gate 1: IC34 Q (pin 13) AND MODULE_SEL_BUF = A4 (pin 1) AND the divider R25/R26 from +5V (pin 2), enables both strobes. <span class="tag t-ab">traced</span> The marking is not legible; the maintainer identified the 7411 from the circuit: as a hex inverter, pin 10 would be an output tied to the output IC25 pin 10. Whether 7411, 74H11 or 74LS11 is open.`],
+ ic32:['IC32B','stage 13 of delay line 1',`Inverts stage 12 of delay line 1 and drives S1, the source strobe, of IC1/IC7 (net READ_STROBE_X_SRC_N): X gets the read current about 13 stages after IC31 starts, Y at once. IC18 is fed from stage 12 directly, not from IC32B. The other gates of IC32: IC32A is stage 12 of delay line 3, IC32E/IC32D buffer A9 to A27 and IC27, IC32F turns NOT(A9·A10) into A9·A10 for IC29. <span class="tag t-ab">traced</span>`],
  ic18:['IC18','74121',`A1/A2 on A70, B on stage 12 of delay line 1. A 74121 starts on a rising B only while an A input is low: A70 low enables IC18, A70 high or open blocks it. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72; nothing else on this board uses them. Timing by R33 (to +5V) 1.83 kΩ and C16 99.3 pF <span class="tag t-ge">measured</span>: about 110–145 ns, the slider starts at 130 ns. <span class="tag t-ab">traced</span> <span class="tag t-ve">purpose assumed</span>`],
- ic28:['IC28','7437, strobe buffer',`Strobe B = NAND(IC31 Q, IC33 pin 12): line sinks and group sources IC6/IC12. Strobe A = NAND(IC33 pin 8, IC33 pin 12): line sources and all group sinks. IC33 pin 12 is the enable from IC34. Active low per the DS75325 truth table. <span class="tag t-ab">traced</span>`],
+ ic28:['IC28','7437, strobe buffer',`The read strobe = NAND(IC31 Q, IC33 pin 12): line sinks and group sources IC6/IC12. The write strobe = NAND(IC33 pin 8, IC33 pin 12): line sources and all group sinks. IC33 pin 12 is the enable from IC34. Active low per the DS75325 truth table. <span class="tag t-ab">traced</span>`],
  vt:['VCC_TIM','R13, CR17, C3, C4, C27',`Separate supply for IC28, IC31, IC33, IC36 and the timing resistors, through R13 from A31/A68, CR17 to GND. R13 is marked “CAL-R”, “SA-30”, 2.5 W, 1 % <span class="tag t-ge">read on the part</span> and measures 80.29 Ω taken out; CR17 is a Zener with 4.597 V breakdown <span class="tag t-ge">measured</span>. Probably a shunt regulator so that the pulse widths do not follow +5 V, fed on A31/A68 from well above 5 V. <span class="tag t-ab">traced</span> <span class="tag t-ve">function assumed</span>`]
 };
 INFO.dl1=()=>['Delay line 1','IC23, IC24 (7404), 12 stages',`Each inverter delays the edge of IC31 Q by about ${S.ts} ns (SN7404: 12 ns L→H, 8 ns H→L typical); 12 stages make ${12*S.ts} ns. Taps: stage 11 (${11*S.ts} ns) → IC29 2D and IC27, starts IC36 after the read; stage 12 (${12*S.ts} ns) → A7 and IC18; IC32B adds stage 13 (${13*S.ts} ns) → sources of IC1/IC7. Point at a stage for its inverter. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
-INFO.dl3=()=>['Delay line 3','IC25, IC26 (7404) and IC32A, 12 stages',`Each inverter delays the edge of IC36 Q by about ${S.ts} ns; 12 stages make ${12*S.ts} ns. Taps: stage ${S.tap} (${S.tap*S.ts} ns) → IC33 pins 9/10, start of strobe A (stage 4 through the factory wire, originally stage 10); stage 7 → IC27 → A12; stage 11 → IC27 → IC29 1C; stage 12 → IC29 1A, whose rising edge after the pulse clears IC34. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
+INFO.dl3=()=>['Delay line 3','IC25, IC26 (7404) and IC32A, 12 stages',`Each inverter delays the edge of IC36 Q by about ${S.ts} ns; 12 stages make ${12*S.ts} ns. Taps: stage ${S.tap} (${S.tap*S.ts} ns) → IC33 pins 9/10, start of the write strobe (stage 4 through the factory wire, originally stage 10); stage 7 → IC27 → A12; stage 11 → IC27 → IC29 1C; stage 12 → IC29 1A, whose rising edge after the pulse clears IC34. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
 INFO.dl2=()=>['Delay line 2','IC17 (7404), 6 stages',`Delays IC18 Q by six inverters, about ${6*S.ts} ns, to A71. An even number of stages, so A71 has the polarity of Q. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
 INFO.out=()=>['A71, A72','outputs to the core board',`A71 = IC18 Q after six inverters (IC17), about ${6*S.ts} ns later; A72 = IC18 Q̄, directly. Both only go to the connector. Idle, or with A70 high: A71 low, A72 high. <span class="tag t-ab">traced</span> On the core board both go to one gate that drives P1.66 on the card edge <span class="tag t-ab">traced</span>; together perhaps a “data valid” pulse <span class="tag t-ve">assumed</span>. The strobe of the sense amplifiers does not come from here but from A7.`];
-INFO.outs=['Outputs','A1, A7, A12, A23, A25, A26, A27, A32, A71, A72',`All from the schematic; where they go on the core board is traced too: A7, A12, A25, A26, A27, A71 and A72 reach logic there, A23 the card edge, A32 the negative supply of the sense amplifiers, A1 enables all ten output gates. A1 = A4 through two inverters of IC35 (A1_TRIG_B1). A7 = stage 12 of delay line 1. A12 = NOT(IC36 Q OR stage 7 of delay line 3) through IC27A and IC28C: low from the start of the IC36 pulse until 7 stages after its end. A23 = IC34 Q inverted (IC35D). A25 = A5 OR IC34 Q, A26 = A6 OR IC34 Q (IC28A, IC30). A27 = A9 buffered (IC32E, IC32D). A32: IC22 (75453) pulls TR1 pin 1 low while strobe B is on and A4 is high; the secondary reaches A32 through CR18 (anode at A32), and pins 1 and 4 are like ends (measured), so A32 is pulled down from the start of strobe B (shown as ~ while IC22 is on). A71 and A72 come from IC18. <span class="tag t-ab">traced</span>`];
+INFO.outs=['Outputs','A1, A7, A12, A23, A25, A26, A27, A32, A71, A72',`All from the schematic; where they go on the core board is traced too: A7, A12, A25, A26, A27, A71 and A72 reach logic there, A23 the card edge, A32 the negative supply of the sense amplifiers, A1 enables all ten output gates. A1 = A4 through two inverters of IC35 (MODULE_SEL_BUF). A7 = stage 12 of delay line 1. A12 = NOT(IC36 Q OR stage 7 of delay line 3) through IC27A and IC28C: low from the start of the IC36 pulse until 7 stages after its end. A23 = IC34 Q inverted (IC35D). A25 = A5 OR IC34 Q, A26 = A6 OR IC34 Q (IC28A, IC30). A27 = A9 buffered (IC32E, IC32D). A32: IC22 (75453) pulls TR1 pin 1 low while the read strobe is on and A4 is high; the secondary reaches A32 through CR18 (anode at A32), and pins 1 and 4 are like ends (measured), so A32 is pulled down from the start of the read strobe (shown as ~ while IC22 is on). A71 and A72 come from IC18. <span class="tag t-ab">traced</span>`];
 function info(id){let d=INFO[id];if(!d)return;if(typeof d==='function')d=d();$('info').innerHTML=`<h3>${d[0]} <span>${d[1]}</span></h3><p>${d[2]}</p>`}
 
 /* ---------- update diagram for time t ---------- */
@@ -442,7 +442,7 @@ function upd(){
   $('tnum').innerHTML=`${i} <small>ns</small>`;$('tslide').value=i;
   const gs1=S.x>>3, ln1=S.x&7, gs2=S.y>>3, ln2=S.y&7;
   $('xo').textContent=`wire ${S.x}: group ${gs1}, line ${ln1}`;$('yo').textContent=`wire ${S.y}: group ${gs2}, line ${ln2}`;
-  [gs1,ln1,ln2,gs2].forEach((n,k)=>B.decT[k].textContent=['group S1','line S1','line S2','group S2'][k]+' → '+n);
+  [gs1,ln1,ln2,gs2].forEach((n,k)=>B.decT[k].textContent=['group X','line X','line Y','group Y'][k]+' → '+n);
   B.l1.g.querySelector('text').textContent=ln1<4?'IC3/IC9':'IC2/IC8';
   B.l2.g.querySelector('text').textContent=ln2<4?'IC5/IC11':'IC4/IC10';
   const q34=v('q34'),q31=v('q31'),q36=v('q36'),sb=v('sb'),sa=v('sa'),s17=v('s17'),q18=v('q18'),ix=v('ix'),iy=v('iy'),core=v('core'),inh=v('inh');
@@ -507,8 +507,8 @@ function phaseHTML(i){
   else if(i>0&&(v('q31')||v('q36')))L.push('<b>IC34 has dropped out early:</b> both strobes are blocked although a monoflop is still running.');
   if(ix===9||iy===9)L.push('<b>Conflict:</b> source and sink of the same wires are on at the same time; that would be a continuous current through the drivers.');
   else if(ix===1&&iy===1)L.push('<b>Read, full current:</b> both wires carry half the current in the read direction, the core at the crossing switches to 0.');
-  else if(iy===1)L.push('<b>Read, set 2 only:</b> strobe B is on, IC1/IC7 still wait for stage 13 of delay line 1. Half the current alone switches no core.');
-  else if(ix===1)L.push('<b>Read, set 1 only.</b>');
+  else if(iy===1)L.push('<b>Read, Y only:</b> the read strobe is on, IC1/IC7 still wait for stage 13 of delay line 1. Half the current alone switches no core.');
+  else if(ix===1)L.push('<b>Read, X only.</b>');
   if(ix===-1&&iy===-1)L.push('<b>'+(!v('q36')?'Write current without an IC36 pulse':sim.hasRead?'Write back':'Write')+':</b> counter-current on both wires'+(v('inh')?', the inhibit current cancels it in the bit plane: the core stays 0.':', the core switches to 1.'));
   else if(ix===-1||iy===-1)L.push('<b>Write current on one wire.</b>');
   if(v('sense'))L.push('<b>Sense pulse:</b> the core held a 1 and has switched.');
@@ -518,8 +518,8 @@ function phaseHTML(i){
   if(sim.A9A10&&sim.hasRead&&i>0&&!v('q31')&&!v('q36')&&!ix&&!iy&&st36>=0&&i<st36+T0)L.push('<b>Hand-over:</b> the read pulse is over, its edge runs through delay line 1; at stage 11 IC29 starts the write monoflop IC36.');
   if(sim.A9A10&&sim.start&&!sim.hasRead&&i>=0)L.push('<b>No write either:</b> with A9 and A10 high, IC36 waits for the end of delay line 1, but IC31 does not run (A6 high).');
   if(!ix&&!iy&&v('q34')&&sim.enOK){
-    if(v('q31'))L.push('<b>IC31 running,</b> strobe B follows through IC28.');
-    if(v('q36'))L.push('<b>IC36 has started,</b> strobe A follows once stage '+S.tap+' of delay line 3 reaches IC33.');
+    if(v('q31'))L.push('<b>IC31 running,</b> the read strobe follows through IC28.');
+    if(v('q36'))L.push('<b>IC36 has started,</b> the write strobe follows once stage '+S.tap+' of delay line 3 reaches IC33.');
   }
   if(sim.tclr!==null&&i>=sim.tclr&&i<sim.tclr+3*S.ts)L.push('<b>Clear:</b> IC29 1Y has risen at the end of the delay lines; C22 and IC35 clear IC34, the window closes.');
   if(!L.length){
@@ -536,7 +536,7 @@ if(document.fonts)document.fonts.ready.then(()=>{phSig='';sim&&upd()});
 
 /* ---------- timing diagram ---------- */
 const td=$('td');
-const ROWS=[['q34','IC34 cycle'],['q31','IC31 read'],['sb','strobe B'],['s17','IC32.4 set 1'],['q18','IC18'],['a71','A71'],['a72','A72'],['q36','IC36 write'],['sa','strobe A'],['ix','current set 1',1],['iy','current set 2',1],['core','core'],['sense','sense pulse'],['inh','inhibit']];
+const ROWS=[['q34','IC34 cycle'],['q31','IC31 read'],['sb','read strobe'],['s17','IC32.4 X'],['q18','IC18'],['a71','A71'],['a72','A72'],['q36','IC36 write'],['sa','write strobe'],['ix','current X',1],['iy','current Y',1],['core','core'],['sense','sense pulse'],['inh','inhibit']];
 const RC={q34:'ink',q31:'rd',sb:'rd',s17:'rd',q18:'mut',a71:'mut',a72:'mut',q36:'wr',sa:'wr',core:'ink',sense:'rd',inh:'wr'};
 function drawTD(){
   const W=td.clientWidth||800, LW=Math.min(130,W*.3), RH=22, H=ROWS.length*RH+26;
@@ -580,9 +580,9 @@ function steps(){
   const r=x=>x?`${x[0]}–${x[1]} ns`:'none';
   const H=[
    ['Open the window',r(z),'IC34 starts, the latches hold the address, IC33 gate 1 enables both strobes. IC31 starts on the same edge.'],
-   ['Read',rdY?`set 2 ${r(rdY)}, set 1 ${rdX?'from '+rdX[0]+' ns':'never'}`:'no read current','Strobe B switches the line sinks and group sources. Set 1 only follows with stage 13 of delay line 1; the core switches only once both wires carry current.'],
+   ['Read',rdY?`Y ${r(rdY)}, X ${rdX?'from '+rdX[0]+' ns':'never'}`:'no read current','The read strobe switches the line sinks and group sources. X only follows with stage 13 of delay line 1; the core switches only once both wires carry current.'],
    ['Hand-over',q36&&sim.A9A10&&sim.hasRead?`IC36 from ${q36[0]} ns`:'none','The edge of the read pulse runs through delay line 1. Stage 12 starts IC18 if A70 is low (→ delay line 2, A71/A72); after the pulse IC29 starts the write monoflop through stage 11.'],
-   [sim.hasRead?'Write back':'Write',w?r(w):'no write current','Strobe A switches the line sources and group sinks, from stage '+S.tap+' of delay line 3 to the end of the IC36 pulse: current in the opposite direction on both sets at once. Where a 0 belongs, the inhibit current cancels it.'],
+   [sim.hasRead?'Write back':'Write',w?r(w):'no write current','The write strobe switches the line sources and group sinks, from stage '+S.tap+' of delay line 3 to the end of the IC36 pulse: current in the opposite direction on both axes at once. Where a 0 belongs, the inhibit current cancels it.'],
    ['Close',!z?'none':sim.tclr!==null&&sim.tclr<z[1]+1?`clear at ${sim.tclr} ns`:'IC34 runs out','IC29 1Y rises at the end of the delay lines; C22 and IC35 turn the edge into a clear pulse for IC34. The window closes, the latches are transparent again.']];
   $('steps').innerHTML=H.map(h=>`<div class="step"><h3>${h[0]}</h3><div class="when">${h[1]}</div><p>${h[2]}</p></div>`).join('');
 }
@@ -606,7 +606,7 @@ $('tslide').addEventListener('input',e=>{S.t=+e.target.value;upd()});
 $('back').addEventListener('click',()=>{S.t=Math.max(T0,S.t-10);upd()});
 $('fwd').addEventListener('click',()=>{S.t=Math.min(sim.T1,S.t+10);upd()});
 function sync(){
-  syncIn();$('taptxt').textContent=`IC33 waits for stage ${S.tap} of delay line 3: strobe A starts about ${S.tap+2} stages after IC36 and ends with it.`;
+  syncIn();$('taptxt').textContent=`IC33 waits for stage ${S.tap} of delay line 3: the write strobe starts about ${S.tap+2} stages after IC36 and ends with it.`;
   $('o34').textContent=S.w34+' ns';$('o31').textContent=S.w31+' ns';$('o36').textContent=S.w36+' ns';$('o18').textContent=S.w18+' ns';$('ots').textContent=S.ts+' ns';
 }
 let last=0,raf=0;

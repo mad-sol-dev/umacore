@@ -10,38 +10,38 @@
 - `/x` is NOT x, `&` binds before OR.
 - `x@4` is x four gates earlier; the real delays differ from type to type. A pulse made only by gate delays shows up as one signal with two different numbers.
 - `Q` is the output of a monoflop, `Q1`, `Q2` … those of latches and flip-flops. An equation stops there: when they switch is given by the equations of their inputs.
-- Gate outputs with 10 or more loads keep their name (`A1_TRIG_B1`, `A12_DL3_TAP`, `STROBE_A`, `STROBE_B`).
+- Gate outputs with 10 or more loads keep their name (`INHIBIT_EN_N`, `MODULE_SEL_BUF`, `READ_STROBE_N`, `WRITE_STROBE_N`).
 - The label in brackets names the input of a monoflop, latch or flip-flop and, where a package holds several, which of them: `IC17.1 (clear 1)` is the clear of the flip-flop with the output `C:IC17.Q1`.
 
 ## Card edge, inputs
 
 | Contact | Over | Reaches | Net on the driver board |
 |---|---|---|---|
-| `P1.3` | A4 | `D:IC35.3` | `A4_TRIG_IN` |
-| `P1.5` | A5 | `D:IC35.13` | `A5_IC36_START_IN` |
+| `P1.3` | A4 | `D:IC35.3` | `MODULE_SEL` |
+| `P1.5` | A5 | `D:IC35.13` | `WRITE_EN_N` |
 | `P1.7` | – | `C:IC17.2 (D 1)` | – |
 | `P1.8` | – | `C:IC17.12 (D 2)` | – |
-| `P1.11` | A6 | `D:IC35.1` | `A6_IC31_START_IN` |
-| `P1.21` | A9 | `D:IC32.11` | `A9_SEL` |
-| `P1.23` | A10 | `D:IC27.10` | `A10_SEL` |
+| `P1.11` | A6 | `D:IC35.1` | `READ_EN_N` |
+| `P1.21` | A9 | `D:IC32.11` | `SEQ_A` |
+| `P1.23` | A10 | `D:IC27.10` | `SEQ_B` |
 | `P1.25` | – | `C:IC16.2 (D 1)` | – |
 | `P1.27` | – | `C:IC16.12 (D 2)` | – |
-| `P1.33` | A13 | `D:IC20.6 (D 3)` | `A13_ADR1_L0_IN` |
-| `P1.35` | A14 | `D:IC20.7 (D 4)` | `A14_ADR2_L2_IN` |
-| `P1.39` | A15 | `D:IC20.3 (D 2)` | `A15_ADR1_L1_IN` |
-| `P1.41` | A16 | `D:IC20.2 (D 1)` | `A16_ADR1_L2_IN` |
+| `P1.33` | A13 | `D:IC20.6 (D 3)` | `ADDR_X_L0` |
+| `P1.35` | A14 | `D:IC20.7 (D 4)` | `ADDR_Y_L2` |
+| `P1.39` | A15 | `D:IC20.3 (D 2)` | `ADDR_X_L1` |
+| `P1.41` | A16 | `D:IC20.2 (D 1)` | `ADDR_X_L2` |
 | `P1.43` | – | `C:IC15.12 (D 2)` | – |
 | `P1.45` | – | `C:IC15.2 (D 1)` | – |
-| `P1.47` | A17 | `D:IC19.3 (D 2)` | `A17_ADR1_G1_IN` |
-| `P1.49` | A18 | `D:IC19.2 (D 1)` | `A18_ADR1_G0_IN` |
-| `P1.51` | A19 | `D:IC21.3 (D 2)` | `A19_ADR2_L0_IN` |
-| `P1.57` | A20 | `D:IC21.2 (D 1)` | `A20_ADR2_L1_IN` |
-| `P1.59` | A21 | `D:IC21.6 (D 3)` | `A21_ADR2_G1_IN` |
-| `P1.61` | A22 | `D:IC21.7 (D 4)` | `A22_ADR2_G0_IN` |
+| `P1.47` | A17 | `D:IC19.3 (D 2)` | `ADDR_X_G1` |
+| `P1.49` | A18 | `D:IC19.2 (D 1)` | `ADDR_X_G0` |
+| `P1.51` | A19 | `D:IC21.3 (D 2)` | `ADDR_Y_L0` |
+| `P1.57` | A20 | `D:IC21.2 (D 1)` | `ADDR_Y_L1` |
+| `P1.59` | A21 | `D:IC21.6 (D 3)` | `ADDR_Y_G1` |
+| `P1.61` | A22 | `D:IC21.7 (D 4)` | `ADDR_Y_G0` |
 | `P1.63` | – | `C:IC14.2 (D 1)` | – |
 | `P1.64` | – | `C:IC2.1` | – |
 | `P1.65` | – | `C:IC14.12 (D 2)` | – |
-| `P1.69` | A24 | `D:IC34.4 (B2)` | `A24_CYC_START` |
+| `P1.69` | A24 | `D:IC34.4 (B2)` | `CYCLE_START` |
 | `P1.77` | – | `C:IC13.12 (D 2)` | – |
 | `P1.81` | – | `C:IC13.2 (D 1)` | – |
 
@@ -49,19 +49,19 @@
 
 | Contact | Output | Equation |
 |---|---|---|
-| `P1.9` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC17.Q1@1)` |
-| `P1.10` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC17.Q2@1)` |
-| `P1.15` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC16.Q1@1)` |
-| `P1.17` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC16.Q2@1)` |
+| `P1.9` | open collector | `NOT(/C:IC17.Q1@1 & MODULE_SEL_BUF@1)` |
+| `P1.10` | open collector | `NOT(/C:IC17.Q2@1 & MODULE_SEL_BUF@1)` |
+| `P1.15` | open collector | `NOT(/C:IC16.Q1@1 & MODULE_SEL_BUF@1)` |
+| `P1.17` | open collector | `NOT(/C:IC16.Q2@1 & MODULE_SEL_BUF@1)` |
 | `P1.31` |  | `/D:IC36.Q@2 & /D:IC36.Q@9` |
-| `P1.53` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC15.Q1@1)` |
-| `P1.54` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC15.Q2@1)` |
-| `P1.55` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC14.Q1@1)` |
-| `P1.56` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC14.Q2@1)` |
+| `P1.53` | open collector | `NOT(/C:IC15.Q1@1 & MODULE_SEL_BUF@1)` |
+| `P1.54` | open collector | `NOT(/C:IC15.Q2@1 & MODULE_SEL_BUF@1)` |
+| `P1.55` | open collector | `NOT(/C:IC14.Q1@1 & MODULE_SEL_BUF@1)` |
+| `P1.56` | open collector | `NOT(/C:IC14.Q2@1 & MODULE_SEL_BUF@1)` |
 | `P1.66` |  | `NOT(/D:IC18.Q@1 & D:IC18.Q@7)` |
 | `P1.67` |  | `/D:IC34.Q@1` |
-| `P1.78` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC13.Q1@1)` |
-| `P1.79` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC13.Q2@1)` |
+| `P1.78` | open collector | `NOT(/C:IC13.Q1@1 & MODULE_SEL_BUF@1)` |
+| `P1.79` | open collector | `NOT(/C:IC13.Q2@1 & MODULE_SEL_BUF@1)` |
 
 ## Card edge, supply and other contacts
 
@@ -72,7 +72,7 @@
 | `P1.29` | `SPARE_A11` | A11 | nothing on either board |
 | `P1.83`, `P1.84` | `SPARE_A28` | A28 | nothing on either board |
 | `P1.85`, `P1.86`, `P1.87`, `P1.88` | `+5V` | A29 | supply of the ICs |
-| `P1.89`, `P1.90`, `P1.91`, `P1.92` | `A31_A68_VTIM_FEED`, `VIN_HIGH`, `VIN_HIGH_A68` | A31, A68 | `C:CR2`, `C:IC31`, `C:R3`, `C:R22`, `C:R23`, `C:R25`, `C:R26`, `C:R30`, `C:R31`, `C:R33`, `C:R34`, `C:R38`, `C:R39`, `D:R13` |
+| `P1.89`, `P1.90`, `P1.91`, `P1.92` | `VIN_HIGH`, `VIN_HIGH_A68` | A31, A68 | `C:CR2`, `C:IC31`, `C:R3`, `C:R22`, `C:R23`, `C:R25`, `C:R26`, `C:R30`, `C:R31`, `C:R33`, `C:R34`, `C:R38`, `C:R39`, `D:R13` |
 
 Not connected on the board, 38 contacts of P1: 6, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 37, 38, 40, 42, 44, 46, 48, 50, 52, 58, 60, 62, 68, 70, 71, 72, 73, 74, 75, 76, 80, 82, 93. With these, all 96 contacts of the card edge are listed.
 
@@ -100,8 +100,6 @@ Not connected on the board, 38 contacts of P1: 6, 12, 13, 14, 16, 18, 20, 22, 24
 
 | Point | Equation |
 |---|---|
-| `A1_TRIG_B1, IC34.3 (B1)` | `P1.3` |
-| `A12_DL3_TAP` | `/D:IC36.Q@2 & /D:IC36.Q@9` |
 | `C22.1` | `/D:IC31.Q@13 & /D:IC36.Q@13 OR /D:IC36.Q@13 & P1.21 & P1.23` |
 | `IC18.3 (A1), IC18.4 (A2)` | `P1.64` |
 | `IC18.5 (B)` | `D:IC31.Q@12` |
@@ -110,8 +108,10 @@ Not connected on the board, 38 contacts of P1: 6, 12, 13, 14, 16, 18, 20, 22, 24
 | `IC34.1 (A1)` | `D:IC34.Q@2 OR P1.5` |
 | `IC34.5 (clear)` | `/D:IC35.5` |
 | `IC36.3 (A1), IC36.4 (A2)` | `/D:IC34.Q@3 & /P1.5 & /P1.21 OR /D:IC34.Q@3 & /P1.5 & /P1.23 OR D:IC31.Q@12 & P1.21 & P1.23` |
-| `STROBE_A` | `NOT(A1_TRIG_B1@2 & D:IC33.2 & D:IC34.Q@2 & D:IC36.Q@2 & D:IC36.Q@6)` |
-| `STROBE_B` | `NOT(A1_TRIG_B1@2 & D:IC31.Q@1 & D:IC33.2 & D:IC34.Q@2)` |
+| `INHIBIT_EN_N` | `/D:IC36.Q@2 & /D:IC36.Q@9` |
+| `MODULE_SEL_BUF, IC34.3 (B1)` | `P1.3` |
+| `READ_STROBE_N` | `NOT(D:IC31.Q@1 & D:IC33.2 & D:IC34.Q@2 & MODULE_SEL_BUF@2)` |
+| `WRITE_STROBE_N` | `NOT(D:IC33.2 & D:IC34.Q@2 & D:IC36.Q@2 & D:IC36.Q@6 & MODULE_SEL_BUF@2)` |
 
 ## Driver switches
 
@@ -119,65 +119,65 @@ When each switch conducts. SN75325: drive lines, SN75453: inhibit lines and TR1.
 
 | Switch | At | Kind | On when |
 |---|---|---|---|
-| `C:IC21.3, C:IC21.5` | WIN0 | sink | `/A12_DL3_TAP@1 & /C:IC13.Q2@1` |
-| `C:IC22.3, C:IC22.5` | WIN1 | sink | `/A12_DL3_TAP@1 & /C:IC13.Q1@1` |
-| `C:IC23.3, C:IC23.5` | WIP2 | sink | `/A12_DL3_TAP@1 & /C:IC14.Q2@1` |
-| `C:IC24.3, C:IC24.5` | WIP3 | sink | `/A12_DL3_TAP@1 & /C:IC14.Q1@1` |
-| `C:IC25.3, C:IC25.5` | WIP4 | sink | `/A12_DL3_TAP@1 & /C:IC15.Q2@1` |
-| `C:IC26.3, C:IC26.5` | WIP5 | sink | `/A12_DL3_TAP@1 & /C:IC15.Q1@1` |
-| `C:IC27.3, C:IC27.5` | WIP6 | sink | `/A12_DL3_TAP@1 & /C:IC16.Q1@1` |
-| `C:IC28.3, C:IC28.5` | WIP7 | sink | `/A12_DL3_TAP@1 & /C:IC16.Q2@1` |
-| `C:IC29.3, C:IC29.5` | CL-I1, WIP8 | sink | `/A12_DL3_TAP@1 & /C:IC17.Q2@1` |
-| `C:IC30.3, C:IC30.5` | WIP9 | sink | `/A12_DL3_TAP@1 & /C:IC17.Q1@1` |
-| `D:IC1.2` | A42 (GRP1_2_SRC) | source | `/D:IC19.Q1@2 & D:IC19.Q2@2 & D:IC31.Q@14` |
-| `D:IC1.15` | A37 (GRP1_3_SRC) | source | `D:IC19.Q1@2 & D:IC19.Q2@2 & D:IC31.Q@14` |
-| `D:IC1.7` | A41 (GRP1_0_SNK) | sink | `/D:IC19.Q1@2 & /D:IC19.Q2@2 & /STROBE_A@1` |
-| `D:IC1.10` | A38 (GRP1_1_SNK) | sink | `D:IC19.Q1@2 & /D:IC19.Q2@2 & /STROBE_A@1` |
-| `D:IC2.2` | A45 through CR3 (LINE1_6) | source | `D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC2.15` | A44 through CR1 (LINE1_7) | source | `D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC2.7` | A47 (LINE1_4) | sink | `D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC2.10` | A46 (LINE1_5) | sink | `D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC3.2` | A49 through CR7 (LINE1_2) | source | `/D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC3.15` | A48 through CR5 (LINE1_3) | source | `/D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC3.7` | A51 (LINE1_0) | sink | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC3.10` | A50 (LINE1_1) | sink | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC4.2` | A53 through CR11 (LINE2_6) | source | `D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC4.15` | A52 through CR9 (LINE2_7) | source | `D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC4.7` | A55 (LINE2_4) | sink | `D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC4.10` | A54 (LINE2_5) | sink | `D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC5.2` | A57 through CR15 (LINE2_2) | source | `/D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC5.15` | A56 through CR13 (LINE2_3) | source | `/D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC5.7` | A59 (LINE2_0) | sink | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC5.10` | A58 (LINE2_1) | sink | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC6.2` | A63 (GRP2_2_SRC) | source | `D:IC21.Q3@2 & /D:IC21.Q4@2 & /STROBE_B@1` |
-| `D:IC6.15` | A61 (GRP2_3_SRC) | source | `D:IC21.Q3@2 & D:IC21.Q4@2 & /STROBE_B@1` |
-| `D:IC6.7` | A66 (GRP2_0_SNK) | sink | `/D:IC21.Q3@2 & /D:IC21.Q4@2 & /STROBE_A@1` |
-| `D:IC6.10` | A64 (GRP2_1_SNK) | sink | `/D:IC21.Q3@2 & D:IC21.Q4@2 & /STROBE_A@1` |
-| `D:IC7.2` | A40 (GRP1_0_SRC) | source | `/D:IC19.Q1@2 & /D:IC19.Q2@2 & D:IC31.Q@14` |
-| `D:IC7.15` | A39 (GRP1_1_SRC) | source | `D:IC19.Q1@2 & /D:IC19.Q2@2 & D:IC31.Q@14` |
-| `D:IC7.7` | A43 (GRP1_2_SNK) | sink | `/D:IC19.Q1@2 & D:IC19.Q2@2 & /STROBE_A@1` |
-| `D:IC7.10` | A36 (GRP1_3_SNK) | sink | `D:IC19.Q1@2 & D:IC19.Q2@2 & /STROBE_A@1` |
-| `D:IC8.2` | A47 through CR4 (LINE1_4) | source | `D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC8.15` | A46 through CR2 (LINE1_5) | source | `D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC8.7` | A45 (LINE1_6) | sink | `D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC8.10` | A44 (LINE1_7) | sink | `D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC9.2` | A51 through CR8 (LINE1_0) | source | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC9.15` | A50 through CR6 (LINE1_1) | source | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_A@1` |
-| `D:IC9.7` | A49 (LINE1_2) | sink | `/D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC9.10` | A48 (LINE1_3) | sink | `/D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /STROBE_B@1` |
-| `D:IC10.2` | A55 through CR12 (LINE2_4) | source | `D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC10.15` | A54 through CR10 (LINE2_5) | source | `D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC10.7` | A53 (LINE2_6) | sink | `D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC10.10` | A52 (LINE2_7) | sink | `D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC11.2` | A59 through CR16 (LINE2_0) | source | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC11.15` | A58 through CR14 (LINE2_1) | source | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_A@1` |
-| `D:IC11.7` | A57 (LINE2_2) | sink | `/D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC11.10` | A56 (LINE2_3) | sink | `/D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /STROBE_B@1` |
-| `D:IC12.2` | A67 (GRP2_0_SRC) | source | `/D:IC21.Q3@2 & /D:IC21.Q4@2 & /STROBE_B@1` |
-| `D:IC12.15` | A65 (GRP2_1_SRC) | source | `/D:IC21.Q3@2 & D:IC21.Q4@2 & /STROBE_B@1` |
-| `D:IC12.7` | A62 (GRP2_2_SNK) | sink | `D:IC21.Q3@2 & /D:IC21.Q4@2 & /STROBE_A@1` |
-| `D:IC12.10` | A60 (GRP2_3_SNK) | sink | `D:IC21.Q3@2 & D:IC21.Q4@2 & /STROBE_A@1` |
-| `D:IC22.3, D:IC22.5` | TR1 | sink | `P1.3 & /STROBE_B@1` |
+| `C:IC21.3, C:IC21.5` | WIN0 | sink | `/C:IC13.Q2@1 & /INHIBIT_EN_N@1` |
+| `C:IC22.3, C:IC22.5` | WIN1 | sink | `/C:IC13.Q1@1 & /INHIBIT_EN_N@1` |
+| `C:IC23.3, C:IC23.5` | WIP2 | sink | `/C:IC14.Q2@1 & /INHIBIT_EN_N@1` |
+| `C:IC24.3, C:IC24.5` | WIP3 | sink | `/C:IC14.Q1@1 & /INHIBIT_EN_N@1` |
+| `C:IC25.3, C:IC25.5` | WIP4 | sink | `/C:IC15.Q2@1 & /INHIBIT_EN_N@1` |
+| `C:IC26.3, C:IC26.5` | WIP5 | sink | `/C:IC15.Q1@1 & /INHIBIT_EN_N@1` |
+| `C:IC27.3, C:IC27.5` | WIP6 | sink | `/C:IC16.Q1@1 & /INHIBIT_EN_N@1` |
+| `C:IC28.3, C:IC28.5` | WIP7 | sink | `/C:IC16.Q2@1 & /INHIBIT_EN_N@1` |
+| `C:IC29.3, C:IC29.5` | CL-I1, WIP8 | sink | `/C:IC17.Q2@1 & /INHIBIT_EN_N@1` |
+| `C:IC30.3, C:IC30.5` | WIP9 | sink | `/C:IC17.Q1@1 & /INHIBIT_EN_N@1` |
+| `D:IC1.2` | A42 (X_GRP2_SRC) | source | `/D:IC19.Q1@2 & D:IC19.Q2@2 & D:IC31.Q@14` |
+| `D:IC1.15` | A37 (X_GRP3_SRC) | source | `D:IC19.Q1@2 & D:IC19.Q2@2 & D:IC31.Q@14` |
+| `D:IC1.7` | A41 (X_GRP0_SNK) | sink | `/D:IC19.Q1@2 & /D:IC19.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC1.10` | A38 (X_GRP1_SNK) | sink | `D:IC19.Q1@2 & /D:IC19.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC2.2` | A45 through CR3 (X_LINE6) | source | `D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC2.15` | A44 through CR1 (X_LINE7) | source | `D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC2.7` | A47 (X_LINE4) | sink | `D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC2.10` | A46 (X_LINE5) | sink | `D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC3.2` | A49 through CR7 (X_LINE2) | source | `/D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC3.15` | A48 through CR5 (X_LINE3) | source | `/D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC3.7` | A51 (X_LINE0) | sink | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC3.10` | A50 (X_LINE1) | sink | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC4.2` | A53 through CR11 (Y_LINE6) | source | `D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC4.15` | A52 through CR9 (Y_LINE7) | source | `D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC4.7` | A55 (Y_LINE4) | sink | `D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC4.10` | A54 (Y_LINE5) | sink | `D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC5.2` | A57 through CR15 (Y_LINE2) | source | `/D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC5.15` | A56 through CR13 (Y_LINE3) | source | `/D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC5.7` | A59 (Y_LINE0) | sink | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC5.10` | A58 (Y_LINE1) | sink | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC6.2` | A63 (Y_GRP2_SRC) | source | `D:IC21.Q3@2 & /D:IC21.Q4@2 & /READ_STROBE_N@1` |
+| `D:IC6.15` | A61 (Y_GRP3_SRC) | source | `D:IC21.Q3@2 & D:IC21.Q4@2 & /READ_STROBE_N@1` |
+| `D:IC6.7` | A66 (Y_GRP0_SNK) | sink | `/D:IC21.Q3@2 & /D:IC21.Q4@2 & /WRITE_STROBE_N@1` |
+| `D:IC6.10` | A64 (Y_GRP1_SNK) | sink | `/D:IC21.Q3@2 & D:IC21.Q4@2 & /WRITE_STROBE_N@1` |
+| `D:IC7.2` | A40 (X_GRP0_SRC) | source | `/D:IC19.Q1@2 & /D:IC19.Q2@2 & D:IC31.Q@14` |
+| `D:IC7.15` | A39 (X_GRP1_SRC) | source | `D:IC19.Q1@2 & /D:IC19.Q2@2 & D:IC31.Q@14` |
+| `D:IC7.7` | A43 (X_GRP2_SNK) | sink | `/D:IC19.Q1@2 & D:IC19.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC7.10` | A36 (X_GRP3_SNK) | sink | `D:IC19.Q1@2 & D:IC19.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC8.2` | A47 through CR4 (X_LINE4) | source | `D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC8.15` | A46 through CR2 (X_LINE5) | source | `D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC8.7` | A45 (X_LINE6) | sink | `D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC8.10` | A44 (X_LINE7) | sink | `D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC9.2` | A51 through CR8 (X_LINE0) | source | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & /D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC9.15` | A50 through CR6 (X_LINE1) | source | `/D:IC20.Q1@2 & /D:IC20.Q2@2 & D:IC20.Q3@2 & /WRITE_STROBE_N@1` |
+| `D:IC9.7` | A49 (X_LINE2) | sink | `/D:IC20.Q1@2 & D:IC20.Q2@2 & /D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC9.10` | A48 (X_LINE3) | sink | `/D:IC20.Q1@2 & D:IC20.Q2@2 & D:IC20.Q3@2 & /READ_STROBE_N@1` |
+| `D:IC10.2` | A55 through CR12 (Y_LINE4) | source | `D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC10.15` | A54 through CR10 (Y_LINE5) | source | `D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC10.7` | A53 (Y_LINE6) | sink | `D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC10.10` | A52 (Y_LINE7) | sink | `D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC11.2` | A59 through CR16 (Y_LINE0) | source | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & /D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC11.15` | A58 through CR14 (Y_LINE1) | source | `/D:IC20.Q4@2 & /D:IC21.Q1@2 & D:IC21.Q2@2 & /WRITE_STROBE_N@1` |
+| `D:IC11.7` | A57 (Y_LINE2) | sink | `/D:IC20.Q4@2 & D:IC21.Q1@2 & /D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC11.10` | A56 (Y_LINE3) | sink | `/D:IC20.Q4@2 & D:IC21.Q1@2 & D:IC21.Q2@2 & /READ_STROBE_N@1` |
+| `D:IC12.2` | A67 (Y_GRP0_SRC) | source | `/D:IC21.Q3@2 & /D:IC21.Q4@2 & /READ_STROBE_N@1` |
+| `D:IC12.15` | A65 (Y_GRP1_SRC) | source | `/D:IC21.Q3@2 & D:IC21.Q4@2 & /READ_STROBE_N@1` |
+| `D:IC12.7` | A62 (Y_GRP2_SNK) | sink | `D:IC21.Q3@2 & /D:IC21.Q4@2 & /WRITE_STROBE_N@1` |
+| `D:IC12.10` | A60 (Y_GRP3_SNK) | sink | `D:IC21.Q3@2 & D:IC21.Q4@2 & /WRITE_STROBE_N@1` |
+| `D:IC22.3, D:IC22.5` | TR1 | sink | `P1.3 & /READ_STROBE_N@1` |
 
 ## Contacts that do not fit together yet
 

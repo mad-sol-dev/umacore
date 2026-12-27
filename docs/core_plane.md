@@ -66,8 +66,8 @@ The wires differ in colour: black, copper and green (*read* by the maintainer).
 | Four neighbouring wire ends per contact | `WL1`–`WL4` on A44 … `WL29`–`WL32` on A51; follows from the line above and the odd ends, the even ends are not measured yet | *assumed* |
 | Resistance | 2.16–2.44 Ω; `WL2`–`WL8` read 2.16–2.28 Ω, `WL25`–`WL32` 2.24–2.36 Ω | *measured* by the maintainer |
 | Higher at the bottom | the wires leave the plane at the top left and run down to their ends, so the lower ends have the longer wire | *assumed* |
-| Driver board side | A44–A51 are LINE1_7 … LINE1_0 ([circuit](driver_board_circuit.md#net-names)) | *traced* |
-| Collector pad and driver line | `WB`*n* carries LINE1_(*n*−1), from the lines above | *traced* |
+| Driver board side | A44–A51 are `X_LINE7` … `X_LINE0` ([circuit](driver_board_circuit.md#net-names)) | *traced* |
+| Collector pad and driver line | `WB`*n* carries `X_LINE`(*n*−1), from the lines above | *traced* |
 
 <table><tr>
 <td align="center" valign="top"><a href="../photos/core_plane/top_comb.jpg"><img src="../photos/core_plane/top_comb.jpg" width="300"></a><br><sub>Top comb: the black wires of each strip bend up into the comb</sub></td>
@@ -92,7 +92,7 @@ The wires differ in colour: black, copper and green (*read* by the maintainer).
 | Resistance, one way | 1.775–2.17 Ω, see the table below. Replaces an earlier reading of 1.28–1.35 Ω at `WR1`, `WR2`, `WR31`, `WR32`, whose second probe point is not recorded | *measured* by the maintainer |
 | Finger to finger | `WR1`–`WR2` 3.605 Ω, `WR3`–`WR4` 3.55 Ω, `WR29`–`WR30` 3.598 Ω, `WR31`–`WR32` 3.661 Ω; through the chandelier `WR1`–`WR32` 3.695 Ω, `WR2`–`WR31` 3.655 Ω, `WR3`–`WR30` 3.605 Ω, `WR4`–`WR29` about 3.8 Ω | *measured* by the maintainer |
 | Contact offset at A58 | for pairs with an end on A58 the sum of the two one-way readings lies about 0.7 Ω above the finger-to-finger reading, for the others 0.4–0.5 Ω; so the one-way readings at A58 carry about 0.15 Ω extra, likely at the probe on the contact | *assumed* |
-| Driver board side | A52–A59 are LINE2_7 … LINE2_0 | *traced* |
+| Driver board side | A52–A59 are `Y_LINE7` … `Y_LINE0` | *traced* |
 
 | Contact | Wire ends | One way (Ω) | Source |
 |---|---|---|---|
@@ -151,7 +151,7 @@ Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts thr
 | Fits the expectation | four anode and four cathode bars per matrix, in pairs of one each; the anode bars should go to the source contacts, the cathode bars to the sink contacts. True for all 16 bars | bars *read* by the maintainer, contacts *traced* |
 | KiCad parts | both kinds have footprint, symbol and 3D model in the umacore library; pad and pin 1 is the bar, 2–9 the free diode ends | *traced* (KiCad library) |
 
-Group contacts and what each bar carries. Net names from the [list of signal names](data/README.md#signal-names); the Y side (set 2) is likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
+Group contacts and what each bar carries. Net names from the [list of signal names](data/README.md#signal-names); the Y side is likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
 
 | Contact | Net | Diode side at the bar | Source |
 |---|---|---|---|

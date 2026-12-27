@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="955" height="468" viewBox="0 0 955 468" font-family="DejaVu Sans Mono, monospace" font-size="12">
 <rect width="955" height="468" fill="#fff"/>
-<text x="10" y="22" font-size="15" font-weight="bold">Delay line 3 (IC36 → IC25/IC26), IC33 gate 3 and strobe A (IC28 pin 11)</text>
+<text x="10" y="22" font-size="15" font-weight="bold">Delay line 3 (IC36 → IC25/IC26), IC33 gate 3 and write strobe (IC28 pin 11)</text>
 <text x="10" y="58" font-weight="bold" font-size="13">Taps of the delay line (traced; number of inverter stages after IC36 Q in brackets)</text>
 <line x1="260" y1="70" x2="260" y2="230" stroke="#c33"/>
 <line x1="335" y1="70" x2="335" y2="230" stroke="#ddd" stroke-dasharray="2,3"/>
@@ -35,7 +35,7 @@
 <text x="781" y="242" fill="#777" font-size="10">35</text>
 <text x="856" y="242" fill="#777" font-size="10">40</text>
 <text x="931" y="242" fill="#777" font-size="10">45</text>
-<text x="10" y="270" font-weight="bold" font-size="13">IC33 pin 8 = IC36 Q AND tap; IC28 pin 11 = strobe A, low = on (tap stage in brackets)</text>
+<text x="10" y="270" font-weight="bold" font-size="13">IC33 pin 8 = IC36 Q AND tap; IC28 pin 11 = write strobe, low = on (tap stage in brackets)</text>
 <line x1="260" y1="282" x2="260" y2="390" stroke="#c33"/>
 <line x1="335" y1="282" x2="335" y2="390" stroke="#ddd" stroke-dasharray="2,3"/>
 <line x1="410" y1="282" x2="410" y2="390" stroke="#ddd" stroke-dasharray="2,3"/>

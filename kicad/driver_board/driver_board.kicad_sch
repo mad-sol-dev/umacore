@@ -15974,7 +15974,7 @@
 		)
 		(uuid "594c087b-3959-4ac3-9164-303bb14fbf85")
 	)
-	(label "A25_IC34_A1"
+	(label "WRITE_EN_N_OR_CYCLE"
 		(at 298.45 527.05 0)
 		(effects
 			(font
@@ -16214,7 +16214,7 @@
 		)
 		(uuid "acc48c03-2294-4f97-8caa-7dd983433195")
 	)
-	(label "STROBE_B"
+	(label "READ_STROBE_N"
 		(at 450.85 563.88 0)
 		(effects
 			(font
@@ -16414,7 +16414,7 @@
 		)
 		(uuid "ff7a4a0d-1df5-424a-adc1-ef3d76b51928")
 	)
-	(global_label "A55_LINE2_4"
+	(global_label "Y_LINE4"
 		(shape passive)
 		(at 681.99 45.72 0)
 		(fields_autoplaced yes)
@@ -16438,7 +16438,7 @@
 			)
 		)
 	)
-	(global_label "A52_LINE2_7"
+	(global_label "Y_LINE7"
 		(shape passive)
 		(at 890.27 35.56 0)
 		(fields_autoplaced yes)
@@ -16486,7 +16486,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_G1"
+	(global_label "ADDR_Y_G1_LATCHED"
 		(shape passive)
 		(at 271.78 50.8 180)
 		(fields_autoplaced yes)
@@ -16510,7 +16510,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L0_N"
+	(global_label "X_LINE0_SEL_N"
 		(shape passive)
 		(at 356.87 137.16 180)
 		(fields_autoplaced yes)
@@ -16534,7 +16534,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 356.87 142.24 180)
 		(fields_autoplaced yes)
@@ -16558,7 +16558,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L2_N"
+	(global_label "Y_LINE2_SEL_N"
 		(shape passive)
 		(at 246.38 180.34 0)
 		(fields_autoplaced yes)
@@ -16582,7 +16582,7 @@
 			)
 		)
 	)
-	(global_label "A44_LINE1_7"
+	(global_label "X_LINE7"
 		(shape passive)
 		(at 952.5 73.66 180)
 		(fields_autoplaced yes)
@@ -16630,7 +16630,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G3_N"
+	(global_label "Y_GRP3_SEL_N"
 		(shape passive)
 		(at 737.87 139.7 180)
 		(fields_autoplaced yes)
@@ -16654,7 +16654,7 @@
 			)
 		)
 	)
-	(global_label "A26_IC34_A2"
+	(global_label "READ_EN_N_OR_CYCLE"
 		(shape passive)
 		(at 309.88 571.5 0)
 		(fields_autoplaced yes)
@@ -16678,7 +16678,7 @@
 			)
 		)
 	)
-	(global_label "A50_LINE1_1"
+	(global_label "X_LINE1"
 		(shape passive)
 		(at 379.73 139.7 0)
 		(fields_autoplaced yes)
@@ -16702,7 +16702,7 @@
 			)
 		)
 	)
-	(global_label "A48_LINE1_3"
+	(global_label "X_LINE3"
 		(shape passive)
 		(at 952.5 93.98 180)
 		(fields_autoplaced yes)
@@ -16726,7 +16726,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_G0"
+	(global_label "ADDR_Y_G0_LATCHED"
 		(shape passive)
 		(at 271.78 48.26 180)
 		(fields_autoplaced yes)
@@ -16750,7 +16750,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L2_N"
+	(global_label "X_LINE2_SEL_N"
 		(shape passive)
 		(at 435.61 137.16 180)
 		(fields_autoplaced yes)
@@ -16774,7 +16774,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G0_N"
+	(global_label "Y_GRP0_SEL_N"
 		(shape passive)
 		(at 659.13 137.16 180)
 		(fields_autoplaced yes)
@@ -16798,7 +16798,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_L1"
+	(global_label "ADDR_X_L1_LATCHED"
 		(shape passive)
 		(at 215.9 114.3 180)
 		(fields_autoplaced yes)
@@ -16846,7 +16846,7 @@
 			)
 		)
 	)
-	(global_label "A42_GRP1_2_SRC"
+	(global_label "X_GRP2_SRC"
 		(shape passive)
 		(at 379.73 38.1 0)
 		(fields_autoplaced yes)
@@ -16870,7 +16870,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L4_N"
+	(global_label "Y_LINE4_SEL_N"
 		(shape passive)
 		(at 246.38 185.42 0)
 		(fields_autoplaced yes)
@@ -16894,7 +16894,7 @@
 			)
 		)
 	)
-	(global_label "A32_TR1"
+	(global_label "VEE"
 		(shape passive)
 		(at 20.32 190.5 0)
 		(fields_autoplaced yes)
@@ -16918,7 +16918,7 @@
 			)
 		)
 	)
-	(global_label "A45_LINE1_6"
+	(global_label "X_LINE6"
 		(shape passive)
 		(at 458.47 91.44 0)
 		(fields_autoplaced yes)
@@ -16942,7 +16942,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_L0"
+	(global_label "ADDR_X_L0_LATCHED"
 		(shape passive)
 		(at 132.08 111.76 0)
 		(fields_autoplaced yes)
@@ -16966,7 +16966,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G0_N"
+	(global_label "Y_GRP0_SEL_N"
 		(shape passive)
 		(at 737.87 127 180)
 		(fields_autoplaced yes)
@@ -17014,7 +17014,7 @@
 			)
 		)
 	)
-	(global_label "A64_GRP2_1_SNK"
+	(global_label "Y_GRP1_SNK"
 		(shape passive)
 		(at 681.99 139.7 0)
 		(fields_autoplaced yes)
@@ -17038,7 +17038,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_L2"
+	(global_label "ADDR_Y_L2_LATCHED"
 		(shape passive)
 		(at 215.9 180.34 180)
 		(fields_autoplaced yes)
@@ -17062,7 +17062,7 @@
 			)
 		)
 	)
-	(global_label "A17_ADR1_G1_IN"
+	(global_label "ADDR_X_G1"
 		(shape passive)
 		(at 101.6 50.8 180)
 		(fields_autoplaced yes)
@@ -17086,7 +17086,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_G0"
+	(global_label "ADDR_X_G0_LATCHED"
 		(shape passive)
 		(at 132.08 48.26 0)
 		(fields_autoplaced yes)
@@ -17110,7 +17110,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 740.41 96.52 180)
 		(fields_autoplaced yes)
@@ -17158,7 +17158,7 @@
 			)
 		)
 	)
-	(global_label "A41_GRP1_0_SNK"
+	(global_label "X_GRP0_SNK"
 		(shape passive)
 		(at 379.73 45.72 0)
 		(fields_autoplaced yes)
@@ -17182,7 +17182,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L5_N"
+	(global_label "Y_LINE5_SEL_N"
 		(shape passive)
 		(at 740.41 38.1 180)
 		(fields_autoplaced yes)
@@ -17206,7 +17206,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 740.41 50.8 180)
 		(fields_autoplaced yes)
@@ -17230,7 +17230,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_3_SRC"
+	(global_label "Y_LINE3_SRC"
 		(shape passive)
 		(at 877.57 83.82 180)
 		(fields_autoplaced yes)
@@ -17254,7 +17254,7 @@
 			)
 		)
 	)
-	(global_label "A54_LINE2_5"
+	(global_label "Y_LINE5"
 		(shape passive)
 		(at 952.5 124.46 180)
 		(fields_autoplaced yes)
@@ -17278,7 +17278,7 @@
 			)
 		)
 	)
-	(global_label "A67_GRP2_0_SRC"
+	(global_label "Y_GRP0_SRC"
 		(shape passive)
 		(at 955.04 190.5 180)
 		(fields_autoplaced yes)
@@ -17302,7 +17302,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 740.41 40.64 180)
 		(fields_autoplaced yes)
@@ -17326,7 +17326,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_1_SRC"
+	(global_label "Y_LINE1_SRC"
 		(shape passive)
 		(at 763.27 86.36 0)
 		(fields_autoplaced yes)
@@ -17350,7 +17350,7 @@
 			)
 		)
 	)
-	(global_label "A19_ADR2_L0_IN"
+	(global_label "ADDR_Y_L0"
 		(shape passive)
 		(at 20.32 124.46 0)
 		(fields_autoplaced yes)
@@ -17374,7 +17374,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L4_N"
+	(global_label "Y_LINE4_SEL_N"
 		(shape passive)
 		(at 659.13 45.72 180)
 		(fields_autoplaced yes)
@@ -17398,7 +17398,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 659.13 132.08 180)
 		(fields_autoplaced yes)
@@ -17422,7 +17422,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 356.87 86.36 180)
 		(fields_autoplaced yes)
@@ -17446,7 +17446,7 @@
 			)
 		)
 	)
-	(global_label "A16_ADR1_L2_IN"
+	(global_label "ADDR_X_L2"
 		(shape passive)
 		(at 101.6 106.68 180)
 		(fields_autoplaced yes)
@@ -17470,7 +17470,7 @@
 			)
 		)
 	)
-	(global_label "A55_LINE2_4"
+	(global_label "Y_LINE4"
 		(shape passive)
 		(at 890.27 66.04 0)
 		(fields_autoplaced yes)
@@ -17494,7 +17494,7 @@
 			)
 		)
 	)
-	(global_label "A50_LINE1_1"
+	(global_label "X_LINE1"
 		(shape passive)
 		(at 588.01 142.24 0)
 		(fields_autoplaced yes)
@@ -17518,7 +17518,7 @@
 			)
 		)
 	)
-	(global_label "A57_LINE2_2"
+	(global_label "Y_LINE2"
 		(shape passive)
 		(at 763.27 91.44 0)
 		(fields_autoplaced yes)
@@ -17566,7 +17566,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_7_SRC"
+	(global_label "Y_LINE7_SRC"
 		(shape passive)
 		(at 681.99 40.64 0)
 		(fields_autoplaced yes)
@@ -17590,7 +17590,7 @@
 			)
 		)
 	)
-	(global_label "A20_ADR2_L1_IN"
+	(global_label "ADDR_Y_L1"
 		(shape passive)
 		(at 20.32 129.54 0)
 		(fields_autoplaced yes)
@@ -17614,7 +17614,7 @@
 			)
 		)
 	)
-	(global_label "A60_GRP2_3_SNK"
+	(global_label "Y_GRP3_SNK"
 		(shape passive)
 		(at 760.73 139.7 0)
 		(fields_autoplaced yes)
@@ -17638,7 +17638,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G1_N"
+	(global_label "Y_GRP1_SEL_N"
 		(shape passive)
 		(at 659.13 139.7 180)
 		(fields_autoplaced yes)
@@ -17662,7 +17662,7 @@
 			)
 		)
 	)
-	(global_label "A48_LINE1_3"
+	(global_label "X_LINE3"
 		(shape passive)
 		(at 458.47 139.7 0)
 		(fields_autoplaced yes)
@@ -17686,7 +17686,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G1_N"
+	(global_label "Y_GRP1_SEL_N"
 		(shape passive)
 		(at 302.26 50.8 0)
 		(fields_autoplaced yes)
@@ -17710,7 +17710,7 @@
 			)
 		)
 	)
-	(global_label "A10_SEL"
+	(global_label "SEQ_B"
 		(shape passive)
 		(at 199.39 408.94 180)
 		(fields_autoplaced yes)
@@ -17734,7 +17734,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_L2"
+	(global_label "ADDR_X_L2_LATCHED"
 		(shape passive)
 		(at 132.08 106.68 0)
 		(fields_autoplaced yes)
@@ -17758,7 +17758,7 @@
 			)
 		)
 	)
-	(global_label "A43_GRP1_2_SNK"
+	(global_label "X_GRP2_SNK"
 		(shape passive)
 		(at 955.04 67.31 180)
 		(fields_autoplaced yes)
@@ -17782,7 +17782,7 @@
 			)
 		)
 	)
-	(global_label "A15_ADR1_L1_IN"
+	(global_label "ADDR_X_L1"
 		(shape passive)
 		(at 20.32 104.14 0)
 		(fields_autoplaced yes)
@@ -17806,7 +17806,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L4_N"
+	(global_label "X_LINE4_SEL_N"
 		(shape passive)
 		(at 246.38 121.92 0)
 		(fields_autoplaced yes)
@@ -17830,7 +17830,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_6_SRC"
+	(global_label "Y_LINE6_SRC"
 		(shape passive)
 		(at 681.99 38.1 0)
 		(fields_autoplaced yes)
@@ -17878,7 +17878,7 @@
 			)
 		)
 	)
-	(global_label "A12_DL3_TAP"
+	(global_label "INHIBIT_EN_N"
 		(shape passive)
 		(at 20.32 88.9 0)
 		(fields_autoplaced yes)
@@ -17926,7 +17926,7 @@
 			)
 		)
 	)
-	(global_label "A31_A68_VTIM_FEED"
+	(global_label "VIN_HIGH"
 		(shape passive)
 		(at 1080.77 393.7 90)
 		(fields_autoplaced yes)
@@ -17950,7 +17950,7 @@
 			)
 		)
 	)
-	(global_label "A4_TRIG_IN"
+	(global_label "MODULE_SEL"
 		(shape passive)
 		(at 20.32 48.26 0)
 		(fields_autoplaced yes)
@@ -17974,7 +17974,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_0_SRC"
+	(global_label "X_LINE0_SRC"
 		(shape passive)
 		(at 458.47 129.54 0)
 		(fields_autoplaced yes)
@@ -17998,7 +17998,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L2_N"
+	(global_label "X_LINE2_SEL_N"
 		(shape passive)
 		(at 356.87 127 180)
 		(fields_autoplaced yes)
@@ -18022,7 +18022,7 @@
 			)
 		)
 	)
-	(global_label "A22_ADR2_G0_IN"
+	(global_label "ADDR_Y_G0"
 		(shape passive)
 		(at 101.6 172.72 180)
 		(fields_autoplaced yes)
@@ -18046,7 +18046,7 @@
 			)
 		)
 	)
-	(global_label "S1_IC1_IC7"
+	(global_label "READ_STROBE_X_SRC_N"
 		(shape passive)
 		(at 435.61 40.64 180)
 		(fields_autoplaced yes)
@@ -18092,7 +18092,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G2_N"
+	(global_label "X_GRP2_SEL_N"
 		(shape passive)
 		(at 246.38 53.34 0)
 		(fields_autoplaced yes)
@@ -18116,7 +18116,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L0_N"
+	(global_label "Y_LINE0_SEL_N"
 		(shape passive)
 		(at 246.38 175.26 0)
 		(fields_autoplaced yes)
@@ -18140,7 +18140,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L0_N"
+	(global_label "X_LINE0_SEL_N"
 		(shape passive)
 		(at 246.38 111.76 0)
 		(fields_autoplaced yes)
@@ -18164,7 +18164,7 @@
 			)
 		)
 	)
-	(global_label "A6_IC31_START_IN"
+	(global_label "READ_EN_N"
 		(shape passive)
 		(at 20.32 58.42 0)
 		(fields_autoplaced yes)
@@ -18188,7 +18188,7 @@
 			)
 		)
 	)
-	(global_label "A56_LINE2_3"
+	(global_label "Y_LINE3"
 		(shape passive)
 		(at 890.27 83.82 0)
 		(fields_autoplaced yes)
@@ -18212,7 +18212,7 @@
 			)
 		)
 	)
-	(global_label "A24_CYC_START"
+	(global_label "CYCLE_START"
 		(shape passive)
 		(at 20.32 149.86 0)
 		(fields_autoplaced yes)
@@ -18236,7 +18236,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G2_N"
+	(global_label "Y_GRP2_SEL_N"
 		(shape passive)
 		(at 302.26 53.34 0)
 		(fields_autoplaced yes)
@@ -18260,7 +18260,7 @@
 			)
 		)
 	)
-	(global_label "S1_IC1_IC7"
+	(global_label "READ_STROBE_X_SRC_N"
 		(shape passive)
 		(at 356.87 40.64 180)
 		(fields_autoplaced yes)
@@ -18284,7 +18284,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L3_N"
+	(global_label "X_LINE3_SEL_N"
 		(shape passive)
 		(at 356.87 129.54 180)
 		(fields_autoplaced yes)
@@ -18308,7 +18308,7 @@
 			)
 		)
 	)
-	(global_label "A58_LINE2_1"
+	(global_label "Y_LINE1"
 		(shape passive)
 		(at 890.27 93.98 0)
 		(fields_autoplaced yes)
@@ -18332,7 +18332,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G2_N"
+	(global_label "X_GRP2_SEL_N"
 		(shape passive)
 		(at 356.87 35.56 180)
 		(fields_autoplaced yes)
@@ -18404,7 +18404,7 @@
 			)
 		)
 	)
-	(global_label "A62_GRP2_2_SNK"
+	(global_label "Y_GRP2_SNK"
 		(shape passive)
 		(at 955.04 165.1 180)
 		(fields_autoplaced yes)
@@ -18428,7 +18428,7 @@
 			)
 		)
 	)
-	(global_label "A13_ADR1_L0_IN"
+	(global_label "ADDR_X_L0"
 		(shape passive)
 		(at 20.32 93.98 0)
 		(fields_autoplaced yes)
@@ -18452,7 +18452,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L1_N"
+	(global_label "X_LINE1_SEL_N"
 		(shape passive)
 		(at 246.38 114.3 0)
 		(fields_autoplaced yes)
@@ -18476,7 +18476,7 @@
 			)
 		)
 	)
-	(global_label "A47_LINE1_4"
+	(global_label "X_LINE4"
 		(shape passive)
 		(at 588.01 114.3 0)
 		(fields_autoplaced yes)
@@ -18500,7 +18500,7 @@
 			)
 		)
 	)
-	(global_label "A32_TR1"
+	(global_label "VEE"
 		(shape passive)
 		(at 438.15 516.89 180)
 		(fields_autoplaced yes)
@@ -18572,7 +18572,7 @@
 			)
 		)
 	)
-	(global_label "A52_LINE2_7"
+	(global_label "Y_LINE7"
 		(shape passive)
 		(at 763.27 48.26 0)
 		(fields_autoplaced yes)
@@ -18620,7 +18620,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_G1"
+	(global_label "ADDR_Y_G1_LATCHED"
 		(shape passive)
 		(at 132.08 170.18 0)
 		(fields_autoplaced yes)
@@ -18644,7 +18644,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L2_N"
+	(global_label "Y_LINE2_SEL_N"
 		(shape passive)
 		(at 740.41 91.44 180)
 		(fields_autoplaced yes)
@@ -18668,7 +18668,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 435.61 86.36 180)
 		(fields_autoplaced yes)
@@ -18692,7 +18692,7 @@
 			)
 		)
 	)
-	(global_label "A1_TRIG_B1"
+	(global_label "MODULE_SEL_BUF"
 		(shape passive)
 		(at 124.46 472.44 180)
 		(fields_autoplaced yes)
@@ -18716,7 +18716,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L3_N"
+	(global_label "Y_LINE3_SEL_N"
 		(shape passive)
 		(at 246.38 182.88 0)
 		(fields_autoplaced yes)
@@ -18740,7 +18740,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_2_SRC"
+	(global_label "Y_LINE2_SRC"
 		(shape passive)
 		(at 877.57 104.14 180)
 		(fields_autoplaced yes)
@@ -18764,7 +18764,7 @@
 			)
 		)
 	)
-	(global_label "A7_DL1_END"
+	(global_label "READ_PULSE_DLY"
 		(shape passive)
 		(at 502.92 648.97 180)
 		(fields_autoplaced yes)
@@ -18788,7 +18788,7 @@
 			)
 		)
 	)
-	(global_label "A27_A9_BUF"
+	(global_label "SEQ_A_BUF"
 		(shape passive)
 		(at 20.32 165.1 0)
 		(fields_autoplaced yes)
@@ -18812,7 +18812,7 @@
 			)
 		)
 	)
-	(global_label "A56_LINE2_3"
+	(global_label "Y_LINE3"
 		(shape passive)
 		(at 763.27 93.98 0)
 		(fields_autoplaced yes)
@@ -18836,7 +18836,7 @@
 			)
 		)
 	)
-	(global_label "A26_IC34_A2"
+	(global_label "READ_EN_N_OR_CYCLE"
 		(shape passive)
 		(at 20.32 160.02 0)
 		(fields_autoplaced yes)
@@ -18884,7 +18884,7 @@
 			)
 		)
 	)
-	(global_label "A49_LINE1_2"
+	(global_label "X_LINE2"
 		(shape passive)
 		(at 458.47 137.16 0)
 		(fields_autoplaced yes)
@@ -18908,7 +18908,7 @@
 			)
 		)
 	)
-	(global_label "A44_LINE1_7"
+	(global_label "X_LINE7"
 		(shape passive)
 		(at 588.01 83.82 0)
 		(fields_autoplaced yes)
@@ -18932,7 +18932,7 @@
 			)
 		)
 	)
-	(global_label "A49_LINE1_2"
+	(global_label "X_LINE2"
 		(shape passive)
 		(at 588.01 152.4 0)
 		(fields_autoplaced yes)
@@ -18956,7 +18956,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_7_SRC"
+	(global_label "X_LINE7_SRC"
 		(shape passive)
 		(at 575.31 83.82 180)
 		(fields_autoplaced yes)
@@ -18980,7 +18980,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_L1"
+	(global_label "ADDR_Y_L1_LATCHED"
 		(shape passive)
 		(at 132.08 165.1 0)
 		(fields_autoplaced yes)
@@ -19004,7 +19004,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L5_N"
+	(global_label "X_LINE5_SEL_N"
 		(shape passive)
 		(at 356.87 93.98 180)
 		(fields_autoplaced yes)
@@ -19076,7 +19076,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_1_SRC"
+	(global_label "Y_LINE1_SRC"
 		(shape passive)
 		(at 877.57 93.98 180)
 		(fields_autoplaced yes)
@@ -19100,7 +19100,7 @@
 			)
 		)
 	)
-	(global_label "A27_A9_BUF"
+	(global_label "SEQ_A_BUF"
 		(shape passive)
 		(at 201.93 393.7 180)
 		(fields_autoplaced yes)
@@ -19124,7 +19124,7 @@
 			)
 		)
 	)
-	(global_label "A57_LINE2_2"
+	(global_label "Y_LINE2"
 		(shape passive)
 		(at 890.27 104.14 0)
 		(fields_autoplaced yes)
@@ -19148,7 +19148,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_3_SRC"
+	(global_label "X_LINE3_SRC"
 		(shape passive)
 		(at 575.31 132.08 180)
 		(fields_autoplaced yes)
@@ -19172,7 +19172,7 @@
 			)
 		)
 	)
-	(global_label "A24_CYC_START"
+	(global_label "CYCLE_START"
 		(shape passive)
 		(at 330.2 534.67 180)
 		(fields_autoplaced yes)
@@ -19196,7 +19196,7 @@
 			)
 		)
 	)
-	(global_label "A21_ADR2_G1_IN"
+	(global_label "ADDR_Y_G1"
 		(shape passive)
 		(at 101.6 170.18 180)
 		(fields_autoplaced yes)
@@ -19220,7 +19220,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_5_SRC"
+	(global_label "X_LINE5_SRC"
 		(shape passive)
 		(at 575.31 93.98 180)
 		(fields_autoplaced yes)
@@ -19244,7 +19244,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L6_N"
+	(global_label "Y_LINE6_SEL_N"
 		(shape passive)
 		(at 740.41 45.72 180)
 		(fields_autoplaced yes)
@@ -19268,7 +19268,7 @@
 			)
 		)
 	)
-	(global_label "A37_GRP1_3_SRC"
+	(global_label "X_GRP3_SRC"
 		(shape passive)
 		(at 955.04 38.1 180)
 		(fields_autoplaced yes)
@@ -19292,7 +19292,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L5_N"
+	(global_label "Y_LINE5_SEL_N"
 		(shape passive)
 		(at 659.13 48.26 180)
 		(fields_autoplaced yes)
@@ -19316,7 +19316,7 @@
 			)
 		)
 	)
-	(global_label "A53_LINE2_6"
+	(global_label "Y_LINE6"
 		(shape passive)
 		(at 890.27 55.88 0)
 		(fields_autoplaced yes)
@@ -19340,7 +19340,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L6_N"
+	(global_label "X_LINE6_SEL_N"
 		(shape passive)
 		(at 246.38 127 0)
 		(fields_autoplaced yes)
@@ -19364,7 +19364,7 @@
 			)
 		)
 	)
-	(global_label "A40_GRP1_0_SRC"
+	(global_label "X_GRP0_SRC"
 		(shape passive)
 		(at 955.04 53.34 180)
 		(fields_autoplaced yes)
@@ -19388,7 +19388,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_2_SRC"
+	(global_label "Y_LINE2_SRC"
 		(shape passive)
 		(at 681.99 83.82 0)
 		(fields_autoplaced yes)
@@ -19412,7 +19412,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G0_N"
+	(global_label "X_GRP0_SEL_N"
 		(shape passive)
 		(at 435.61 35.56 180)
 		(fields_autoplaced yes)
@@ -19436,7 +19436,7 @@
 			)
 		)
 	)
-	(global_label "A46_LINE1_5"
+	(global_label "X_LINE5"
 		(shape passive)
 		(at 379.73 93.98 0)
 		(fields_autoplaced yes)
@@ -19460,7 +19460,7 @@
 			)
 		)
 	)
-	(global_label "A56_LINE2_3"
+	(global_label "Y_LINE3"
 		(shape passive)
 		(at 952.5 134.62 180)
 		(fields_autoplaced yes)
@@ -19484,7 +19484,7 @@
 			)
 		)
 	)
-	(global_label "A19_ADR2_L0_IN"
+	(global_label "ADDR_Y_L0"
 		(shape passive)
 		(at 101.6 167.64 180)
 		(fields_autoplaced yes)
@@ -19508,7 +19508,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_7_SRC"
+	(global_label "X_LINE7_SRC"
 		(shape passive)
 		(at 379.73 86.36 0)
 		(fields_autoplaced yes)
@@ -19580,7 +19580,7 @@
 			)
 		)
 	)
-	(global_label "S1_IC1_IC7"
+	(global_label "READ_STROBE_X_SRC_N"
 		(shape passive)
 		(at 563.88 633.73 0)
 		(fields_autoplaced yes)
@@ -19604,7 +19604,7 @@
 			)
 		)
 	)
-	(global_label "A61_GRP2_3_SRC"
+	(global_label "Y_GRP3_SRC"
 		(shape passive)
 		(at 955.04 160.02 180)
 		(fields_autoplaced yes)
@@ -19652,7 +19652,7 @@
 			)
 		)
 	)
-	(global_label "A52_LINE2_7"
+	(global_label "Y_LINE7"
 		(shape passive)
 		(at 952.5 114.3 180)
 		(fields_autoplaced yes)
@@ -19676,7 +19676,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_1_SRC"
+	(global_label "X_LINE1_SRC"
 		(shape passive)
 		(at 575.31 142.24 180)
 		(fields_autoplaced yes)
@@ -19700,7 +19700,7 @@
 			)
 		)
 	)
-	(global_label "A58_LINE2_1"
+	(global_label "Y_LINE1"
 		(shape passive)
 		(at 681.99 93.98 0)
 		(fields_autoplaced yes)
@@ -19748,7 +19748,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 659.13 50.8 180)
 		(fields_autoplaced yes)
@@ -19772,7 +19772,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_3_SRC"
+	(global_label "Y_LINE3_SRC"
 		(shape passive)
 		(at 681.99 86.36 0)
 		(fields_autoplaced yes)
@@ -19796,7 +19796,7 @@
 			)
 		)
 	)
-	(global_label "A25_IC34_A1"
+	(global_label "WRITE_EN_N_OR_CYCLE"
 		(shape passive)
 		(at 204.47 424.18 180)
 		(fields_autoplaced yes)
@@ -19820,7 +19820,7 @@
 			)
 		)
 	)
-	(global_label "A62_GRP2_2_SNK"
+	(global_label "Y_GRP2_SNK"
 		(shape passive)
 		(at 760.73 137.16 0)
 		(fields_autoplaced yes)
@@ -19844,7 +19844,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G3_N"
+	(global_label "X_GRP3_SEL_N"
 		(shape passive)
 		(at 435.61 48.26 180)
 		(fields_autoplaced yes)
@@ -19868,7 +19868,7 @@
 			)
 		)
 	)
-	(global_label "A50_LINE1_1"
+	(global_label "X_LINE1"
 		(shape passive)
 		(at 952.5 104.14 180)
 		(fields_autoplaced yes)
@@ -19892,7 +19892,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_G0"
+	(global_label "ADDR_Y_G0_LATCHED"
 		(shape passive)
 		(at 132.08 172.72 0)
 		(fields_autoplaced yes)
@@ -19940,7 +19940,7 @@
 			)
 		)
 	)
-	(global_label "A65_GRP2_1_SRC"
+	(global_label "Y_GRP1_SRC"
 		(shape passive)
 		(at 955.04 180.34 180)
 		(fields_autoplaced yes)
@@ -19964,7 +19964,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G0_N"
+	(global_label "X_GRP0_SEL_N"
 		(shape passive)
 		(at 356.87 45.72 180)
 		(fields_autoplaced yes)
@@ -19988,7 +19988,7 @@
 			)
 		)
 	)
-	(global_label "A66_GRP2_0_SNK"
+	(global_label "Y_GRP0_SNK"
 		(shape passive)
 		(at 681.99 137.16 0)
 		(fields_autoplaced yes)
@@ -20012,7 +20012,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L1_N"
+	(global_label "Y_LINE1_SEL_N"
 		(shape passive)
 		(at 246.38 177.8 0)
 		(fields_autoplaced yes)
@@ -20036,7 +20036,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L0_N"
+	(global_label "Y_LINE0_SEL_N"
 		(shape passive)
 		(at 740.41 81.28 180)
 		(fields_autoplaced yes)
@@ -20084,7 +20084,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L3_N"
+	(global_label "X_LINE3_SEL_N"
 		(shape passive)
 		(at 435.61 139.7 180)
 		(fields_autoplaced yes)
@@ -20108,7 +20108,7 @@
 			)
 		)
 	)
-	(global_label "A72_IC18_Q_N"
+	(global_label "VALID_PULSE_N"
 		(shape passive)
 		(at 960.12 215.9 180)
 		(fields_autoplaced yes)
@@ -20132,7 +20132,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 356.87 96.52 180)
 		(fields_autoplaced yes)
@@ -20156,7 +20156,7 @@
 			)
 		)
 	)
-	(global_label "A1_TRIG_B1"
+	(global_label "MODULE_SEL_BUF"
 		(shape passive)
 		(at 440.69 524.51 180)
 		(fields_autoplaced yes)
@@ -20180,7 +20180,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_L0"
+	(global_label "ADDR_X_L0_LATCHED"
 		(shape passive)
 		(at 215.9 111.76 180)
 		(fields_autoplaced yes)
@@ -20204,7 +20204,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_L0"
+	(global_label "ADDR_Y_L0_LATCHED"
 		(shape passive)
 		(at 132.08 167.64 0)
 		(fields_autoplaced yes)
@@ -20228,7 +20228,7 @@
 			)
 		)
 	)
-	(global_label "A72_IC18_Q_N"
+	(global_label "VALID_PULSE_N"
 		(shape passive)
 		(at 701.04 675.64 0)
 		(fields_autoplaced yes)
@@ -20252,7 +20252,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 740.41 86.36 180)
 		(fields_autoplaced yes)
@@ -20276,7 +20276,7 @@
 			)
 		)
 	)
-	(global_label "A71_DL2_OUT"
+	(global_label "VALID_PULSE_DLY"
 		(shape passive)
 		(at 701.04 662.94 0)
 		(fields_autoplaced yes)
@@ -20300,7 +20300,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L6_N"
+	(global_label "X_LINE6_SEL_N"
 		(shape passive)
 		(at 356.87 81.28 180)
 		(fields_autoplaced yes)
@@ -20324,7 +20324,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G2_N"
+	(global_label "X_GRP2_SEL_N"
 		(shape passive)
 		(at 435.61 45.72 180)
 		(fields_autoplaced yes)
@@ -20348,7 +20348,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 356.87 132.08 180)
 		(fields_autoplaced yes)
@@ -20372,7 +20372,7 @@
 			)
 		)
 	)
-	(global_label "A55_LINE2_4"
+	(global_label "Y_LINE4"
 		(shape passive)
 		(at 952.5 129.54 180)
 		(fields_autoplaced yes)
@@ -20396,7 +20396,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_0_SRC"
+	(global_label "Y_LINE0_SRC"
 		(shape passive)
 		(at 877.57 114.3 180)
 		(fields_autoplaced yes)
@@ -20444,7 +20444,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_L2"
+	(global_label "ADDR_X_L2_LATCHED"
 		(shape passive)
 		(at 215.9 116.84 180)
 		(fields_autoplaced yes)
@@ -20468,7 +20468,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_2_SRC"
+	(global_label "X_LINE2_SRC"
 		(shape passive)
 		(at 379.73 129.54 0)
 		(fields_autoplaced yes)
@@ -20492,7 +20492,7 @@
 			)
 		)
 	)
-	(global_label "A51_LINE1_0"
+	(global_label "X_LINE0"
 		(shape passive)
 		(at 588.01 162.56 0)
 		(fields_autoplaced yes)
@@ -20540,7 +20540,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L7_N"
+	(global_label "X_LINE7_SEL_N"
 		(shape passive)
 		(at 246.38 129.54 0)
 		(fields_autoplaced yes)
@@ -20588,7 +20588,7 @@
 			)
 		)
 	)
-	(global_label "A9_SEL"
+	(global_label "SEQ_A"
 		(shape passive)
 		(at 198.12 403.86 180)
 		(fields_autoplaced yes)
@@ -20612,7 +20612,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L2_N"
+	(global_label "X_LINE2_SEL_N"
 		(shape passive)
 		(at 246.38 116.84 0)
 		(fields_autoplaced yes)
@@ -20636,7 +20636,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G1_N"
+	(global_label "X_GRP1_SEL_N"
 		(shape passive)
 		(at 246.38 50.8 0)
 		(fields_autoplaced yes)
@@ -20660,7 +20660,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_G1"
+	(global_label "ADDR_X_G1_LATCHED"
 		(shape passive)
 		(at 132.08 50.8 0)
 		(fields_autoplaced yes)
@@ -20684,7 +20684,7 @@
 			)
 		)
 	)
-	(global_label "A17_ADR1_G1_IN"
+	(global_label "ADDR_X_G1"
 		(shape passive)
 		(at 20.32 114.3 0)
 		(fields_autoplaced yes)
@@ -20708,7 +20708,7 @@
 			)
 		)
 	)
-	(global_label "A48_LINE1_3"
+	(global_label "X_LINE3"
 		(shape passive)
 		(at 588.01 132.08 0)
 		(fields_autoplaced yes)
@@ -20732,7 +20732,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L4_N"
+	(global_label "X_LINE4_SEL_N"
 		(shape passive)
 		(at 356.87 91.44 180)
 		(fields_autoplaced yes)
@@ -20756,7 +20756,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G0_N"
+	(global_label "X_GRP0_SEL_N"
 		(shape passive)
 		(at 246.38 48.26 0)
 		(fields_autoplaced yes)
@@ -20780,7 +20780,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_L0"
+	(global_label "ADDR_Y_L0_LATCHED"
 		(shape passive)
 		(at 215.9 175.26 180)
 		(fields_autoplaced yes)
@@ -20804,7 +20804,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_L1"
+	(global_label "ADDR_Y_L1_LATCHED"
 		(shape passive)
 		(at 215.9 177.8 180)
 		(fields_autoplaced yes)
@@ -20852,7 +20852,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 435.61 96.52 180)
 		(fields_autoplaced yes)
@@ -20876,7 +20876,7 @@
 			)
 		)
 	)
-	(global_label "A47_LINE1_4"
+	(global_label "X_LINE4"
 		(shape passive)
 		(at 379.73 91.44 0)
 		(fields_autoplaced yes)
@@ -20900,7 +20900,7 @@
 			)
 		)
 	)
-	(global_label "ADR2_L2"
+	(global_label "ADDR_Y_L2_LATCHED"
 		(shape passive)
 		(at 132.08 114.3 0)
 		(fields_autoplaced yes)
@@ -20924,7 +20924,7 @@
 			)
 		)
 	)
-	(global_label "A45_LINE1_6"
+	(global_label "X_LINE6"
 		(shape passive)
 		(at 588.01 104.14 0)
 		(fields_autoplaced yes)
@@ -20948,7 +20948,7 @@
 			)
 		)
 	)
-	(global_label "A54_LINE2_5"
+	(global_label "Y_LINE5"
 		(shape passive)
 		(at 890.27 45.72 0)
 		(fields_autoplaced yes)
@@ -20972,7 +20972,7 @@
 			)
 		)
 	)
-	(global_label "A39_GRP1_1_SRC"
+	(global_label "X_GRP1_SRC"
 		(shape passive)
 		(at 458.47 40.64 0)
 		(fields_autoplaced yes)
@@ -20996,7 +20996,7 @@
 			)
 		)
 	)
-	(global_label "A61_GRP2_3_SRC"
+	(global_label "Y_GRP3_SRC"
 		(shape passive)
 		(at 681.99 132.08 0)
 		(fields_autoplaced yes)
@@ -21020,7 +21020,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G1_N"
+	(global_label "X_GRP1_SEL_N"
 		(shape passive)
 		(at 435.61 38.1 180)
 		(fields_autoplaced yes)
@@ -21044,7 +21044,7 @@
 			)
 		)
 	)
-	(global_label "A47_LINE1_4"
+	(global_label "X_LINE4"
 		(shape passive)
 		(at 952.5 88.9 180)
 		(fields_autoplaced yes)
@@ -21068,7 +21068,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L0_N"
+	(global_label "Y_LINE0_SEL_N"
 		(shape passive)
 		(at 659.13 91.44 180)
 		(fields_autoplaced yes)
@@ -21092,7 +21092,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_6_SRC"
+	(global_label "X_LINE6_SRC"
 		(shape passive)
 		(at 379.73 83.82 0)
 		(fields_autoplaced yes)
@@ -21116,7 +21116,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 659.13 40.64 180)
 		(fields_autoplaced yes)
@@ -21140,7 +21140,7 @@
 			)
 		)
 	)
-	(global_label "A23_CYC_Q_N"
+	(global_label "CYCLE_BUSY_N"
 		(shape passive)
 		(at 20.32 144.78 0)
 		(fields_autoplaced yes)
@@ -21188,7 +21188,7 @@
 			)
 		)
 	)
-	(global_label "A67_GRP2_0_SRC"
+	(global_label "Y_GRP0_SRC"
 		(shape passive)
 		(at 760.73 129.54 0)
 		(fields_autoplaced yes)
@@ -21260,7 +21260,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_4_SRC"
+	(global_label "X_LINE4_SRC"
 		(shape passive)
 		(at 575.31 114.3 180)
 		(fields_autoplaced yes)
@@ -21284,7 +21284,7 @@
 			)
 		)
 	)
-	(global_label "A21_ADR2_G1_IN"
+	(global_label "ADDR_Y_G1"
 		(shape passive)
 		(at 20.32 134.62 0)
 		(fields_autoplaced yes)
@@ -21332,7 +21332,7 @@
 			)
 		)
 	)
-	(global_label "A5_IC36_START_IN"
+	(global_label "WRITE_EN_N"
 		(shape passive)
 		(at 20.32 53.34 0)
 		(fields_autoplaced yes)
@@ -21356,7 +21356,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_1_SRC"
+	(global_label "X_LINE1_SRC"
 		(shape passive)
 		(at 458.47 132.08 0)
 		(fields_autoplaced yes)
@@ -21380,7 +21380,7 @@
 			)
 		)
 	)
-	(global_label "A46_LINE1_5"
+	(global_label "X_LINE5"
 		(shape passive)
 		(at 952.5 83.82 180)
 		(fields_autoplaced yes)
@@ -21404,7 +21404,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L7_N"
+	(global_label "Y_LINE7_SEL_N"
 		(shape passive)
 		(at 740.41 48.26 180)
 		(fields_autoplaced yes)
@@ -21452,7 +21452,7 @@
 			)
 		)
 	)
-	(global_label "A25_IC34_A1"
+	(global_label "WRITE_EN_N_OR_CYCLE"
 		(shape passive)
 		(at 20.32 154.94 0)
 		(fields_autoplaced yes)
@@ -21476,7 +21476,7 @@
 			)
 		)
 	)
-	(global_label "A18_ADR1_G0_IN"
+	(global_label "ADDR_X_G0"
 		(shape passive)
 		(at 20.32 119.38 0)
 		(fields_autoplaced yes)
@@ -21524,7 +21524,7 @@
 			)
 		)
 	)
-	(global_label "A9_SEL"
+	(global_label "SEQ_A"
 		(shape passive)
 		(at 20.32 73.66 0)
 		(fields_autoplaced yes)
@@ -21548,7 +21548,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L3_N"
+	(global_label "Y_LINE3_SEL_N"
 		(shape passive)
 		(at 740.41 93.98 180)
 		(fields_autoplaced yes)
@@ -21572,7 +21572,7 @@
 			)
 		)
 	)
-	(global_label "A18_ADR1_G0_IN"
+	(global_label "ADDR_X_G0"
 		(shape passive)
 		(at 101.6 48.26 180)
 		(fields_autoplaced yes)
@@ -21596,7 +21596,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_5_SRC"
+	(global_label "X_LINE5_SRC"
 		(shape passive)
 		(at 458.47 86.36 0)
 		(fields_autoplaced yes)
@@ -21620,7 +21620,7 @@
 			)
 		)
 	)
-	(global_label "A38_GRP1_1_SNK"
+	(global_label "X_GRP1_SNK"
 		(shape passive)
 		(at 955.04 43.18 180)
 		(fields_autoplaced yes)
@@ -21644,7 +21644,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_2_SRC"
+	(global_label "X_LINE2_SRC"
 		(shape passive)
 		(at 575.31 152.4 180)
 		(fields_autoplaced yes)
@@ -21692,7 +21692,7 @@
 			)
 		)
 	)
-	(global_label "A1_TRIG_B1"
+	(global_label "MODULE_SEL_BUF"
 		(shape passive)
 		(at 320.04 532.13 180)
 		(fields_autoplaced yes)
@@ -21716,7 +21716,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L3_N"
+	(global_label "X_LINE3_SEL_N"
 		(shape passive)
 		(at 246.38 119.38 0)
 		(fields_autoplaced yes)
@@ -21740,7 +21740,7 @@
 			)
 		)
 	)
-	(global_label "A15_ADR1_L1_IN"
+	(global_label "ADDR_X_L1"
 		(shape passive)
 		(at 101.6 109.22 180)
 		(fields_autoplaced yes)
@@ -21764,7 +21764,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_7_SRC"
+	(global_label "Y_LINE7_SRC"
 		(shape passive)
 		(at 877.57 35.56 180)
 		(fields_autoplaced yes)
@@ -21788,7 +21788,7 @@
 			)
 		)
 	)
-	(global_label "A14_ADR2_L2_IN"
+	(global_label "ADDR_Y_L2"
 		(shape passive)
 		(at 20.32 99.06 0)
 		(fields_autoplaced yes)
@@ -21836,7 +21836,7 @@
 			)
 		)
 	)
-	(global_label "A39_GRP1_1_SRC"
+	(global_label "X_GRP1_SRC"
 		(shape passive)
 		(at 955.04 48.26 180)
 		(fields_autoplaced yes)
@@ -21860,7 +21860,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G3_N"
+	(global_label "Y_GRP3_SEL_N"
 		(shape passive)
 		(at 302.26 55.88 0)
 		(fields_autoplaced yes)
@@ -21884,7 +21884,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L7_N"
+	(global_label "X_LINE7_SEL_N"
 		(shape passive)
 		(at 435.61 93.98 180)
 		(fields_autoplaced yes)
@@ -21956,7 +21956,7 @@
 			)
 		)
 	)
-	(global_label "A53_LINE2_6"
+	(global_label "Y_LINE6"
 		(shape passive)
 		(at 952.5 119.38 180)
 		(fields_autoplaced yes)
@@ -21980,7 +21980,7 @@
 			)
 		)
 	)
-	(global_label "A37_GRP1_3_SRC"
+	(global_label "X_GRP3_SRC"
 		(shape passive)
 		(at 379.73 40.64 0)
 		(fields_autoplaced yes)
@@ -22004,7 +22004,7 @@
 			)
 		)
 	)
-	(global_label "A7_DL1_END"
+	(global_label "READ_PULSE_DLY"
 		(shape passive)
 		(at 20.32 63.5 0)
 		(fields_autoplaced yes)
@@ -22052,7 +22052,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L1_N"
+	(global_label "X_LINE1_SEL_N"
 		(shape passive)
 		(at 356.87 139.7 180)
 		(fields_autoplaced yes)
@@ -22076,7 +22076,7 @@
 			)
 		)
 	)
-	(global_label "A31_A68_VTIM_FEED"
+	(global_label "VIN_HIGH"
 		(shape passive)
 		(at 20.32 185.42 0)
 		(fields_autoplaced yes)
@@ -22100,7 +22100,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L4_N"
+	(global_label "X_LINE4_SEL_N"
 		(shape passive)
 		(at 435.61 81.28 180)
 		(fields_autoplaced yes)
@@ -22124,7 +22124,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_G0"
+	(global_label "ADDR_X_G0_LATCHED"
 		(shape passive)
 		(at 215.9 48.26 180)
 		(fields_autoplaced yes)
@@ -22148,7 +22148,7 @@
 			)
 		)
 	)
-	(global_label "A42_GRP1_2_SRC"
+	(global_label "X_GRP2_SRC"
 		(shape passive)
 		(at 955.04 63.5 180)
 		(fields_autoplaced yes)
@@ -22172,7 +22172,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G1_N"
+	(global_label "Y_GRP1_SEL_N"
 		(shape passive)
 		(at 737.87 129.54 180)
 		(fields_autoplaced yes)
@@ -22196,7 +22196,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 435.61 50.8 180)
 		(fields_autoplaced yes)
@@ -22220,7 +22220,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G2_N"
+	(global_label "Y_GRP2_SEL_N"
 		(shape passive)
 		(at 737.87 137.16 180)
 		(fields_autoplaced yes)
@@ -22244,7 +22244,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L1_N"
+	(global_label "Y_LINE1_SEL_N"
 		(shape passive)
 		(at 659.13 93.98 180)
 		(fields_autoplaced yes)
@@ -22268,7 +22268,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L2_N"
+	(global_label "Y_LINE2_SEL_N"
 		(shape passive)
 		(at 659.13 81.28 180)
 		(fields_autoplaced yes)
@@ -22292,7 +22292,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G1_N"
+	(global_label "X_GRP1_SEL_N"
 		(shape passive)
 		(at 356.87 48.26 180)
 		(fields_autoplaced yes)
@@ -22316,7 +22316,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 269.24 461.01 0)
 		(fields_autoplaced yes)
@@ -22340,7 +22340,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L6_N"
+	(global_label "X_LINE6_SEL_N"
 		(shape passive)
 		(at 435.61 91.44 180)
 		(fields_autoplaced yes)
@@ -22364,7 +22364,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G0_N"
+	(global_label "Y_GRP0_SEL_N"
 		(shape passive)
 		(at 302.26 48.26 0)
 		(fields_autoplaced yes)
@@ -22388,7 +22388,7 @@
 			)
 		)
 	)
-	(global_label "A65_GRP2_1_SRC"
+	(global_label "Y_GRP1_SRC"
 		(shape passive)
 		(at 760.73 132.08 0)
 		(fields_autoplaced yes)
@@ -22412,7 +22412,7 @@
 			)
 		)
 	)
-	(global_label "A58_LINE2_1"
+	(global_label "Y_LINE1"
 		(shape passive)
 		(at 952.5 144.78 180)
 		(fields_autoplaced yes)
@@ -22436,7 +22436,7 @@
 			)
 		)
 	)
-	(global_label "A44_LINE1_7"
+	(global_label "X_LINE7"
 		(shape passive)
 		(at 458.47 93.98 0)
 		(fields_autoplaced yes)
@@ -22460,7 +22460,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L6_N"
+	(global_label "Y_LINE6_SEL_N"
 		(shape passive)
 		(at 659.13 35.56 180)
 		(fields_autoplaced yes)
@@ -22484,7 +22484,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 356.87 50.8 180)
 		(fields_autoplaced yes)
@@ -22508,7 +22508,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L5_N"
+	(global_label "X_LINE5_SEL_N"
 		(shape passive)
 		(at 435.61 83.82 180)
 		(fields_autoplaced yes)
@@ -22556,7 +22556,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L7_N"
+	(global_label "Y_LINE7_SEL_N"
 		(shape passive)
 		(at 659.13 38.1 180)
 		(fields_autoplaced yes)
@@ -22580,7 +22580,7 @@
 			)
 		)
 	)
-	(global_label "A13_ADR1_L0_IN"
+	(global_label "ADDR_X_L0"
 		(shape passive)
 		(at 101.6 111.76 180)
 		(fields_autoplaced yes)
@@ -22604,7 +22604,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 737.87 132.08 180)
 		(fields_autoplaced yes)
@@ -22628,7 +22628,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_4_SRC"
+	(global_label "Y_LINE4_SRC"
 		(shape passive)
 		(at 877.57 66.04 180)
 		(fields_autoplaced yes)
@@ -22652,7 +22652,7 @@
 			)
 		)
 	)
-	(global_label "A59_LINE2_0"
+	(global_label "Y_LINE0"
 		(shape passive)
 		(at 681.99 91.44 0)
 		(fields_autoplaced yes)
@@ -22676,7 +22676,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 435.61 132.08 180)
 		(fields_autoplaced yes)
@@ -22700,7 +22700,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 435.61 142.24 180)
 		(fields_autoplaced yes)
@@ -22724,7 +22724,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_5_SRC"
+	(global_label "Y_LINE5_SRC"
 		(shape passive)
 		(at 877.57 45.72 180)
 		(fields_autoplaced yes)
@@ -22748,7 +22748,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L7_N"
+	(global_label "X_LINE7_SEL_N"
 		(shape passive)
 		(at 356.87 83.82 180)
 		(fields_autoplaced yes)
@@ -22772,7 +22772,7 @@
 			)
 		)
 	)
-	(global_label "A51_LINE1_0"
+	(global_label "X_LINE0"
 		(shape passive)
 		(at 952.5 109.22 180)
 		(fields_autoplaced yes)
@@ -22796,7 +22796,7 @@
 			)
 		)
 	)
-	(global_label "A51_LINE1_0"
+	(global_label "X_LINE0"
 		(shape passive)
 		(at 379.73 137.16 0)
 		(fields_autoplaced yes)
@@ -22820,7 +22820,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L5_N"
+	(global_label "Y_LINE5_SEL_N"
 		(shape passive)
 		(at 246.38 187.96 0)
 		(fields_autoplaced yes)
@@ -22844,7 +22844,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G3_N"
+	(global_label "X_GRP3_SEL_N"
 		(shape passive)
 		(at 356.87 38.1 180)
 		(fields_autoplaced yes)
@@ -22868,7 +22868,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G2_N"
+	(global_label "Y_GRP2_SEL_N"
 		(shape passive)
 		(at 659.13 127 180)
 		(fields_autoplaced yes)
@@ -22892,7 +22892,7 @@
 			)
 		)
 	)
-	(global_label "A49_LINE1_2"
+	(global_label "X_LINE2"
 		(shape passive)
 		(at 952.5 99.06 180)
 		(fields_autoplaced yes)
@@ -22940,7 +22940,7 @@
 			)
 		)
 	)
-	(global_label "A63_GRP2_2_SRC"
+	(global_label "Y_GRP2_SRC"
 		(shape passive)
 		(at 681.99 129.54 0)
 		(fields_autoplaced yes)
@@ -22964,7 +22964,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_4_SRC"
+	(global_label "X_LINE4_SRC"
 		(shape passive)
 		(at 458.47 83.82 0)
 		(fields_autoplaced yes)
@@ -23012,7 +23012,7 @@
 			)
 		)
 	)
-	(global_label "A10_SEL"
+	(global_label "SEQ_B"
 		(shape passive)
 		(at 20.32 78.74 0)
 		(fields_autoplaced yes)
@@ -23036,7 +23036,7 @@
 			)
 		)
 	)
-	(global_label "A1_TRIG_B1"
+	(global_label "MODULE_SEL_BUF"
 		(shape passive)
 		(at 20.32 33.02 0)
 		(fields_autoplaced yes)
@@ -23060,7 +23060,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 659.13 142.24 180)
 		(fields_autoplaced yes)
@@ -23084,7 +23084,7 @@
 			)
 		)
 	)
-	(global_label "A6_IC31_START_IN"
+	(global_label "READ_EN_N"
 		(shape passive)
 		(at 132.08 549.91 180)
 		(fields_autoplaced yes)
@@ -23132,7 +23132,7 @@
 			)
 		)
 	)
-	(global_label "A70_IC18_EN"
+	(global_label "DATA_FROM_EDGE_BUF"
 		(shape passive)
 		(at 960.12 205.74 180)
 		(fields_autoplaced yes)
@@ -23156,7 +23156,7 @@
 			)
 		)
 	)
-	(global_label "A54_LINE2_5"
+	(global_label "Y_LINE5"
 		(shape passive)
 		(at 681.99 48.26 0)
 		(fields_autoplaced yes)
@@ -23180,7 +23180,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L3_N"
+	(global_label "Y_LINE3_SEL_N"
 		(shape passive)
 		(at 659.13 83.82 180)
 		(fields_autoplaced yes)
@@ -23204,7 +23204,7 @@
 			)
 		)
 	)
-	(global_label "A40_GRP1_0_SRC"
+	(global_label "X_GRP0_SRC"
 		(shape passive)
 		(at 458.47 38.1 0)
 		(fields_autoplaced yes)
@@ -23300,7 +23300,7 @@
 			)
 		)
 	)
-	(global_label "A71_DL2_OUT"
+	(global_label "VALID_PULSE_DLY"
 		(shape passive)
 		(at 960.12 210.82 180)
 		(fields_autoplaced yes)
@@ -23324,7 +23324,7 @@
 			)
 		)
 	)
-	(global_label "A14_ADR2_L2_IN"
+	(global_label "ADDR_Y_L2"
 		(shape passive)
 		(at 101.6 114.3 180)
 		(fields_autoplaced yes)
@@ -23348,7 +23348,7 @@
 			)
 		)
 	)
-	(global_label "A23_CYC_Q_N"
+	(global_label "CYCLE_BUSY_N"
 		(shape passive)
 		(at 128.27 565.15 180)
 		(fields_autoplaced yes)
@@ -23372,7 +23372,7 @@
 			)
 		)
 	)
-	(global_label "A36_GRP1_3_SNK"
+	(global_label "X_GRP3_SNK"
 		(shape passive)
 		(at 458.47 48.26 0)
 		(fields_autoplaced yes)
@@ -23396,7 +23396,7 @@
 			)
 		)
 	)
-	(global_label "A22_ADR2_G0_IN"
+	(global_label "ADDR_Y_G0"
 		(shape passive)
 		(at 20.32 139.7 0)
 		(fields_autoplaced yes)
@@ -23420,7 +23420,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 659.13 86.36 180)
 		(fields_autoplaced yes)
@@ -23444,7 +23444,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_B"
+	(global_label "READ_STROBE_N"
 		(shape passive)
 		(at 659.13 96.52 180)
 		(fields_autoplaced yes)
@@ -23468,7 +23468,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L1_N"
+	(global_label "X_LINE1_SEL_N"
 		(shape passive)
 		(at 435.61 129.54 180)
 		(fields_autoplaced yes)
@@ -23492,7 +23492,7 @@
 			)
 		)
 	)
-	(global_label "A53_LINE2_6"
+	(global_label "Y_LINE6"
 		(shape passive)
 		(at 763.27 45.72 0)
 		(fields_autoplaced yes)
@@ -23516,7 +23516,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L5_N"
+	(global_label "X_LINE5_SEL_N"
 		(shape passive)
 		(at 246.38 124.46 0)
 		(fields_autoplaced yes)
@@ -23540,7 +23540,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_L1"
+	(global_label "ADDR_X_L1_LATCHED"
 		(shape passive)
 		(at 132.08 109.22 0)
 		(fields_autoplaced yes)
@@ -23564,7 +23564,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_0_SRC"
+	(global_label "Y_LINE0_SRC"
 		(shape passive)
 		(at 763.27 83.82 0)
 		(fields_autoplaced yes)
@@ -23588,7 +23588,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_6_SRC"
+	(global_label "Y_LINE6_SRC"
 		(shape passive)
 		(at 877.57 55.88 180)
 		(fields_autoplaced yes)
@@ -23636,7 +23636,7 @@
 			)
 		)
 	)
-	(global_label "STROBE_A"
+	(global_label "WRITE_STROBE_N"
 		(shape passive)
 		(at 737.87 142.24 180)
 		(fields_autoplaced yes)
@@ -23660,7 +23660,7 @@
 			)
 		)
 	)
-	(global_label "A57_LINE2_2"
+	(global_label "Y_LINE2"
 		(shape passive)
 		(at 952.5 139.7 180)
 		(fields_autoplaced yes)
@@ -23684,7 +23684,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_G3_N"
+	(global_label "X_GRP3_SEL_N"
 		(shape passive)
 		(at 246.38 55.88 0)
 		(fields_autoplaced yes)
@@ -23708,7 +23708,7 @@
 			)
 		)
 	)
-	(global_label "A31_A68_VTIM_FEED"
+	(global_label "VIN_HIGH"
 		(shape passive)
 		(at 960.12 195.58 180)
 		(fields_autoplaced yes)
@@ -23732,7 +23732,7 @@
 			)
 		)
 	)
-	(global_label "A59_LINE2_0"
+	(global_label "Y_LINE0"
 		(shape passive)
 		(at 952.5 149.86 180)
 		(fields_autoplaced yes)
@@ -23756,7 +23756,7 @@
 			)
 		)
 	)
-	(global_label "A4_TRIG_IN"
+	(global_label "MODULE_SEL"
 		(shape passive)
 		(at 440.69 542.29 180)
 		(fields_autoplaced yes)
@@ -23780,7 +23780,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_G3_N"
+	(global_label "Y_GRP3_SEL_N"
 		(shape passive)
 		(at 659.13 129.54 180)
 		(fields_autoplaced yes)
@@ -23804,7 +23804,7 @@
 			)
 		)
 	)
-	(global_label "A5_IC36_START_IN"
+	(global_label "WRITE_EN_N"
 		(shape passive)
 		(at 132.08 524.51 180)
 		(fields_autoplaced yes)
@@ -23828,7 +23828,7 @@
 			)
 		)
 	)
-	(global_label "A70_IC18_EN"
+	(global_label "DATA_FROM_EDGE_BUF"
 		(shape passive)
 		(at 504.19 652.78 180)
 		(fields_autoplaced yes)
@@ -23876,7 +23876,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_3_SRC"
+	(global_label "X_LINE3_SRC"
 		(shape passive)
 		(at 379.73 132.08 0)
 		(fields_autoplaced yes)
@@ -23900,7 +23900,7 @@
 			)
 		)
 	)
-	(global_label "A64_GRP2_1_SNK"
+	(global_label "Y_GRP1_SNK"
 		(shape passive)
 		(at 955.04 175.26 180)
 		(fields_autoplaced yes)
@@ -23924,7 +23924,7 @@
 			)
 		)
 	)
-	(global_label "ADR1_G1"
+	(global_label "ADDR_X_G1_LATCHED"
 		(shape passive)
 		(at 215.9 50.8 180)
 		(fields_autoplaced yes)
@@ -23948,7 +23948,7 @@
 			)
 		)
 	)
-	(global_label "A59_LINE2_0"
+	(global_label "Y_LINE0"
 		(shape passive)
 		(at 890.27 114.3 0)
 		(fields_autoplaced yes)
@@ -23996,7 +23996,7 @@
 			)
 		)
 	)
-	(global_label "A45_LINE1_6"
+	(global_label "X_LINE6"
 		(shape passive)
 		(at 952.5 78.74 180)
 		(fields_autoplaced yes)
@@ -24020,7 +24020,7 @@
 			)
 		)
 	)
-	(global_label "A38_GRP1_1_SNK"
+	(global_label "X_GRP1_SNK"
 		(shape passive)
 		(at 379.73 48.26 0)
 		(fields_autoplaced yes)
@@ -24068,7 +24068,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L4_N"
+	(global_label "Y_LINE4_SEL_N"
 		(shape passive)
 		(at 740.41 35.56 180)
 		(fields_autoplaced yes)
@@ -24092,7 +24092,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L7_N"
+	(global_label "Y_LINE7_SEL_N"
 		(shape passive)
 		(at 246.38 193.04 0)
 		(fields_autoplaced yes)
@@ -24116,7 +24116,7 @@
 			)
 		)
 	)
-	(global_label "SEL1_L0_N"
+	(global_label "X_LINE0_SEL_N"
 		(shape passive)
 		(at 435.61 127 180)
 		(fields_autoplaced yes)
@@ -24140,7 +24140,7 @@
 			)
 		)
 	)
-	(global_label "A20_ADR2_L1_IN"
+	(global_label "ADDR_Y_L1"
 		(shape passive)
 		(at 101.6 165.1 180)
 		(fields_autoplaced yes)
@@ -24164,7 +24164,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L6_N"
+	(global_label "Y_LINE6_SEL_N"
 		(shape passive)
 		(at 246.38 190.5 0)
 		(fields_autoplaced yes)
@@ -24188,7 +24188,7 @@
 			)
 		)
 	)
-	(global_label "A41_GRP1_0_SNK"
+	(global_label "X_GRP0_SNK"
 		(shape passive)
 		(at 955.04 58.42 180)
 		(fields_autoplaced yes)
@@ -24212,7 +24212,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_6_SRC"
+	(global_label "X_LINE6_SRC"
 		(shape passive)
 		(at 575.31 104.14 180)
 		(fields_autoplaced yes)
@@ -24236,7 +24236,7 @@
 			)
 		)
 	)
-	(global_label "A16_ADR1_L2_IN"
+	(global_label "ADDR_X_L2"
 		(shape passive)
 		(at 20.32 109.22 0)
 		(fields_autoplaced yes)
@@ -24308,7 +24308,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_4_SRC"
+	(global_label "Y_LINE4_SRC"
 		(shape passive)
 		(at 763.27 38.1 0)
 		(fields_autoplaced yes)
@@ -24356,7 +24356,7 @@
 			)
 		)
 	)
-	(global_label "A46_LINE1_5"
+	(global_label "X_LINE5"
 		(shape passive)
 		(at 588.01 93.98 0)
 		(fields_autoplaced yes)
@@ -24380,7 +24380,7 @@
 			)
 		)
 	)
-	(global_label "A66_GRP2_0_SNK"
+	(global_label "Y_GRP0_SNK"
 		(shape passive)
 		(at 955.04 185.42 180)
 		(fields_autoplaced yes)
@@ -24404,7 +24404,7 @@
 			)
 		)
 	)
-	(global_label "A63_GRP2_2_SRC"
+	(global_label "Y_GRP2_SRC"
 		(shape passive)
 		(at 955.04 170.18 180)
 		(fields_autoplaced yes)
@@ -24428,7 +24428,7 @@
 			)
 		)
 	)
-	(global_label "A12_DL3_TAP"
+	(global_label "INHIBIT_EN_N"
 		(shape passive)
 		(at 596.9 421.64 0)
 		(fields_autoplaced yes)
@@ -24452,7 +24452,7 @@
 			)
 		)
 	)
-	(global_label "A36_GRP1_3_SNK"
+	(global_label "X_GRP3_SNK"
 		(shape passive)
 		(at 955.04 33.02 180)
 		(fields_autoplaced yes)
@@ -24476,7 +24476,7 @@
 			)
 		)
 	)
-	(global_label "LINE2_5_SRC"
+	(global_label "Y_LINE5_SRC"
 		(shape passive)
 		(at 763.27 40.64 0)
 		(fields_autoplaced yes)
@@ -24500,7 +24500,7 @@
 			)
 		)
 	)
-	(global_label "A60_GRP2_3_SNK"
+	(global_label "Y_GRP3_SNK"
 		(shape passive)
 		(at 960.12 154.94 180)
 		(fields_autoplaced yes)
@@ -24524,7 +24524,7 @@
 			)
 		)
 	)
-	(global_label "SEL2_L1_N"
+	(global_label "Y_LINE1_SEL_N"
 		(shape passive)
 		(at 740.41 83.82 180)
 		(fields_autoplaced yes)
@@ -24548,7 +24548,7 @@
 			)
 		)
 	)
-	(global_label "LINE1_0_SRC"
+	(global_label "X_LINE0_SRC"
 		(shape passive)
 		(at 575.31 162.56 180)
 		(fields_autoplaced yes)
@@ -24596,7 +24596,7 @@
 			)
 		)
 	)
-	(global_label "A43_GRP1_2_SNK"
+	(global_label "X_GRP2_SNK"
 		(shape passive)
 		(at 458.47 45.72 0)
 		(fields_autoplaced yes)

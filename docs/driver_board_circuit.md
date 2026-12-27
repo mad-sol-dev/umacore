@@ -22,7 +22,7 @@ flowchart LR
   CYC["A24 cycle start<br>A4, A5, A6 enables"] --> M34["IC34 74122<br>cycle monoflop"]
   M34 -->|latch enable via IC28| LAT
   M34 --> TIM["IC31, IC18, IC36 74121<br>+ inverter delay lines"]
-  TIM -.->|strobes A, B| G1 & L1 & L2 & G2
+  TIM -.->|read and write strobes| G1 & L1 & L2 & G2
 ```
 
 ## Address path
@@ -38,7 +38,7 @@ The latched bits feed four 7442 decoders, with the unused high inputs tied to gr
 | IC15 | IC21 2Q, 1Q, IC20 4Q (3 bit) | 0–7 | IC5 + IC11 (0–3), IC4 + IC10 (4–7) |
 | IC16 | IC21 4Q, 3Q (2 bit) | 0–3 | IC6 + IC12 |
 
-That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. IC13/IC14 drive the X wires and IC15/IC16 the Y wires: on the core board, the line switch contacts of set 1 (A44–A51) reach the wires of the left diode matrix CL-X00 and those of set 2 (A52–A59) the wires of the right one, CL-Y00 (*measured* by the maintainer, continuity; see [core plane wiring](core_plane.md#the-four-kinds-of-wire)). The group contacts A36–A43 and A60–A67 go to the diode bars there (*traced*, see [bars and contacts](core_plane.md#bars-and-contacts)).
+That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. IC13/IC14 drive the X wires and IC15/IC16 the Y wires: on the core board, the X line switch contacts (A44–A51) reach the wires of the left diode matrix CL-X00 and the Y ones (A52–A59) the wires of the right one, CL-Y00 (*measured* by the maintainer, continuity; see [core plane wiring](core_plane.md#the-four-kinds-of-wire)). The group contacts A36–A43 and A60–A67 go to the diode bars there (*traced*, see [bars and contacts](core_plane.md#bars-and-contacts)).
 
 ## Drive switches (SN75325)
 
@@ -70,14 +70,14 @@ How these parts work together in a cycle, with timing sketches and the open ques
 - **IC18, IC31, IC36 (74121)**: the markings are not legible; the wiring fits a 74121 pin for pin: timing capacitor between pins 10 and 11, timing resistor on pin 11, Rint (pin 9) open, inputs on 3/4 (A1/A2) and 5 (B), outputs on 6 (Q) and 1 (Q̄), supply on 14/7. *Assumed:* IC31 times the read current, IC36 the write current, IC18 a window on A71/A72 for the core board.
 - **Inverter delay lines**: IC23 → IC24 (12 inverters, started by IC31 Q), IC17 (6 inverters, started by IC18 Q, output to A71), IC25 → IC26 → IC32A (12 inverters, started by IC36 Q; IC26D hangs on stage 11 with its output open). A factory wire joins IC25 pin 10 to IC33 pin 10; the track from IC26 pin 10 to IC33 pin 9 is cut. Taps go to IC27 (74H00), IC29 (74H50), IC32 (74H04) and IC33 (7411).
 - **Chain**: IC31 starts delay line 1; stage 12 (IC24 pin 8) goes to A7, starts IC18 and, inverted by IC32, becomes the source strobe S1 of IC1/IC7. IC36 is started by IC29 2Y: with A9 and A10 both high at the end of delay line 1, otherwise with A5 or IC34 Q.
-- **IC33 (7411)**: gate 1 (pins 1, 2, 13 → 12) ANDs IC34 Q, A4 (through two inverters of IC35, net `A1_TRIG_B1`) and the divider R25/R26/C25 from +5V; its output enables both strobes. Gate 3 (pins 9, 10, 11 → 8) ANDs IC36 Q with stage 4 of delay line 3 (pins 9 and 10 joined, fed by the factory wire). Gate 2 is not used.
-- **Strobes**: `STROBE_B` (IC28 pin 6) = NAND(IC31 Q, IC33 pin 12) is the sink strobe of all line switches and the source strobe of IC6/IC12; `STROBE_A` (IC28 pin 11) = NAND(IC33 pin 8, IC33 pin 12) is the source strobe of all line switches and the sink strobe of all group switches. Both are active low.
-- **IC22 (75453)** drives TR1, a pulse transformer (4 pins, marked `0514-00` with a logo like a T and date code 7324, type not identified yet; two windings of about 1.18 mH, 1:1, pins 1 and 4 like ends, *measured*), with both outputs in parallel, from strobe B and A4 (inverted by IC35); TR1 reaches A32 through CR18 and pulls it down from the start of strobe B.
+- **IC33 (7411)**: gate 1 (pins 1, 2, 13 → 12) ANDs IC34 Q, A4 (through two inverters of IC35, net `MODULE_SEL_BUF`) and the divider R25/R26/C25 from +5V; its output enables both strobes. Gate 3 (pins 9, 10, 11 → 8) ANDs IC36 Q with stage 4 of delay line 3 (pins 9 and 10 joined, fed by the factory wire). Gate 2 is not used.
+- **Strobes**: `READ_STROBE_N` (IC28 pin 6) = NAND(IC31 Q, IC33 pin 12) is the sink strobe of all line switches and the source strobe of IC6/IC12; `WRITE_STROBE_N` (IC28 pin 11) = NAND(IC33 pin 8, IC33 pin 12) is the source strobe of all line switches and the sink strobe of all group switches. Both are active low.
+- **IC22 (75453)** drives TR1, a pulse transformer (4 pins, marked `0514-00` with a logo like a T and date code 7324, type not identified yet; two windings of about 1.18 mH, 1:1, pins 1 and 4 like ends, *measured*), with both outputs in parallel, from the read strobe and A4 (inverted by IC35); TR1 reaches A32 through CR18 and pulls it down from the start of the read strobe.
 - **VCC_TIM**: IC28, IC31, IC33, IC36 and the timing resistors R22, R28, R29 run on a rail of their own, fed from A31/A68 through R13 (80.6 Ω), with CR17 to GND and C3, C4, C27; it also reaches A35 and A69. CR17 is a Zener of about 4.6 V (*measured*). *Assumed:* a shunt regulator, fed from well above 5 V (see [timing in detail](driver_board_timing.md#vcc_tim-the-supply-of-the-timing-parts)).
 
 ## Net names
 
-The board nets are named after the structure above where it follows from copper and data sheets alone; the renames of 12 December 2026 are listed in `kicad/driver_board/net_names.csv`. Nets that reach a contact carry the contact number and a short function name; some of these names follow the assumed function (`A24_CYC_START`, `A7_DL1_END`, `A71_DL2_OUT`).
+The names say what a signal does. Every net that reaches a contact, and the three strobes, has its name from the [list of signal names](data/README.md#signal-names), which both boards share; the list also says where a name follows an assumed job. The nets inside the board continue the same scheme. X and Y are the two drive axes, `_N` at the end means active low. The renames are listed in `kicad/driver_board/net_names.csv`.
 
 | Name | Meaning | Connector |
 |---|---|---|
@@ -85,21 +85,19 @@ The board nets are named after the structure above where it follows from copper 
 | +5V | VCC of the TTL parts, VCC1 of the SN75325 | A29 |
 | VCC_TIM | supply of the timing parts, through R13 from A31/A68 | A35, A69 |
 | VCC2 | driver supply, pin 16 of all SN75325; made by the [regulator](core_board.md#temperature-compensation) on the core board (*traced*) | A73 |
-| ADR1_G0, G1 / ADR1_L0…L2 | latched address bits, set 1 (decoders IC13 / IC14) | |
-| ADR2_L0…L2 / ADR2_G0, G1 | latched address bits, set 2 (decoders IC15 / IC16) | |
-| A13_ADR…_IN … A22_ADR…_IN | the same bits before the latches | A13–A22 |
-| SEL1_G…_N, SEL1_L…_N, SEL2_… | decoder outputs (active low) to the driver select inputs | |
-| LINE1_0…7, LINE2_0…7 | line switch outputs; `_SRC` is the source side before the diode | A51…A44, A59…A52 |
-| GRP1_…, GRP2_…_SRC / _SNK | group switch outputs, source and sink end on neighbouring contacts | A36–A43, A60–A67 |
-| STROBE_A, STROBE_B, S1_IC1_IC7 | driver strobes (IC28 pins 11 and 6, IC32 pin 4) | |
+| ADDR_X_G0, G1, L0…L2 / ADDR_Y_… | address bits from the contacts: G selects the group, L the line | A13–A22 |
+| ADDR_X_…_LATCHED / ADDR_Y_…_LATCHED | the same bits behind the latches (X to the decoders IC13 / IC14, Y to IC16 / IC15) | |
+| X_GRP0…3_SEL_N, X_LINE0…7_SEL_N, Y_… | decoder outputs (active low) to the driver select inputs | |
+| X_LINE0…7, Y_LINE0…7 | line switch outputs; `_SRC` is the source side before the diode | A51…A44, A59…A52 |
+| X_GRP0…3, Y_GRP0…3 with _SRC / _SNK | group switch outputs, source and sink end on neighbouring contacts | A36–A43, A60–A67 |
+| WRITE_STROBE_N, READ_STROBE_N, READ_STROBE_X_SRC_N | driver strobes (IC28 pins 11 and 6, IC32 pin 4) | |
+| MODULE_SEL, CYCLE_START, …, VEE | control, timing and supply nets at the contacts, see the [list](data/README.md#signal-names) | A1–A35, A68–A73 |
 | LATCH_EN | enable of the address latches, NOT(IC34 Q) from IC28 pin 3; also to IC30 | |
 | DL3_TAP4 | stage 4 of delay line 3, through the factory wire to IC33 pins 9/10 | |
 | IC34_QN_CUT | IC34 Q̄, the stub left by the factory cut | |
 | SRCCOL_… | source collectors of a driver pair | |
 
-Nets that reach a contact carry the contact number in front, followed by the function: `A44_LINE1_7`, `A36_GRP1_3_SNK`, `A1_TRIG_B1`.
-
-The contact order is regular: LINE1_0…7 on A51 down to A44, LINE2_0…7 on A59 down to A52, and every group uses two neighbouring contacts (set 2: group 3 on A60/A61 up to group 0 on A66/A67; set 1: group 3 on A36/A37, 1 on A38/A39, 0 on A40/A41, 2 on A42/A43).
+The contact order is regular: X_LINE0…7 on A51 down to A44, Y_LINE0…7 on A59 down to A52, and every group uses two neighbouring contacts (Y: group 3 on A60/A61 up to group 0 on A66/A67; X: group 3 on A36/A37, 1 on A38/A39, 0 on A40/A41, 2 on A42/A43).
 
 ## Connector summary
 
