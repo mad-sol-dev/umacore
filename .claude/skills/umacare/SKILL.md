@@ -82,12 +82,19 @@ repository for this part, not only at the range; the leftovers are often old.
   temporary directory and compare with the tracked file.
 - **Things nobody refers to:** tracked scripts, figures, data files or photos
   without a mention anywhere; two scripts or two pages doing the same job.
+- **Raw material one `git add` away from the repository:** untracked files that no
+  rule ignores (`git ls-files -o --exclude-standard`), and tracked files that a
+  rule means to keep out (`git ls-files -ci --exclude-standard`). What counts as
+  raw is in `CLAUDE.md`, "Local only". Also tracked photos that still carry a GPS
+  position in their EXIF data.
 - **Notes inside KiCad files:** list them without the rest of the file, for
   example `grep -oE '\(text "[^"]*"' kicad/*/*.kicad_sch`, and the same with
   `\(gr_text "` and `\((comment|title|rev|date)` for boards and title blocks.
 - **Rules that contradict each other** in `CLAUDE.md`, the README and the docs.
 
-A wrong name with one obvious successor may be repaired. Deleting a file,
+A wrong name with one obvious successor may be repaired, and a pattern for
+clearly raw photos or scans may be added to `.gitignore`. Other untracked files are
+the maintainer's work in progress: list them, touch nothing. Deleting a file,
 anything inside KiCad files and changes to `CLAUDE.md` are only proposed.
 
 ## 4. Repair or ask

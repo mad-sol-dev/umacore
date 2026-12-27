@@ -33,6 +33,7 @@ sim/
 # CSV in docs/data/) and LibreOffice lock files
 photos/core/
 photos/*.zip
+photos/signal-*
 scans/core_*.png
 scans/339_*.png
 pcbscan/*.xcf

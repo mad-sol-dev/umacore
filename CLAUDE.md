@@ -175,7 +175,7 @@ Board snapshots `kicad/*.zip` are local too. Prefer a git tag for a state
 worth returning to.
 
 Also gitignored, the maintainer's raw material: raw photos (`photos/core/`,
-`photos/*.zip`), full-size core board scans, GIMP files in `pcbscan/`, and
+`photos/*.zip`, `photos/signal-*`), full-size core board scans, GIMP files in `pcbscan/`, and
 the measurement sheets `docs/*.ods` (German). What the sheets hold goes into
 `docs/data/*.csv` in English, empty cell = not measured; update the CSV when
 the maintainer reports new readings. The maintainer's in-progress KiCad edits
