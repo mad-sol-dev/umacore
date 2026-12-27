@@ -151,18 +151,18 @@ Each wire end on the left (`WL`) and right (`WR`) reaches the group contacts thr
 | Fits the expectation | four anode and four cathode bars per matrix, in pairs of one each; the anode bars should go to the source contacts, the cathode bars to the sink contacts. True for all 16 bars | bars *read* by the maintainer, contacts *traced* |
 | KiCad parts | both kinds have footprint, symbol and 3D model in the umacore library; pad and pin 1 is the bar, 2–9 the free diode ends | *traced* (KiCad library) |
 
-Group contacts and what each bar carries. Net names from the driver board, set 2 likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
+Group contacts and what each bar carries. Net names from the [list of signal names](data/README.md#signal-names); the Y side (set 2) is likewise regular: A60 sink, A61 source, … group 3 on A60/A61 up to group 0 on A66/A67.
 
-| Contact | Driver board net | Diode side at the bar | Source |
+| Contact | Net | Diode side at the bar | Source |
 |---|---|---|---|
-| A36 | `A36_GRP1_3_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
-| A37 | `A37_GRP1_3_SRC` | anode | net *traced*, diode side *read* by the maintainer |
-| A38 | `A38_GRP1_1_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
-| A39 | `A39_GRP1_1_SRC` | anode | net *traced*, diode side *read* by the maintainer |
-| A40 | `A40_GRP1_0_SRC` | anode | net *traced*, diode side *read* by the maintainer |
-| A41 | `A41_GRP1_0_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
-| A42 | `A42_GRP1_2_SRC` | anode | net *traced*, diode side *read* by the maintainer |
-| A43 | `A43_GRP1_2_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
+| A36 | `X_GRP3_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
+| A37 | `X_GRP3_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A38 | `X_GRP1_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
+| A39 | `X_GRP1_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A40 | `X_GRP0_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A41 | `X_GRP0_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
+| A42 | `X_GRP2_SRC` | anode | net *traced*, diode side *read* by the maintainer |
+| A43 | `X_GRP2_SNK` | cathode | net *traced*, diode side *read* by the maintainer |
 
 ### Bars and contacts
 
@@ -201,7 +201,7 @@ Which label belongs to which pads was read by Claude from a screenshot of the sc
 | I3, I2, I1, I0 | round pads at x 102.5 + 104.5, 106.5 + 108.3, 110.3 + 112.3, 114.3 + 116.0 | *assumed* |
 | S1, S0 | RN1 pins 2+3, 4+5 | *assumed* |
 
-In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`WIP0` … `WIN9`/`WIP9` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WSA0`/`WSB0` … `WSA9`/`WSB9` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. The other wire ends are named by position: `WL1`–`WL32` next to the left diode matrix, `WR1`–`WR32` next to the right one, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane. Each has the net of the copper it sits on.
+In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`WIP0` … `WIN9`/`WIP9` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WSA0`/`WSB0` … `WSA9`/`WSB9` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. In the schematic the driver side of bits 4 and 8 is a net of its own, `I4_DRV` before the jumper J22 and `I8_DRV` before the wire link CL-I1 (*traced*); on the board J22 is closed in copper, so there both sides are `I4+`. The other wire ends are named by position: `WL1`–`WL32` next to the left diode matrix, `WR1`–`WR32` next to the right one, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane. Each has the net of the copper it sits on.
 
 ## Notes on measuring the plane
 

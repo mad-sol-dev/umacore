@@ -25,6 +25,8 @@ flowchart LR
 
 *The signal path. From the sense amplifiers through the register to the inhibit drivers it is traced; the logic ICs around it are left out.*
 
+In KiCad the nets of the ten bits are named alike, here for bit 0: the sense wires `S0_A` and `S0_B`, the output of the sense amplifier `SENSE0`, behind the inverter `SET0_N` to the set input of the flip-flop, the register `REG0` and `REG0_N`, the inhibit winding `I0+` and `I0-`, at the card edge `DIN0` and `DOUT0`. The connections are *traced*. All names at the contacts and the card edge are in the [list of signal names](data/README.md#signal-names).
+
 A supply section with IC31, Q1 and Q2 makes the drive voltage VCC2 of the driver board (*traced*), see [temperature compensation](#temperature-compensation).
 
 ## How the core plane works
