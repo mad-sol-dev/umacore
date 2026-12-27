@@ -122,7 +122,7 @@ TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, page
 - **Pulse width of IC34:** the 74122 formula also holds above 1000 pF only. *Assumed:* 24.7 pF are added to C23, so that the formula gives the 45 ns the data sheet lists without a capacitor. It then also fits the other test point (1000 pF) and the curve on p. 6-81. The width only matters when the clear does not come.
 - **Clear pulse:** calculated with a switching level of 1.5 V and the middle of the short-circuit current of IC29 (p. 6-39). With 2.0 V, the highest level a TTL input may need, it would be about 20 ns.
 - **VCC_TIM:** set to 4.7 V (*assumed*). That is just below the 4.75 V minimum of the 74 series; the delays used are those for 5 V.
-- **R29:** *measured* 2.966 kΩ in circuit, that value is used here. For a new board take 3.0 kΩ, the nearest E24 value (*calculated*); the write pulse would be about 2 ns longer. Which value the original part was made for is [open](driver_board.md#parts). KiCad still says 2.9 kΩ, which is not a standard value.
+- **R29:** *measured* 2.966 kΩ in circuit, that value is used here. For a new board take 3.0 kΩ, the nearest E24 value (*calculated*); the write pulse would be about 2 ns longer. Which value the original part was made for is [open](driver_board.md#parts). KiCad has the 3.0 kΩ.
 - **IC36:** no legible type, taken as a 74121 from its wiring. Its [diode test](driver_board.md#parts) differs from IC31, so the part itself may be faulty.
 - **IC33:** the 7411 has only maximum delays on file, used for both columns. A 74H11 would start `WRITE_STROBE_N` 19 ns earlier and make it 9 ns longer.
 - **Maximum delays:** all parts at their limit at once is the worst case, not a likely one.

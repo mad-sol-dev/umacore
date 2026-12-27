@@ -829,8 +829,8 @@ R27;130;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;1;GND;G0002;GN
 R27;130;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;2;/CYCLE_CLR;G0084;/CYCLE_CLR;4
 R28;47k5 1% 1/4W;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;1;VCC_TIM;G0038;VCC_TIM;17
 R28;47k5 1% 1/4W;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;2;Net-(IC34-R{slash}Cext);G0085;Net-(IC34-R{slash}Cext);3
-R29;2k9;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;1;Net-(R29-~-Pad1);G0286;Net-(R29-~-Pad1);2
-R29;2k9;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;2;VCC_TIM;G0038;VCC_TIM;17
+R29;3k;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;1;Net-(R29-~-Pad1);G0286;Net-(R29-~-Pad1);2
+R29;3k;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;2;VCC_TIM;G0038;VCC_TIM;17
 R30;1k21 1% 1/4W;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;1;Net-(R29-~-Pad1);G0286;Net-(R29-~-Pad1);2
 R30;1k21 1% 1/4W;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;2;Net-(IC36-RCext);G0087;Net-(IC36-RCext);3
 R31;1k2 5%;umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal;1;GND;G0002;GND;74

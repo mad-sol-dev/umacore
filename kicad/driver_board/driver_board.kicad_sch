@@ -44389,7 +44389,7 @@
 				)
 			)
 		)
-		(property "Value" "2k9"
+		(property "Value" "3k"
 			(at 73.66 584.454 0)
 			(show_name no)
 			(do_not_autoplace no)

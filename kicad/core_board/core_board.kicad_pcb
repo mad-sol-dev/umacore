@@ -74833,7 +74833,7 @@
 		(uuid "150d9865-57d4-4f90-931f-cd02a5052ebe")
 		(at 43.729004 128.520592)
 		(descr "Fabri-Tek wordmark. Geometric reconstruction, 33.32 x 3.20 mm, hairline 0.12 mm, origin bottom left")
-		(property "Reference" "G***"
+		(property "Reference" "G2"
 			(at 0 4.199 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -76082,7 +76082,7 @@
 		(uuid "3f23e99e-6a8d-4e84-a56e-da939c3f6bcf")
 		(at 34.729004 125.270592)
 		(descr "Fabri-Tek FTi box logo. Geometric reconstruction, 6.40 x 6.40 mm, hairline 0.12 mm, origin bottom left")
-		(property "Reference" "G***"
+		(property "Reference" "G1"
 			(at 0 7.397 180)
 			(layer "B.SilkS")
 			(hide yes)

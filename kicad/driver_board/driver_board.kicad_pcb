@@ -23337,7 +23337,7 @@
 				)
 			)
 		)
-		(property "Value" "2k9"
+		(property "Value" "3k"
 			(at 7.62 2.37 90)
 			(layer "F.Fab")
 			(uuid "5b266d7f-f8d2-43fe-8892-7246ebf572a6")
@@ -23373,12 +23373,6 @@
 		(path "/91d492ef-cad0-4874-85cb-84b0d88e0522")
 		(sheetname "/")
 		(sheetfile "driver_board.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -558549,7 +558543,7 @@
 			(extension_offset 0.5)
 			(keep_text_aligned yes)
 		)
-		(gr_text "142.21"
+		(gr_text "142,21"
 			(at 158.965 77.667365 90)
 			(layer "Dwgs.User")
 			(uuid "37e8ecff-8aaa-4f57-af9a-f408c349f675")
@@ -558587,7 +558581,7 @@
 			(extension_offset 0.5)
 			(keep_text_aligned yes)
 		)
-		(gr_text "142.105"
+		(gr_text "142,105"
 			(at 77.0415 157.822365 0)
 			(layer "Dwgs.User")
 			(uuid "7d17aac5-6004-405d-9527-00d73783c565")
