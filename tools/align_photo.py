@@ -4,7 +4,8 @@ align_photo.py - puts a hand-held photo of the driver board under the traced cop
 
 Takes photos/driver_board_top_cleaned.jpg (the maintainer's photo of the component side) and writes
 docs/net_highlight/driver_board_parts.jpg, a background of the page docs/module_nets.html, in the
-coordinates of the KiCad board (PX pixels per mm, the rectangle VIEW).
+coordinates of the KiCad board (PX pixels per mm, the rectangle VIEW). Where the board lies on the
+KiCad sheet does not matter: everything is counted from the upper left corner of its outline.
 
 1. Perspective: from the four mounting holes, read off the photo by Claude.
 2. Lens: a smooth correction (second order plus one radial term), fitted so that the bright front
@@ -33,7 +34,9 @@ from net_highlight import REPO, arc_points, load   # noqa: E402
 BOARD = "kicad/driver_board/driver_board.kicad_pcb"
 PHOTO = "photos/driver_board_top_cleaned.jpg"
 OUT = "docs/net_highlight/driver_board_parts.jpg"
-VIEW = (0.0, 0.5, 154.0, 154.0)     # x, y, width, height in mm; the same numbers stand in net_highlight.py
+# Places on the board are in mm, as read off when the outline had its upper left corner at CORNER.
+CORNER = (0.8915, 1.437365)
+VIEW = (0.0, 0.5, 154.0, 154.0)     # x, y, width, height; net_highlight.py has the same rectangle, counted from the corner
 PX = 14                             # pixels per mm
 # mounting holes H1, H2, H4, H3: place in the photo (pixels) and on the board (mm, from User.2)
 HOLES_PHOTO = [(223.0, 2607.7), (168.3, 161.3), (2600.7, 133.7), (2648.3, 2537.3)]
@@ -122,11 +125,13 @@ def main():
     ap.add_argument("--quality", type=int, default=78)
     a = ap.parse_args()
     _root, _copper, nets, _pins, outline = load(os.path.join(REPO, BOARD))
+    off = (CORNER[0] - outline[0], CORNER[1] - outline[1])      # from the KiCad sheet to the places above
+    outline = [v + off[i % 2] for i, v in enumerate(outline)]
     photo = ImageOps.exif_transpose(Image.open(os.path.join(REPO, PHOTO))).convert("RGB")
     g = photo.convert("L")
     gray = np.clip(np.asarray(g, float) - np.asarray(g.filter(ImageFilter.GaussianBlur(14)), float), -30, 30)
     h = homography(HOLES_BOARD, HOLES_PHOTO)
-    coef = fit(gray, h, front_points(nets))
+    coef = fit(gray, h, front_points(nets) + off)
 
     w, ht = round(VIEW[2] * PX), round(VIEW[3] * PX)
     yy, xx = np.mgrid[0:ht, 0:w]
@@ -146,7 +151,7 @@ def main():
 
     if a.check:
         d = ImageDraw.Draw(im)
-        at = lambda p: ((p[0] - VIEW[0]) * PX, (p[1] - VIEW[1]) * PX)   # noqa: E731
+        at = lambda p: ((p[0] + off[0] - VIEW[0]) * PX, (p[1] + off[1] - VIEW[1]) * PX)   # noqa: E731
         for e in nets.values():
             for kind, p, m, q, _w, lay in e["raw"]["tracks"]:
                 if lay == "F.Cu":

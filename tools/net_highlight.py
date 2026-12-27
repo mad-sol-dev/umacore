@@ -71,7 +71,7 @@ import heapq   # noqa: E402
 # The two boards.
 # photos: key, text on the page, where the picture comes from, brightness on the page. It comes from
 #   a user layer of the board (reference image), or is a file that tools/align_photo.py wrote, given
-#   with its rectangle on the board (x, y, width, height in mm).
+#   with its rectangle on the board (x, y, width, height in mm; x, y from the upper left corner of the outline).
 #   The first one is the default. "solder" pictures are mirrored, so they lie under the copper as
 #   seen from the component side.
 # supply: supply nets, on the page they also glow and flow. Value: where
@@ -90,7 +90,7 @@ BOARDS = {
                 "VCC_TIM_A69": (None, "out"), "VEE": (None, "out"), "VEE_SENSE": (["L2.1"], "out")}),
     "driver": dict(
         path="kicad/driver_board/driver_board.kicad_pcb", title="Driver board",
-        photos=[("parts", "component side", ("driver_board_parts.jpg", [0.0, 0.5, 154.0, 154.0]), 0.8),
+        photos=[("parts", "component side", ("driver_board_parts.jpg", [-0.8915, -0.9374, 154.0, 154.0]), 0.8),
                 ("backlit", "light from behind", "User.2", 0.5),
                 ("solder", "solder side", "User.1", 1.0)],
         supply={"GND": (None, "in"), "+5V": (None, "out"), "VCC2": (None, "out"),
@@ -669,8 +669,10 @@ def export_board(key, a):
         keep.append((min(c[0] for c in tongue) - 1.6, view[1], max(c[0] for c in tongue) + 1.6, outline[1] + 1))
     photos = []
     for side, text, layer, gain in cfg["photos"]:
-        if not isinstance(layer, str):          # a file, already in board coordinates
-            photos.append(dict(key=side, label=text, href="net_highlight/" + layer[0], rect=layer[1], gain=gain, layer="align_photo.py"))
+        if not isinstance(layer, str):          # a file, placed from the corner of the outline
+            x, y, w, h = layer[1]
+            rect = [round(outline[0] + x, 3), round(outline[1] + y, 3), w, h]
+            photos.append(dict(key=side, label=text, href="net_highlight/" + layer[0], rect=rect, gain=gain, layer="align_photo.py"))
             continue
         img = board_image(root, layer)
         web, rect = web_photo(img, view, a.photo_px, keep)

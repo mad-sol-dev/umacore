@@ -193,15 +193,15 @@ The copper supports this:
 
 The I pairs being twisted had first suggested sense lines, but that was only a guess (the maintainer).
 
-Which label belongs to which pads was read by Claude from a screenshot of the scan with the labels. Pad positions are KiCad coordinates on the component side, y ≈ 110.8 mm.
+Which label belongs to which pads was read by Claude from a screenshot of the scan with the labels. Pad positions are KiCad coordinates on the component side, y ≈ 124.8 mm.
 
 | Labels, left to right | Pads | Source |
 |---|---|---|
-| I9, I8 | round pads at x 16.7 + 18.8, 20.8 + 22.5 | *assumed* |
+| I9, I8 | round pads at x 24.7 + 26.8, 28.8 + 30.5 | *assumed* |
 | S9, S8, S7, S6 | RN3 pins 2+3, 4+5, 7+8, 9+10 | *assumed* |
-| I7, I6, I5, I4 | round pads at x 56.0 + 58.0, 60.1 + 61.8, 63.8 + 65.8, 67.8 + 69.6 | *assumed* |
+| I7, I6, I5, I4 | round pads at x 64.0 + 66.0, 68.1 + 69.8, 71.8 + 73.8, 75.8 + 77.6 | *assumed* |
 | S5, S4, S3, S2 | RN2 pins 2+3, 4+5, 7+8, 9+10 | *assumed* |
-| I3, I2, I1, I0 | round pads at x 102.5 + 104.5, 106.5 + 108.3, 110.3 + 112.3, 114.3 + 116.0 | *assumed* |
+| I3, I2, I1, I0 | round pads at x 110.5 + 112.5, 114.5 + 116.3, 118.3 + 120.3, 122.3 + 124.0 | *assumed* |
 | S1, S0 | RN1 pins 2+3, 4+5 | *assumed* |
 
 In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`WIP0` … `WIN9`/`WIP9` for the I pairs with the nets `I0-`/`I0+` … `I9-`/`I9+` (`+` = right pad), and `WSA0`/`WSB0` … `WSA9`/`WSB9` with the nets `S0_A`/`S0_B` … (A = left pad). Each pad shares its net with the via or resistor pin it sits on. In the schematic the driver side of bits 4 and 8 is a net of its own, `I4_DRV` before the jumper J22 and `I8_DRV` before the wire link CL-I1 (*traced*); on the board J22 is closed in copper, so there both sides are `I4+`. The other wire ends are named by position: `WL1`–`WL32` next to the left diode matrix, `WR1`–`WR32` next to the right one, `WB1`–`WB8` at the bottom edge near A60, and `WV1`–`WV16` on the round pads at the right edge of the core plane. Each has the net of the copper it sits on.
