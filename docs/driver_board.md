@@ -38,7 +38,16 @@ Logo, UCI mark, stamp and numbers are drawn on the KiCad board as well. The logo
 
 ## Condition
 
-The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. *Seen by the maintainer:* taking out CR17 (20 December 2026) lifted a track; repairable, but the board is to be rebuilt anyway (see [Replica](#replica)). The parts taken out for measuring are not back in their places; they are kept in an envelope, and R28 is still held by one lead (27 December 2026). The original cannot run in this state. Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
+The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. *Seen by the maintainer:* taking out CR17 (20 December 2026) lifted a track; repairable, but the board is to be rebuilt anyway (see [Replica](#replica)). The parts taken out for measuring are not back in their places; they are kept in an envelope, and R28 is still held by one lead (27 December 2026). The original cannot run in this state.
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="../photos/driver_board/cr17_lifted_track.jpg"><img src="../photos/driver_board/cr17_lifted_track.jpg" alt="CR17 standing askew between corroded tracks, a loose track end beside it" width="340"></a><br><sub>CR17 and the lifted track beside it</sub></td>
+<td align="center" valign="top"><a href="../photos/driver_board/cr19_r28.jpg"><img src="../photos/driver_board/cr19_r28.jpg" alt="Broken glass diode CR19 and the resistor R28 with one lead out of its hole" width="420"></a><br><sub>CR19, broken in two, and R28 with one lead out</sub></td>
+</tr>
+</table>
+
+Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
 
 ## Parts
 

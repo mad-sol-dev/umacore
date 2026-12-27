@@ -131,6 +131,10 @@ Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS02
 
 *Measured:* the track from IC26 pin 10 to IC33 pin 9 is cut next to IC26. A blue wire on the solder side runs from IC25 pin 10 to IC33 pin 10, fixed with dots of adhesive like the rest of the factory work; the maintainer takes it for a change made by the manufacturer.
 
+<img src="../photos/driver_board/cut_track_ic26.jpg" width="420" alt="Solder side: a scratch across a thin track above a row of solder joints, a blue wire beside it">
+
+*Solder side, from the maintainer's scan: the cut track above the pins of IC26, and the blue wire on its way to IC25 pin 10.*
+
 *Traced:* the wire moves the tap from stage 10 to stage 4. Both are even stages, so the tap is a copy of IC36 Q, delayed. Gate 3 is high from the moment the tap rises until IC36 Q falls: the start of the write strobe is set by the tap, the end by the IC36 pulse. IC25 pin 10 is the only output on the pins 9/10 node; IC25C (pin 5) continues the delay line from the same output, so the later taps do not change.
 
 ![Timing sketch](driver_board_timing_ic36.svg)
@@ -149,6 +153,10 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 ## The second factory change at IC34/IC30
 
 *Measured:* the track from IC34 pin 6 (Q̄) is cut, and a second blue wire, glued down like the first, runs from IC28 pin 3 to IC30 pin 5. The maintainer takes both wires for changes made by the manufacturer, not for repairs in the field; the core board has three blue wires too, under [IC1](core_board.md#parts).
+
+<img src="../photos/driver_board/cut_track_ic34.jpg" width="420" alt="Component side between IC34 and R28: a thin track with a small gap">
+
+*Component side, from the maintainer's photo: the cut is the short bright mark in the track to the left of the upper lead of R28. The track comes out from under IC34.*
 
 *Traced:* IC34 Q̄ now drives nothing. IC28 pin 3 is NOT(IC34 Q) from IC28A, the latch enable; through the wire it also reaches IC30 pin 5, the input of IC30B that forms A25 = A5 OR IC34 Q. Both IC30 gates therefore take IC34 Q through IC28A.
 
