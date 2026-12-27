@@ -23,6 +23,34 @@ Overview shots and close-ups of part numbers and markings.
 </tr>
 </table>
 
+## Core plane
+
+Close-ups of the wires, pads and diode matrices, used in [core plane](../docs/core_plane.md). In `core_plane/`.
+
+<table>
+<tr>
+<td align="center"><a href="core_plane/diode_matrix_cl_y00.jpg"><img src="thumbs/core_plane/diode_matrix_cl_y00.jpg" width="200"></a><br><sub>diode_matrix_cl_y00.jpg</sub></td>
+<td align="center"><a href="core_plane/left_edge_bundle.jpg"><img src="thumbs/core_plane/left_edge_bundle.jpg" width="200"></a><br><sub>left_edge_bundle.jpg</sub></td>
+<td align="center"><a href="core_plane/narrow_gap.jpg"><img src="thumbs/core_plane/narrow_gap.jpg" width="200"></a><br><sub>narrow_gap.jpg</sub></td>
+<td align="center"><a href="core_plane/right_edge.jpg"><img src="thumbs/core_plane/right_edge.jpg" width="200"></a><br><sub>right_edge.jpg</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="core_plane/top_comb.jpg"><img src="thumbs/core_plane/top_comb.jpg" width="200"></a><br><sub>top_comb.jpg</sub></td>
+<td align="center"><a href="core_plane/top_left_corner.jpg"><img src="thumbs/core_plane/top_left_corner.jpg" width="200"></a><br><sub>top_left_corner.jpg</sub></td>
+<td align="center"><a href="core_plane/wb_pads.jpg"><img src="thumbs/core_plane/wb_pads.jpg" width="200"></a><br><sub>wb_pads.jpg</sub></td>
+</tr>
+</table>
+
+## Core board
+
+Part numbers on the solder side, see [core board](../docs/core_board.md#part-numbers). In `core_board/`.
+
+<table>
+<tr>
+<td align="center"><a href="core_board/part_numbers_bottom.jpg"><img src="thumbs/core_board/part_numbers_bottom.jpg" width="200"></a><br><sub>part_numbers_bottom.jpg</sub></td>
+</tr>
+</table>
+
 ## Driver board in the assembled module
 
 Reflected light.
