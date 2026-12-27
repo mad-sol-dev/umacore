@@ -47,6 +47,8 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 | S winding | one per field, along the rows, changing rows in the middle of the field so that each row is threaded half one way and half the other, which cancels the noise of half-selected cores: a sense winding | *assumed* (Claude) |
 | Leads | I leads come up left of pair 1 and in the gaps between pairs 2/3 and 4/5, S leads in the gaps 1/2 and 3/4 and right of pair 5; this matches the label order I9 I8 · S9–S6 · I7–I4 · S5–S2 · I3–I0 · S1 S0 | *assumed* (Claude, photos) |
 | Drive current direction | along the rows the drive current changes direction every two rows (two rows from fingers, two to a round pad), in either reading. For the I winding to oppose it in every row, its loops must skip a row at one field edge; not checked on the photos | *assumed* (Claude) |
+| Core spacing along a row | about 0.27 mm, core to core | *assumed* (Claude, from the maintainer's photo of 27 December 2026, scale from the caliper jaws set to 0.50 mm) |
+| Row spacing | about 0.57 mm, row to row | *assumed* (Claude, from the 4800 dpi scan; the photo gives the same within about 1 %) |
 
 ## The four kinds of wire
 
