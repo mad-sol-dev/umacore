@@ -8,6 +8,10 @@ parameters below. Do not rerun over the footprint in umacore.pretty: it has
 been edited in KiCad since, with other pad and slot sizes. The script stops
 if the footprint exists; --overwrite replaces it.
 
+The footprint uses the maintainer's 3D model TE_87003_Receptacle.stp
+(VariCAD, source TE_87003_Receptacle.dwb). The model this script makes is an
+earlier draft; it goes to its own file, so it cannot replace the other one.
+
 Footprint only:   python3 tools/make_te87003.py
 With STEP model:  uv run --no-project --python 3.12 --with cadquery \
                       python tools/make_te87003.py
@@ -23,8 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KICAD = os.path.join(HERE, '..', 'kicad', 'driver_board')
 NAME = 'TE_87003_Receptacle_MOD-I_PlatedSlot'
 FP_PATH = os.path.join(KICAD, 'umacore.pretty', NAME + '.kicad_mod')
-STEP_PATH = os.path.join(KICAD, 'umacore.3dshapes', 'TE_87003_Receptacle.step')
-MODEL_REF = '${KIPRJMOD}/umacore.3dshapes/TE_87003_Receptacle.step'
+STEP_PATH = os.path.join(KICAD, 'umacore.3dshapes', 'TE_87003_Receptacle_draft.step')
+MODEL_REF = '${KIPRJMOD}/../driver_board/umacore.3dshapes/TE_87003_Receptacle.stp'
 
 # --- part (TE drawing 87003 rev. J) ---
 BODY_X, BODY_Y = 2.36, 3.18   # cross-section, max values
@@ -83,8 +87,8 @@ def footprint():
           f'\t\t(drill oval {SLOT_X:g} {SLOT_Y:g})\n\t\t(layers "*.Cu" "*.Mask")\n'
           f'\t\t(remove_unused_layers no)\n\t\t(roundrect_rratio 0.1)\n\t\t(uuid "{u()}")\n\t)\n')
     s += '\t(embedded_fonts no)\n'
-    s += (f'\t(model "{MODEL_REF}"\n\t\t(offset\n\t\t\t(xyz 0 0 0)\n\t\t)\n'
-          f'\t\t(scale\n\t\t\t(xyz 1 1 1)\n\t\t)\n\t\t(rotate\n\t\t\t(xyz 0 0 0)\n\t\t)\n\t)\n)\n')
+    s += (f'\t(model "{MODEL_REF}"\n\t\t(offset\n\t\t\t(xyz 0 0 -1.6)\n\t\t)\n'
+          f'\t\t(scale\n\t\t\t(xyz 1 1 1)\n\t\t)\n\t\t(rotate\n\t\t\t(xyz 0 -180 0)\n\t\t)\n\t)\n)\n')
     with open(FP_PATH, 'w') as f:
         f.write(s)
     print('footprint:', os.path.normpath(FP_PATH))

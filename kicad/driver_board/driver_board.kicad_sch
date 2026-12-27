@@ -6,7 +6,7 @@
 	(paper "A0")
 	(title_block
 		(title "UMACORE driver board - as traced, gate level")
-		(date "2026-12-13")
+		(date "2026-12-27")
 		(comment 1 "Traced from the board, edited by hand")
 		(comment 2 "Same netlist as the board, reference for the netlist checks")
 	)

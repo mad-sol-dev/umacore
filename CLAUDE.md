@@ -112,7 +112,7 @@ Run what the change touches:
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
 | either schematic; `LIB` or `VALUE_MODEL` in `docs/sim_probe.html` | `node tools/module_equations.js` (writes `docs/module_equations.md`, never edit that page by hand; read the diff, it shows what the change does to the logic; new findings go into `docs/netlist_simulation.md`) |
-| either schematic, anything visible | `python3 tools/schematic_svg.py` (writes the pictures `docs/schematics/*.svg`; finds a block by its heading, list `BLOCKS` in the script) |
+| either schematic, anything visible | `python3 tools/schematic_svg.py` (writes the pictures `docs/schematics/*.svg`; finds a block by its heading, list `BLOCKS` in the script; moving or resizing anything on the sheet can make KiCad write the elements in another order, so a huge diff is normal: leave pictures without a visible change out of the commit) |
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
 | common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
 
