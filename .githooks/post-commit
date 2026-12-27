@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# post-commit - reminds of the caretaker (/umacare) when many commits have piled up
+# since its last run (local ref refs/umacare/last). Changes nothing.
+# Written by Claude (Anthropic) for the maintainer.
+limit=${UMACARE_LIMIT:-15}
+n=$(git rev-list --count refs/umacare/last..HEAD 2>/dev/null) || exit 0
+if [ "$n" -ge "$limit" ]; then
+  echo "umacare: $n commits since the last run. Claude: remind the maintainer of /umacare."
+fi
+exit 0
