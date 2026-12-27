@@ -140,7 +140,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC21"
-			(at 3.81 -2.33 0)
+			(at 9.855 2.07 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "07ac498d-cbfc-4042-a978-22f60981dc99")
 			(effects
@@ -646,7 +647,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR11"
-			(at -2.146 0.237365 90)
+			(at 12.11 0 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "000f28b6-9c2a-4cfa-9082-b08e74567189")
 			(effects
@@ -921,7 +923,8 @@
 			(uuid "e82a23bc-2b3e-4ff0-91cf-ee11c6f286f2")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.23 -0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "311cb3cb-7920-45ad-b2ff-6877db5fbacb")
 			(effects
@@ -996,7 +999,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C9"
-			(at 2.5 2.2 90)
+			(at 8.365233 -0.040382 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "524e2dcf-8057-4fda-9ce1-bee8a4b87b64")
 			(effects
@@ -1185,7 +1189,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC18"
-			(at 3.81 -2.33 90)
+			(at -3.48 13.95 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0bbf05a7-1d08-4d3c-af00-745bb4832328")
 			(effects
@@ -2052,7 +2057,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R31"
-			(at -2.275 -0.1 90)
+			(at 11.345 1.75 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "614a5819-a74d-45f6-b6d1-7e7c747ce675")
 			(effects
@@ -2425,7 +2431,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C25"
-			(at -2.825 -0.1 90)
+			(at -0.025 2.25 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d94e9652-9f7f-4774-a91e-bfa26683a009")
 			(effects
@@ -3000,7 +3007,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R9"
-			(at 6.725 -2.37 0)
+			(at 6.305 -3.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "64ef5147-5f2e-4270-8335-8b0c6c534014")
 			(effects
@@ -3180,7 +3188,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC7"
-			(at 3.81 -2.33 90)
+			(at -3.03 6.53 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "191a17af-9f1d-40f8-93db-cc0071b9ad97")
 			(effects
@@ -3685,7 +3694,8 @@
 		(descr "Mounting Hole 4mm, no annular")
 		(tags "mounting hole 4mm no annular")
 		(property "Reference" "H4"
-			(at 0 -5 0)
+			(at -0.044 3.167635 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "14731131-b8e8-458a-aa2e-2638545d9847")
 			(effects
@@ -3788,7 +3798,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R7"
-			(at 6.725 -2.37 0)
+			(at 6.305 -3.05 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c125cf6a-d153-4e7b-b703-427c3e5ea4c8")
 			(effects
@@ -4354,7 +4365,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R6"
-			(at 6.725 -2.37 0)
+			(at 6.805 -2.82 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "66b59d69-45ab-4e2e-ad21-33d6dabe48e4")
 			(effects
@@ -4534,7 +4546,8 @@
 		(descr "Mounting Hole 4mm, no annular")
 		(tags "mounting hole 4mm no annular")
 		(property "Reference" "H1"
-			(at 0 -5 90)
+			(at -3.052365 0.019 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "ac151888-3d1b-44db-8087-da34f978e224")
 			(effects
@@ -4637,7 +4650,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R33"
-			(at -2.275 -0.1 0)
+			(at 11.585 -2.72 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "23220298-7eb0-44fd-b095-97d72d2f5884")
 			(effects
@@ -4817,7 +4831,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
 		(property "Reference" "R13"
-			(at 10.16 -3.62 0)
+			(at 12.65 -4.32 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b560b07c-9646-49b7-826c-e39c483e5dfb")
 			(effects
@@ -5856,7 +5871,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC1"
-			(at 3.81 -2.33 90)
+			(at -2.98 15.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8e969e4a-cecb-4d28-a15c-44c6785b49b2")
 			(effects
@@ -6361,7 +6377,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR13"
-			(at -1.996278 0.090643 90)
+			(at -2.190278 -0.096722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "f587e870-2338-4ce3-ba45-2c9d0513de00")
 			(effects
@@ -6636,7 +6653,8 @@
 			(uuid "8b78c4a5-5374-44d8-9c27-485eab013ea1")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -0.030278 -1.926722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5c9b17af-d996-44f0-b2e8-e19033accc96")
 			(effects
@@ -6904,7 +6922,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC11"
-			(at 3.81 -2.33 90)
+			(at -3.18 14.953636 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "63f225c4-d6d4-4dff-b632-19fbbf6ae3b3")
 			(effects
@@ -7409,7 +7428,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C3"
-			(at 2.5 2.2 0)
+			(at 8.225 -0.5 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d087dd19-34f1-4782-8d94-4a53b785fc9c")
 			(effects
@@ -7791,7 +7811,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R22"
-			(at -0.475 1.7 90)
+			(at 10.045 2.56 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "527f37d0-627b-4b3c-aba8-55967332cc0f")
 			(effects
@@ -7971,7 +7992,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
 		(property "Reference" "C8"
-			(at 2.9 1.4 90)
+			(at 22.7 2.15 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "fcdad812-1c98-4c21-bf2c-5dfebd5f8a71")
 			(effects
@@ -8562,7 +8584,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC27"
-			(at 3.81 -2.33 0)
+			(at 9.86 10.27 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a74af419-ac9f-4cf8-9d90-914814ff7411")
 			(effects
@@ -9048,7 +9071,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC36"
-			(at 3.549 0.587365 0)
+			(at -2.245 7.08 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "27d5a20b-7027-4202-81ed-6e02b5e8350b")
 			(effects
@@ -10108,7 +10132,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC14"
-			(at 3.81 -2.33 0)
+			(at -2.23 9.09 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "95256c61-3af9-4c39-ade0-23d2e97dc8a6")
 			(effects
@@ -10614,7 +10639,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
 		(property "Reference" "C5"
-			(at 9.2 -0.105 90)
+			(at 0.6 -2.155 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0785f209-5276-4f2a-916d-cea5edc9dbb9")
 			(effects
@@ -11012,7 +11038,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R27"
-			(at -2.275 -0.1 90)
+			(at 14.775 1.36 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c3508d8a-47b5-4cf9-a9a1-68476e5d5b30")
 			(effects
@@ -11192,7 +11219,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC4"
-			(at 3.81 -2.33 90)
+			(at -2.95 15.53 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a1f26ca2-8706-43b6-97ea-8babf224b186")
 			(effects
@@ -11697,7 +11725,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R5"
-			(at 6.725 -2.37 0)
+			(at 6.805 -2.82 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "3d9ce2fa-e1cf-4fc8-b600-f4415cf19e12")
 			(effects
@@ -11877,7 +11906,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C16"
-			(at -2.825 -0.1 0)
+			(at 4.775 -2.55 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "7cb6bd65-cb97-4607-9d95-bb8561c48b95")
 			(effects
@@ -12066,7 +12096,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC8"
-			(at 3.81 -2.33 90)
+			(at -3.18 14.95 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "74d9dcc7-c452-4cc9-99c1-798199287d3d")
 			(effects
@@ -12764,7 +12795,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0411 series, Axial, Horizontal, pin pitch=15.24mm, 1W, length*diameter=9.9*3.6mm^2")
 		(tags "Resistor Axial_DIN0411 series Axial Horizontal pin pitch 15.24mm 1W length 9.9mm diameter 3.6mm")
 		(property "Reference" "R21"
-			(at 7.62 -2.92 90)
+			(at 18.18 0.15 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "4ce01b00-0de8-441f-8f33-d7d3e36e9d77")
 			(effects
@@ -13031,7 +13063,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C12"
-			(at 2.5 2.2 90)
+			(at 8.847365 -0.041016 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a7aa8bbe-8ee9-4902-b045-05045aab0456")
 			(effects
@@ -13220,7 +13253,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
 		(property "Reference" "C6"
-			(at 9.2 -0.105 90)
+			(at 22.7 2.155 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "7f2d2ee3-6b52-43b1-8f8e-97397539e81f")
 			(effects
@@ -13811,7 +13845,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC10"
-			(at 3.81 -2.33 90)
+			(at -3.18 14.953636 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "004b6183-1b03-4ae7-b85d-d7bf8004d704")
 			(effects
@@ -14316,7 +14351,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R30"
-			(at -2.275 -0.1 90)
+			(at 14.345 1.66 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8758d7e9-d9dc-4c76-bc65-2429e474983e")
 			(effects
@@ -14496,7 +14532,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC25"
-			(at 3.81 -2.33 90)
+			(at -2.145 6.44 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "724aedae-2a63-4c67-8d93-0ba5a71f12c8")
 			(effects
@@ -15183,7 +15220,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC9"
-			(at 3.81 -2.33 90)
+			(at -3.171005 14.953636 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "42c8710f-a5a1-46c8-8536-d4bc70a6ad17")
 			(effects
@@ -15689,7 +15727,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R23"
-			(at 1.125 -1.8 0)
+			(at 4.365 3.32 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "cf7bf168-399c-4ad8-989b-0801d0c43b13")
 			(effects
@@ -15869,7 +15908,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R26"
-			(at -2.275 -0.1 90)
+			(at 6.62 2.26 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d2d15f10-5b34-44bd-b1e7-dde5f89f4c18")
 			(effects
@@ -16049,7 +16089,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R25"
-			(at -2.275 -0.1 90)
+			(at 6.745 2.25 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "562dd758-1566-4ea5-95d4-538bb878d4d3")
 			(effects
@@ -16422,7 +16463,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R4"
-			(at 6.725 -2.37 0)
+			(at 6.785 -2.85 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c284c2c1-6423-4ebb-bde0-8177c25ea1d1")
 			(effects
@@ -16795,7 +16837,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R10"
-			(at 6.725 -2.37 0)
+			(at 6.305 -3.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "6e373bef-79d4-43f7-8332-ea073e94cbd7")
 			(effects
@@ -16975,7 +17018,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR15"
-			(at -2.146 0.137365 90)
+			(at 12.11 0 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "75cbd0ff-d2a8-4e30-a7b5-264b91d00a5e")
 			(effects
@@ -17250,7 +17294,8 @@
 			(uuid "2a0508c8-ae7e-4dac-9b9f-208e29339e88")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.23 -0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "72877d94-63fd-497c-896c-5265c52b4f32")
 			(effects
@@ -17518,7 +17563,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR1"
-			(at 5.08 -2.47 0)
+			(at -2.090278 0.003278 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "f74ca394-c07f-4a5a-a088-db9a38776164")
 			(effects
@@ -17793,7 +17839,8 @@
 			(uuid "73742e71-8352-49e0-8f35-ce245092ff5d")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at 0.169722 -1.926722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "36be922f-3059-44ce-919f-622232d2e291")
 			(effects
@@ -17868,7 +17915,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0411 series, Axial, Horizontal, pin pitch=15.24mm, 1W, length*diameter=9.9*3.6mm^2")
 		(tags "Resistor Axial_DIN0411 series Axial Horizontal pin pitch 15.24mm 1W length 9.9mm diameter 3.6mm")
 		(property "Reference" "R17"
-			(at 7.62 -2.92 90)
+			(at 18.23 0.15 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5bd83960-e3c8-47cf-b91a-d5d983bb348f")
 			(effects
@@ -18135,7 +18183,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R11"
-			(at 6.725 -2.37 0)
+			(at 6.305 -3.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "85a62ef3-1920-4edc-bbc6-d5ca04f2d5a2")
 			(effects
@@ -18508,7 +18557,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C15"
-			(at 2.5 2.2 90)
+			(at -0.125 2.35 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "70bb4d31-9022-4057-bad5-37eb5c93f23a")
 			(effects
@@ -18697,7 +18747,8 @@
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=12.7mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 12.7mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR18"
-			(at 6.35 -2.47 90)
+			(at 6.9 -2.45 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b69d6fbe-0745-4b97-b63c-bb792dcb3bc7")
 			(effects
@@ -18885,7 +18936,8 @@
 			(uuid "c0fcc7e6-6f24-4f1d-b659-ee173146e848")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 90)
+			(at 0.02 1.96 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "584d82c5-4f3e-43d2-b7e8-2dbd7d5b56c4")
 			(effects
@@ -18960,7 +19012,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
 		(property "Reference" "C11"
-			(at 13.5 -4.37 90)
+			(at 22.7 2.155 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "fcee7e9c-49b4-4a13-ba13-bf1454be81db")
 			(effects
@@ -19358,7 +19411,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R3"
-			(at 6.725 -2.37 0)
+			(at 6.805 -2.82 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5dcfa0bc-b2b1-4476-b065-3b4a51ff5a98")
 			(effects
@@ -19731,7 +19785,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC30"
-			(at 3.81 -2.33 0)
+			(at -2.145 6.04 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "44e56f76-96c4-4051-8287-bfdb115ae12a")
 			(effects
@@ -20217,7 +20272,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0411 series, Axial, Horizontal, pin pitch=15.24mm, 1W, length*diameter=9.9*3.6mm^2")
 		(tags "Resistor Axial_DIN0411 series Axial Horizontal pin pitch 15.24mm 1W length 9.9mm diameter 3.6mm")
 		(property "Reference" "R19"
-			(at 7.62 -2.92 90)
+			(at 18.18 0.15 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e3a9d497-96cb-4577-a45a-aca84cbe2411")
 			(effects
@@ -20484,7 +20540,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
 		(property "Reference" "C4"
-			(at 9.1 0 90)
+			(at 0.58 -2.13 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "6100a0c1-8d16-4821-b886-52b40b46ba00")
 			(effects
@@ -20882,7 +20939,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC15"
-			(at 3.81 -2.33 0)
+			(at -2.24 11.71 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a724107b-9446-4ea0-a88f-1fc7af3412b0")
 			(effects
@@ -21388,7 +21446,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C10"
-			(at 2.5 2.2 90)
+			(at 8.842734 -0.048045 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b347f4d5-ec3d-4022-a58c-9c320959d948")
 			(effects
@@ -22156,7 +22215,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R12"
-			(at 6.725 -2.37 0)
+			(at 6.305 -3.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "368f487e-9116-42b5-9cd2-4ef6c935f187")
 			(effects
@@ -22336,7 +22396,8 @@
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C2"
-			(at 2.5 2.2 90)
+			(at 7.3 -0.856 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "12f54de4-09f1-4ffc-b042-e6ce317d1c16")
 			(effects
@@ -22525,7 +22586,8 @@
 		(descr "Mounting Hole 4mm, no annular")
 		(tags "mounting hole 4mm no annular")
 		(property "Reference" "H3"
-			(at 0 -5 0)
+			(at -0.029 3.147635 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "86059abf-fb23-4693-bf9d-fe783d668009")
 			(effects
@@ -22821,7 +22883,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC13"
-			(at 3.81 -2.33 90)
+			(at -3.47 12.54 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1edee20f-69e2-4598-840b-895586e4ae4d")
 			(effects
@@ -23327,7 +23390,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R29"
-			(at -2.275 -0.1 90)
+			(at 11.445 -2.34 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1ef0f4d5-6623-4638-80cc-f94d60104d0e")
 			(effects
@@ -23501,7 +23565,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC32"
-			(at 3.81 -2.33 0)
+			(at 9.855 8 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8d066a63-7b12-45d7-9c94-d59d7eba78bd")
 			(effects
@@ -24381,7 +24446,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR8"
-			(at 12.506 0.062635 90)
+			(at 12.29 0 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "abac5e5c-7512-4e16-b59d-08863228f715")
 			(effects
@@ -24656,7 +24722,8 @@
 			(uuid "0cf28848-f43c-4dd6-9eeb-0288cc8f60fc")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -1.96 0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "080998d5-ab13-421a-b57c-1c72511a60cf")
 			(effects
@@ -24924,7 +24991,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C18"
-			(at -2.825 -0.1 0)
+			(at 7.425 -3 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e8f5c596-d54d-40ca-9dd3-bdc6ef0d31a9")
 			(effects
@@ -25306,7 +25374,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR7"
-			(at -2.126 0.137365 90)
+			(at 12.14 -0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "09f60b2d-863d-4afb-9158-761ef56eff75")
 			(effects
@@ -25581,7 +25650,8 @@
 			(uuid "4d2ad7f8-6f6e-4757-a018-f512f86ea577")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.21 -0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "07139c65-9af8-4616-b90f-f3de52b7881b")
 			(effects
@@ -25656,7 +25726,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC19"
-			(at 3.81 -2.33 0)
+			(at 9.794783 10.805183 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "f55584c6-ac95-4a33-bb3c-991acacadd81")
 			(effects
@@ -26162,7 +26233,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR14"
-			(at 12.256278 -0.090643 90)
+			(at 12.270278 0.026722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "6147db24-db2f-4d23-b519-52b957d3edb1")
 			(effects
@@ -26437,7 +26509,8 @@
 			(uuid "67362af4-b9e5-49f2-a875-4f6b1f532466")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.009722 0.026722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "11e73860-8ae5-426b-a598-2c9fa65228a4")
 			(effects
@@ -26512,7 +26585,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC17"
-			(at -3.137365 0.114 90)
+			(at 11.15 10.67 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "08d85b98-8cec-4a81-b9a4-99f387549b9e")
 			(effects
@@ -27006,7 +27080,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R8"
-			(at 6.725 -2.37 0)
+			(at 5.985 -3.12 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "db03263b-546f-4f29-bbe5-efb6dbf38878")
 			(effects
@@ -27379,7 +27454,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC6"
-			(at 3.81 -2.33 90)
+			(at -2.98 15.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2b3e0710-0096-4073-96e5-c5052848cd56")
 			(effects
@@ -28077,7 +28153,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC5"
-			(at 3.81 -2.33 90)
+			(at -2.98 15.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c594d69a-f848-4fc5-b43b-fabfdb00fd0c")
 			(effects
@@ -28776,7 +28853,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR2"
-			(at 5.08 -2.47 0)
+			(at 12.340278 -0.003278 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "54732e5a-0e24-4426-8c8f-43dd12120497")
 			(effects
@@ -29051,7 +29129,8 @@
 			(uuid "226ffb4e-4725-4b08-a903-56f241aca4a4")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.109722 0.026722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e5bee3c1-a74e-4a46-82e2-1878e7ef2f4b")
 			(effects
@@ -29512,7 +29591,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC31"
-			(at 3.81 -2.33 0)
+			(at 8.08 -2.35 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "be382b7a-b7de-45c2-8274-eb4c2e13da12")
 			(effects
@@ -29993,7 +30073,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC3"
-			(at 3.81 -2.33 90)
+			(at -2.98 15.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "39b2d59c-184b-41f5-8f9b-491b2d972048")
 			(effects
@@ -30499,7 +30580,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0411 series, Axial, Horizontal, pin pitch=15.24mm, 1W, length*diameter=9.9*3.6mm^2")
 		(tags "Resistor Axial_DIN0411 series Axial Horizontal pin pitch 15.24mm 1W length 9.9mm diameter 3.6mm")
 		(property "Reference" "R15"
-			(at 7.62 -2.92 90)
+			(at 18.18 0.15 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1c9ec39e-e18c-4b51-aaec-7f2dbdaffd83")
 			(effects
@@ -30959,7 +31041,8 @@
 		(descr "Mounting Hole 4mm, no annular")
 		(tags "mounting hole 4mm no annular")
 		(property "Reference" "H2"
-			(at -3.029 4.56 0)
+			(at -0.024 -3.052365 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0d39e42c-2848-420a-9229-e2298ff8da23")
 			(effects
@@ -31641,7 +31724,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
 		(property "Reference" "R20"
-			(at 13.244903 -3.626351 90)
+			(at 22.72 -2.24 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "04976dfc-c081-47c2-bdb0-789939b9084b")
 			(effects
@@ -31908,7 +31992,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C22"
-			(at 3.375 -0.1 90)
+			(at -2.545 0.05 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "9188fe02-0ce0-43b7-9357-382934fff512")
 			(effects
@@ -32097,7 +32182,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R24"
-			(at -0.475 1.7 90)
+			(at 15.475 0.13 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "101d09d9-c8b6-4c89-8c1e-6d8c20257e5a")
 			(effects
@@ -32277,7 +32363,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C7"
-			(at 2.5 2.2 90)
+			(at 8.417365 -0.045 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c67f6c85-3751-4a07-abb1-cfe3e4b4a0a1")
 			(effects
@@ -32466,7 +32553,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR10"
-			(at 12.356278 0.009357 90)
+			(at 12.250278 -0.003278 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "00e5da6e-d319-4a2e-a567-a0264aea4848")
 			(effects
@@ -32741,7 +32829,8 @@
 			(uuid "49f01eb3-e0b0-4f72-b659-caf1abad28b6")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.009722 0.026722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "37add174-cd6e-4dd5-a6f3-7009886b6144")
 			(effects
@@ -33202,7 +33291,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC20"
-			(at 3.81 -2.33 0)
+			(at 9.855 7.67 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "67781330-38d1-4448-85a5-175f99436d6e")
 			(effects
@@ -33901,7 +33991,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C21"
-			(at -3.025 -0.2 90)
+			(at -2.545 0.05 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "00e81ce5-b7ab-4596-9d12-cb0a9b350e0a")
 			(effects
@@ -34669,7 +34760,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC28"
-			(at 3.81 -2.33 0)
+			(at -2.24 7.44 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b2274d47-5bc3-4878-89ed-b15e13e7b62b")
 			(effects
@@ -35155,7 +35247,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC34"
-			(at 3.81 -2.33 0)
+			(at 9.835 2.07 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0f9813f8-66b2-4af3-8a9d-4e9856cc1c99")
 			(effects
@@ -36403,7 +36496,8 @@
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=12.7mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 12.7mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR19"
-			(at 6.35 -2.47 90)
+			(at 6.75 -2.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c9059a28-051c-402f-b910-8bf2f85fca14")
 			(effects
@@ -36591,7 +36685,8 @@
 			(uuid "12c26080-2355-419a-8ba3-535fd87edf4e")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 90)
+			(at 0.02 1.96 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "86b76e4f-76d4-4e84-a934-083c438d742d")
 			(effects
@@ -36666,7 +36761,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR5"
-			(at 5.08 -2.47 0)
+			(at -2.190278 0.003278 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "3e8e64f5-69a8-439b-8a4e-1460e1a06af1")
 			(effects
@@ -36941,7 +37037,8 @@
 			(uuid "d1afd3d0-aca6-45fb-b734-251a01f33ba7")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at 0.069722 -1.926722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d68d72a0-4a60-4f78-b43c-540acad18e39")
 			(effects
@@ -37016,7 +37113,8 @@
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=12.7mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 12.7mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR17"
-			(at 6.35 0 0)
+			(at 12.470001 -2.35 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5675ac82-467d-4329-9e46-3027c48753f3")
 			(effects
@@ -37204,7 +37302,8 @@
 			(uuid "9c00f526-485d-4aac-9a7c-af9cba77a6a7")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -1.96 0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "3e66bc6d-06b3-49cd-9db2-50fb2e452d76")
 			(effects
@@ -37279,7 +37378,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR6"
-			(at 12.356278 0.009357 90)
+			(at 12.340278 -0.003278 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1595a081-44bd-4724-b81d-98e605f7c368")
 			(effects
@@ -37554,7 +37654,8 @@
 			(uuid "e27a6d06-802a-4aba-b6cf-1c0f75e92889")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.109722 0.026722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5c796de3-0f99-4682-9f6b-383703792b17")
 			(effects
@@ -37629,7 +37730,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C24"
-			(at -3.025 -0.2 90)
+			(at -2.585 0.07 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8971b395-2e71-4594-9bd9-e65ee21445d5")
 			(effects
@@ -37818,7 +37920,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C26"
-			(at 2.5 2.2 90)
+			(at -2.4 2.45 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e5823a8a-758f-4998-a097-21d45fe67142")
 			(effects
@@ -38007,7 +38110,8 @@
 		(descr "8-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC22"
-			(at 3.81 -2.33 0)
+			(at -2.15 4.42 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "bc166c2d-1c88-40d3-b9ff-c918d79bcb31")
 			(effects
@@ -38615,7 +38719,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC29"
-			(at 3.81 -2.33 0)
+			(at 9.85 8.4 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "699ce669-bac1-462d-8181-e869a0c71bfe")
 			(effects
@@ -39096,7 +39201,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C19"
-			(at 2.5 2.2 90)
+			(at 3.175 -2.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e227af8b-467c-475c-b31b-87171859c1e6")
 			(effects
@@ -39285,7 +39391,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Inductor, Radial series, Radial, pin pitch=6.35*6.35mm^2, , length*width=9.14*9.14mm^2, Pulse, LP-25, http://datasheet.octopart.com/PE-54044NL-Pulse-datasheet-5313493.pdf")
 		(tags "Inductor Radial series Radial pin pitch 6.35*6.35mm^2  length 9.14mm width 9.14mm Pulse LP-25")
 		(property "Reference" "TR1"
-			(at 3.175 -8.995 0)
+			(at 8.95 -3.45 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "99ed5220-39b6-4a0c-9eda-e907bd229aa6")
 			(effects
@@ -39727,7 +39834,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR9"
-			(at -2.096278 0.090643 90)
+			(at -2.280278 0.003277 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2ae67081-3154-42dc-8d8b-753e74d99cc7")
 			(effects
@@ -40002,7 +40110,8 @@
 			(uuid "085f85cd-eeee-4698-b2bc-c7daeb5bd2ad")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -0.030278 -1.926722 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e1adeef8-aa04-4a4e-a989-050915aca12a")
 			(effects
@@ -40077,7 +40186,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR3"
-			(at 5.08 -2.47 0)
+			(at 12.32 0 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "3b2310fb-11ac-473c-9f57-8a1dbbcd4a0a")
 			(effects
@@ -40352,7 +40462,8 @@
 			(uuid "84976407-315b-4322-8aa0-af67ba7435cf")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.03 -0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "33b3e2e3-b950-4c71-8b54-ed5d2086f009")
 			(effects
@@ -40427,7 +40538,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC33"
-			(at 3.81 -2.33 0)
+			(at -2.145 12.34 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1039fb3b-1299-4795-b4e6-d605ae0dfbb2")
 			(effects
@@ -41103,7 +41215,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC24"
-			(at -3.245769 0.014 90)
+			(at -2.578404 7.87 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "3c105840-49e7-4869-8a76-581a8f601c65")
 			(effects
@@ -41597,7 +41710,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR16"
-			(at 12.206 0.062635 90)
+			(at 12.3 0 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "51c34145-7002-4500-a7a7-5b61240d204e")
 			(effects
@@ -41872,7 +41986,8 @@
 			(uuid "2b7b6aeb-ebe6-49c0-87d9-844de53be206")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -1.96 0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "65688fb9-c62d-4c26-b6cb-4da5ca5e98cf")
 			(effects
@@ -41947,7 +42062,8 @@
 		(descr "Mounting Hole 4mm, no annular")
 		(tags "mounting hole 4mm no annular")
 		(property "Reference" "H5"
-			(at 0 -5 90)
+			(at 3.142635 0.024 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1af13ff8-dba9-41e7-a9e9-512cc08b16e3")
 			(effects
@@ -42436,7 +42552,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
 		(property "Reference" "R18"
-			(at 3.5 1.2 90)
+			(at 22.72 -2.25 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d7ab06ed-c2e4-47b3-a8c8-937a2b21e089")
 			(effects
@@ -42703,7 +42820,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C17"
-			(at 2.5 2.2 0)
+			(at 4.525 -3.32 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5e881e0f-38c8-45aa-8d92-f40bea24d9da")
 			(effects
@@ -42892,7 +43010,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: CP, Axial series, Axial, Horizontal, pin pitch=25mm, length*diameter=18*6.5mm^2, Electrolytic Capacitor, http://www.vishay.com/docs/28325/021asm.pdf")
 		(tags "CP Axial series Axial Horizontal pin pitch 25mm  length 18mm diameter 6.5mm Electrolytic Capacitor")
 		(property "Reference" "C1"
-			(at 9.2 -0.105 0)
+			(at 25.46 -0.005 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "bbc79bc5-ddc5-48cb-b03c-babae4e9ccfb")
 			(effects
@@ -43290,7 +43409,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR4"
-			(at 5.4 -0.2 0)
+			(at 12.32 0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "2f491f54-a5a7-463c-87be-2b752fb3e45c")
 			(effects
@@ -43565,7 +43685,8 @@
 			(uuid "cd82cb3c-03b1-4ec6-964c-6cad340e931a")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -2.16 0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "a7c35490-d409-4ef2-9bf6-b6028a7fa929")
 			(effects
@@ -43640,7 +43761,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C14"
-			(at 2.5 2.2 90)
+			(at 0.755 -2.43 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "415e50bc-a1e0-4ca0-a6a2-4b69e74350a7")
 			(effects
@@ -44022,7 +44144,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R28"
-			(at -2.275 -0.1 90)
+			(at -2.455 -0.04 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "f3bf7046-a19a-4793-b6d4-5a3bafb49136")
 			(effects
@@ -44202,7 +44325,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C23"
-			(at 2.5 2.2 90)
+			(at -2.545 0.05 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d80ec867-d277-41d3-9046-5eb298a42dc1")
 			(effects
@@ -44391,7 +44515,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC16"
-			(at 3.81 -2.33 90)
+			(at 10.92 15.25 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "72858405-47eb-4b25-8a55-06763e120bb3")
 			(effects
@@ -44897,7 +45022,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
 		(property "Reference" "R16"
-			(at 3.4 1.1 90)
+			(at 22.72 -2.25 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "41110fec-51d6-4553-b5c4-605b12605ec5")
 			(effects
@@ -45357,7 +45483,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C13"
-			(at 2.5 2.2 0)
+			(at 1.325 -3 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "5b7925c9-e1d0-4ba5-b58f-f98bf3cb81ac")
 			(effects
@@ -45546,7 +45673,8 @@
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C27"
-			(at 2.5 2.2 90)
+			(at -2.52 -0.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0b7b1d2b-40d5-4efc-b899-0884f9780e70")
 			(effects
@@ -46121,7 +46249,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC2"
-			(at 3.81 -2.33 90)
+			(at -2.98 15.55 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1ab15ee6-1ab7-40d5-9003-fac5f32f4aa5")
 			(effects
@@ -47013,7 +47142,8 @@
 		(descr "16-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC12"
-			(at 3.81 -2.33 90)
+			(at -3.48 16.07 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "9e26eb55-29bf-4f80-bea2-6a8d32e25f53")
 			(effects
@@ -47711,7 +47841,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: C, Disc series, Radial, pin pitch=5.00mm, diameter*width=6*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 6mm width 2.5mm Capacitor")
 		(property "Reference" "C20"
-			(at 2.5 2.2 90)
+			(at 8.845 -0.05 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "ebe5e1fa-5c22-43c7-b17d-aa37d95f7c07")
 			(effects
@@ -47900,7 +48031,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0516 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=15.5*5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0516 series Axial Horizontal pin pitch 20.32mm 2W length 15.5mm diameter 5mm")
 		(property "Reference" "R14"
-			(at 3.4 -1 90)
+			(at 22.75 -2.27 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "054f62eb-a8a3-4631-80ed-1cbff349fcc0")
 			(effects
@@ -49132,7 +49264,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC26"
-			(at 10.955769 -0.474682 90)
+			(at 10.168404 6.539318 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "1c9c1756-a0ec-4c50-a78d-ee5191d86136")
 			(effects
@@ -49819,7 +49952,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, , length*diameter=5.2*2.7mm^2, , http://www.diodes.com/_files/packages/DO-41%20(Plastic).pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "CR12"
-			(at 12.306 -0.237365 90)
+			(at 12.3 0 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "fb00f6ac-59a9-416c-8e74-acb4bda8056a")
 			(effects
@@ -50094,7 +50228,8 @@
 			(uuid "03ca8446-9910-48f6-ac4f-e413bcf39f4b")
 		)
 		(fp_text user "K"
-			(at 0 -2.1 0)
+			(at -1.96 0.02 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "60bc372a-1257-4a4d-a133-397d557b4ff0")
 			(effects
@@ -50169,7 +50304,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R1"
-			(at 6.725 -2.37 0)
+			(at 0.475 -2.12 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8c2a2b29-d224-451f-8455-e1100af155b5")
 			(effects
@@ -50542,7 +50678,8 @@
 		(descr "Adapted to the traced UMACORE driver board (pad pitch/shape as on the original). Based on: Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=15.24mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 15.24mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R2"
-			(at 6.725 -2.37 0)
+			(at 6.805 -2.82 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c2531a52-60c4-453e-981d-1740f57f406a")
 			(effects
@@ -50915,7 +51052,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC35"
-			(at 3.81 -2.33 0)
+			(at 9.955 8.94 270)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "73858a48-e2c3-4acb-af47-00007e827691")
 			(effects
@@ -51602,7 +51740,8 @@
 		(descr "14-lead though-hole mounted DIP package, row spacing 7.62 mm (300 mils), Socket")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil Socket")
 		(property "Reference" "IC23"
-			(at 3.81 -2.33 90)
+			(at 9.85 5.88 0)
+			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b36e1509-2563-409d-8708-dc277be1504d")
 			(effects
