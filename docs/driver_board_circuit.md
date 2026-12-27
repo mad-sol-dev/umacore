@@ -44,6 +44,31 @@ The latched bits feed four 7442 decoders, with the unused high inputs tied to gr
 
 That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. IC13/IC14 drive the X wires and IC15/IC16 the Y wires: on the core board, the X line switch contacts (A44–A51) reach the wires of the left diode matrix CL-X00 and the Y ones (A52–A59) the wires of the right one, CL-Y00 (*measured* by the maintainer, continuity; see [core plane wiring](core_plane.md#the-four-kinds-of-wire)). The group contacts A36–A43 and A60–A67 go to the diode bars there (*traced*, see [bars and contacts](core_plane.md#bars-and-contacts)).
 
+### J1–J10: wires instead of the latches
+
+The original has the names J1–J10 printed beside the three latches. The question was what they are for, and what a bridge there would change. Most likely they are places for ten wires that replace the latches in a cheaper version of the board (*assumed*).
+
+<a href="../photos/driver_board/j3_j10_latches.jpg"><img src="../photos/driver_board/j3_j10_latches.jpg" width="620" alt="IC20 and IC21 lit from behind: J3 to J10 above them, a second row of round pads below, short printed lines at both edges of the ICs"></a>
+
+*IC20 and IC21, component side, lit from behind (the maintainer's photo). Thin printed lines come out from under both edges of the ICs, each between a J place and the pad opposite.*
+
+Each J place is a via on a latched address line (*traced*). By Claude's reading of the photos and the [scan of the solder side](../scans/driver_board_bottom_4800px.jpg), each has a second pad straight across the IC, about 12.7 mm (0.5 inch) away, with a printed line between the two (*assumed*):
+
+| Place | Latched side | Pad opposite | Source for the pad opposite |
+|---|---|---|---|
+| J1, J2 | X G0, X G1 | X G0, X G1 (IC19 pins 2, 3) | pad and its track to the pin *assumed* (photo), net of the pin *traced* |
+| J3, J4, J5, J6 | X L2, X L1, X L0, Y L2 | X L2, X L1, X L0, Y L2 (IC20 pins 2, 3, 6, 7) | pad and its track to the pin *assumed* (photo), net of the pin *traced* |
+| J7, J8 | Y L1, Y L0 | **Y L0, Y L1**, crossed | *traced* |
+| J9, J10 | Y G1, Y G0 | Y G1, Y G0 | *traced* |
+
+What a wire along the printed line would do (*assumed*, worked out from the traced nets and the function of the 7475):
+
+- **Latch left out:** the address goes straight to the decoders. Nothing holds it any more, so the control has to keep it still until `CYCLE_BUSY_N` goes high again, about 980 ns (*calculated*, see [simulation](../simulation/netlist_simulation.md#one-cycle)). With the latches it is enough from 7 to 32 ns after the start edge (*calculated*). If it changes between reading and writing, the word is written back to another place and two words are damaged. The timing does not need the latches, `LATCH_EN` also feeds IC30 and stays in use.
+- **J7 and J8 crossed:** Y lines 1 and 2 and Y lines 5 and 6 change places. The control does not notice, as it writes and reads the same way. Only a content written with latches would then be found at other addresses.
+- **Latch fitted:** no useful setting. Each output of the 7475 would work against the control on the same line: a bit could stick, and while the latch holds, a new address meets the old one. At J7 and J8 two different bits would be tied together.
+
+For this reading: the pads in pairs, the printed lines, and that the core board also calls its [factory options](core_board.md#wire-links-and-jumpers) J. Against test points: they would need neither a second pad nor a line. Against another configuration: a bridge does nothing but go around the latch. What does not fit so well is the crossing at J7 and J8; perhaps it only made the tracks easier. On this board all three latches are fitted and the photos show no wire, so the option is not used.
+
 ## Drive switches (SN75325)
 
 The twelve SN75325 work in pairs. Each decoder output goes to a source-select input of one chip and a sink-select input of its partner, so one address selects one line end as source in one chip and as sink in the other. Which of the two is switched on is set by the source strobe S1 and the sink strobe S2, i.e. the direction of the current (read or write).
@@ -144,6 +169,8 @@ The contact order is regular: X_LINE0…7 on A51 down to A44, Y_LINE0…7 on A59
 ## Open points in the tracing
 
 State of 27 December 2026: board and schematic agree net for net, the board check (`tools/board_nets.py`) finds no shorts and no split nets. It reports four loose track ends, none of them a missing connection: both sides of the first factory cut (IC26 pin 10), the far end of the second one (net `LATCH_EN`), and a piece without a net near C11, by its shape the drawn arrow for the soldering direction (*assumed*, see [part numbers](driver_board.md#part-numbers)).
+
+Missing in KiCad, without effect on the circuit: the six pads opposite J1–J6, which on the original are plated holes, and the short tracks from four of them to IC19 pins 2 and 3 and IC20 pins 2 and 3 (*assumed*, see [J1–J10](#j1j10-wires-instead-of-the-latches)). The other two lie in the tracks to IC20 pins 6 and 7. Whether the replica gets them is the maintainer's decision.
 
 Values: IC33 has no marking left, its series (7411, 74H11, 74LS11) is open. Every part has a value in KiCad. R25 is entered as 330 Ω from faded bands (*assumed*) and only measured in circuit. C5 is entered as 33u from its marking (CS13BC336K) but measures 22.59 µF. Schematic and board carry the same values (27 December 2026). C21, C23, C24 are not measured and taken as 100 pF like C25, same type and marking; see [driver board, parts](driver_board.md#parts).
 
