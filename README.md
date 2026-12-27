@@ -2,7 +2,7 @@
 
 [The whole module](docs/module.md) · [Core board](docs/core_board.md) · [Driver board](docs/driver_board.md) · [Interactive model](https://mad-sol-dev.github.io/umacore/simulation/interactive_model.html) · [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html) · [Repository on GitHub](https://github.com/mad-sol-dev/umacore)
 
-A magnetic core memory module from the control of an old NC (numerically controlled) milling machine. Core memory was the working memory of computers before memory chips: every bit is a tiny magnetic ring that keeps its state without power ([how it works](docs/core_board.md#how-the-core-plane-works)). The rest of the control did not survive (no backplane, processor boards in bad shape), but the memory module looks salvageable: the core plane was covered by an aluminium shield and a plexiglass lid and still looks clean.
+A magnetic core memory module from the control of an old NC (numerically controlled) machine tool, a milling machine or an automatic lathe. Core memory was the working memory of computers before memory chips: every bit is a tiny magnetic ring that keeps its state without power ([how it works](docs/core_board.md#how-the-core-plane-works)). Of the rest of the control the backplane is gone. Many of its other boards still exist, among them a "Letterprocessor", but probably few of them can be saved. The memory module looks salvageable: the core plane was covered by an aluminium shield and a plexiglass lid and still looks clean.
 
 <img src="photos/umacore_module.jpg" width="500" alt="UMACORE memory module, shield over the core plane in place">
 

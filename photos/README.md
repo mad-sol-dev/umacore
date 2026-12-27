@@ -43,11 +43,26 @@ Close-ups of the wires, pads and diode matrices, used in [core plane](../docs/co
 
 ## Core board
 
-Part numbers on the solder side, see [core board](../docs/core_board.md#part-numbers). In `core_board/`.
+Part numbers on the solder side, damaged diodes and the marking of a capacitor, see [core board](../docs/core_board.md). In `core_board/`.
 
 <table>
 <tr>
 <td align="center"><a href="core_board/part_numbers_bottom.jpg"><img src="thumbs/core_board/part_numbers_bottom.jpg" alt="Core board, part numbers on the solder side" width="200"></a><br><sub>Core board, part numbers on the solder side</sub></td>
+<td align="center"><a href="core_board/diodes_cl_x7.jpg"><img src="thumbs/core_board/diodes_cl_x7.jpg" alt="Diodes 5 to 8 of CL-X7, the glass of 6 and 8 splintered" width="200"></a><br><sub>Diodes 5 to 8 of CL-X7, the glass of 6 and 8 splintered</sub></td>
+<td align="center"><a href="core_board/c4_marking.jpg"><img src="thumbs/core_board/c4_marking.jpg" alt="Marking of the capacitor C4, from the scan" width="200"></a><br><sub>Marking of the capacitor C4, from the scan</sub></td>
+</tr>
+</table>
+
+## Driver board, details
+
+Damaged places, see [condition](../docs/driver_board.md#condition), and the two tracks cut at the factory, see [timing](../docs/driver_board_timing.md#ic33-and-the-factory-wire). In `driver_board/`.
+
+<table>
+<tr>
+<td align="center"><a href="driver_board/cr17_lifted_track.jpg"><img src="thumbs/driver_board/cr17_lifted_track.jpg" alt="CR17 and the lifted track beside it" width="200"></a><br><sub>CR17 and the lifted track beside it</sub></td>
+<td align="center"><a href="driver_board/cr19_r28.jpg"><img src="thumbs/driver_board/cr19_r28.jpg" alt="CR19, broken in two, and R28 with one lead out" width="200"></a><br><sub>CR19, broken in two, and R28 with one lead out</sub></td>
+<td align="center"><a href="driver_board/cut_track_ic26.jpg"><img src="thumbs/driver_board/cut_track_ic26.jpg" alt="Solder side: cut track next to IC26 and a blue wire" width="200"></a><br><sub>Solder side: cut track next to IC26 and a blue wire</sub></td>
+<td align="center"><a href="driver_board/cut_track_ic34.jpg"><img src="thumbs/driver_board/cut_track_ic34.jpg" alt="Component side: cut track between IC34 and R28" width="200"></a><br><sub>Component side: cut track between IC34 and R28</sub></td>
 </tr>
 </table>
 
