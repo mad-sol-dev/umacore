@@ -63,6 +63,19 @@
 | `P1.78` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC13.Q1@1)` |
 | `P1.79` | open collector | `NOT(A1_TRIG_B1@1 & /C:IC13.Q2@1)` |
 
+## Card edge, supply and other contacts
+
+| Contacts | Net | Over | Reaches |
+|---|---|---|---|
+| `P1.1`, `P1.2`, `P1.4`, `P1.94`, `P1.95`, `P1.96` | `GND` | A2, A3, A33, A34 | supply of the ICs |
+| `P1.19` | – | A8 | nothing on either board |
+| `P1.29` | – | A11 | nothing on either board |
+| `P1.83`, `P1.84` | – | A28 | nothing on either board |
+| `P1.85`, `P1.86`, `P1.87`, `P1.88` | `+5V` | A29 | supply of the ICs |
+| `P1.89`, `P1.90`, `P1.91`, `P1.92` | `A31_A68_VTIM_FEED`, `A31_VTIM_FEED` | A31, A68 | `C:CR2`, `C:IC31`, `C:R3`, `C:R22`, `C:R23`, `C:R25`, `C:R26`, `C:R30`, `C:R31`, `C:R33`, `C:R34`, `C:R38`, `C:R39`, `D:R13` |
+
+Not connected on the board, 38 contacts of P1: 6, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 37, 38, 40, 42, 44, 46, 48, 50, 52, 58, 60, 62, 68, 70, 71, 72, 73, 74, 75, 76, 80, 82, 93. With these, all 96 contacts of the card edge are listed.
+
 ## Core board: strobe, clear, clock, register
 
 | Point | Equation |

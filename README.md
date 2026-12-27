@@ -20,7 +20,7 @@ Help is welcome, especially with:
 
 - the maker or type of the pulse transformer TR1, marked `0514-00`: 4 pins on a 6.35 mm grid, 1:1, about 1.2 mH per winding; it is measured well enough to be rewound ([timing in detail](docs/driver_board_timing.md#tr1-the-pulse-transformer))
 - experience with TE 87003 MOD I receptacles
-- the pinout of the card edge of the core board: 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint)
+- the backplane side of the card edge: which voltages and signals the control put on it. The board side is traced ([list of the contacts](docs/module_equations.md#card-edge-inputs)): 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint)
 - anything known about Fabri-Tek modules for Vickers UMAC controls
 
 Hints, questions and corrections are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues).
@@ -55,7 +55,7 @@ Open:
 
 - Values on the driver board that are still uncertain: R25 (faded bands, only measured in circuit) and the TTL family of IC33: it works as a triple 3-input AND, but whether it is a 7411, 74H11 or 74LS11 is open ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
-- Supply voltages and the card-edge pinout of the core board. The driver board side of the 73 contacts is known ([connector summary](docs/driver_board_circuit.md#connector-summary)).
+- The supply voltages. The contacts of the card edge ([list](docs/module_equations.md#card-edge-inputs)) and the 73 contacts between the boards ([connector summary](docs/driver_board_circuit.md#connector-summary)) are traced.
 - The core board: parts are placed and the tracks are drawn in KiCad, including the [control logic](docs/core_board.md#control-logic) around IC1–IC5; what is left is under [open points](docs/core_board.md#open). The path of all ten bits is closed from the sense amplifiers through the register to the card edge. The regulator of the drive voltage is closed in copper and feeds VCC2 of the driver board. The wiring of the core plane is mostly understood from measurements and photos ([core plane](docs/core_plane.md)); the diode matrices are traced and every bar fits its contact ([bars and contacts](docs/core_plane.md#bars-and-contacts)).
 - Later: the interactive model is to grow into a full core memory simulator. Write an image into the core plane, switch off, read it back.
 

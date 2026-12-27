@@ -8,7 +8,6 @@
 		(title "UMACORE core board")
 		(date "2026-12-25")
 		(comment 1 "Wires: joined in copper on the board (traced).")
-		(comment 2 "Dashed orange lines are graphics, not connections: assumed links, no copper found yet.")
 	)
 	(lib_symbols
 		(symbol "74xx:74LS00"
@@ -12251,17 +12250,6 @@
 		)
 		(uuid "fafbf05b-985c-4b9f-ab19-8cadd1324e13")
 	)
-	(text "Dashed orange: graphics only, assumed links without copper so far. Draw a wire once the track is found."
-		(exclude_from_sim no)
-		(at 182 23.5 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left)
-		)
-		(uuid "0051cf3f-6d18-41bd-b559-c04eda3b42ec")
-	)
 	(text "ADR2_L1_IN"
 		(exclude_from_sim no)
 		(at 760.38 87.7 0)
@@ -12622,7 +12610,7 @@
 		)
 		(uuid "656fcfff-9c84-415b-9c73-71aa8b318e11")
 	)
-	(text "negative, from TR1 on the driver board (assumed)"
+	(text "negative, from TR1 on the driver board"
 		(exclude_from_sim no)
 		(at 486 366.17 0)
 		(effects

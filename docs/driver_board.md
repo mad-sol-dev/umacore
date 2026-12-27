@@ -29,6 +29,7 @@ Click an image for the full-size version.
 | Item | Value |
 |---|---|
 | Bottom copper | Fabri-Tek logo, 185-0327-00 REV 00E, 130-1528-00 REV F (`photos/driver_board_part_number.png`) |
+| Bottom copper, line under the "F" | thicker at one end: an arrow for the direction of wave soldering, or a blob of tin on the line (*assumed*, the maintainer leans towards the arrow); drawn as an arrow in KiCad |
 | Bottom copper, second mark | "UCI" and "1" in a broken triangle, maker not known (same photo) |
 | Ink stamp, solder side | octagon with FTI, R, I, 4, MECH, LOT ACCEPT; an inspection stamp, *assumed* from the words (same photo) |
 | Printed | 190-1337-00 REV 00P, HK1267, 185-0327-01 REV (letter not legible), numbers *read* by the maintainer (27 December 2026) (`photos/driver_board_top_cleaned.jpg`) |

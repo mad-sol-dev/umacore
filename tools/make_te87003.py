@@ -5,7 +5,8 @@ mounted reversed in a plated slot as a replacement for the 963846.
 Dimensions from TE customer drawing 87003 rev. J (body, tails, beams),
 slot width from the maintainer's estimate. Pad and slot sizes are
 parameters below. Do not rerun over the footprint in umacore.pretty: it has
-been edited in KiCad since, with other pad and slot sizes.
+been edited in KiCad since, with other pad and slot sizes. The script stops
+if the footprint exists; --overwrite replaces it.
 
 Footprint only:   python3 tools/make_te87003.py
 With STEP model:  uv run --no-project --python 3.12 --with cadquery \
@@ -16,7 +17,7 @@ Footprint axes: X = along the contact row (body 2.36 mm),
 The footprint is drawn on F as usual; on the driver board it is
 flipped to B (opening towards the core board).
 """
-import os, uuid
+import os, sys, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KICAD = os.path.join(HERE, '..', 'kicad', 'driver_board')
@@ -125,6 +126,9 @@ def model():
 
 
 if __name__ == '__main__':
+    if os.path.exists(FP_PATH) and '--overwrite' not in sys.argv:
+        sys.exit(f'{os.path.normpath(FP_PATH)} exists and has been edited by hand in KiCad '
+                 '(other pad and slot sizes). Nothing written. --overwrite replaces it.')
     footprint()
     try:
         import cadquery  # noqa: F401

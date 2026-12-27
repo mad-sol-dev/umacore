@@ -677072,18 +677072,6 @@
 			)
 		)
 	)
-	(gr_text "Core board, component side view. Copied from driver_board: A1-A73 and H1-H4 only, positions transposed (boards sit back to back). Outline 152.71 x 152.54 mm + tab 123.4 x 10.15 mm measured by the maintainer; outline centred on the driver board outline and tab centred: assumed."
-		(at 10 176.54 0)
-		(layer "Cmts.User")
-		(uuid "1a8d858b-4c51-4952-9588-a0635be6ad63")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify left bottom)
-		)
-	)
 	(segment
 		(start 124.801964 119.823436)
 		(end 127.522534 119.79731)

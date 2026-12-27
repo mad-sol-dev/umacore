@@ -83,7 +83,7 @@ Read this way P1.64 low means read and restore, P1.64 high means write new data.
 
 ## Open
 
-- The pinout of the card edge and the supply voltages.
+- The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([list](module_equations.md#card-edge-inputs)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured.
 - Why there are 20 inhibit driver channels for ten I lines, two per line.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
 
@@ -125,8 +125,8 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | Item | Value |
 |---|---|
 | Top copper | 256-0230-00 REV (letter handwritten, possibly "W"), 184-0109-01 REV B (`photos/256-0230-00REV.jpg`) |
-| Bottom copper | 184-0109-00 REV (B, D or 0, not clearly legible), 050-0320-00 REV 00F |
-| Printed | 256-0230-00 REV 001 |
+| Bottom copper | 184-0109-00 REV D, 050-0320-00 REV with "00F" added in black (*read* by the maintainer, [photo](../photos/core_board/part_numbers_bottom.jpg)) |
+| Printed, solder side | 256-0230-00 REV.00T, HK 1418 (*read* by the maintainer, same photo) |
 
 ## Connections
 

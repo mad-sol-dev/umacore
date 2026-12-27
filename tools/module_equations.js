@@ -245,6 +245,22 @@ for (const p of [...pinNet.keys()].filter(x => x.startsWith('C:P1.')).sort(byNam
   edgeIn.push([p.slice(2), c.join(', ') || '–', ins.map(x => x + (sinks.has(x) ? ` (${sinks.get(x)})` : '')).join(', '), c.length ? drvName[c[0]] : '–']);
 }
 
+/* card edge, the rest: supply, contacts that reach no logic pin, contacts without copper */
+const edgeSeen = new Set([...edgeIn, ...rows.edge].map(r => r[0])), edgeRest = new Map(), edgeFree = [];
+for (const p of [...pinNet.keys()].filter(x => x.startsWith('C:P1.')).sort(byName)) {
+  if (edgeSeen.has(p.slice(2))) continue;
+  const n = net(p), m = members.get(n).filter(x => !x.startsWith('C:P1.'));
+  if (!m.length) { edgeFree.push(p.slice(5)); continue; }
+  if (!edgeRest.has(n)) {
+    const names = [...netName].filter(([k]) => find(k) === n).map(([, v]) => v.replace(/^\//, '')).filter(v => !/^(Net-|unconnected)/.test(v)).sort(byName);
+    const c = [...new Set(m.filter(x => isContact(refOf(x).slice(2))).map(x => refOf(x).slice(2)))].sort(byName), r = m.filter(x => !isContact(refOf(x).slice(2)));
+    const parts = [...new Set(r.map(refOf))].filter(x => !/^[DC]:C\d/.test(x));      // capacitors left out
+    edgeRest.set(n, [[], [...new Set(names)].map(x => `\`${x}\``).join(', ') || '–', c.join(', ') || '–', supply.has(n) ? 'supply of the ICs' : parts.map(x => `\`${x}\``).join(', ') || 'nothing on either board']);
+  }
+  edgeRest.get(n)[0].push(p.slice(2));
+}
+const edgeAll = edgeSeen.size + edgeFree.length + [...edgeRest.values()].reduce((a, r) => a + r[0].length, 0);
+
 /* ---------------------------------------------------------------- page */
 const md = [], esc = s => String(s).replace(/\|/g, '\\|');
 const table = (head, body, codeCols) => { md.push(`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`); for (const r of body) md.push(`| ${r.map((x, i) => codeCols.includes(i) && x && x !== '–' ? `\`${esc(x)}\`` : esc(x)).join(' | ')} |`); md.push(''); };
@@ -261,6 +277,8 @@ md.push('# What follows from joining the two boards', '', '[← Documentation](R
   '- The label in brackets names the input of a monoflop, latch or flip-flop and, where a package holds several, which of them: `IC17.1 (clear 1)` is the clear of the flip-flop with the output `C:IC17.Q1`.', '');
 md.push('## Card edge, inputs', ''); table(['Contact', 'Over', 'Reaches', 'Net on the driver board'], edgeIn, [0, 2, 3]);
 md.push('## Card edge, outputs', ''); table(['Contact', 'Output', 'Equation'], rows.edge.sort((a, b) => byName(a[0], b[0])), [0, 2]);
+md.push('## Card edge, supply and other contacts', ''); table(['Contacts', 'Net', 'Over', 'Reaches'], [...edgeRest.values()].map(r => [r[0].map(x => `\`${x}\``).join(', '), ...r.slice(1)]), []);
+md.push(`Not connected on the board, ${edgeFree.length} contacts of P1: ${edgeFree.join(', ')}. With these, all ${edgeAll} contacts of the card edge are listed.`, '');
 md.push('## Core board: strobe, clear, clock, register', ''); table(['Point', 'Equation'], group(rows.core, 1).sort((a, b) => byName(a[0], b[0])), [0, 1]);
 md.push('## Driver board: monoflops and latches', ''); table(['Point', 'Equation'], group(rows.driver, 1).sort((a, b) => byName(a[0], b[0])), [0, 1]);
 md.push('## Driver switches', '', 'When each switch conducts. SN75325: drive lines, SN75453: inhibit lines and TR1.', ''); table(['Switch', 'At', 'Kind', 'On when'], group(rows.sw.map(r => [r[0], ...r.slice(1)]), 1), [0, 3]);
