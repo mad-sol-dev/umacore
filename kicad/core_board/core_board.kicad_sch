@@ -6,7 +6,7 @@
 	(paper "A1")
 	(title_block
 		(title "UMACORE core board")
-		(date "2026-12-25")
+		(date "2026-12-27")
 		(comment 1 "Wires: joined in copper on the board (traced).")
 	)
 	(lib_symbols
@@ -12765,7 +12765,7 @@
 		)
 		(uuid "d887dbe8-3f88-4f9b-8cb3-e2de4ab4abd9")
 	)
-	(text "Spare gates, or nothing found yet"
+	(text "Spare gates"
 		(exclude_from_sim no)
 		(at 612 29 0)
 		(effects
