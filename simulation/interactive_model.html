@@ -31,11 +31,39 @@ button,select,input{font:inherit;color:inherit}
 .top{padding-bottom:8px}
 .lede{color:var(--mut);font-size:17px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mut);margin-top:6px}
+.with{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:none;margin:14px 0;color:var(--mut)}
+/* the nets page in a frame: right half of the window, on narrow screens the lower half */
+#nets{position:fixed;z-index:20;display:flex;flex-direction:column;background:#0c0d0e;color:#e9eaec;border:0 solid var(--line)}
+#nets[hidden]{display:none}
+#nets .bar{display:flex;gap:6px 14px;align-items:center;padding:6px 8px 6px 14px;font-size:14px;background:#1c1e21}
+#nets .bar b{font-weight:600}
+#nets .bar span{flex:1;color:#9a9fa6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nets .bar a{color:inherit;white-space:nowrap}
+#nets .bar button{min-height:34px;padding:0 12px;border-radius:6px;border:1px solid #4a4e54;background:transparent;cursor:pointer}
+#nets .bar :focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+#nets iframe{flex:1;width:100%;border:0;min-height:0}
+/* the model scrolls in its own half, so that its scroll bar is not at the edge of the boards */
+html.nets{overflow:hidden}
+html.nets body{overflow:hidden auto}
+html.nets .top{display:none}
+html.nets .band{padding-inline:16px}
+html.nets .stage{padding-top:14px}
+html.nets .transport{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:2px}
+@media (min-width:1100px){
+html.nets{--np:max(420px,min(58vw,100vw - 812px))}   /* the block diagram needs 760 px */
+html.nets body{height:100vh;margin-right:var(--np)}
+#nets{top:0;right:0;bottom:0;width:var(--np);border-left-width:1px}
+}
+@media (max-width:1099.98px){
+html.nets body{height:52vh;height:52dvh}
+#nets{left:0;right:0;bottom:0;height:48vh;height:48dvh;border-top-width:1px}
+}
 </style>
 <header class="band top"><div class="wrap">
 <h1>One memory cycle, both boards</h1>
 <p class="lede">With ten address bits the driver board selects one of 1024 words and sends two currents in turn through the two wires that cross in its ten cores: first the read current, then the write current in the opposite direction. The core board catches the word in its register in between and writes it back, or writes a new one. Drag the time marker or press play.</p>
 <p class="sub"><a href="https://mad-sol-dev.github.io/umacore/docs/" style="color:inherit">Documentation</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/driver_board_findings.html" style="color:inherit">the same cycle in words</a></p>
+<p class="with"><button class="btn" id="netsb" type="button" aria-expanded="false" aria-controls="nets">Show both boards beside the model</button> <span>The nets that are active at the time marker light up on pictures of the boards.</span></p>
 <div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ab">calculated</span> simulated from the netlists</span><span><span class="tag t-ve">assumed</span> an interpretation, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
 <div class="legend"><span>Lines and boxes:</span><span><i class="sw" style="background:var(--rd)"></i>read path active</span><span><i class="sw" style="background:var(--wr)"></i>write path active</span><span><i class="sw" style="background:var(--ink)"></i>trigger, enable, clear active</span><span><i class="sw" style="background:var(--bad)"></i>conflict</span><span><i class="sw" style="background:var(--line)"></i>idle</span></div>
 <p class="sub" style="max-width:none">Every line drawn on the driver board stands for a traced connection; small gates in between (IC27, IC30, IC32D–F, IC35) are not drawn as blocks. The blocks on the core board are simulated from its netlist too; only the cores themselves are a simple model <span class="tag t-ve">assumed</span>.</p>
@@ -106,7 +134,7 @@ button,select,input{font:inherit;color:inherit}
 <input type="range" id="tslide" min="-60" max="1050" step="1" value="345" aria-label="Time marker">
 <select id="speed" aria-label="Playback speed" class="btn ghost"><option value="60">slow</option><option value="150" selected>medium</option><option value="400">fast</option></select>
 </div>
-<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current green and up, write current blue and down. Times count from the start edge on A24. They come from the same simulation as on the <a href="https://mad-sol-dev.github.io/umacore/simulation/sim_probe.html">simulation page</a>: built from the traced netlists of both boards, with the data sheet delay of every gate; there each edge can be followed back to its cause. Model by Claude from the traced boards, not a measurement (<a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">how this came about</a>). Point at a block or a stage of a delay line to see its delay; click for details. With the page <a href="https://mad-sol-dev.github.io/umacore/docs/module_nets.html">nets on the copper</a> open in a second tab, the active nets light up there.</p>
+<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current green and up, write current blue and down. Times count from the start edge on A24. They come from the same simulation as on the <a href="https://mad-sol-dev.github.io/umacore/simulation/sim_probe.html">simulation page</a>: built from the traced netlists of both boards, with the data sheet delay of every gate; there each edge can be followed back to its cause. Model by Claude from the traced boards, not a measurement (<a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">how this came about</a>). Point at a block or a stage of a delay line to see its delay; click for details. “Show both boards beside the model” at the top opens the page <a href="https://mad-sol-dev.github.io/umacore/docs/module_nets.html">nets on the copper</a> next to this one: green is the read path, blue the write path, amber the control of the cycle, white the rest. It follows this page in a tab or window of its own too, for example on a second screen.</p>
 </div></section>
 
 <style>
@@ -1031,6 +1059,10 @@ function findEdge(R, net, v, t0) {
 /*ENGINE-END*/
 </script>
 
+<aside id="nets" aria-label="Nets on the copper" hidden>
+<div class="bar"><b>Nets on the copper</b><span>follows the time marker</span><a id="netsa" target="_blank">Own window</a><button type="button" id="netsx">Close</button></div>
+</aside>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1049,7 +1081,7 @@ let sim=null;
 const T0=-60, TE=parseWave(PROBE.inputs.CYCLE_START.wave).edges[0][0];     /* the start edge in the simulation */
 const PIN={q34:'IC34.8',le:'IC28.3',en:'IC33.12',q31:'IC31.6',sb:'IC28.6',s17:'IC32.4',q36:'IC36.6',y2:'IC29.6',g3:'IC33.8',sa:'IC28.11',q18:'IC18.6',
   a71:'A71.1',a72:'A72.1',a12:'A12.1',a23:'A23.1',a24:'A24.1',a25:'A25.1',a26:'A26.1',clr:'IC34.5'};
-const PINC={a70:'A70.1',stb:'C:IC6.15',rclr:'C:IC13.1',clk:'C:IC13.3',dv:'C:P1.66'};
+const PINC={a70:'A70.1',m5:'C:IC5.6',stb:'C:IC6.15',rclr:'C:IC13.1',clk:'C:IC13.3',dv:'C:P1.66'};
 const LOWACT=['le','sb','s17','sa','clr','a70','rclr','dv'];   /* active low, shown as on while low */
 const INP={A4:'MODULE_SEL',A24:'CYCLE_START',A5:'WRITE_EN_N',A6:'READ_EN_N',A9:'SEQ_A',A10:'SEQ_B',P64:'DATA_FROM_EDGE'};
 const WAVE={L:'L',H:'H',o:'H',F:PROBE.modes.find(m=>m.name==='write a new word').set.WRITE_EN_N};   /* open reads as high; F: falls before the start */
@@ -1073,20 +1105,25 @@ function cycle(NL,S){
   for(const k in ALL)o[k]=arr(hist(netOf(nl,ALL[k])),LOWACT.includes(k)?v=>v===0:v=>v===1);
   o.a32=arr(hist(C.gates.find(g=>g.ref==='IC22').out.net),v=>v===1);
   /* delay lines: a stage is on while the pulse is in it, whatever its polarity; d: delay of the leading and of the trailing edge */
-  for(const [n,k,q] of [[1,'DL1','q31'],[2,'DL2','q18'],[3,'DL3','q36']]){
+  for(const [n,k,q] of [[1,'DL1','q31'],[2,'DL2','q18'],[3,'DL3','q36'],[4,'DL4','m5']]){
     const ch=walkChain(C,nl,k);let a=0,b=0;
     o['c'+n]=[o[q],...ch.map(c=>{const h=hist(c.net);return arr(h,v=>v!==h[0].v)})];
     o['d'+n]=ch.map((c,j)=>{const t=c.gate.tm.vals;a+=j%2?t.tPLH:t.tPHL;b+=j%2?t.tPHL:t.tPLH;return [a,b]});
   }
   const flow=(ax,dir)=>{const a=new Int8Array(N);for(const p of paths)if(p.axis===ax&&p.dir===dir)arr(p.hist,v=>v===1).forEach((v,i)=>{if(v)a[i]=1});return a};
-  const cur=ax=>{const r=flow(ax,'read'),w=flow(ax,'write');return r.map((v,i)=>v&&w[i]?9:v?1:w[i]?-1:0)};
-  const ix=cur('X'), iy=cur('Y');
+  const both=ax=>{const r=flow(ax,'read'),w=flow(ax,'write');return r.map((v,i)=>v&&w[i]?9:v?1:w[i]?-1:0)};
+  const ix=both('X'), iy=both('Y');
   const hi=k=>I[k]!=='L'&&I[k]!=='F', lv={A4:hi('A4'),A5:hi('A5'),A6:hi('A6'),A9:hi('A9'),A10:hi('A10'),A70:hi('P64'),A24:I.A24==='P',V5:I.V5==='ok'};
   const start=o.q34.includes(1), hasRead=o.q31.includes(1), hasWrite=o.q36.includes(1);
   /* the bit shown in the picture and in the traces */
   Object.assign(o,{core:lev(bit.core),sense:lev(bit.sense),inh:lev(bit.inh[0]),reg:lev('REG'+S.bit)});
   const inhOf=b=>C.plane.bits.find(c=>c.b===b).inh[0], NETS={core:b=>'core:'+b,sense:b=>'sense:'+b,amp:b=>'SENSE'+b,reg:b=>'REG'+b,inh:inhOf,dout:b=>'DOUT'+b};
   const word=(k,t)=>wordAt(C,R,t+TE+.5,NETS[k]);      /* all ten bits at time t, bit 9 on the left */
+  /* for the nets page: levels of all ten bits, and the nets on the way of the drive current (1 read, -1 write, 9 both at once) */
+  const bits=o.bits={}, cur=o.cur={};
+  for(const c of C.plane.bits)for(const [k,n] of [['sense',c.sense],['amp','SENSE'+c.b],['set',`SET${c.b}_N`],['reg','REG'+c.b],['dout','DOUT'+c.b],['inh',c.inh[0]]])bits[`${k}.${c.b}`]=lev(n);
+  for(const p of paths){const rd=p.dir==='read', a=p.axis, l=p.line.no, g=p.group.no, h=arr(p.hist,v=>v===1);
+    for(const k of [`${a}.line.${l}`,`${a}.wire.${l}.${g}`,`${a}.${rd?'src':'snk'}.${g}`,...rd?[]:[`${a}.lsrc.${l}`]]){const b=cur[k]=cur[k]||new Int8Array(N);h.forEach((v,i)=>{if(v)b[i]=b[i]?9:rd?1:-1})}}
   let trig36=first(o.q36);if(trig36!==null)while(trig36>T0&&!o.y2[trig36-T0-1])trig36--;
   const g=ref=>C.parts[ref].tm.vals;
   return Object.assign(o,{N,T1,C,R,paths,ix,iy,word,words:words(C,R),lv,A9A10:lv.A9&&lv.A10,enOK:lv.A4&&lv.V5,start,hasRead,hasWrite,
@@ -1107,17 +1144,35 @@ const pfVal=ref=>+(sim.C.Cs.find(c=>c.ref===ref).C*1e12).toFixed(1), pfOf=ref=>p
 const gate=ref=>{const t=sim.C.parts[ref].tm.vals;return `output rising ${t.tPLH} ns, falling ${t.tPHL} ns`};
 
 /* The nets page (module_nets.html) lights the nets of these signals while they are not at rest; message format there.
-   Nothing is sent before the marker or a setting moves, so that opening the model does not stop its tour. */
-let bc=null, sent='';
+   It gets them in the frame beside the model, and in any other tab through the BroadcastChannel. Nothing goes to
+   other tabs before the marker or a setting moves, so that opening the model does not stop the tour there. */
+let bc=null, sent='', frame=null;
 try{bc=new BroadcastChannel('umacore-sim')}catch(e){}
+function netState(t){
+  const v={}, on=a=>{const x=a[t-T0], rest=a[0]===9?0:a[0];return x!==9&&x!==rest?1:0};     /* rest: the level before anything happens, undefined counts as low */
+  for(const k of [...Object.keys(PIN),...Object.keys(PINC),'a32'])v[k]=on(sim[k]);
+  for(const n of [1,2,3,4])for(let k=1;k<sim['c'+n].length;k++)v[`c${n}.${k}`]=on(sim['c'+n][k]);
+  for(const k in sim.bits)v[k]=on(sim.bits[k]);
+  for(const k in sim.cur)v[k]=sim.cur[k][t-T0];
+  return {type:'umacore-sim',t,v};
+}
 function send(t){
   const key=runSig+t, quiet=!sent;
-  if(!bc||key===sent)return;
+  if(key===sent||!bc&&!frame)return;
   sent=key;if(quiet)return;
-  const v={}, on=a=>a[t-T0]!==a[-1-T0]?1:0;                 /* at rest: as just before the start edge */
-  for(const k of [...Object.keys(PIN),'a32'])v[k]=on(sim[k]);
-  for(const n of [1,2,3])for(let k=1;k<sim['c'+n].length;k++)v[`c${n}.${k}`]=on(sim['c'+n][k]);
-  bc.postMessage({type:'umacore-sim',t,v});
+  const m=netState(t);
+  if(frame)frame.contentWindow.postMessage(m,'*');
+  if(bc)bc.postMessage(m);
+}
+/* beside this folder the nets page is a neighbour; a downloaded copy of this page takes it from the web */
+const NETS=(/\/simulation\/[^/]*$/.test(location.pathname)?'../docs/':'https://mad-sol-dev.github.io/umacore/docs/')+'module_nets.html';
+function showNets(v){
+  document.documentElement.classList.toggle('nets',v);$('nets').hidden=!v;$('netsb').setAttribute('aria-expanded',v);
+  if(v&&!frame){const f=document.createElement('iframe');f.title='Nets on the copper, both boards';f.allow='fullscreen';f.src=NETS+'?split=1';
+    f.addEventListener('load',()=>{frame=f;f.contentWindow.postMessage(netState(Math.round(S.t)),'*')});$('nets').append(f)}
+  if(!v){frame=null;const f=$('nets').querySelector('iframe');if(f)f.remove();$('netsb').focus({preventScroll:true})}
+  try{const u=new URL(location.href);if(v)u.searchParams.set('nets',1);else u.searchParams.delete('nets');history.replaceState(null,'',u)}catch(e){}
+  scrollTo(0,0);document.body.scrollTop=0;upd();
 }
 
 const TX={
@@ -1489,8 +1544,14 @@ function widths(){
 let before=0,raf=0;
 function tick(now){if(!S.play)return;const dt=before?(now-before)/1000:0;before=now;S.t+=dt*(+$('speed').value);if(S.t>sim.T1)S.t=T0;upd();raf=requestAnimationFrame(tick)}
 $('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play';if(S.play){before=0;if(S.t>=sim.T1-1)S.t=T0;raf=requestAnimationFrame(tick)}});
+$('netsa').href=NETS;
+$('netsb').addEventListener('click',()=>showNets(true));
+$('netsx').addEventListener('click',()=>showNets(false));
+$('netsa').addEventListener('click',()=>showNets(false));
 buildInputs();buildWords();draw();run();for(const k of CAPS)$(k).value=pfVal(k);
 runSig='';sync();upd();
+/* ?nets=1: opened from the nets page, both side by side and running */
+if(new URLSearchParams(location.search).has('nets')){showNets(true);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){S.t=T0;$('play').click()}}
 }
 </script>
 </body>

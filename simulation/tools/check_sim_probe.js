@@ -355,13 +355,34 @@ expect('model: address free again in a full cycle, read only, write only', [v0, 
   const len = s => { const [a, b] = spans(s.ix, -1).split('-'); return b - a; };
   expect('model: write switches on, with the wire and with the original track', [len(v0), len(show({tap:10}, {}))].join(' '), [q + tw36 + 19 + 13 + 20 - tap - 27 - 8 - 35, q + tw36 + 19 + 13 + 20 - tap - 3 * two - 27 - 8 - 35].map(Math.round).join(' '));
 }
-{ /* names and pins of the signals sent to the page of the nets */
-  const pins = JSON.parse(fs.readFileSync(path.join(path.dirname(PAGE), '../docs/net_highlight/signal_pins.json'), 'utf8')), bad = [];
-  for (const k in pins) { const m = k.match(/^c(\d)\.(\d+)$/), p = pins[k].pins && pins[k].pins[0];
-    if (k[0] === '_' || k === 'a32') continue;                    // A32 hangs on TR1, the model shows its driver IC22
-    const got = m ? (api.walkChain(v0.C, BOTH, 'DL' + m[1])[m[2] - 1] || {}).net : view.PIN[k] && NL.parts[view.PIN[k].split('.')[0]].pads[view.PIN[k].split('.')[1]];
-    if (got !== NL.parts[p.split('.')[0]].pads[p.split('.')[1]]) bad.push(k); }
-  expect('model: signals on the pins of signal_pins.json', bad.join(' '), '');
+{ /* names and pins of the signals sent to the page of the nets, on both boards */
+  const pins = JSON.parse(fs.readFileSync(path.join(path.dirname(PAGE), '../docs/net_highlight/signal_pins.json'), 'utf8')), wrong = [];
+  const at = p => { const [ref, pin] = p.split('.'); return BOTH.parts[ref] && BOTH.parts[ref].pads[pin]; }, ALL = Object.assign({}, view.PIN, view.PINC);
+  const BIT = {sense:b => [`S${b}_A`, `S${b}_B`], amp:b => [`SENSE${b}`], set:b => [`SET${b}_N`], reg:b => [`REG${b}`, `REG${b}_N`], dout:b => [`DOUT${b}`], inh:b => [`I${b}+`, `I${b}-`, `I${b}_DRV`]};
+  for (const k in pins) {
+    if (k[0] === '_' || k === 'a32' || /^[XY]\./.test(k)) continue;      // A32 hangs on TR1, the model shows its driver IC22; X, Y: drive currents, below
+    const got = pins[k].pins.map(at), stage = k.match(/^c(\d)\.(\d+)$/), bit = k.match(/^([a-z]+)\.(\d)$/);
+    const want = stage ? [(api.walkChain(v0.C, BOTH, 'DL' + stage[1])[stage[2] - 1] || {}).net] : bit ? BIT[bit[1]](bit[2]) : [ALL[k] && at(ALL[k])];
+    if (!got[0] || got[0] !== want[0] || !bit && k !== 'm5' && got.length > 1 || bit && got.some(n => !want.includes(n))) wrong.push(k);
+  }
+  expect('model: signals on the pins of signal_pins.json', wrong.join(' '), '');
+  expect('model: signals of the bits without a pin in signal_pins.json, or the other way round', [...Object.keys(v0.bits).filter(k => !pins[k]), ...Object.keys(pins).filter(k => /^[a-z]+\.\d$/.test(k) && !v0.bits[k])].join(' '), '');
+  /* the way of the drive current, for every address: contact of the line, contact of the group, and the wire end between them, which hangs on the two bars of its group */
+  const off = [], ends = {X:new Set(), Y:new Set()}, used = new Set();
+  for (let a = 0; a < 32; a++) {
+    const s = show({x:a, y:a}, {}), keys = Object.keys(s.cur);
+    keys.forEach(k => used.add(k));
+    for (const p of s.paths) {
+      const rd = p.dir === 'read', l = p.line.no, g = p.group.no, v = rd ? 1 : -1, wire = pins[`${p.axis}.wire.${l}.${g}`], bar = p.group.g.real;
+      const has = (k, n) => pins[k] && at(pins[k].pins[0]) === n && spans(s.cur[k], v) === spans(s['i' + p.axis.toLowerCase()], v);
+      const onBar = wire && wire.pins.map(at).some(n => Object.entries(BOTH.parts).some(([r, q]) => /^C:CL-[XY]\d/.test(r) && q.pads['1'] === bar && Object.values(q.pads).includes(n)));
+      if (!has(`${p.axis}.line.${l}`, `${p.axis}_LINE${l}`) || !has(`${p.axis}.${rd ? 'src' : 'snk'}.${g}`, bar) || !rd && !has(`${p.axis}.lsrc.${l}`, p.line.g.real) || !onBar) off.push(`${p.axis}${a} ${p.dir}`);
+      if (wire) ends[p.axis].add(wire.pins[0]);
+    }
+  }
+  expect('model: way of the drive current not on the nets of its switches', off.join(' '), '');
+  expect('model: wire ends used, X and Y', `${ends.X.size} ${ends.Y.size}`, '32 32');
+  expect('model: drive currents without a pin, or the other way round', [...[...used].filter(k => !pins[k]), ...Object.keys(pins).filter(k => /^[XY]\./.test(k) && !used.has(k))].join(' '), '');
 }
 
 console.log(bad ? `${bad} of ${count} FAILED` : `all ${count} OK`);

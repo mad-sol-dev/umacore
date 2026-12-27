@@ -21,6 +21,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-s
 h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
 p{max-width:72ch;margin:0 0 10px}
 .lede{color:var(--mut);font-size:17px}
+.nav{font-size:15px;margin-bottom:14px}
+.go{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.go:focus-visible,.nav a:focus-visible,.tools :focus-visible{outline:3px solid #ff4f00;outline-offset:2px}
+.with{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:none;margin:6px 0 0;color:var(--mut)}
 .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
 .tag{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
 .t-ve{color:var(--mut);border-style:dashed}
@@ -49,6 +53,7 @@ button,select,input{font:inherit;color:inherit}
 .ttl text{font:500 4.6px Geist,system-ui,sans-serif;fill:#e9eaec}.ttl .side{font-weight:400;fill:#9a9fa6}
 /* from one board to the other: the contact is one pin, drawn as a line between its two ends */
 .link path{fill:none;stroke:#fff4e2;stroke-width:.7;stroke-dasharray:1.6 1.3;stroke-linecap:round;opacity:.9}
+.ttl .edge{font-size:3.3px;fill:#9a9fa6}
 .link circle{fill:none;stroke:#fff4e2;stroke-width:.6}
 .link text{font:500 4.4px 'Geist Mono',ui-monospace,monospace;fill:#fff;stroke:#0c0d0e;stroke-width:1.5;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
 /* thin dark edge under the back copper, so the blue stands out against the light board */
@@ -80,6 +85,7 @@ body.lit #dim{opacity:.22}
 .hl.wr .F,.hl.wr .B,.hl.wr .glow .F,.hl.wr .glow .B{stroke:var(--wr)}.hl.wr .zF,.hl.wr .zB,.hl.wr .pad,.hl.wr .via,.hl.wr .glow path{fill:var(--wr)}
 .hl.k .F,.hl.k .B,.hl.k .glow .F,.hl.k .glow .B{stroke:var(--k)}.hl.k .zF,.hl.k .zB,.hl.k .pad,.hl.k .via,.hl.k .glow path{fill:var(--k)}
 .hl.on .F,.hl.on .B,.hl.on .glow .F,.hl.on .glow .B{stroke:#e9eaec}.hl.on .zF,.hl.on .zB,.hl.on .pad,.hl.on .via,.hl.on .glow path{fill:#e9eaec}
+.hl.bad .F,.hl.bad .B,.hl.bad .glow .F,.hl.bad .glow .B{stroke:#ff4a4a}.hl.bad .zF,.hl.bad .zB,.hl.bad .pad,.hl.bad .via,.hl.bad .glow path{fill:#ff4a4a}
 .hl .glow{filter:url(#glow);opacity:var(--net)}
 .hl .top{opacity:calc(.3 + .7*var(--net))}
 .hl .glow .F,.hl .glow .B{fill:none}
@@ -108,8 +114,8 @@ body.suplit .sup{animation:none;opacity:calc(var(--net)*.6)}
 body.suplit #flow,body.supoff #flow,body.supoff .sup{display:none}
 /* buttons on the picture */
 .tools{position:absolute;top:8px;right:8px;display:flex;gap:4px;transition:opacity .3s}
-.tools button{width:32px;height:32px;padding:6px;border:1px solid #4a4e54;border-radius:6px;background:#1c1e21cc;color:#e9eaec;cursor:pointer}
-.tools button:hover,.tools button[aria-pressed=true]{background:#33363b;border-color:#9a9fa6}
+.tools button,.tools a{width:32px;height:32px;padding:6px;border:1px solid #4a4e54;border-radius:6px;background:#1c1e21cc;color:#e9eaec;cursor:pointer}
+.tools a:hover,.tools button:hover,.tools button[aria-pressed=true]{background:#33363b;border-color:#9a9fa6}
 .tools svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* the picture fills the browser window; full screen is the same layout on the whole screen */
 body.fill{overflow:hidden}
@@ -119,9 +125,12 @@ body.fill .stage{flex:1;width:100%;min-height:0;max-height:none;aspect-ratio:aut
 body.fill .cap{flex:none;height:7em;min-height:0;margin:0;padding:8px 14px;overflow:auto;align-content:start}
 @media (min-width:820px){body.fill .cap{grid-template:auto 1fr/minmax(240px,26%) 1fr}body.fill .meta{grid-area:2/1;text-align:left}body.fill .pins{grid-area:1/2/3/3}}
 body.fill .ctl{flex:none;margin:0;padding:0 14px 10px;max-height:45vh;overflow:auto}
-body.fill:not(.ctls) .ctl,body.fill .note,body:not(.fill) #t-ctl{display:none}
+body.fill:not(.ctls) .ctl,body.fill .note,body:not(.fill) #t-ctl,body:not(.fill) #t-home{display:none}
 body.fill.idle .stage,body.fill.idle #bd{cursor:none}body.fill.idle .tools{opacity:0}
 :root:fullscreen #t-fill{display:none}
+/* ?split=1: in the frame beside the interactive model, which has its own bar with the way out */
+body.split #t-home,body.split #t-fill{display:none}
+body.split.fill .cap{height:min(36vh,17em)}
 body.embed .tools{display:none}
 body.embed header,body.embed .ctl,body.embed .note{display:none}
 body.embed .band{padding:0}
@@ -138,9 +147,11 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 </head>
 <body>
 <header class="band"><div class="wrap wide">
+<nav class="nav" aria-label="Way back"><a href="https://mad-sol-dev.github.io/umacore/">← Start page</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/">Documentation</a> · <a href="../simulation/interactive_model.html">Interactive model</a></nav>
 <h1>Nets on the copper</h1>
 <div class="intro"><p class="lede">The traced copper of both boards. One net after another lights up; a net that crosses from one board to the other lights up on both. Below the picture stand its name, its job and its pins.</p>
-<p class="lede"><b>Which side is this?</b> Both boards are seen from their component side. In the module they sit back to back, joined by the contacts A1 to A73. Here the stack is opened like a book: every contact lies mirrored to its partner on the other board, and a dashed line joins the two. P1, the row of gold fingers on the core board, plugs into the machine.</p></div>
+<p class="lede"><b>Which side is this?</b> Both boards are seen from their component side. In the module they sit back to back, joined by the contacts A1 to A73. Here the stack is opened like a book: every contact lies mirrored to its partner on the other board, and a dashed line joins the two. P1, the row of gold fingers on the core board, plugs into the machine. It has contacts on both sides; those of the solder side are shown once more above it, folded up over the edge.</p></div>
+<p class="with"><a class="go" href="../simulation/interactive_model.html?nets=1">Play a memory cycle on the boards</a> <span>The interactive model opens beside this picture, and the nets light up as the cycle runs.</span></p>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap wide">
@@ -170,6 +181,7 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 <g id="ttl" class="ttl"></g>
 </svg>
 <div class="tools">
+<a id="t-home" href="https://mad-sol-dev.github.io/umacore/" aria-label="Start page" title="Back to the start page"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9L9 3l6.5 6M4.5 7.5V15h9V7.5"/></svg></a>
 <button type="button" id="t-ctl" aria-pressed="false" aria-label="Show controls" title="Show controls"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h6M12 5h4M2 13h3M9 13h7"/><circle cx="10" cy="5" r="2"/><circle cx="7" cy="13" r="2"/></svg></button>
 <button type="button" id="t-reset" aria-label="Reset view" title="Reset view: show the whole picture again"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 6.5A6.2 6.2 0 1 1 2.8 10M3 2.5v4h4"/></svg></button>
 <button type="button" id="t-fill" aria-pressed="false" aria-label="Fill the browser window" title="Fill the browser window (Esc to leave)"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="1.5"/><path d="M2 6.5h14"/></svg></button>
@@ -216,12 +228,14 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 /* Claude: net highlight viewer for both boards. Data from tools/net_highlight.py: window.UMACORE_BOARDS.core and
    .driver (geometry per net), window.UMACORE_NAMES (docs/data/signal_names.csv).
    Model link: the page listens for {type:'umacore-sim', t, v:{signal:value}} on BroadcastChannel('umacore-sim')
-   and as window message (when embedded in an iframe). Signal keys and their pins: net_highlight/signal_pins.json.
-   URL: ?net=NAME &board=both|core|driver &side=parts|backlit|solder &nets=cross|all &supply=lit|off &fill=1 &layout=wide|tall &still=1 &embed=1 */
+   or, beside the model (?split=1, the model opens the page in a frame), as window message from it. Signal keys and
+   their pins: net_highlight/signal_pins.json. Value 1: not at rest; drive currents 1 read, -1 write, 9 both at once.
+   URL: ?net=NAME &board=both|core|driver &side=parts|backlit|solder &nets=cross|all &supply=lit|off &fill=1 &layout=wide|tall &still=1 &embed=1 &split=1 */
 const BD=window.UMACORE_BOARDS, NAMES=window.UMACORE_NAMES||{}, KEYS=['core','driver'], NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 if(Q.has('embed'))document.body.classList.add('embed');
-const STILL=Q.has('still');
+const STILL=Q.has('still'), SPLIT=Q.has('split')&&parent!==window;
+if(SPLIT)document.body.classList.add('split','fill');
 if(STILL)document.body.classList.add('embed','still');
 for(const [id,k] of [['board','board'],['side','side'],['pool','nets'],['supply','supply']]){const o=[...$(id).options].find(o=>o.value===Q.get(k));if(o)$(id).value=o.value}
 const svg=$('bd'), base=$('base'), mode=()=>$('board').value;
@@ -260,21 +274,26 @@ for(const g of G){const ns=g.ids.map(i=>N[i]);
 const joint=(()=>{const c=BD.core.at,d=BD.driver.at,k=Object.keys(c).filter(a=>d[a]&&a[0]==='A'),m=f=>k.reduce((s,a)=>s+f(a),0)/k.length;
   return{ox:m(a=>c[a][0]-d[a][1]),oy:m(a=>c[a][1]-d[a][0])}})();
 const GAP=7;
+/* the contacts of P1 on the solder side lie exactly behind those of the component side. They are drawn a second time,
+   mirrored over the edge of the board, as if folded up; 'edge' is a board key of its own for this strip */
+const EDGE=STILL?null:BD.core.edge, FOLD=6.5, LBL=6, edgePins=new Set(EDGE?EDGE.pins:[]);
+const foldY=EDGE?EDGE.rect[1]-FOLD/2:0, stripTop=EDGE?2*foldY-EDGE.rect[1]-EDGE.rect[3]:0;
 let M={}, scene=[0,0,1,1], tall=false, vb=[0,0,1,1];
 const tf=(b,p)=>{const m=M[b];return[m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]]};
 const box=(b,v)=>{const p=tf(b,[v[0],v[1]]),q=tf(b,[v[2],v[3]]);return[Math.min(p[0],q[0]),Math.min(p[1],q[1]),Math.max(p[0],q[0]),Math.max(p[1],q[1])]};
 const viewBB=b=>{const v=BD[b].view;return[v[0],v[1],v[0]+v[2],v[1]+v[3]]};
 const join=(a,b)=>a?[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]:b.slice();
-const shown=b=>mode()==='both'||mode()===b;
+const shown=b=>b==='edge'?!!EDGE&&shown('core'):mode()==='both'||mode()===b;
 const setVB=()=>{const v=vb.map(v=>v.toFixed(3)).join(' ');for(const e of document.querySelectorAll('#stage>svg,#sups>svg'))e.setAttribute('viewBox',v);
   $('stage').classList.toggle('in',vb[2]<scene[2]*.98)};
 function place(){
-  const id=[1,0,0,1,0,0];M={core:id,driver:id};
+  const id=[1,0,0,1,0,0];M={core:id,driver:id,edge:[1,0,0,-1,0,2*foldY]};
   if(mode()==='both'){const v=viewBB('core');
     M.driver=tall?[0,-1,1,0,joint.ox,2*(v[3]+GAP/2)-joint.oy]:[0,1,-1,0,2*(v[2]+GAP/2)-joint.ox,joint.oy]}
   for(const e of document.querySelectorAll('#stage [data-b]')){const b=e.dataset.b;e.setAttribute('transform',`matrix(${M[b].join(' ')})`);e.toggleAttribute('data-off',!shown(b))}
   let bb=null;for(const b of KEYS)if(shown(b))bb=join(bb,box(b,viewBB(b)));
   const m=mode()==='both'?(tall?[6,15,6,9]:[3,15,3,9]):[0,0,0,0];   /* room for titles and lines: left, top, right, bottom */
+  if(shown('edge')){m[1]=viewBB('core')[1]-stripTop+LBL+(mode()==='both'?8:0);m[0]=Math.max(m[0],4)}
   scene=[bb[0]-m[0],bb[1]-m[1],bb[2]-bb[0]+m[0]+m[2],bb[3]-bb[1]+m[1]+m[3]];
   for(const [k,v] of Object.entries({x:scene[0],y:scene[1],width:scene[2],height:scene[3]})){$('holes').setAttribute(k,v);$('holesBg').setAttribute(k,v)}
   for(const [k,v] of Object.entries({x:scene[0]-500,y:scene[1]-500,width:scene[2]+1000,height:scene[3]+1000}))$('dim').setAttribute(k,v)
@@ -284,9 +303,10 @@ function place(){
   if(mode()==='both')for(const b of KEYS){const q=box(b,viewBB(b)),low=tall&&b==='driver';
     const t=el('text',{x:q[0]+1,y:low?q[3]+6:scene[1]+6},$('ttl'));t.textContent=BD[b].title+' ';
     const u=el('tspan',{class:'side'},t);u.textContent=photoOf(b).key==='solder'?'solder side, seen through the board':photoOf(b).key==='backlit'?'component side, light from behind':'component side'}
+  if(shown('edge'))['solder side,','folded up'].forEach((s,k)=>{el('text',{class:'edge','text-anchor':'end',x:EDGE.rect[0]-1.5,y:stripTop+5+k*4.2},$('ttl')).textContent=s});
   vb=scene.slice();setVB();
 }
-const photoOf=b=>BD[b].photos.find(p=>p.key===$('side').value)||BD[b].photos[0];
+const photoOf=b=>b==='edge'?EDGE:BD[b].photos.find(p=>p.key===$('side').value)||BD[b].photos[0];
 const on=(parent,b)=>el('g',{'data-b':b,transform:`matrix(${(M[b]||[1,0,0,1,0,0]).join(' ')})`,...(shown(b)?{}:{'data-off':''})},parent);
 
 /* net geometry into a group; cls F/B for tracks and zones per layer */
@@ -301,21 +321,25 @@ function draw(n,g,part){
   if(n.via)el('path',{d:n.via,class:'via pad'},g);
 }
 /* the nets of a group, each on its board */
-function drawAll(ids,parent){for(const b of KEYS){const l=ids.filter(i=>N[i].b===b);if(l.length){const g=on(parent,b);for(const i of l)draw(N[i],g)}}}
+function drawAll(ids,parent){for(const b of KEYS){const l=ids.filter(i=>N[i].b===b);if(l.length){const g=on(parent,b);for(const i of l)draw(N[i],g)}}
+  if(EDGE&&ids.some(i=>N[i].eb)){const g=on(parent,'edge');for(const i of ids)drawEdge(N[i],g)}}
+const drawEdge=(n,g)=>{if(n.eb)el('path',{d:n.eb,class:'pad'},g)};
 const wider=(g,w)=>{for(const p of g.querySelectorAll('.F,.B'))p.setAttribute('stroke-width',(+p.getAttribute('stroke-width')+w).toFixed(2))};
-const EDGE=.06;   /* mm, width of the dark edge on each side of the back copper */
+const RIM=.06;   /* mm, width of the dark edge on each side of the back copper */
 for(const b of KEYS){
   el('image',{preserveAspectRatio:'none'},on($('photo'),b));
   /* drill holes: one mask over all copper layers, so tracks that end in a pad do not show through its hole */
   el('path',{d:BD[b].nets.map(n=>n.h||'').join('')},on($('holesP'),b));
   /* all copper as in KiCad: back layer below front layer, pads on top */
   for(const part of ['B','F','P']){const g=on($('base'+part),b);for(const n of BD[b].nets)draw(n,g,part)}
-  const o=on($('baseBo'),b);for(const n of BD[b].nets)draw(n,o,'B');wider(o,2*EDGE);
-  for(const p of o.querySelectorAll('.zB'))p.setAttribute('stroke-width',2*EDGE);
+  const o=on($('baseBo'),b);for(const n of BD[b].nets)draw(n,o,'B');wider(o,2*RIM);
+  for(const p of o.querySelectorAll('.zB'))p.setAttribute('stroke-width',2*RIM);
   /* one group per net and part for the pointer */
   const h=on($('hit'),b);
   for(const part of ['B','F','P'])BD[b].nets.forEach((n,i)=>draw(n,el('g',{'data-i':first[b]+i},h),part));wider(h,1);
 }
+if(EDGE){el('image',{preserveAspectRatio:'none'},on($('photo'),'edge'));
+  const g=on($('baseP'),'edge'),h=on($('hit'),'edge');BD.core.nets.forEach((n,i)=>{drawEdge(n,g);drawEdge(n,el('g',{'data-i':first.core+i},h))})}
 /* one overlay per supply, each breathing with its own phase (opacity only, so the browser does not redraw the blur) */
 G.filter(g=>g.supply).forEach((x,k)=>{
   const o=el('svg',{class:'ov sup','aria-hidden':'true'},$('sups'));o.style.animationDelay=(-k*1.9)+'s';
@@ -335,7 +359,8 @@ if(!CALM){let fs=0,last=0;
 /* narrow screens: boards one above the other */
 const filled=()=>document.body.classList.contains('fill');
 if(Q.has('fill')&&!Q.has('embed')&&!STILL)document.body.classList.add('fill');
-const wantTall=()=>Q.get('layout')?Q.get('layout')==='tall':filled()?innerHeight>innerWidth:innerWidth<820&&innerHeight>innerWidth*.8;
+/* filling the window: whichever way shows the boards larger (one above the other, the scene is about 2.2 times as high as wide, side by side 0.63 times) */
+const wantTall=()=>Q.get('layout')?Q.get('layout')==='tall':filled()?$('stage').clientHeight>1.15*$('stage').clientWidth:innerWidth<820&&innerHeight>innerWidth*.8;
 tall=wantTall();
 function setPhotos(){for(const g of $('photo').children){const p=photoOf(g.dataset.b),im=g.firstChild;
   /* a hidden board does not load its picture */
@@ -357,9 +382,9 @@ function makeOrder(kind){
 }
 let order=makeOrder('shuffle'), pos=-1;
 
-/* signals of the model, on the driver board; per group for the caption */
-const SIG=BD.driver.signals||{}, sigG={}, sigOf={};
-for(const [k,s] of Object.entries(SIG)){sigG[k]=[...new Set(s.nets.map(i=>gOf[first.driver+i]))];for(const i of sigG[k])(sigOf[i]=sigOf[i]||[]).push(s.label)}
+/* signals of the model, each on the board of its pins; per group for the caption */
+const SIG={}, sigG={}, sigOf={};
+for(const b of KEYS)for(const [k,s] of Object.entries(BD[b].signals||{})){SIG[k]=Object.assign({b},s);sigG[k]=[...new Set(s.nets.map(i=>gOf[first[b]+i]))];for(const i of sigG[k])(sigOf[i]=sigOf[i]||[]).push(s.label)}
 
 /* lit net: flare (white flash), glow and core */
 function lit(g,k){const ids=G[k].ids;
@@ -367,7 +392,8 @@ function lit(g,k){const ids=G[k].ids;
   for(const q of [flare,glow,top])drawAll(ids,q);
   wider(glow,.6);wider(flare,1.6);
 }
-const groupBB=k=>{let bb=null;for(const i of G[k].ids)if(shown(N[i].b))bb=join(bb,box(N[i].b,N[i].bb));return bb};
+const groupBB=k=>{let bb=null;for(const i of G[k].ids)if(shown(N[i].b))bb=join(bb,box(N[i].b,N[i].bb));
+  if(shown('edge'))for(const p of G[k].edge)if(edgePins.has(p)){const x=BD.core.at[p][0];bb=join(bb,[x-1,stripTop-LBL,x+1,stripTop])}return bb};
 /* contacts of the lit net: a line from board to board, their names, the finger at the card edge */
 function links(k){
   const L=$('links');L.replaceChildren();if(k===null)return;
@@ -383,7 +409,11 @@ function links(k){
     el('path',{d},g)}
   for(const c of x.contacts)for(const b of KEYS){if(!shown(b)||!BD[b].at[c])continue;const p=tf(b,BD[b].at[c]),v=box(b,viewBB(b));
     const dx=p[0]-v[0]<8?8:v[2]-p[0]<8?-8:0,dy=dx?1.5:p[1]<(v[1]+v[3])/2?8:-5;text([p[0]+dx,p[1]+dy],c)}
-  if(shown('core'))for(const e of x.edge){const p=tf('core',BD.core.at[e]);text([p[0],p[1]-(both?7.5:-9)],e)}
+  /* card edge: the name above the contact; a contact of the solder side also gets a line up to its picture in the strip.
+     Both sides on one net (supplies): one name for the pair, above the strip */
+  if(shown('core'))for(const e of x.edge){const p=tf('core',BD.core.at[e]),n=+e.slice(3),twin=k=>shown('edge')&&x.edge.includes('P1.'+k);
+    if(shown('edge')&&edgePins.has(e)){el('path',{d:`M${p}L${p[0]} ${2*foldY-EDGE.rect[1]-1}`},g);text([p[0],stripTop-1.2],twin(n+1)?`${e}/${n+1}`:e)}
+    else if(!twin(n-1))text([p[0],p[1]-(both||EDGE?7.5:-9)],e)}
 }
 /* highlight of the tour: two groups cross-fade */
 let cur=$('hlA'), alt=$('hlB');
@@ -464,7 +494,7 @@ const SL={photo:'',cu:'--cu',glow:'--net',sup:'--sup',flow:'--flow',psat:'',csat
 const satPh={};
 for(const b of KEYS){const f=satPh[b]=el('filter',{id:'satPh-'+b,'color-interpolation-filters':'sRGB'},svg.querySelector('defs'));
   el('feColorMatrix',{type:'saturate',values:1},f);const c=el('feComponentTransfer',{},f);for(const x of 'RGB')el('feFunc'+x,{type:'linear',slope:1},c);
-  $('photo').querySelector(`[data-b=${b}] image`).style.filter=`url(#satPh-${b})`}
+  for(const im of $('photo').querySelectorAll(b==='core'?'[data-b=core] image,[data-b=edge] image':`[data-b=${b}] image`))im.style.filter=`url(#satPh-${b})`}
 function filters(){const cs=$('s-csat').value/100;
   $('satCu').firstElementChild.setAttribute('values',cs);$('base').style.filter=cs===1?'':'url(#satCu)';
   for(const b of KEYS){satPh[b].firstChild.setAttribute('values',$('s-psat').value/100);
@@ -473,7 +503,7 @@ for(const k in SL){const r=$('s-'+k);if(Q.has(k))r.value=Q.get(k);
   const f=()=>{if(SL[k])document.documentElement.style.setProperty(SL[k],r.value/100);r.nextElementSibling.textContent=r.value+'%';filters()};
   r.oninput=f;r.onchange=writeURL;f()}
 $('defaults').onclick=()=>{for(const k in SL){const r=$('s-'+k);r.value=r.defaultValue;r.oninput()}writeURL()};
-function writeURL(){if(Q.has('embed')||STILL)return;const u=new URLSearchParams();
+function writeURL(){if(Q.has('embed')||STILL||SPLIT)return;const u=new URLSearchParams();
   if(pos>=0&&!simMode)u.set('net',G[order[pos]].key);
   if(mode()!=='both')u.set('board',mode());
   if($('side').value!=='parts')u.set('side',$('side').value);
@@ -487,7 +517,7 @@ $('cu').onchange=()=>document.body.classList.toggle('nocu',!$('cu').checked);
 $('zoom').onchange=()=>{if(!$('zoom').checked)animVB(scene);else if(pos>=0)show(order[pos])};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
   if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '){e.preventDefault();$('play').click()}
-  else if(e.key==='Escape'&&filled()&&!document.fullscreenElement)setFill(false)});
+  else if(e.key==='Escape'&&filled()&&!SPLIT&&!document.fullscreenElement)setFill(false)});
 
 /* find by net name (with or without KiCad's leading "/"), contact or pin; "core:" or "driver:" in front names the board */
 function find(q){q=q.trim();if(!q)return -1;
@@ -517,10 +547,10 @@ svg.addEventListener('pointerup',e=>{svg.classList.remove('drag');const was=drag
    out again when the pointer leaves it; sweeping across a board lights a short trail of nets */
 let hovering=false, hovI=null, hovRaf=0;
 const hov=new Map();
-/* net under the pointer: a pad counts at once, else a signal goes before a supply net, whose wide copper
+/* net under the pointer: a pad counts at once (one without a net: nothing there), else a signal goes before a supply net, whose wide copper
    would hide the signals on the other side of the board */
 function netAt(x,y){let sup=null;for(const e of document.elementsFromPoint(x,y)){const g=e.closest&&e.closest('#hit g[data-i]');
-  if(!g)continue;const i=+g.dataset.i,k=gOf[i];if(!N[i].n)continue;
+  if(!g)continue;const i=+g.dataset.i,k=gOf[i];if(!N[i].n){if(e.classList.contains('pad'))return sup;continue}
   if(!G[k].supply||sup===null&&e.classList.contains('pad'))return k;if(sup===null)sup=k}return sup}
 function hovOn(i){let h=hov.get(i);
   if(h){clearTimeout(h.t)}else{const g=el('g',{class:'hl hv'},$('hov'));lit(g,i);h={g,t:0};hov.set(i,h)}
@@ -548,42 +578,53 @@ svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(vbAnim)
 svg.addEventListener('dblclick',resetView);
 
 /* model link: light the nets of the active model signals */
-let simMode=false, simTimer=0;
+let simMode=false, simTimer=0, simNext=null, simRaf=0;
+/* only the newest state is drawn, once per frame: a slow browser skips steps instead of falling behind the model */
 function onSim(m){
   if(!m||m.type!=='umacore-sim')return;
-  if(!simMode){simMode=true;clearTimeout(timer);links(null);$('simst').hidden=false}
+  if(!simMode){simMode=true;clearTimeout(timer);hoverEnd();links(null);$('simst').hidden=false}
+  simNext=m;if(!simRaf)simRaf=requestAnimationFrame(()=>{simRaf=0;if(simMode)simStep(simNext)});
+}
+function simStep(m){
   const by={};
-  for(const [k,v] of Object.entries(m.v||{})){const s=SIG[k];if(!s||!v)continue;(by[s.cls]=by[s.cls]||new Set());sigG[k].forEach(i=>by[s.cls].add(i))}
+  for(const [k,v] of Object.entries(m.v||{})){const s=SIG[k];if(!s||!v)continue;const c=clsOf(s,v);(by[c]=by[c]||new Set());sigG[k].forEach(i=>by[c].add(i))}
   drawSim(by,m);
   clearTimeout(simTimer);simTimer=setTimeout(()=>{$('simst').textContent='model (no update)'},4000);
   $('simst').textContent=`model ${m.t} ns`;
 }
+const clsOf=(s,v)=>s.cls!=='cur'?s.cls:v===1?'rd':v===-1?'wr':'bad';
+const CUR={rd:'read current',wr:'write current',bad:'read and write current at once'};
+/* the active signals in words, one row per board; bits and stages of the same kind in one entry */
+function simRows(v){const rows={};
+  for(const k in v){const s=SIG[k];if(!s||!v[k])continue;const m=/^(.*) (bit|stage) (\d+)/.exec(s.label),c=s.cls==='cur'?CUR[clsOf(s,v[k])]:'';
+    const r=rows[s.b]=rows[s.b]||new Map(),key=c||(m?m[1]:s.label),e=r.get(key)||{of:m&&m[2],l:[]};if(c||m)e.l.push(c?s.label:+m[3]);r.set(key,e)}
+  return KEYS.filter(b=>rows[b]).reverse().map(b=>`${BD[b].title}: `+[...rows[b]].map(([k,e])=>!e.l.length?k:e.of?`${k}, ${e.of}${e.l.length>1?'s':''} ${e.l.sort((a,b)=>e.of==='bit'?b-a:a-b).join(' ')}`:`${k}: ${e.l.join(', ')}`).join(' · '))}
 const simLayers={};
 function drawSim(by,m){
   for(const g of [$('hlA'),$('hlB')])g.classList.remove('show');
-  for(const cls of ['k','on','rd','wr']){
+  for(const cls of ['k','on','rd','wr','bad']){
     let g=simLayers[cls];if(!g){g=simLayers[cls]=el('g',{class:'hl show '+cls,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},$('simL'))}
     const ids=[...(by[cls]||[])],key=ids.join(',');
     if(g.dataset.key===key)continue;g.dataset.key=key;g.replaceChildren();
     const glow=el('g',{class:'glow'},g),top=el('g',{class:'top'},g);
     for(const i of ids){drawAll(G[i].ids,glow);drawAll(G[i].ids,top)}
   }
-  const act=Object.entries(m.v||{}).filter(([k,v])=>v&&SIG[k]).map(([k])=>SIG[k].label);
+  const act=Object.entries(m.v||{}).filter(([k,v])=>v&&SIG[k]);
   document.body.classList.add('lit');
   $('nm').textContent=`model at ${m.t} ns`;$('meta').textContent=`${act.length} signals active`;
-  $('pins').textContent=act.join(' · ')||'none';
+  $('pins').innerHTML=simRows(m.v||{}).map(esc).join('<br>')||'nothing active, the module is at rest';
 }
 function leaveSim(){simMode=false;for(const g of Object.values(simLayers)){g.replaceChildren();g.dataset.key=''}$('simst').hidden=true}
-try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
-window.addEventListener('message',e=>{if(e.origin===location.origin||location.protocol==='file:')onSim(e.data)});
+if(SPLIT)addEventListener('message',e=>{if(e.source===parent)onSim(e.data)});
+else try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
 
 {const crossing=G.filter(g=>g.cross.length&&!g.supply).length;
-$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); pointer and tour light them like every other net. “Supply” switches the glow to a steady highlight or off (“like other nets”). With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset. The buttons on the picture reset the view, fill the browser window or the whole screen (Esc leaves); there the tour goes on once the mouse rests.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photos, aligned by the maintainer in KiCad, except the photo of the driver board, which <code>tools/align_photo.py</code> puts under the tracks. <a href="../simulation/interactive_model.html">Interactive model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
+$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); pointer and tour light them like every other net. “Supply” switches the glow to a steady highlight or off (“like other nets”). With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset. The buttons on the picture reset the view, fill the browser window or the whole screen (Esc leaves); there the tour goes on once the mouse rests. The contacts of the card edge P1 lie back to back: the even numbers on the component side, the odd ones on the solder side. The strip above the edge shows the solder side folded up, so each contact can be pointed at.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photos, aligned by the maintainer in KiCad, except the photo of the driver board, which <code>tools/align_photo.py</code> puts under the tracks. <a href="../simulation/interactive_model.html">Interactive model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
 
 /* start */
 const startNet=Q.get('net');
 if(startNet){const k=find(startNet);if(k>=0){pick(k);setPlay(false)}else{playing=!STILL;if(playing)go(0)}}
-else if(STILL)playing=false;
+else if(STILL||SPLIT)playing=false;   /* beside the model: it sends its state as soon as the frame has loaded */
 else go(0);
 setPlay(playing);
 </script>

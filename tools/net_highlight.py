@@ -11,6 +11,8 @@ needed) and writes into docs/net_highlight/:
                       polygons) and the pad list of every net; loaded by the page with a
                       <script> tag, so the page also works when opened from disk
   signal_names.js     what docs/data/signal_names.csv says about each name (card edge, job)
+  core_board_edge.jpg the solder side of the card edge P1 alone: its contacts lie exactly behind those of
+                      the component side, so the page shows them once more, folded up over the edge
   <board>_<side>.jpg  the backgrounds, taken from the reference images the maintainer keeps on the
                       user layers of the boards, so picture and copper line up as in KiCad;
                       driver_board_parts.jpg comes from tools/align_photo.py instead
@@ -40,9 +42,9 @@ page's default slider values, nothing moving) in headless Chromium.
 Which nets of the two boards belong together is worked out by the page from the contacts A1-A73.
 
 Model signals: docs/net_highlight/signal_pins.json maps the signals of the function model
-(simulation/interactive_model.html) to pins of the driver board such as "IC31.6"; this script looks up
-the net of each pin and writes the result into driver_board.js. Pins rather than net names, so
-that a net renamed in KiCad does not break the mapping.
+(simulation/interactive_model.html) to pins such as "IC31.6" (driver board) or "C:IC6.15" (core board);
+this script looks up the net of each pin and writes the result into the .js file of its board. Pins
+rather than net names, so that a net renamed in KiCad does not break the mapping.
 
 Written by Claude (Anthropic).
 """
@@ -266,7 +268,7 @@ def load(path):
     copper = [lay[1] for lay in find(root, "layers")[1:]
               if isinstance(lay, list) and len(lay) >= 3 and lay[1].endswith(".Cu")]
 
-    nets = defaultdict(lambda: dict(t=defaultdict(list), z=defaultdict(list), pad=[], via=[], hole=[],
+    nets = defaultdict(lambda: dict(t=defaultdict(list), z=defaultdict(list), pad=[], edge=[], via=[], hole=[],
                                     pads=[], len=0.0, layers=set(), bb=[1e9, 1e9, -1e9, -1e9],
                                     raw=dict(tracks=[], pads=[], vias=[], zones=[])))
 
@@ -309,7 +311,8 @@ def load(path):
                     # edge contacts, would cancel out with an even-odd hole in the same path)
                     nets[net_of(pd)]["hole"].append(outline_d(local_outline(hole, dw, dh, 0), hc, ang))
             n = net_of(pd)
-            nets[n]["pad"].append(d)
+            # contacts of the card edge on the solder side: drawn apart, see core_board_edge.jpg
+            nets[n]["edge" if ref == "P1" and layers == {"B.Cu"} else "pad"].append(d)
             nets[n]["pads"].append(f"{ref}.{num}")
             nets[n]["raw"]["pads"].append(Pad(ref, "", "", num, shape, c[0], c[1], ang, w, h, layers, n))
             nets[n]["layers"].update(layers)
@@ -473,6 +476,7 @@ def export_nets(nets, copper, pinnet, signals, supplies):
             mm=round(e["len"], 1),
             t=t, z={k: "".join(v) for k, v in e["z"].items()},
             pad="".join(e["pad"]), via="".join(e["via"]), h="".join(e["hole"]),
+            **({"eb": "".join(e["edge"])} if e["edge"] else {}),
             bb=[round(v, 2) for v in e["bb"]]))
     supply = []
     byname = {bare(n): n for n in nets}
@@ -487,9 +491,7 @@ def export_nets(nets, copper, pinnet, signals, supplies):
         print(f"supply {name}: from {', '.join(sorted(set(src), key=natural_key))} ({direction}), "
               f"{len(flow)} of {len(e['raw']['tracks'])} tracks reached")
     sig_out, missing = {}, []
-    for key, s in (signals or {}).items():
-        if key.startswith("_"):
-            continue
+    for key, s in signals.items():
         ids = []
         for pin in s["pins"]:
             if pin in pinnet:
@@ -558,7 +560,7 @@ def poster_svg(board, nets_out, photo_b64, width_mm, title):
         o.append(f'<g fill="{POSTER_CSS[lay]}" opacity="0.6">' +
                  "".join(f'<path d="{n["z"][lay]}"/>' for n in nets_out if n["z"].get(lay)) + "</g>")
     o.append(f'<g fill="{POSTER_CSS["pad"]}" opacity="0.85">' +
-             "".join(f'<path d="{n["pad"]}"/><path d="{n["via"]}"/>' for n in nets_out) + "</g>")
+             "".join(f'<path d="{n["pad"]}{n.get("eb", "")}"/><path d="{n["via"]}"/>' for n in nets_out) + "</g>")
     o.append("</g>")
     fs = cap * 0.32
     o.append(f'<text x="{f2(x)}" y="{f2(y + h + m + fs * 1.2)}" font-family="Geist, Helvetica, Arial, sans-serif" '
@@ -655,10 +657,14 @@ def export_board(key, a):
     cfg = BOARDS[key]
     path = os.path.join(REPO, cfg["path"])
     root, copper, nets, pinnet, outline = load(path)
-    signals = {}
-    if key == "driver":
-        with open(a.signals or os.path.join(a.out, "signal_pins.json")) as f:
-            signals = json.load(f)
+    # the signals with a pin on this board; "C:" in front of a pin: core board, as in the simulation
+    with open(a.signals or os.path.join(a.out, "signal_pins.json")) as f:
+        signals = {k: s for k, s in json.load(f).items() if not k.startswith("_")}
+    for k, s in list(signals.items()):
+        pins = [p.removeprefix("C:") for p in s["pins"] if p.startswith("C:") == (key == "core")]
+        signals[k] = dict(s, pins=pins)
+        if not pins:
+            del signals[k]
     print(f"--- {cfg['path']}")
     nets_out, sig_out, missing, supply = export_nets(nets, copper, pinnet, signals, cfg["supply"])
     view = board_view(nets, outline)
@@ -681,6 +687,19 @@ def export_board(key, a):
             f.write(jpeg_bytes(web, a.photo_quality))
         photos.append(dict(key=side, label=text, href="net_highlight/" + name, rect=rect, gain=gain, layer=layer))
         print(f"wrote {name} from {layer} ({web.width}x{web.height}, {os.path.getsize(os.path.join(a.out, name)) // 1024} kB)")
+    # the solder side of the card edge: a strip of the solder side picture, down to the upper edge of the board
+    edge = None
+    backs = [p for e in nets.values() for p in e["raw"]["pads"] if p.ref == "P1" and p.layers == {"B.Cu"}]
+    if backs:
+        x0, _, x1, _ = keep[1]
+        img = board_image(root, next(p[2] for p in cfg["photos"] if p[0] == "solder"))
+        y0 = min(p.c[1] - p.h / 2 for p in backs) - 0.4       # where the board ends, a little above its contacts
+        web, rect = web_photo(img, [x0, y0, x1 - x0, outline[1] - y0], a.photo_px, keep[1:])
+        name = f"{key}_board_edge.jpg"
+        with open(os.path.join(a.out, name), "wb") as f:
+            f.write(jpeg_bytes(web, a.photo_quality))
+        edge = dict(href="net_highlight/" + name, rect=rect, pins=sorted({f"P1.{p.num}" for p in backs}, key=natural_key))
+        print(f"wrote {name} ({web.width}x{web.height}, {os.path.getsize(os.path.join(a.out, name)) // 1024} kB)")
     # where the contacts to the other board and the card edge are, for the lines and labels on the page
     at = {}
     for e in nets.values():
@@ -689,7 +708,7 @@ def export_board(key, a):
                 at[p.ref if p.ref != "P1" else f"P1.{p.num}"] = [round(p.c[0], 2), round(p.c[1], 2)]
     data = dict(source=cfg["path"], title=cfg["title"], generated=date.today().isoformat(), view=view,
                 photos=photos, at=dict(sorted(at.items(), key=lambda kv: natural_key(kv[0]))),
-                nets=nets_out, signals=sig_out, supply=supply)
+                nets=nets_out, signals=sig_out, supply=supply, **({"edge": edge} if edge else {}))
     dst = os.path.join(a.out, f"{key}_board.js")
     with open(dst, "w") as f:
         f.write(f"/* generated by tools/net_highlight.py from {cfg['path']} - do not edit */\n")

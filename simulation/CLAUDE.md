@@ -10,6 +10,9 @@ Commands are run from the repository root.
   the module, limits.
 - `sim_probe.html`: the simulation page; it holds the part library, the simulator
   and the netlists. `interactive_model.html`: the same run as a block diagram.
+  Its button “Show both boards beside the model” (`?nets=1`) opens `docs/module_nets.html` in a
+  frame; `netState()` sends it the active signals. A signal added to the model for that page needs
+  its pin in `signal_pins.json`.
 - `module_equations.md`: generated check record, equations of the joined boards;
   linked only from `README.md` and `netlist_simulation.md`.
 - `tools/`: the scripts for all this.
