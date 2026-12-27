@@ -10,9 +10,10 @@ For every visible text of a part on the silkscreen (reference designators, the K
   - not inside the outline of another part
   - nearer to its own part than to any other part of the same kind (C, CR, IC, R ...); a K nearer to
     pad 1 of its own diode than to a pad of another diode
-Shapes are KiCad's own polygons, not boxes. The limits are assumed, common values: no manufacturer has
-been chosen. Not checked: whether a label is still visible beside the fitted parts, and the outlines
-of the parts themselves; --outlines lists where those run over solder mask openings.
+Shapes are KiCad's own polygons, not boxes. Height and line keep to the limits PCBWay gives (0.8 and
+0.15 mm, December 2026), the distances are assumed; no manufacturer has been chosen. Not checked:
+whether a label is still visible beside the fitted parts, and the outlines of the parts themselves;
+--outlines lists where those run over solder mask openings.
 
 Needs KiCad's Python module pcbnew. Reads the file on disk, changes nothing. Exit code 1 on findings.
 

@@ -2814,9 +2814,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A15"
-			(at 0 -2.8 90)
+			(at -0.1645 -3.7323 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "433fd42b-dd7d-4075-bf1c-29bb6b021776")
 			(effects
 				(font
@@ -8391,9 +8391,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A20"
-			(at 0 -2.8 90)
+			(at 0.0062 -3.7323 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "f3c53059-b805-441d-809a-f560b3c4f24b")
 			(effects
 				(font
@@ -17370,9 +17370,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A5"
-			(at 0 -2.8 90)
+			(at -0.6124 -3.7323 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "74663479-0cbe-4767-b570-a3583ad7500d")
 			(effects
 				(font
@@ -22022,9 +22022,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A10"
-			(at 0 -2.8 90)
+			(at -0.1345 -3.7323 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "9d9f8c48-6c58-492e-b97d-3c194e77710a")
 			(effects
 				(font
@@ -28660,9 +28660,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A25"
-			(at 0 -2.8 90)
+			(at -0.1795 -3.7323 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b214efb4-c952-43f9-a939-b44a1c30d8e9")
 			(effects
 				(font
@@ -30848,9 +30848,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A60"
-			(at 0 -2.8 90)
+			(at 0.6849 -3.7877 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4abc7df6-3291-42ff-8ffc-dfffc0a2201c")
 			(effects
 				(font
@@ -31338,9 +31338,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A35"
-			(at 0 -2.8 90)
+			(at 0.6276 -3.7323 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "70ae9402-71d0-4541-9d81-e0df1e9b23c5")
 			(effects
 				(font
@@ -31531,9 +31531,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A55"
-			(at 0 -2.8 90)
+			(at 0.4749 -3.7877 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "7b3136bf-3442-40f2-82d1-861a249c9142")
 			(effects
 				(font
@@ -35724,9 +35724,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A45"
-			(at 0 -2.8 90)
+			(at 0.5749 -3.8377 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "55f4fb32-8783-4c4d-97b8-496ce75d223c")
 			(effects
 				(font
@@ -46949,9 +46949,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A1"
-			(at 0 -2.8 90)
+			(at -1.4624 -3.7323 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "17ccadaf-215d-497d-96c5-1fe3c1db73fa")
 			(effects
 				(font
@@ -48878,9 +48878,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A36"
-			(at 0 -2.8 90)
+			(at 1.9999 -4.0877 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "e222bf26-768d-4009-b82a-edd4910970c9")
 			(effects
 				(font
@@ -51547,9 +51547,9 @@
 		(descr "TE 87003 receptacle, MOD I, type B (customer drawing 87003 rev. J), mounted reversed in a plated slot, tails 2.84 x 1.02 mm. Slot 2.5 x 1 mm, pad 2.9 x 3.5 mm, pitch 3.175 mm along X. Slot and pad sizes are estimates, not checked with parts yet. Place on B.")
 		(tags "AMP MODU MOD I receptacle 87003 slot")
 		(property "Reference" "A73"
-			(at 0 -2.8 90)
+			(at -0.5401 -3.7877 270)
+			(unlocked yes)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d436b915-b03d-431d-933e-8f18047cd8ea")
 			(effects
 				(font

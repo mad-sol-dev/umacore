@@ -37,7 +37,7 @@ The maintainer asked for a stricter simulation with real component values that i
 
 The maintainer's idea was also that the function of the module should follow from joining the two boards, not from an explanation of mine, and that nothing of it should go stale. I wrote the script that derives the [equations](../simulation/netlist_simulation.md#equations-of-the-joined-boards) and the git hook that keeps them up to date.
 
-The functions in the part lists and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side. For the replica the maintainer asked for lettering that a manufacturer can print; I read the places of the printed names off the photo, moved the labels in KiCad and wrote the check for them.
+The functions in the part lists and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side. For the replica the maintainer asked for lettering that a manufacturer can print; I read the places of the printed names off the photos, moved the labels in KiCad and wrote the check for them.
 
 ## Core board
 

@@ -211,11 +211,25 @@ The original board stays as it is. Old-stock parts for the replica are being bou
 
 ### Lettering
 
-In KiCad the names of the parts stand where the original has them printed, as far as they can be seen in the [photo](../photos/driver_board_top_cleaned.jpg) (read off by Claude, *assumed*) and the place is free; the others stand next to their part. They read in two directions, the same as on the original. All are 1.0 mm high with a 0.15 mm line, taken as a common lower limit of manufacturers (*assumed*, none is chosen yet). `tools/check_silkscreen.py` checks that no label is cut off, covered or nearer to another part of its kind; run it again after moving parts or updating footprints from the library.
+In KiCad the names of the parts stand where the original has them printed, as far as they can be seen in the [photo](../photos/driver_board_top_cleaned.jpg) (read off by Claude, *assumed*) and the place is free; the others stand next to their part. They read in two directions, the same as on the original. All are 1.0 mm high with a 0.15 mm line; [PCBWay](https://www.pcbway.com/capabilities.html), the manufacturer looked at so far, gives 0.8 mm and 0.15 mm as lower limits (December 2026). `tools/check_silkscreen.py` checks that no label is cut off, covered or nearer to another part of its kind; run it again after moving parts or updating footprints from the library.
 
 - Only on the KiCad board, not seen in the photo: H1–H5 and the K at the cathodes.
-- Only on the original, by Claude's reading of the photo (*assumed*): names of contacts (A1, A5, A10 …), J1–J10 and places of parts that are not fitted, such as R32.
+- Names of contacts: A1, A5, A10, A15, A20, A25, A35, A36, A45, A55, A60 and A73, the ones Claude finds in the backlit photos of the original (*assumed*; the photos are not in the repository). The other contacts have none there.
+- Only on the original, by Claude's reading of the photo (*assumed*): J1–J10 and places of parts that are not fitted. R32 is left out on purpose (maintainer).
 - Open: the outlines of the parts are drawn with 0.12 mm lines (0.1 mm at the ends of the electrolytic capacitors), thinner than the limit above, and run over 52 pads of neighbouring parts (R2–R6 and R8–R12 with the IC below each, CR18 with IC22, CR19 with IC30; the script lists them with `--outlines`).
+
+### Manufacturer and surface
+
+Not decided. The maintainer thinks of FR4 with black lettering and wants the look of the original: tinned tracks, no solder mask. What PCBWay offers for a standard board (December 2026):
+
+| Choice | Look and use |
+|---|---|
+| no solder mask, HASL (hot-air tinning) | all copper tinned, nearest to the original; solder bridges form more easily. Clear lacquer can go on after soldering, with the contacts covered (*assumed*, not tried) |
+| clear solder mask, HASL | costs extra; the tin goes on after the mask, so the tracks stay copper-coloured below it and only the pads are tinned (*assumed*) |
+| gold (ENIG) | smooth, hardly corrodes, farthest from the original (*assumed*) |
+
+- To ask before ordering: whether black lettering prints well on a board without solder mask.
+- KiCad's DRC shows 0.015 mm between the copper scissors at the cut track of IC26 and one end of that track, below PCBWay's 0.1 mm. It stays (maintainer): even if the two touch, the ends of the track stay apart. Worth a note with the order.
 
 ### Desoldering
 
