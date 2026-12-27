@@ -58,7 +58,9 @@ For this cycle `READ_EN_N` and `WRITE_EN_N` are low, `SEQ_A`, `SEQ_B` and `MODUL
 
 The same cycle, but with `DATA_FROM_EDGE` high. The read half only erases the old word; the sense amplifiers stay off. The register holds the new word from the card edge, and the second half writes it.
 
-The register takes the new word when the first of `WRITE_EN_N` and `READ_EN_N` goes low while no cycle is running; if they stay low, it does so at the end of the cycle before (from the *traced* gates). So the data has to be there before the start edge. How the control did it is not known.
+The register takes the new word when the first of `WRITE_EN_N` and `READ_EN_N` goes low while no cycle is running; if they stay low, it does so at the end of the cycle before (from the *traced* gates). So the data has to be there before the start edge.
+
+After a read cycle that is not enough: the end of the cycle clears the register instead, and if both enables stay low, raising `DATA_FROM_EDGE` afterwards gives no clock. The write cycle would then write only zeros. One order that works: both enables high, then `DATA_FROM_EDGE` high, then the enables low again (*calculated* from the equations of the two boards, without delays). How the control did it is not known.
 
 More on this: [core board](core_board.md), [one cycle of the driver board](driver_board_findings.md) and the [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html).
 
