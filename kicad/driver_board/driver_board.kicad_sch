@@ -8,6 +8,7 @@
 		(title "UMACORE driver board - as traced, gate level")
 		(date "2026-12-13")
 		(comment 1 "Traced from the board, edited by hand")
+		(comment 2 "Same netlist as the board, reference for the netlist checks")
 	)
 	(lib_symbols
 		(symbol "74xx:74LS00"
@@ -4965,6 +4966,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:VCC"
 			(power global)
 			(pin_names
@@ -7375,17 +7491,6 @@
 		)
 		(uuid "58c62720-489d-413f-b421-582e03d6a905")
 	)
-	(text "UMACORE driver board - as traced, gate level\nEdited by hand, same netlist as the board. Reference for the netlist checks."
-		(exclude_from_sim no)
-		(at 15 840 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "7268006d-49a9-4564-abbd-ac804a0c5c01")
-	)
 	(text "Supply units and decoupling"
 		(exclude_from_sim no)
 		(at 1067.54 277.54 0)
@@ -7585,12 +7690,6 @@
 		(uuid "5f6acf3b-3ba8-4371-b7a0-3f7fdeac9d41")
 	)
 	(junction
-		(at 157.48 373.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6259cb99-df59-445b-9b02-debe266a63e5")
-	)
-	(junction
 		(at 292.1 527.05)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7727,12 +7826,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b3e71855-d064-43c5-b6de-8e744bb6e684")
-	)
-	(junction
-		(at 267.97 373.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c18024a7-d144-4c1e-8b18-0e523ec62dd0")
 	)
 	(junction
 		(at 478.79 542.29)
@@ -8953,16 +9046,6 @@
 			(type default)
 		)
 		(uuid "16af4b69-c543-4f74-8183-ef1bec81d64a")
-	)
-	(wire
-		(pts
-			(xy 267.97 340.36) (xy 267.97 373.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1772379c-29cb-4c46-94e0-7f6e226412a1")
 	)
 	(wire
 		(pts
@@ -12283,16 +12366,6 @@
 			(type default)
 		)
 		(uuid "8a9a938f-58e4-479b-a65b-196dab56eca5")
-	)
-	(wire
-		(pts
-			(xy 157.48 339.09) (xy 157.48 373.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ae02b1c-35a5-4d54-9636-6f4e96e300d9")
 	)
 	(wire
 		(pts
@@ -15974,16 +16047,6 @@
 		)
 		(uuid "594c087b-3959-4ac3-9164-303bb14fbf85")
 	)
-	(label "WRITE_EN_N_OR_CYCLE"
-		(at 298.45 527.05 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5cc742f7-55cd-44d7-9687-7b21244ca65e")
-	)
 	(label "Net-(IC29-Pad5)"
 		(at 505.46 621.03 270)
 		(effects
@@ -16213,16 +16276,6 @@
 			(justify left bottom)
 		)
 		(uuid "acc48c03-2294-4f97-8caa-7dd983433195")
-	)
-	(label "READ_STROBE_N"
-		(at 450.85 563.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bbca7cc0-ea73-412a-8999-8c25bea0492e")
 	)
 	(label "Net-(IC25-Pad12)"
 		(at 125.73 373.38 90)
@@ -60258,6 +60311,784 @@
 				)
 			)
 		)
+	)
+	(polyline
+		(pts
+			(xy 157.48 373.38) (xy 157.48 345.44) (xy 260.35 345.44)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 194 90 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "0b84713d-6976-4785-92c3-ed19a6e311a2")
+	)
+	(polyline
+		(pts
+			(xy 265.43 345.44) (xy 267.97 345.44) (xy 267.97 373.38)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 194 90 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "24167fba-fe34-49f9-80f9-feb8d9e62cec")
+	)
+	(polyline
+		(pts
+			(xy 260.985 343.535) (xy 264.795 347.345)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "9b398298-ce2b-431c-9614-d21684229f05")
+	)
+	(polyline
+		(pts
+			(xy 260.985 347.345) (xy 264.795 343.535)
+		)
+		(stroke
+			(width 0.254)
+			(type solid)
+			(color 194 90 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "fc065b85-4a37-4314-ab1f-222e62d2eb00")
+	)
+	(no_connect
+		(at 354.33 519.43)
+		(uuid "a56b7a3f-16a4-47d4-9bb3-a63b2732a30f")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 1082.04 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b3b467cd-f13b-4689-9fca-c0ee88c500fe")
+		(property "Reference" "#PWR002"
+			(at 1082.04 486.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 1082.04 478.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1082.04 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1082.04 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 1082.04 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b802037e-715a-4b90-84d8-8a67b1367b7a")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 1094.74 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "20d8c67f-8cfb-46b5-8335-eb536e513175")
+		(property "Reference" "#FLG01"
+			(at 1094.74 486.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 1094.74 478.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1094.74 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1094.74 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 1094.74 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e1f68173-aeb4-4f14-b01a-d525f96fb34d")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 1107.44 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4c56928a-b32e-480e-a424-e856bd8f331c")
+		(property "Reference" "#PWR007"
+			(at 1107.44 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 1107.44 486.664 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1107.44 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1107.44 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 1107.44 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5d2b4da6-706f-42f8-b1bf-188122fe904e")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#PWR007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 1120.14 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b960b7b3-73d1-4a48-81d1-ae95de228d12")
+		(property "Reference" "#FLG02"
+			(at 1120.14 486.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 1120.14 478.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1120.14 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1120.14 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 1120.14 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6980eb85-b720-4841-8ae0-c61d2737bff8")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 1132.84 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f8649bd5-bb65-48e5-a798-bd20a5352678")
+		(property "Reference" "#PWR013"
+			(at 1132.84 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC2"
+			(at 1132.84 478.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1132.84 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1132.84 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC2\""
+			(at 1132.84 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "104c2709-9e25-4fcf-99b7-09a937436d13")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 1145.54 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4f44583c-6376-4adc-9864-aa496964df96")
+		(property "Reference" "#FLG03"
+			(at 1145.54 486.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 1145.54 478.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1145.54 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1145.54 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 1145.54 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9b63ab0f-bcf0-44c3-ac41-d885154bbd9f")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 1158.24 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4fcdfeab-7d48-4041-b6d3-6f21d2b9c209")
+		(property "Reference" "#PWR014"
+			(at 1158.24 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC_TIM"
+			(at 1158.24 478.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1158.24 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1158.24 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC_TIM\""
+			(at 1158.24 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3f80ff37-179f-4409-96d6-1e44fd134181")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 1170.94 482.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "908b9009-44cc-4924-8c51-871b3b7e0f2c")
+		(property "Reference" "#FLG04"
+			(at 1170.94 486.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 1170.94 478.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 1170.94 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 1170.94 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 1170.94 482.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d364ac0a-4fd3-4daf-930c-ff3ef200c967")
+		)
+		(instances
+			(project "driver_board"
+				(path "/a0bfe603-9796-4fe8-beff-bd97435106ff"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Original track from stage 10 (IC26 pin 10) to IC33 pin 9, cut at the factory"
+		(exclude_from_sim no)
+		(at 160.02 341 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "cde0bc7f-7d88-4a8c-a13f-b4dd5e47a190")
+	)
+	(text "Factory wire, stage 4"
+		(exclude_from_sim no)
+		(at 132.08 391.6 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "6134ab7f-7531-4987-b5a1-41434cd3bda3")
+	)
+	(global_label "READ_STROBE_N"
+		(shape passive)
+		(at 450.85 563.88 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "64f8e39b-fc8d-4dff-a57d-b70d5ec47f40")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 450.85 563.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 1082.04 482.6) (xy 1094.74 482.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f93091d-557a-4038-bbc2-351067bd5a12")
+	)
+	(wire
+		(pts
+			(xy 1107.44 482.6) (xy 1120.14 482.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1dbceed-39a8-4489-a05f-bb08e232bf9b")
+	)
+	(wire
+		(pts
+			(xy 1132.84 482.6) (xy 1145.54 482.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2d8ff23-7c04-4965-8e6b-26abc5f59839")
+	)
+	(wire
+		(pts
+			(xy 1158.24 482.6) (xy 1170.94 482.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6251a565-d531-4319-87af-46fe50577b4c")
+	)
+	(text "For the electrical rules check: +5V, GND and VCC2 come in at the contacts,\nVCC_TIM is made behind R13"
+		(exclude_from_sim no)
+		(at 1076.96 457.2 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "62120279-81c9-452b-b6d8-9c36689dde06")
 	)
 	(sheet_instances
 		(path "/"
