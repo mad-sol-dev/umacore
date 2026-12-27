@@ -12,7 +12,8 @@ needed) and writes into docs/net_highlight/:
                       <script> tag, so the page also works when opened from disk
   signal_names.js     what docs/data/signal_names.csv says about each name (card edge, job)
   <board>_<side>.jpg  the backgrounds, taken from the reference images the maintainer keeps on the
-                      user layers of the boards, so picture and copper line up as in KiCad
+                      user layers of the boards, so picture and copper line up as in KiCad;
+                      driver_board_parts.jpg comes from tools/align_photo.py instead
 
 Usage:
     python3 tools/net_highlight.py                      both boards
@@ -59,6 +60,7 @@ import subprocess
 import sys
 import tempfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -67,7 +69,9 @@ from board_nets import (parse_sexpr, find, findall, xy, net_of, rotate,   # noqa
 import heapq   # noqa: E402
 
 # The two boards.
-# photos: key, text on the page, user layer of the reference image, brightness on the page.
+# photos: key, text on the page, where the picture comes from, brightness on the page. It comes from
+#   a user layer of the board (reference image), or is a file that tools/align_photo.py wrote, given
+#   with its rectangle on the board (x, y, width, height in mm).
 #   The first one is the default. "solder" pictures are mirrored, so they lie under the copper as
 #   seen from the component side.
 # supply: supply nets, left out of the tour on the page, they glow and flow instead. Value: where
@@ -86,7 +90,8 @@ BOARDS = {
                 "VCC_TIM_A69": (None, "out"), "VEE": (None, "out"), "VEE_SENSE": (["L2.1"], "out")}),
     "driver": dict(
         path="kicad/driver_board/driver_board.kicad_pcb", title="Driver board",
-        photos=[("parts", "component side, light from behind", "User.2", 0.5),
+        photos=[("parts", "component side", ("driver_board_parts.jpg", [0.0, 0.5, 154.0, 154.0]), 0.8),
+                ("backlit", "light from behind", "User.2", 0.5),
                 ("solder", "solder side", "User.1", 1.0)],
         supply={"GND": (None, "in"), "+5V": (None, "out"), "VCC2": (None, "out"),
                 "VCC_TIM": (["R13.2"], "out"), "VIN_HIGH": (None, "out")}),
@@ -95,8 +100,11 @@ BOARDS = {
 # Still images rendered by --stills into docs/net_highlight/: file name, width in pixels, board
 # (core, driver, both), lit net (None: none), further options of the page.
 STILLS = [
-    ("driver_board_copper.jpg", 2400, "driver", None, {}),            # driver board page, full size
-    ("driver_board_copper_small.jpg", 1040, "driver", None, {}),      # driver board page, shown at 520 px
+    # start page: a line switch of the driver board and its wire to the core plane (choice of the maintainer)
+    ("both_boards_x_line3.jpg", 1600, "both", "X_LINE3", dict(cu=25, photo=130, sup=0, glow=80)),
+    ("driver_board_copper.jpg", 2400, "driver", None, dict(side="backlit", photo=175, cu=48)),        # driver board page, full size
+    ("driver_board_copper_small.jpg", 1040, "driver", None, dict(side="backlit", photo=175, cu=48)),  # the same, shown at 520 px
+    ("core_board_copper_small.jpg", 1040, "core", None, {}),                        # core board page, shown at 520 px
 ]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -578,32 +586,37 @@ def scene_size(board):
     return float(m.group(1)), float(m.group(2))
 
 
-def render_stills(out):
-    """Screenshots of the page in still mode, one per entry of STILLS."""
+def render_still(exe, out, size, name, px, board, net, opt):
     from urllib.parse import urlencode
     from PIL import Image
+    h = math.ceil(px * size[1] / size[0])
+    url = "file://" + PAGE + "?" + urlencode(dict(still=1, board=board, layout="wide", **({"net": net} if net else {}), **opt))
+    with tempfile.TemporaryDirectory() as td:
+        png = os.path.join(td, "still.png")
+        r = subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                            "--allow-file-access-from-files", f"--user-data-dir={td}/prof",
+                            f"--window-size={px},{h}", "--virtual-time-budget=8000",
+                            f"--screenshot={png}", url], capture_output=True, text=True, timeout=300)
+        if not os.path.exists(png):
+            print(f"{name}: no screenshot\n{r.stderr[-1500:]}")
+            return
+        im = Image.open(png).convert("RGB").crop((0, 0, px, h))
+        dst = os.path.join(out, name)
+        with open(dst, "wb") as f:
+            f.write(jpeg_bytes(im, 85))
+        print(f"wrote {dst} ({px}x{h}, {os.path.getsize(dst) // 1024} kB)" + (f", lit net {net}" if net else ""))
+
+
+def render_stills(out):
+    """Screenshots of the page in still mode, one per entry of STILLS."""
     exe = chromium()
     if not exe:
         print("no chromium found, stills skipped")
         return
-    size = {b: scene_size(b) for b in sorted({s[2] for s in STILLS})}
-    for name, px, board, net, opt in STILLS:
-        h = math.ceil(px * size[board][1] / size[board][0])
-        url = "file://" + PAGE + "?" + urlencode(dict(still=1, board=board, layout="wide", **({"net": net} if net else {}), **opt))
-        with tempfile.TemporaryDirectory() as td:
-            png = os.path.join(td, "still.png")
-            r = subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
-                                "--allow-file-access-from-files", f"--user-data-dir={td}/prof",
-                                f"--window-size={px},{h}", "--virtual-time-budget=8000",
-                                f"--screenshot={png}", url], capture_output=True, text=True, timeout=300)
-            if not os.path.exists(png):
-                print(f"{name}: no screenshot\n{r.stderr[-1500:]}")
-                continue
-            im = Image.open(png).convert("RGB").crop((0, 0, px, h))
-            dst = os.path.join(out, name)
-            with open(dst, "wb") as f:
-                f.write(jpeg_bytes(im, 85))
-            print(f"wrote {dst} ({px}x{h}, {os.path.getsize(dst) // 1024} kB)" + (f", lit net {net}" if net else ""))
+    boards = sorted({s[2] for s in STILLS})
+    with ThreadPoolExecutor(3) as pool:
+        size = dict(zip(boards, pool.map(scene_size, boards)))
+        list(pool.map(lambda s: render_still(exe, out, size[s[2]], *s), STILLS))
 
 
 def svg_to_pdf(svg_path, pdf_path, w_mm, h_mm):
@@ -656,6 +669,9 @@ def export_board(key, a):
         keep.append((min(c[0] for c in tongue) - 1.6, view[1], max(c[0] for c in tongue) + 1.6, outline[1] + 1))
     photos = []
     for side, text, layer, gain in cfg["photos"]:
+        if not isinstance(layer, str):          # a file, already in board coordinates
+            photos.append(dict(key=side, label=text, href="net_highlight/" + layer[0], rect=layer[1], gain=gain, layer="align_photo.py"))
+            continue
         img = board_image(root, layer)
         web, rect = web_photo(img, view, a.photo_px, keep)
         name = f"{key}_board_{side}.jpg"
@@ -689,7 +705,7 @@ def export_board(key, a):
 def write_poster(key, a, root, nets_out):
     from PIL import Image
     cfg = BOARDS[key]
-    img = board_image(root, a.image_layer or cfg["photos"][0][2])
+    img = board_image(root, a.image_layer or next(p[2] for p in cfg["photos"] if isinstance(p[2], str)))
     photo = ref = Image.open(io.BytesIO(img["png"]))
     if a.hires:
         big = Image.open(a.hires)
@@ -719,7 +735,7 @@ def main():
     ap.add_argument("--photo-px", type=int, default=2200, help="largest width of the web pictures in pixels")
     ap.add_argument("--photo-quality", type=int, default=78)
     ap.add_argument("--poster", help="write a poster SVG with the photo embedded (name one board)")
-    ap.add_argument("--image-layer", help="poster: layer of the reference photo (default: the first one in BOARDS)")
+    ap.add_argument("--image-layer", help="poster: layer of the reference photo (default: the first layer in BOARDS)")
     ap.add_argument("--hires", help="larger photo of the same board for the poster (orientation found automatically)")
     ap.add_argument("--poster-width", type=float, default=600, help="poster width in mm (default 600)")
     ap.add_argument("--pdf", action="store_true", help="also write the poster as PDF (needs chromium)")

@@ -43,7 +43,7 @@ and what was believed before.
 
 Search text files only: `README.md`, `CLAUDE.md`, `docs/*.md`, `docs/*.html`,
 `docs/data/README.md`, comments in `tools/`. Never grep `kicad/`, `*.svg` or
-`docs/net_highlight/nets.js` with a loose pattern, their lines are huge.
+`docs/net_highlight/*_board.js` with a loose pattern, their lines are huge.
 
 Read `README.md` in full, sentence by sentence: it is what visitors see first,
 and its general sentences ("the only board documented so far") match no part

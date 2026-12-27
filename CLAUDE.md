@@ -106,7 +106,8 @@ Run what the change touches:
 | core board copper | `python3 tools/check_core_board.py kicad/core_board/core_board.kicad_pcb` (copper against the assumed structure of the ten bits; must show 0 conflicts, "open" is a place to look at) |
 | core board copper or schematic | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/core.net kicad/core_board/core_board.kicad_sch` then `python3 tools/check_core_schematic.py /tmp/core.net kicad/core_board/core_board.kicad_pcb` (pin by pin, and the part types; after new tracks the "COPPER ONLY" lines are what to add to the schematic) |
 | net names at the contacts, either schematic; `docs/data/signal_names.csv` | export both netlists with `kicad-cli` as in the rows for the schematics, then `python3 tools/check_signal_names.py --core /tmp/core.net --driver /tmp/sch.net` (contacts against the list of names; one board alone: give only its option) |
-| board, anything visible | `python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb` (regenerates `docs/net_highlight/`) |
+| either board, anything visible; `docs/data/signal_names.csv`; `docs/module_nets.html` | `python3 tools/net_highlight.py` (both boards, regenerates `docs/net_highlight/`; with `--stills` also the pictures in the docs), then open the page once |
+| front tracks of the driver board moved | `python3 tools/align_photo.py` (puts the photo of the driver board under them, `docs/net_highlight/driver_board_parts.jpg`) |
 | schematic or the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
 | driver board copper, values or net names; `docs/sim_probe.html` | `python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html` (rewrites the netlist in the page), then `node tools/check_sim_probe.js` (simulation against sums by hand; expected values change with the timing parts R22–R30, C21–C24 and the delays in `LIB`) |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
@@ -151,7 +152,8 @@ purpose to see that it can.
   `driver_board_model.html` (interactive cycle model),
   `netlist_simulation.md` and `sim_probe.html` (one cycle of the
   driver board, simulated from the netlist), `module_equations.md` (generated check record: equations of the
-  joined boards; linked only from `netlist_simulation.md`), `driver_board_nets.html` (nets on the copper),
+  joined boards; linked only from `netlist_simulation.md`), `module_nets.html` (nets on the
+  copper, both boards; `driver_board_nets.html` only forwards to it),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
   plane wiring, measurements, diode matrices, model of the plane),
   `parts_availability.md`, `parts_sourcing.md`,

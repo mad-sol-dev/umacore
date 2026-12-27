@@ -22,7 +22,7 @@ Click an image for the full-size version.
 
 <a href="net_highlight/driver_board_copper.jpg"><img src="net_highlight/driver_board_copper_small.jpg" width="520" alt="Traced copper of the driver board over the backlit photo"></a>
 
-*The traced copper over the backlit photo: front copper red, back copper blue, pads and vias ochre, the supply nets with a faint glow. Drawn from `kicad/driver_board/driver_board.kicad_pcb` by `tools/net_highlight.py --stills` (written by Claude), the photo is the reference image the maintainer aligned on layer User.2 of the board. The interactive version, one net at a time: [nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html).*
+*The traced copper over the backlit photo: front copper red, back copper blue, pads and vias ochre, the supply nets with a faint glow. Drawn from `kicad/driver_board/driver_board.kicad_pcb` by `tools/net_highlight.py --stills` (written by Claude), the photo is the reference image the maintainer aligned on layer User.2 of the board. The interactive version, one net at a time: [nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html?board=driver&side=backlit).*
 
 ## Part numbers
 

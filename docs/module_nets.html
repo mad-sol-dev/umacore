@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#5c6066,#9a9fa6);--line:light-dark(#c4c7cc,#33363b);--card:light-dark(#f6f6f7,#1c1e21);
   --rd:#3fd270;--wr:#5d9bff;--k:#f0b44a;--hf:#ffe6ea;--hb:#e4f2ff;--hp:#fff4e2;
-  --cu:.59;--net:.53;--sup:.19;--flow:.28}
+  --cu:.4;--net:.7;--sup:.19;--flow:.28}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -155,7 +155,7 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 </div>
 <div class="ctl">
 <label>Show <select id="board"><option value="both" selected>both boards</option><option value="core">core board</option><option value="driver">driver board</option></select></label>
-<label>Background <select id="side"><option value="parts" selected>component side</option><option value="solder">solder side, seen through the board</option></select></label>
+<label>Background <select id="side"><option value="parts" selected>component side</option><option value="backlit">driver board lit from behind</option><option value="solder">solder side, seen through the board</option></select></label>
 <button type="button" id="play" aria-pressed="true">Pause</button>
 <button type="button" id="prev" aria-label="previous net">‹ Prev</button>
 <button type="button" id="next" aria-label="next net">Next ›</button>
@@ -168,9 +168,9 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 <label><input type="checkbox" id="zoom"> zoom to net</label>
 <span id="simst" class="tag t-ve" hidden>model</span>
 <details class="disp"><summary>Display</summary><div class="sl">
-<label>Photo <input type="range" id="s-photo" min="0" max="200" value="100"><output></output></label>
-<label>Copper <input type="range" id="s-cu" min="0" max="100" value="59"><output></output></label>
-<label>Lit net <input type="range" id="s-glow" min="0" max="100" value="53"><output></output></label>
+<label>Photo <input type="range" id="s-photo" min="0" max="200" value="115"><output></output></label>
+<label>Copper <input type="range" id="s-cu" min="0" max="100" value="40"><output></output></label>
+<label>Lit net <input type="range" id="s-glow" min="0" max="100" value="70"><output></output></label>
 <label>Supply glow <input type="range" id="s-sup" min="0" max="100" value="19"><output></output></label>
 <label>Supply flow <input type="range" id="s-flow" min="0" max="100" value="28"><output></output></label>
 <label>Photo saturation <input type="range" id="s-psat" min="0" max="150" value="97"><output></output></label>
@@ -189,7 +189,7 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
    .driver (geometry per net), window.UMACORE_NAMES (docs/data/signal_names.csv).
    Model link: the page listens for {type:'umacore-sim', t, v:{signal:value}} on BroadcastChannel('umacore-sim')
    and as window message (when embedded in an iframe). Signal keys and their pins: net_highlight/signal_pins.json.
-   URL: ?net=NAME &board=both|core|driver &side=parts|solder &nets=cross|all &layout=wide|tall &still=1 &embed=1 */
+   URL: ?net=NAME &board=both|core|driver &side=parts|backlit|solder &nets=cross|all &layout=wide|tall &still=1 &embed=1 */
 const BD=window.UMACORE_BOARDS, NAMES=window.UMACORE_NAMES||{}, KEYS=['core','driver'], NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 if(Q.has('embed'))document.body.classList.add('embed');
@@ -255,7 +255,7 @@ function place(){
   $('ttl').replaceChildren();
   if(mode()==='both')for(const b of KEYS){const q=box(b,viewBB(b)),low=tall&&b==='driver';
     const t=el('text',{x:q[0]+1,y:low?q[3]+6:scene[1]+6},$('ttl'));t.textContent=BD[b].title+' ';
-    const u=el('tspan',{class:'side'},t);u.textContent=photoOf(b).key==='parts'?'component side':'solder side, seen through the board'}
+    const u=el('tspan',{class:'side'},t);u.textContent=photoOf(b).key==='solder'?'solder side, seen through the board':photoOf(b).key==='backlit'?'component side, light from behind':'component side'}
   vb=scene.slice();setVB();
 }
 const photoOf=b=>BD[b].photos.find(p=>p.key===$('side').value)||BD[b].photos[0];
@@ -517,7 +517,7 @@ try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
 window.addEventListener('message',e=>{if(e.origin===location.origin||location.protocol==='file:')onSim(e.data)});
 
 {const crossing=G.filter(g=>g.cross.length&&!g.supply).length;
-$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); they are left out of the tour. With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photo, aligned by the maintainer in KiCad. <a href="driver_board_model.html">Function model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
+$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); they are left out of the tour. With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photos, aligned by the maintainer in KiCad, except the photo of the driver board, which <code>tools/align_photo.py</code> puts under the tracks. <a href="driver_board_model.html">Function model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
 
 /* start */
 const startNet=Q.get('net');
