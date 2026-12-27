@@ -27,6 +27,12 @@ flowchart LR
 
 In KiCad the nets of the ten bits are named alike, here for bit 0: the sense wires `S0_A` and `S0_B`, the output of the sense amplifier `SENSE0`, behind the inverter `SET0_N` to the set input of the flip-flop, the register `REG0` and `REG0_N`, the inhibit winding `I0+` and `I0-`, at the card edge `DIN0` and `DOUT0`. The connections are *traced*. All names at the contacts and the card edge are in the [list of signal names](data/README.md#signal-names).
 
+<div style="overflow-x:auto"><a href="schematics/core_board_data_path.svg"><img src="schematics/core_board_data_path.svg" alt="Schematic of the data path, bits 0 and 1" style="max-width:none"></a></div>
+
+*The data path of bits 0 and 1 from the KiCad schematic, the other eight are alike. Scroll sideways, or click it to open it alone. The [whole schematic](schematics/core_board.svg) is large; zoom in there.*
+
+Five small logic ICs (IC1 to IC5) turn the timing signals of the driver board into the strobe of the sense amplifiers and the clear and clock of the data register. One contact, P1.64, seems to decide whether the register takes the word read from the cores or a new one from the card edge (*assumed*). After reading, the word stays in the register only until the end of the cycle. In detail: [control logic](#control-logic).
+
 A supply section with IC31, Q1 and Q2 makes the drive voltage VCC2 of the driver board (*traced*), see [temperature compensation](#temperature-compensation).
 
 ## How the core plane works
@@ -55,37 +61,9 @@ The diode matrices save switches: with 8 line switches and 4 groups per axis, 12
 
 Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 
-## Control logic
-
-IC1 to IC5 turn the timing signals of the driver board into strobe, clear and clock for the data register. The equations are *traced*, what they are for is *assumed*.
-
-| Signal | Made from (*traced*) | Job (*assumed*) |
-|---|---|---|
-| Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches all ten sense amplifiers | a pulse of about six gate delays that starts when the IC5 pulse ends |
-| Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches all ten flip-flops (IC17 *traced*, IC13 to IC16 *measured* by the maintainer, continuity, 26 December 2026) | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
-| Read or write, A70 | P1.64 behind two inverters, IC2A and IC2F (part of the track runs hidden under IC3). Goes to IC5, to the clock gate IC3A and over A70 to IC18 on the driver board | low = read: IC5 can make the sense strobe and IC18 the pulse on P1.66; high = write: the clock gate is open instead |
-| IC1 pin 8 | NOT(A25) OR (P1.64 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge at the start of a write |
-| Output enable, A1 | P1.3 behind two inverters of the driver board (A4 to A1). Reaches all ten output gates IC18 to IC20 (A1 to IC18 pin 1 *measured* by the maintainer, continuity, 26 December 2026; the tracks to IC20 pins 4 and 10 run hidden under IC20) | puts the register on the card edge while P1.3 is high. With P1.3 low the driver board also starts no cycle and blocks its strobes, so P1.3 looks like a module select |
-| P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
-
-The equations of all signals that cross the two boards are derived by a script, see [what follows from joining the two boards](module_equations.md); the list there also shows which contacts have no partner on the other board.
-
-**When the sense strobe comes** (*calculated*). The pulse of IC5 is set by R12, R13 and C3. R12 reads 0.9975 kΩ and 1.0010 kΩ with the leads swapped, R13 0.8291 kΩ (*measured* by the maintainer in circuit, 26 December 2026); R12 is one of the 1 % resistors, so 1.00 kΩ. With C3 = 47 pF (*assumed* from the marking) the pulse is ln 2 × 1.83 kΩ × 47 pF ≈ 60 ns. Counted from the start edge on A24, with typical delays:
-
-| Step | Time |
-|---|---|
-| both read currents on ([one cycle](netlist_simulation.md#one-cycle)) | 229 ns |
-| A7 rises 188 ns, IC5 follows after 35 ns and ends its pulse 60 ns later | 283 ns |
-| sense strobe, through IC3C and IC2E, about 60 ns long | 295 to 355 ns |
-| read currents off | 395 ns |
-
-So the sense amplifiers look 65 to 125 ns after both currents have been switched on, and are done 40 ns before they go off. At these small values a 74121 can be off by about a third (70 to 150 ns at the test point 80 pF / 2 kΩ in the data sheet); that moves the strobe by about 20 ns either way and it still fits. With all delays at their maximum at once it would come too late: it would start at 465 ns, and the read currents go off at 469 ns.
-
-Read this way P1.64 low means read and restore, P1.64 high means write new data. Since A70 is P1.64 as well, clear and clock cannot meet in the same cycle: with P1.64 low the clock gate is shut. P1.66 only pulses when reading. Whoever reads has to take the word from the card edge before the cycle ends; P1.66 may be the pulse for that.
-
 ## Open
 
-- The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([list](module_equations.md#card-edge-inputs)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured.
+- The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([table](module.md#the-card-edge)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured.
 - Why there are 20 inhibit driver channels for ten I lines, two per line.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
 
@@ -134,6 +112,36 @@ The markings were read off the parts by the maintainer, the functions are Claude
 
 The core board carries the card-edge connector to the backplane, P1 in KiCad (Claude's choice, not printed on the board). The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
 
+## Control logic
+
+IC1 to IC5 turn the timing signals of the driver board into strobe, clear and clock for the data register. The equations are *traced*, what they are for is *assumed*.
+
+<div style="overflow-x:auto"><a href="schematics/core_board_control_logic.svg"><img src="schematics/core_board_control_logic.svg" alt="Schematic of the control logic, IC1 to IC5" style="max-width:none"></a></div>
+
+| Signal | Made from (*traced*) | Job (*assumed*) |
+|---|---|---|
+| Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches all ten sense amplifiers | a pulse of about six gate delays that starts when the IC5 pulse ends |
+| Clear, IC1 pins 3 and 11 (two gates in parallel) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches all ten flip-flops (IC17 *traced*, IC13 to IC16 *measured* by the maintainer, continuity, 26 December 2026) | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
+| Read or write, A70 | P1.64 behind two inverters, IC2A and IC2F (part of the track runs hidden under IC3). Goes to IC5, to the clock gate IC3A and over A70 to IC18 on the driver board | low = read: IC5 can make the sense strobe and IC18 the pulse on P1.66; high = write: the clock gate is open instead |
+| IC1 pin 8 | NOT(A25) OR (P1.64 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge at the start of a write |
+| Output enable, A1 | P1.3 behind two inverters of the driver board (A4 to A1). Reaches all ten output gates IC18 to IC20 (A1 to IC18 pin 1 *measured* by the maintainer, continuity, 26 December 2026; the tracks to IC20 pins 4 and 10 run hidden under IC20) | puts the register on the card edge while P1.3 is high. With P1.3 low the driver board also starts no cycle and blocks its strobes, so P1.3 looks like a module select |
+| P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
+
+Where the equations come from: [equations of the joined boards](netlist_simulation.md#equations-of-the-joined-boards). The signal names of the P1 contacts: [the card edge](module.md#the-card-edge).
+
+**When the sense strobe comes** (*calculated*). The pulse of IC5 is set by R12, R13 and C3. R12 reads 0.9975 kΩ and 1.0010 kΩ with the leads swapped, R13 0.8291 kΩ (*measured* by the maintainer in circuit, 26 December 2026); R12 is one of the 1 % resistors, so 1.00 kΩ. With C3 = 47 pF (*assumed* from the marking) the pulse is ln 2 × 1.83 kΩ × 47 pF ≈ 60 ns. Counted from the start edge on A24, with typical delays:
+
+| Step | Time |
+|---|---|
+| both read currents on ([one cycle](netlist_simulation.md#one-cycle)) | 229 ns |
+| A7 rises 188 ns, IC5 follows after 35 ns and ends its pulse 60 ns later | 283 ns |
+| sense strobe, through IC3C and IC2E, about 60 ns long | 295 to 355 ns |
+| read currents off | 395 ns |
+
+So the sense amplifiers look 65 to 125 ns after both currents have been switched on, and are done 40 ns before they go off. At these small values a 74121 can be off by about a third (70 to 150 ns at the test point 80 pF / 2 kΩ in the data sheet); that moves the strobe by about 20 ns either way and it still fits. With all delays at their maximum at once it would come too late: it would start at 465 ns, and the read currents go off at 469 ns.
+
+Read this way P1.64 low means read and restore, P1.64 high means write new data. Since A70 is P1.64 as well, clear and clock cannot meet in the same cycle: with P1.64 low the clock gate is shut. P1.66 only pulses when reading. Whoever reads has to take the word from the card edge before the cycle ends; P1.66 may be the pulse for that.
+
 ## Temperature compensation
 
 The connections of the regulator are *traced*; what they are for is *assumed*, Claude's reasoning from how such memories usually work.
@@ -146,6 +154,8 @@ The SN75325 on the driver board only switch; the current follows from the drive 
 - IC31, an LM300: a voltage regulator of the LM100/LM200/LM300 family, which drives an external pass transistor for larger currents; here the set point and control amplifier.
 - Q2 (2N4919), screwed down, as the pass transistor carrying the drive current.
 - Q1 (2N1132) as the driver stage between IC31 and Q2.
+
+<div style="overflow-x:auto"><a href="schematics/core_board_supplies.svg"><img src="schematics/core_board_supplies.svg" alt="Schematic of the supplies and the drive voltage regulator" style="max-width:none"></a></div>
 
 The loop is closed in copper (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). The output is taken between J21 and R11 and goes to A73, so this regulator makes VCC2 for the drivers on the driver board (*traced*; part of the track runs hidden under R11). IC31 pin 5 (reference bypass) is not connected, as the maintainer confirmed on the board (26 December 2026). That is a normal way to use the LM300: the pin only takes an optional capacitor against noise. The data sheet gives the output noise for both cases, 0.005 % without and 0.002 % with 0.1 µF (typical), and its circuits with an external PNP transistor leave the pin open. C1 with 47 pF between pins 6 and 7 is the value of those circuits, too.
 

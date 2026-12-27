@@ -35,7 +35,7 @@ From the netlist I worked out the timing (delay lines, strobes, the cycle hypoth
 
 The maintainer asked for a stricter simulation with real component values that is easy to verify, and found the TI data book with the missing delays. I wrote the [simulation from the netlist](netlist_simulation.md), its models and its checks, first for one part of the board and then, at the maintainer's suggestion, for a full cycle.
 
-The maintainer's idea was also that the function of the module should follow from joining the two boards, not from an explanation of mine, and that nothing of it should go stale. I wrote the script that derives the [equations](module_equations.md) and the git hook that keeps them up to date.
+The maintainer's idea was also that the function of the module should follow from joining the two boards, not from an explanation of mine, and that nothing of it should go stale. I wrote the script that derives the [equations](netlist_simulation.md#equations-of-the-joined-boards) and the git hook that keeps them up to date.
 
 The functions in the part lists and the availability check (Mouser, December 2026) are mine. The reasoning for a 1:1 replica instead of a redesign came out of a discussion about the corroded component side.
 
@@ -48,6 +48,10 @@ The solder side of the core board went through pcbscan like that of the driver b
 The maintainer is mapping the core plane wiring with continuity measurements and photo sketches. I tied the measured contacts to the driver board nets, read wire paths off the scan, drew a model of the whole plane from the maintainer's close-up photos (`tools/core_plane_figure.py`) and checked the measured resistances against it. I also picked and cropped the photos for the documentation.
 
 The assumptions about the core board circuit are mine, based on how such memories were usually built.
+
+## Readability
+
+The maintainer found several pages too complicated for a human reader and agreed to a list of changes. I wrote the [overview of the module](module.md) with the table of the card edge, sorted the pages into those to read and those to look up, and wrote the script that cuts the pictures of the schematics.
 
 ## Outside review
 

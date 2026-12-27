@@ -4,32 +4,31 @@
 
 The module is a stack of two boards: the driver board and the core board, both traced in KiCad. The pages are written by Claude with the maintainer, see [How this came about](how_this_came_about.md).
 
-## Where to start
+## To read
 
-- To see how the driver board works: open the [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) (from github.com: download [driver_board_model.html](driver_board_model.html) and open it in a browser) and play one cycle, then read [findings and hypotheses](driver_board_findings.md).
-- To work on the hardware: [driver board](driver_board.md) for parts, contacts and the replica plan, then [circuit structure](driver_board_circuit.md) for the traced circuit and the open points.
+In this order, if you are new here:
 
-## Pages
+| Page | Content |
+|---|---|
+| [The whole module](module.md) | both boards in one picture, what goes in and out, a read and a write cycle, table of the card edge |
+| [Core board](core_board.md) | how the core plane works, what is on the board, schematic, parts, control logic, temperature compensation |
+| [Driver board, findings and hypotheses](driver_board_findings.md) | one memory cycle in five steps, what else was found, open points |
+| [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) | the same cycle animated; address, cycle type, contacts and pulse widths adjustable (from github.com: download [driver_board_model.html](driver_board_model.html) and open it in a browser) |
+| [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html) | the traced copper over the backlit photo; one net after another lights up with its name and pins |
+
+## To look up
 
 | Page | Content |
 |---|---|
 | [Driver board](driver_board.md) | photos, part numbers, condition, part list, board-to-board contacts, replica plan |
-| [Driver board, circuit structure](driver_board_circuit.md) | the traced circuit block by block: address path, drive switches, timing, net names, connector, open points in the tracing, schematics |
-| [Driver board, findings and hypotheses](driver_board_findings.md) | one memory cycle in five steps, what else was found, open points |
-| [Driver board, timing in detail](driver_board_timing.md) | the reasoning and measurements behind it: strobes, inputs and outputs, delay lines, factory changes, TR1, VCC_TIM, decoupling |
-| [Interactive model](driver_board_model.html) | one memory cycle animated: block diagram, timing traces; address, cycle type, input contacts, factory wire and pulse widths adjustable |
-| [Simulation from the netlist](netlist_simulation.md) | one full cycle of the driver board, simulated from the traced board with data sheet delays; how to drive it; what the factory changes did; what the joined boards show; [simulation page](sim_probe.html) |
-| [What follows from joining the two boards](module_equations.md) | generated: one equation per monoflop, register, driver switch and card edge output, derived from both schematics; contacts and signals that have no partner yet |
-| [Nets on the copper](driver_board_nets.html) | the traced copper over the backlit photo, front red and back blue; one net after another lights up with its name and pins (by default the nets that reach across the board), the supply nets glow slowly and flow away from their contacts (GND back to them); with the mouse over the board the tour pauses and the net under the pointer lights up; click a trace to keep its net; brightness and saturation of photo and copper, lit net, supply glow and flow adjustable; also lights the nets of the model signals when the model sends them (not yet wired up in the model) |
-| [Core board](core_board.md) | what is on it, how the core plane works, part list, condition, temperature compensation |
+| [Driver board, circuit structure](driver_board_circuit.md) | the traced circuit block by block: address path, drive switches, timing, net names, connector, open points in the tracing, schematic |
+| [Driver board, timing in detail](driver_board_timing.md) | the reasoning and measurements behind the findings: strobes, inputs and outputs, delay lines, factory changes, TR1, VCC_TIM, decoupling |
+| [Simulation from the netlist](netlist_simulation.md) | one full cycle of the driver board with data sheet delays; how to drive it; what the factory changes did; [simulation page](sim_probe.html) |
 | [Core plane](core_plane.md) | wiring in detail: model of the plane, wire paths, measurements, diode matrices |
 | [Parts availability](parts_availability.md) | which parts are still made, replacements |
 | [Parts sourcing](parts_sourcing.md) | old stock bought, search for SN75325 alternatives |
+| [Signal names and measurement data](data/README.md) | one list of names for both boards, raw readings of the core plane |
 | [How this came about](how_this_came_about.md) | who did what, the maintainer and Claude |
-
-Figures: `driver_board_timing_ic36.svg` and `driver_board_timing_cycle.svg`, made by `tools/timing_sketch_ic36.py` and `tools/timing_sketch_cycle.py`. `core_plane_model.svg` and `core_plane_details.svg`, made by `tools/core_plane_figure.py` (`python3 tools/core_plane_figure.py docs`).
-
-Net highlight: `net_highlight/nets.js` and `net_highlight/backlit.jpg` are generated by `tools/net_highlight.py` from `kicad/driver_board/driver_board.kicad_pcb`; re-run it after every change to the board (`python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb`). The photo and its placement come from the reference image on layer User.2 of the board. The supply nets and where each is fed from are set in `SUPPLY` at the top of the script (VCC_TIM taken as fed through R13, *assumed*); for those the script also works out the copper distance of every track from the source, which the page uses for the flow. Which model signal is which pin is kept in one place, `net_highlight/signal_pins.json` (Claude's reading of the model, *assumed*). With `--stills` it renders the still images used on the start page and on the driver board page from the page itself (list `STILLS` in the script, the start page net is the maintainer's choice). The same script writes a poster as SVG and PDF: `--poster _local/driver_board_poster.svg --hires stitched/driver_board_backlit_rectified.jpg --pdf`.
 
 ## Markers
 
@@ -40,3 +39,13 @@ The pages say where a statement comes from:
 - *read*: marking read off the part by the maintainer
 - *calculated*: simulated from the netlist or worked out from part and data sheet values, not checked on the board
 - *assumed*: Claude's reading, not confirmed
+
+## Scripts and figures
+
+Schematics: `schematics/*.svg` are made by `tools/schematic_svg.py` from the two KiCad schematics; re-run it after a change to either.
+
+Figures: `driver_board_timing_ic36.svg` and `driver_board_timing_cycle.svg`, made by `tools/timing_sketch_ic36.py` and `tools/timing_sketch_cycle.py`. `core_plane_model.svg` and `core_plane_details.svg`, made by `tools/core_plane_figure.py` (`python3 tools/core_plane_figure.py docs`).
+
+Nets on the copper: by default the tour shows the nets that reach across the board. The supply nets glow slowly and flow away from their contacts (GND back to them). With the mouse over the board the tour pauses and the net under the pointer lights up; a click keeps it. Brightness, saturation, glow and flow are adjustable. The page can also light the nets of the model signals when the model sends them (not yet wired up in the model).
+
+Net highlight: `net_highlight/nets.js` and `net_highlight/backlit.jpg` are generated by `tools/net_highlight.py` from `kicad/driver_board/driver_board.kicad_pcb`; re-run it after every change to the board (`python3 tools/net_highlight.py kicad/driver_board/driver_board.kicad_pcb`). The photo and its placement come from the reference image on layer User.2 of the board. The supply nets and where each is fed from are set in `SUPPLY` at the top of the script (VCC_TIM taken as fed through R13, *assumed*); for those the script also works out the copper distance of every track from the source, which the page uses for the flow. Which model signal is which pin is kept in one place, `net_highlight/signal_pins.json` (Claude's reading of the model, *assumed*). With `--stills` it renders the still images used on the start page and on the driver board page from the page itself (list `STILLS` in the script, the start page net is the maintainer's choice). The same script writes a poster as SVG and PDF: `--poster _local/driver_board_poster.svg --hires stitched/driver_board_backlit_rectified.jpg --pdf`.

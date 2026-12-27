@@ -59,7 +59,7 @@ This follows from the simulation; nobody has tried it, and the supply voltages o
 | write only | L | H | L | H | 531 ns |
 | not usable | L | L | L | H | read and write switches overlap by about 200 ns, a source works against a sink |
 
-With A9 and A10 both high and A6 high nothing is read or written; the window then ends by the pulse of IC34 itself. With A5 and A6 both high the board does not start. The cycle names are *assumed*, the switching behind them is calculated. Where the levels come from on the card edge is listed in [what follows from joining the two boards](module_equations.md#card-edge-inputs); A24 comes from P1.69.
+With A9 and A10 both high and A6 high nothing is read or written; the window then ends by the pulse of IC34 itself. With A5 and A6 both high the board does not start. The cycle names are *assumed*, the switching behind them is calculated. Where the levels come from on the card edge is listed in [the card edge](module.md#the-card-edge); A24 comes from P1.69.
 
 ## What the factory changes did
 
@@ -70,7 +70,7 @@ With the original wiring put back in a copy of the netlist:
 
 ## Equations of the joined boards
 
-The maintainer's question was whether the two boards can be put together so that the function of the module follows by itself, instead of being written down by hand. For the logic they can: `tools/module_equations.js` joins the schematics of both boards at the contacts A1–A73, replaces each gate by its function from the same part library as the simulation page, and works backwards from every point where the gates end. The result is [what follows from joining the two boards](module_equations.md), one equation per point, with nothing selected by hand.
+The maintainer's question was whether the two boards can be put together so that the function of the module follows by itself, instead of being written down by hand. For the logic they can: `tools/module_equations.js` joins the schematics of both boards at the contacts A1–A73, replaces each gate by its function from the same part library as the simulation page, and works backwards from every point where the gates end. The result is [what follows from joining the two boards](module_equations.md), one equation per point, with nothing selected by hand. That page is a generated check record, not one to read through.
 
 The equations follow from *traced* connections. What they mean is *assumed*:
 
@@ -126,6 +126,10 @@ TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, page
 - **Maximum delays:** all parts at their limit at once is the worst case, not a likely one.
 - **Contacts:** what the core board puts on them is set by hand.
 
+## Next
+
+The simulation can now replace the hand-written logic of the interactive model. The core board is traced now and can follow the same way; the functions of its ICs are already in the part library, the delays of 74H01, 74H74 and SN7524 are not.
+
 ## Checking it
 
 ```bash
@@ -143,7 +147,3 @@ A git hook (`.githooks/pre-commit`) does this by itself at every commit that tou
 ## Why not Verilog
 
 The maintainer suggested a hardware description language such as Verilog. It would suit the gates. The pulse widths, however, come from resistors and capacitors, which plain Verilog would take as fixed times, and changing a value in the browser would not be possible. As I understood it, being able to see the effect of a value mattered most, so the page has its own small simulator in JavaScript.
-
-## Next
-
-The simulation can now replace the hand-written logic of the interactive model. The core board is traced now and can follow the same way; the functions of its ICs are already in the part library, the delays of 74H01, 74H74 and SN7524 are not.

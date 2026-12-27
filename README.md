@@ -1,6 +1,6 @@
 # UMACORE
 
-[Driver board](docs/driver_board.md) · [Circuit](docs/driver_board_circuit.md) · [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) · [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html) · [Core board](docs/core_board.md) · [Repository on GitHub](https://github.com/mad-sol-dev/umacore)
+[The whole module](docs/module.md) · [Core board](docs/core_board.md) · [Driver board](docs/driver_board.md) · [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) · [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html) · [Repository on GitHub](https://github.com/mad-sol-dev/umacore)
 
 A magnetic core memory module from the control of an old NC milling machine. The rest of the control did not survive (no backplane, processor boards in bad shape), but the memory module looks salvageable: the core plane was covered by an aluminium shield and a plexiglass lid and still looks clean.
 
@@ -20,7 +20,7 @@ Help is welcome, especially with:
 
 - the maker or type of the pulse transformer TR1, marked `0514-00`: 4 pins on a 6.35 mm grid, 1:1, about 1.2 mH per winding; it is measured well enough to be rewound ([timing in detail](docs/driver_board_timing.md#tr1-the-pulse-transformer))
 - experience with TE 87003 MOD I receptacles
-- the backplane side of the card edge: which voltages and signals the control put on it. The board side is traced ([list of the contacts](docs/module_equations.md#card-edge-inputs)): 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint)
+- the backplane side of the card edge: which voltages and signals the control put on it. The board side is traced: [what each contact does](docs/module.md#the-card-edge), as far as we understand it
 - anything known about Fabri-Tek modules for Vickers UMAC controls
 
 Hints, questions and corrections are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues).
@@ -55,26 +55,32 @@ Open:
 
 - Values on the driver board that are still uncertain: R25 (faded bands, only measured in circuit) and the TTL family of IC33: it works as a triple 3-input AND, but whether it is a 7411, 74H11 or 74LS11 is open ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - Whether the TE 87003-2 grips the core board pins; samples and a test plate are next.
-- The supply voltages. The contacts of the card edge ([list](docs/module_equations.md#card-edge-inputs)) and the 73 contacts between the boards ([connector summary](docs/driver_board_circuit.md#connector-summary)) are traced.
+- The supply voltages. The contacts of the card edge ([table](docs/module.md#the-card-edge)) and the 73 contacts between the boards ([connector summary](docs/driver_board_circuit.md#connector-summary)) are traced.
 - The core board: parts are placed and the tracks are drawn in KiCad, including the [control logic](docs/core_board.md#control-logic) around IC1–IC5; what is left is under [open points](docs/core_board.md#open). The path of all ten bits is closed from the sense amplifiers through the register to the card edge. The regulator of the drive voltage is closed in copper and feeds VCC2 of the driver board. The wiring of the core plane is mostly understood from measurements and photos ([core plane](docs/core_plane.md)); the diode matrices are traced and every bar fits its contact ([bars and contacts](docs/core_plane.md#bars-and-contacts)).
 - Later: the interactive model is to grow into a full core memory simulator. Write an image into the core plane, switch off, read it back.
 
 ## Documentation
 
-Start at the [documentation index](docs/README.md). The pages:
+**To read:**
+
+- [The whole module](docs/module.md): both boards in one picture, what a read and a write cycle do, and a table of the card edge. Start here
+- [Core board](docs/core_board.md): how the core plane works, what is on the board, its schematic
+- [One cycle of the driver board](docs/driver_board_findings.md): what happens in one memory cycle, what else was found, open points
+- [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html): the same cycle, step by step in the browser
+- [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html): the traced copper over the backlit photo, one net after another
+
+**To look up:**
 
 - [Driver board](docs/driver_board.md): part numbers, condition, part list, connections, replica plan
-- [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, net names, connector, open points
-- [Driver board, findings and hypotheses](docs/driver_board_findings.md): what happens in one memory cycle, what else was found, open points; with an [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html)
-- [Driver board, timing in detail](docs/driver_board_timing.md): strobes, delay lines, contacts, factory changes, TR1 measurements, VCC_TIM
-- [Simulation from the netlist](docs/netlist_simulation.md): one full cycle of the driver board, simulated from the traced board with data sheet delays, and how to drive it
-- [What follows from joining the two boards](docs/module_equations.md): equations derived from both schematics by a script
-- [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/driver_board_nets.html): the traced copper over the backlit photo, one net after another
-- [Core board](docs/core_board.md): what is on it, how the core plane works, part list, condition, temperature compensation
-- [Core plane](docs/core_plane.md): wiring in detail, measurements, diode matrices, model of the plane
-- [Parts availability](docs/parts_availability.md): which parts are still made, replacements
-- [Parts sourcing](docs/parts_sourcing.md): old stock bought, search for SN75325 alternatives
+- [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, schematic, net names, connector
+- [Driver board, timing in detail](docs/driver_board_timing.md): strobes, delay lines, factory changes, TR1 measurements, VCC_TIM
+- [Simulation from the netlist](docs/netlist_simulation.md): one full cycle with data sheet delays, and how to drive the board
+- [Core plane](docs/core_plane.md): wiring in detail, measurements, diode matrices
+- [Parts availability](docs/parts_availability.md) and [parts sourcing](docs/parts_sourcing.md): what is still made, what was bought
+- [Signal names](docs/data/README.md#signal-names) and measurement data
 - [How this came about](docs/how_this_came_about.md): who did what, the maintainer and Claude
+
+The [documentation index](docs/README.md) explains the markers (*measured*, *traced*, *assumed* …).
 
 ## Repository layout
 
@@ -85,7 +91,7 @@ Start at the [documentation index](docs/README.md). The pages:
 | [`stitched/`](https://github.com/mad-sol-dev/umacore/tree/main/stitched) | stitched backlit images of the driver board component side; `_rectified` corrects the barrel distortion of the stitching, `_max_under_ics` takes the brightest pixel across all oblique views, so the pads under the parts show |
 | [`pcbscan/`](https://github.com/mad-sol-dev/umacore/tree/main/pcbscan) | settings and masks for the conversion of the solder side scans of both boards into KiCad tracks with [pcbscan](https://github.com/mad-sol-dev/pcbscan) |
 | [`kicad/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad) | KiCad project of the driver board: [board](https://github.com/mad-sol-dev/umacore/blob/main/kicad/driver_board/driver_board.kicad_pcb), [hand-edited schematic](https://github.com/mad-sol-dev/umacore/blob/main/kicad/driver_board/driver_board.kicad_sch), symbol library [`umacore.kicad_sym`](https://github.com/mad-sol-dev/umacore/blob/main/kicad/driver_board/umacore.kicad_sym), footprints [`umacore.pretty/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad/driver_board/umacore.pretty) (incl. the TE 87003 receptacle in a plated slot), 3D models [`umacore.3dshapes/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad/driver_board/umacore.3dshapes), pad and net lists and net names as CSV; core board: [project](https://github.com/mad-sol-dev/umacore/tree/main/kicad/core_board) (parts placed, tracks drawn, hand-edited schematic `core_board.kicad_sch`) |
-| [`tools/`](https://github.com/mad-sol-dev/umacore/tree/main/tools) | scripts: pad/net list and copper check from the board (`board_nets.py`), symbol library (`make_symbols.py`), check of the function model against the schematic netlist (`check_model_nets.py`), core board schematic against its copper (`check_core_schematic.py`), netlist and check of the simulation page (`sim_netlist.py`, `check_sim_probe.js`), equations of the joined boards (`module_equations.js`), net highlight page and poster (`net_highlight.py`), timing sketches (`timing_sketch_*.py`), footprint and 3D model of the TE 87003 (`make_te87003.py`), 3D model paths of the through-hole parts (`fix_tht_models.py`), 3D models of the common-anode diode arrays (`make_common_anode_models.py`), scan rectification to true scale (`rectify_scan.py`), figures of the core plane model (`core_plane_figure.py`), check of the core board copper against the structure of its ten bits (`check_core_board.py`) |
+| [`tools/`](https://github.com/mad-sol-dev/umacore/tree/main/tools) | scripts: pad/net list and copper check from the board (`board_nets.py`), symbol library (`make_symbols.py`), check of the function model against the schematic netlist (`check_model_nets.py`), core board schematic against its copper (`check_core_schematic.py`), netlist and check of the simulation page (`sim_netlist.py`, `check_sim_probe.js`), equations of the joined boards (`module_equations.js`), net highlight page and poster (`net_highlight.py`), timing sketches (`timing_sketch_*.py`), footprint and 3D model of the TE 87003 (`make_te87003.py`), 3D model paths of the through-hole parts (`fix_tht_models.py`), 3D models of the common-anode diode arrays (`make_common_anode_models.py`), scan rectification to true scale (`rectify_scan.py`), figures of the core plane model (`core_plane_figure.py`), pictures of the schematics (`schematic_svg.py`), check of the core board copper against the structure of its ten bits (`check_core_board.py`) |
 | [`docs/`](https://github.com/mad-sol-dev/umacore/tree/main/docs) | documentation, the interactive model, the nets page and the timing figures, see the [documentation index](docs/README.md) |
 | [`_config.yml`](https://github.com/mad-sol-dev/umacore/blob/main/_config.yml), [`_includes/`](https://github.com/mad-sol-dev/umacore/tree/main/_includes) | GitHub Pages: site title, and an include that renders the mermaid diagrams |
 

@@ -112,6 +112,7 @@ Run what the change touches:
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
 | either schematic; `LIB` or `VALUE_MODEL` in `docs/sim_probe.html` | `node tools/module_equations.js` (writes `docs/module_equations.md`, never edit that page by hand; read the diff, it shows what the change does to the logic; new findings go into `docs/netlist_simulation.md`) |
+| either schematic, anything visible | `python3 tools/schematic_svg.py` (writes the pictures `docs/schematics/*.svg`; finds a block by its heading, list `BLOCKS` in the script) |
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
 | common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
 
@@ -141,14 +142,16 @@ purpose to see that it can.
 
 ## Docs and site
 
-- Pages: `docs/README.md` is the index, then `driver_board.md`,
+- Pages: `docs/README.md` is the index, then `module.md` (overview of both
+  boards, table of the card edge: change it by hand together with
+  `docs/data/signal_names.csv`), `driver_board.md`,
   `driver_board_circuit.md` (traced circuit, open points),
   `driver_board_findings.md` (entry page: one cycle, open points),
   `driver_board_timing.md` (timing in detail, TR1 measurements),
   `driver_board_model.html` (interactive cycle model),
   `netlist_simulation.md` and `sim_probe.html` (one cycle of the
-  driver board, simulated from the netlist), `module_equations.md` (generated: equations of the
-  joined boards), `driver_board_nets.html` (nets on the copper),
+  driver board, simulated from the netlist), `module_equations.md` (generated check record: equations of the
+  joined boards; linked only from `netlist_simulation.md`), `driver_board_nets.html` (nets on the copper),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
   plane wiring, measurements, diode matrices, model of the plane),
   `parts_availability.md`, `parts_sourcing.md`,

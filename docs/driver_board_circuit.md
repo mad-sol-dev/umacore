@@ -38,6 +38,10 @@ The latched bits feed four 7442 decoders, with the unused high inputs tied to gr
 | IC15 | IC21 2Q, 1Q, IC20 4Q (3 bit) | 0–7 | IC5 + IC11 (0–3), IC4 + IC10 (4–7) |
 | IC16 | IC21 4Q, 3Q (2 bit) | 0–3 | IC6 + IC12 |
 
+<div style="overflow-x:auto"><a href="schematics/driver_board_x_lines.svg"><img src="schematics/driver_board_x_lines.svg" alt="Schematic of the X lines: latch, decoder, switches, diodes" style="max-width:none"></a></div>
+
+*The X lines from the KiCad schematic; the Y lines and the groups are built the same way. Scroll sideways, or click it to open it alone.*
+
 That is 5 bits for each of two drive directions: 32 × 32 = 1024 addresses. IC13/IC14 drive the X wires and IC15/IC16 the Y wires: on the core board, the X line switch contacts (A44–A51) reach the wires of the left diode matrix CL-X00 and the Y ones (A52–A59) the wires of the right one, CL-Y00 (*measured* by the maintainer, continuity; see [core plane wiring](core_plane.md#the-four-kinds-of-wire)). The group contacts A36–A43 and A60–A67 go to the diode bars there (*traced*, see [bars and contacts](core_plane.md#bars-and-contacts)).
 
 ## Drive switches (SN75325)
@@ -65,6 +69,16 @@ Each resistor pair has a capacitor position in parallel, not fitted at the facto
 ## Timing
 
 How these parts work together in a cycle, with timing sketches and the open questions, is in [Findings and hypotheses](driver_board_findings.md).
+
+The four blocks that make a cycle, from the KiCad schematic:
+
+<div style="overflow-x:auto"><a href="schematics/driver_board_cycle_window.svg"><img src="schematics/driver_board_cycle_window.svg" alt="Schematic of the cycle window, IC34" style="max-width:none"></a></div>
+
+<div style="overflow-x:auto"><a href="schematics/driver_board_read.svg"><img src="schematics/driver_board_read.svg" alt="Schematic of the read pulse, IC31 and delay line 1" style="max-width:none"></a></div>
+
+<div style="overflow-x:auto"><a href="schematics/driver_board_write.svg"><img src="schematics/driver_board_write.svg" alt="Schematic of the write pulse, IC36 and delay line 3" style="max-width:none"></a></div>
+
+<div style="overflow-x:auto"><a href="schematics/driver_board_cycle_end.svg"><img src="schematics/driver_board_cycle_end.svg" alt="Schematic of the end of the cycle" style="max-width:none"></a></div>
 
 - **IC34 (74122)**: cycle monoflop. B1 comes from A4 through two inverters of IC35 (the same net goes out on A1), B2 from A24 with pull-down R31, A1/A2 from IC30 (A5 or A6, each together with IC34 Q; these nets also go out on A25 and A26). Its Q closes the address latches through IC28A, enables both strobes while it is high (through IC33 gate 1 and IC28) and goes out on A23 through IC35. Q̄ (pin 6) drives nothing: its track to IC30 pins 2 and 5 is cut at the factory, and a wire from IC28 pin 3 to IC30 pin 5 feeds both instead (see [timing in detail](driver_board_timing.md#the-second-factory-change-at-ic34ic30)). Clear comes from IC35 pin 6, an edge pulse formed by C22/R27/CR19 from IC29 pin 8 at the end of delay line 3.
 - **IC18, IC31, IC36 (74121)**: the markings are not legible; the wiring fits a 74121 pin for pin: timing capacitor between pins 10 and 11, timing resistor on pin 11, Rint (pin 9) open, inputs on 3/4 (A1/A2) and 5 (B), outputs on 6 (Q) and 1 (Q̄), supply on 14/7. *Assumed:* IC31 times the read current, IC36 the write current, IC18 a window on A71/A72 for the core board.
@@ -134,5 +148,9 @@ State of 22 December 2026: board and schematic agree net for net, the board chec
 1. Values: IC33 has no marking left, its series (7411, 74H11, 74LS11) is open. Every part has a value in KiCad. Which resistor values have no recorded source, and how each can be checked: [driver board, parts](driver_board.md#parts). C5 is entered as 33u from its marking (CS13BC336K) but measures 22.59 µF. Schematic and board carry the same values (22 December 2026). C21, C23, C24 are not measured and taken as 100 pF like C25, same type and marking; see [driver board, parts](driver_board.md#parts).
 
 ## Schematics
+
+<a href="schematics/driver_board.svg"><img src="schematics/driver_board.svg" alt="Schematic of the driver board, whole sheet"></a>
+
+*The whole sheet. It is too small to read here: click it and zoom in, or see the blocks under [address path](#address-path) and [timing](#timing).*
 
 `kicad/driver_board/driver_board.kicad_sch` is the project's schematic. It started as a label-only sheet generated from the traced board and is edited by hand since: 74121 symbols for IC18, IC31 and IC36, a 7411 for IC33, TE 87003-2 contacts, power symbols for all supplies. The upper half shows the address path in four blocks, X lines, X groups, Y lines and Y groups, with one row per line or group: address contact, latch, decoder, switch, diode, contact to the core board. For this the SN75325 is split into two source switches, two sink switches and the common pins (IC1A to IC1E); the strobes S1 and S2 are drawn on both of their switches. The lower half shows the timing, again one block per job: the inputs, the cycle window (IC34), the end of the cycle, read (IC31 with delay line 1), write (IC36 with delay line 3), the valid pulse (IC18 with delay line 2) and the pulse transformer. A wire stays inside its block; a net that goes to another block ends in a flag with its name. `P1.x` at a contact is the contact of the card edge it reaches through the core board. IC29 is split into its two gates, because one starts the write pulse and the other ends the cycle. The two factory changes are drawn in, the cut tracks to IC33 and IC30 as dashed lines. Beside the timing are the supply pins, the unused gates and the decoupling. Symbols not in the KiCad libraries are in `kicad/driver_board/umacore.kicad_sym` (SN75325, SN75453, SN7450, passives, contacts, and the diode arrays of the core board matrices, `D_Array_8_CommonK` and `D_Array_8_CommonA`; written by `tools/make_symbols.py`). `tools/check_model_nets.py` checks the connections the [interactive model](driver_board_model.html) relies on against the netlist of this schematic.
