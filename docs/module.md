@@ -60,9 +60,9 @@ For this cycle `READ_EN_N` and `WRITE_EN_N` are low, `SEQ_A`, `SEQ_B` and `MODUL
 
 The same cycle, but with `DATA_FROM_EDGE` high. The read half only erases the old word; the sense amplifiers stay off. The register holds the new word from the card edge, and the second half writes it.
 
-The register takes the new word when the first of `WRITE_EN_N` and `READ_EN_N` goes low while no cycle is running; if they stay low, it does so at the end of the cycle before (from the *traced* gates). So the data has to be there before the start edge. A write directly after a read needs one step more, see [control logic](core_board.md#control-logic).
+The register takes the new word when the first of `WRITE_EN_N` and `READ_EN_N` goes low while no cycle is running; if they stay low, it does so at the end of the cycle before (from the *traced* gates). So the data has to be there before the start edge. A write directly after a read needs one step more and a pause of about 1 µs (*calculated*), see [control logic](core_board.md#control-logic).
 
-More on this: [core board](core_board.md), [one cycle of the driver board](driver_board_findings.md) and the [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html).
+More on this: [core board](core_board.md), [one cycle of the driver board](driver_board_findings.md) and the [interactive model of both boards](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html).
 
 ## The card edge
 

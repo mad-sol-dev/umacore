@@ -50,7 +50,7 @@ Done:
 - **[Core plane](docs/core_plane.md):** the diode matrices are traced; the paths of the wires are mostly understood from measurements and photos.
 - **[Driver board](docs/driver_board_circuit.md):** traced, no missing connection known: address latches and decoders, the switches for the drive currents, and the timing, including two later changes with cut tracks and blue wires.
 - **Connections:** for all 96 contacts of the card edge ([table](docs/module.md#the-card-edge)) and the 73 between the boards ([list](docs/data/README.md#signal-names)) it is known where they lead (*traced*).
-- **One memory cycle:** after one start edge the driver board seems to read a word and write it back by itself (*assumed*, see [one cycle](docs/driver_board_findings.md)). A [simulation](docs/netlist_simulation.md) of all its ICs, built from the traced connections, does so in about 980 ns (*calculated*).
+- **One memory cycle:** after one start edge the driver board seems to read a word and write it back by itself (*assumed*, see [one cycle](docs/driver_board_findings.md)). A [simulation](docs/netlist_simulation.md) of both boards, built from the traced connections, does so in about 980 ns (*calculated*): the word goes through the register and back, and a new word can be written. The cores in it are a simple model (*assumed*).
 - **Pulse transformer TR1:** measured well enough to be rewound ([details](docs/driver_board_timing.md#tr1-the-pulse-transformer)).
 
 Open:
@@ -78,7 +78,7 @@ Later: the interactive model is to grow into a simulator of the whole memory. Wr
 - [The whole module](docs/module.md): both boards in one picture, what a read and a write cycle do, and a table of the card edge. Start here
 - [Core board](docs/core_board.md): how the core plane works, the parts and the schematic, the control logic, the regulator of the drive voltage
 - [Driver board: one cycle and findings](docs/driver_board_findings.md): what happens in one memory cycle, what else was found, open points
-- [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html): the same cycle, step by step in the browser. The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) shows the same run signal by signal and the cause of each edge
+- [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html): the same cycle on both boards, step by step in the browser. The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) shows the same run signal by signal and the cause of each edge
 - [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html): follow each connection on pictures of both boards, one after another (a "net" is everything joined by the same track)
 
 **To look up:**
@@ -86,7 +86,7 @@ Later: the interactive model is to grow into a simulator of the whole memory. Wr
 - [Driver board](docs/driver_board.md): part numbers, condition, part list, connections, replica plan
 - [Driver board, circuit structure](docs/driver_board_circuit.md): the traced circuit block by block, schematic, net names, connector
 - [Driver board, timing in detail](docs/driver_board_timing.md): strobes, delay lines, factory changes, TR1 measurements, VCC_TIM
-- [Simulation from the netlist](docs/netlist_simulation.md): one full cycle with data sheet delays, and how to drive the board
+- [Simulation from the netlist](docs/netlist_simulation.md): one full cycle of both boards with data sheet delays, and how to drive the module
 - [Core plane](docs/core_plane.md): wiring in detail, measurements, diode matrices
 - [Parts availability](docs/parts_availability.md) and [parts sourcing](docs/parts_sourcing.md): what is still made, what was bought
 - [Signal names](docs/data/README.md#signal-names) and measurement data

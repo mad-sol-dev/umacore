@@ -13,7 +13,7 @@ In this order, if you are new here:
 | [The whole module](module.md) | both boards in one picture, what goes in and out, a read and a write cycle, table of the card edge |
 | [Core board](core_board.md) | how the core plane works, what is on the board, schematic, parts, control logic, temperature compensation |
 | [Driver board: one cycle and findings](driver_board_findings.md) | one memory cycle in five steps, what else was found, open points |
-| [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) | the same cycle animated; address, cycle type, contacts and timing capacitors adjustable (from github.com: download [driver_board_model.html](driver_board_model.html) and open it in a browser) |
+| [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) | the same cycle animated, driver board and core board together: a word is read, held and written back, or a new one written; address, words, cycle type, contacts and timing capacitors adjustable (from github.com: download [driver_board_model.html](driver_board_model.html) and open it in a browser) |
 | [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html) | each connection on pictures of both boards, one after another, with its name, job and pins (a "net" is everything joined by the same track) |
 
 ## To look up
@@ -23,7 +23,7 @@ In this order, if you are new here:
 | [Driver board](driver_board.md) | photos, part numbers, condition, part list, board-to-board contacts, replica plan |
 | [Driver board, circuit structure](driver_board_circuit.md) | the traced circuit block by block: address path, drive switches, timing, net names, connector, open points in the tracing, schematic |
 | [Driver board, timing in detail](driver_board_timing.md) | the reasoning and measurements behind the findings: strobes, inputs and outputs, delay lines, factory changes, TR1, VCC_TIM, decoupling |
-| [Simulation from the netlist](netlist_simulation.md) | one full cycle of the driver board with data sheet delays; how to drive it; what the factory changes did; [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) |
+| [Simulation from the netlist](netlist_simulation.md) | one full cycle of both boards with data sheet delays, the cores as a simple model; how to drive it; what the factory changes did; [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) |
 | [Core plane](core_plane.md) | wiring in detail: model of the plane, wire paths, measurements, diode matrices |
 | [Parts availability](parts_availability.md) | which parts are still made, replacements |
 | [Parts sourcing](parts_sourcing.md) | old stock bought, search for SN75325 alternatives |
@@ -37,7 +37,7 @@ The pages say where a statement comes from:
 - *measured*: by the maintainer, on the board
 - *traced*: from the KiCad project (board and schematic)
 - *read*: seen by the maintainer on the part, the board or a photo, for example a marking
-- *calculated*: simulated from the netlist or worked out from part and data sheet values, not checked on the board
+- *calculated*: simulated from the netlists or worked out from part and data sheet values, not checked on the board
 - *assumed*: an interpretation, not confirmed; Claude's unless it says otherwise
 
 ## For maintenance: scripts and figures

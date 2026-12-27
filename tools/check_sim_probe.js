@@ -9,8 +9,13 @@ The expected values are written out as sums below, so they can be checked agains
 the data sheet tables without reading the simulator. This proves that the simulator
 adds up what it is given, not that the board behaves this way.
 
+First the driver board alone, with the level at A70 set by hand, then both boards joined at A1-A73,
+with whole cycles: read a word and get it back, write a new one. What the cores do there is the
+assumed core plane of the page (PROBE.plane), so these checks show that the logic closes the loop,
+not that the real plane fits it.
+
 The last part looks at docs/driver_board_model.html (in the same folder): it has to carry the
-same netlist and engine (tools/share_engine.js), and the times it shows have to be those of
+same netlists and engine (tools/share_engine.js), and the times it shows have to be those of
 the simulation.
 
 Written by Claude (Anthropic) for the maintainer.
@@ -19,12 +24,14 @@ Written by Claude (Anthropic) for the maintainer.
 const fs = require('fs'), path = require('path');
 const PAGE = process.argv[2] || 'docs/sim_probe.html';
 const html = fs.readFileSync(PAGE, 'utf8');
-const NL = JSON.parse(html.match(/<script id="netlist" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const read = id => JSON.parse(html.match(new RegExp(`<script id="${id}" type="application/json">([\\s\\S]*?)</script>`))[1]);
+const NL = read('netlist'), CORE = read('netlist-core');
 const engine = html.match(/\/\*ENGINE-START\*\/([\s\S]*?)\/\*ENGINE-END\*\//)[1];
-const api = new Function(engine + '; return {build, simulate, currentPaths, limits, walkChain, findEdge, PROBE};')();
+const api = new Function(engine + '; return {build, simulate, currentPaths, limits, walkChain, findEdge, joinBoards, words, levelAt, PROBE};')();
+const BOTH = api.joinBoards(NL, CORE);
 
-const net = c => NL.parts[c].pads['1'];          // net of a contact
-/* change: function that edits the settings; levels: {A5:'H', A24:'L 100:H'}; nl: a changed netlist */
+const net = c => /^A\d+$/.test(c) ? NL.parts[c].pads['1'] : c;          // net of a contact
+/* change: function that edits the settings; levels: {A5:'H', A24:'L 100:H'}, contacts or nets; nl: another netlist */
 function run(levels, change, nl = NL) {
   const S = {corner:'typ', ovr:{}, res:{}, cap:{}, model:{}, wave:{}, sup:Object.assign({}, api.PROBE.supplies)};
   for (const [c, w] of Object.entries(levels || {})) S.wave[net(c)] = w;
@@ -33,6 +40,7 @@ function run(levels, change, nl = NL) {
   const t = (n, v, from) => { const e = api.findEdge(R, n, v, from || 0); return e ? e.t : null; };
   return {C, R, paths, lim, t, broken:lim.filter(l => !l.ok).map(l => l.what)};
 }
+const both = (levels, change) => run(levels, change, BOTH), mode = name => api.PROBE.modes.find(m => m.name === name).set;
 let bad = 0, count = 0;
 function expect(what, got, want) {
   const ok = got === want || (typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) < 0.05);
@@ -161,24 +169,162 @@ m = run({}, S => { S.corner = 'max'; }, old);
 expect('  with maximum delays READ_STROBE_N falls', m.t('READ_STROBE_N', 0), 100 + 36 + 10 + 55 + 15);      // today 223
 expect('  data sheet limits broken', m.broken.length, 0);
 
+/* ---- both boards joined: what is found in the netlists */
+const j = both();
+{
+  const real = n => n && !/^unconnected-/.test(n), k = [...Array(73)].map((_, i) => `A${i + 1}`), ends = k.map(c => [NL, CORE].map(b => b.parts[c] ? b.parts[c].pads['1'] : null)), at = c => (BOTH.parts[c] || {pads:{}}).pads['1'];
+  expect('contacts without a net on one of the boards', k.filter((c, i) => !ends[i].every(real)).join(' '), 'A8 A11 A28 A30 A33');
+  expect('contacts joined', k.filter(c => at(c) === at('C:' + c)).length, 72);     // A30 has no net on the core board
+  /* two nets that differ on both boards are never one net afterwards */
+  const seen = new Map(), mixed = [];
+  for (const c of k) { const n = at(c), d = NL.parts[c].pads['1']; if (seen.has(n) && seen.get(n) !== d && real(d) && real(seen.get(n))) mixed.push(c); if (real(d)) seen.set(n, d); }
+  expect('contacts joined with another net of the driver board', mixed.join(' ') + BOTH.checks.map(c => c.text).join(' '), '');
+}
+expect('both boards: ICs not simulated', Object.keys(BOTH.parts).filter(x => /^(C:)?IC\d/.test(x) && !(j.C.parts[x] && j.C.parts[x].kind === 'IC')).join(' '), 'C:IC31');
+expect('both boards: parts left out without a reason', (j.C.audit.get('left out, no reason on file') || []).join(' '), '');
+expect('both boards: nets with two drivers', [...j.C.nets.values()].filter(n => n.drv.length > 1).map(n => n.name + (n.parallel ? ', same function' : '')).join(' '), 'CLR_N, same function');
+expect('both boards: inputs at the card edge', j.C.stims.map(s => s.net).sort().join(' '),
+  'ADDR_X_G0 ADDR_X_G1 ADDR_X_L0 ADDR_X_L1 ADDR_X_L2 ADDR_Y_G0 ADDR_Y_G1 ADDR_Y_L0 ADDR_Y_L1 ADDR_Y_L2 CYCLE_START DATA_FROM_EDGE DIN0 DIN1 DIN2 DIN3 DIN4 DIN5 DIN6 DIN7 DIN8 DIN9 MODULE_SEL READ_EN_N SEQ_A SEQ_B WRITE_EN_N');
+expect('stages of the delay line of the strobe', api.walkChain(j.C, BOTH, 'DL4').length, 6);
+expect('threshold of all sense amplifiers', j.C.W.filter(w => /^Threshold/.test(w.text)).map(w => w.text.match(/(C:IC\d+)/g).length + ' ICs, ' + w.text.match(/([\d.]+) mV/)[0]).join('; '), `5 ICs, ${(1000 * 4.7 * 10 / 1128).toFixed(1)} mV`);   // R14/R15, R16/R17, R18/R19 at VCC_TIM 4.7 V
+{ /* the diode matrices are not part of the simulation, only their connections are looked at: the source switch of a group leads through a common
+     anode array, its sink switch through a common cathode array to the same eight wires, and each of the 32 wires belongs to one group */
+  const wrong = [], arrays = Object.entries(CORE.parts).filter(([r]) => /^CL-[XY]\d/.test(r)).map(([, p]) => p);
+  for (const ax of ['X', 'Y']) {
+    const wires = new Set();
+    for (let g = 0; g < 4; g++) {
+      const ends = j.C.gates.filter(x => x.key === 'SN75325' && x.real.startsWith(`${ax}_GRP${g}`)).map(x => {
+        const a = arrays.filter(p => p.pads['1'] === x.real && (x.sw === 'source' ? /CommonA/ : /CommonK/).test(p.value));
+        return a.length === 1 ? Object.entries(a[0].pads).filter(([p]) => p !== '1').map(([, n]) => n).sort().join() : 'none';
+      });
+      if (ends.length !== 2 || ends[0] !== ends[1] || ends[0].split(',').length !== 8) wrong.push(`${ax}${g}`);
+      ends[0].split(',').forEach(n => wires.add(n));
+    }
+    if (wires.size !== 32) wrong.push(`${ax}: ${wires.size} wires`);
+  }
+  expect('diode matrices: groups whose two switches do not reach the same eight wires', wrong.join(' '), '');
+}
+
+/* ---- joining changes nothing on the driver board */
+{
+  const diff = [], text = h => h.map(x => `${x.t.toFixed(3)}:${x.v}`).join(' ');
+  for (const corner of ['typ', 'max']) for (const m of api.PROBE.modes) {
+    const c = S => { S.corner = corner; }, a = run(Object.assign({}, m.set, {A70:m.set.DATA_FROM_EDGE}), c), b = both(m.set, c);
+    for (const [n, h] of a.R.hist) if (!isIn(a, n) && text(h) !== text(b.R.hist.get(n) || [])) diff.push(`${m.name}/${corner}/${n}`);
+  }
+  function isIn(r, n) { const x = r.C.nets.get(n); return x && x.role === 'stim'; }
+  expect('nets of the driver board that differ with the core board on it', diff.slice(0, 4).join(' '), '');
+}
+
+/* ---- core board, reading: typical delays, bit 9 holds a 1, bit 8 a 0 */
+const a7 = r1 + 6 * two, tw5 = Math.LN2 * (1000 + 829.1) * 47e-12 * 1e9;   // A7; ln 2 * (R12 + R13) * C3; R13 measured, R12 nominal, C3 from its marking
+const st1 = a7 + 40 + tw5 + 6.3 + 6, st0 = a7 + 35 + tw5 + 3 * two + 5.9 + 6.5;     // Q̄ (B->Q̄ 40) ends, IC3C 74H10, IC2E 74H04; Q (B->Q 35) ends, six 7404, the same two gates
+expect('strobe rises', j.t('STROBE', 1), st1);
+expect('strobe falls', j.t('STROBE', 0), st0);
+expect('  Q after the delay line is up before Q̄ ends', a7 + 35 + 3 * two < a7 + 40 + tw5, true);
+expect('sense amplifier, bit 9', j.t('SENSE9', 1), st1 + 15);                     // SN7524, strobe 15
+expect('  ends with the strobe', j.t('SENSE9', 0), st0 + 20);                       // strobe 20
+expect('  or with the signal, if that ends first', both({}, S => { S.plane = {flip:100}; }).t('SENSE9', 0), r1 + 6 * two + 6.5 + 35 + 100 + 20);   // input 20
+expect('set of the flip-flop, bit 9', j.t('SET9_N', 0), st1 + 15 + 6.5);          // 74H04 tPHL 6.5
+expect('register, bit 9', j.t('REG9', 1), st1 + 15 + 6.5 + 20);                   // 74H74 preset->Q 20 max
+expect('data output, bit 9', j.t('DOUT9', 1), st1 + 15 + 6.5 + 30 + 10);          // preset->Q̄ 30 max, 74H01 tPLH 10
+expect('register, bit 8, stays low', j.t('REG8', 1), null);
+const en = w + 8;                                                                 // LATCH_EN falls
+expect('clear released', j.t('CLR_N', 1), en + 5.9 + 6.5 + 5.9);                  // IC30A 74H00, IC2B 74H04, IC1A 74H00
+const free = y + 6.5 + 18 + 13;                                                   // LATCH_EN rises
+expect('clear comes back', j.t('CLR_N', 0), free + 6.2 + 6 + 6.2);
+expect('clock at the end of the cycle', j.t('CLK', 1), free + 6.2 + 5.9);         // IC30B, IC1C
+const tw18 = Math.LN2 * 1830 * 99.3e-12 * 1e9;                                    // R33, C16, both measured
+expect('data valid falls', j.t('DATA_VALID_N', 0), a7 + 40 + tw18 + 6.2);         // IC18 Q̄, IC1B
+expect('data valid rises', j.t('DATA_VALID_N', 1), a7 + 35 + tw18 + 3 * two + 5.9);
+/* writing back */
+const inhOn = q + 5 + 5.9 + 8, inhOff = q + tw36 + 4 * 12 + 3 * 8 + 6.2 + 13;     // IC36 Q̄ 50 instead of 45, IC27A 74H00, IC28C 7437; stage 7 of delay line 3 at the end
+const drv = b => j.C.plane.bits.find(c => c.b === b).inh[0];
+expect('inhibit driver of bit 8 on', j.t(drv(8), 1), inhOn + 16);                 // SN75453
+expect('inhibit driver of bit 8 off', j.t(drv(8), 0), inhOff + 18);
+expect('inhibit driver of bit 9 stays off', j.t(drv(9), 1), null);
+/* the assumed core plane: signal 40 ns, switched 150 ns after both currents are on */
+expect('sense signal of bit 9', [j.t('sense:9', 1), j.t('sense:9', 0)].map(t => t.toFixed(1)).join(), [40, 150].map(d => (r1 + 6 * two + 6.5 + 35 + d).toFixed(1)).join());
+expect('core of bit 9 is 0, then 1 again', [j.t('core:9', 0), j.t('core:9', 1)].map(t => t.toFixed(1)).join(), [r1 + 6 * two + 6.5 + 35 + 150, tap + 27 + 8 + 35 + 150].map(t => t.toFixed(1)).join());
+
+/* ---- core board, a new word: the enables fall 40 ns before the start edge */
+m = both(mode('write a new word'));
+const ck = 60 + 6 + 6.2 + 5.9;                                                    // IC35 74H04, IC30B 74H00, IC1C 74H00
+expect('new word: clock of the register', m.t('CLK', 1), ck);
+expect('new word: register bit 8 rises, bit 9 falls', [m.t('REG8', 1), m.t('REG9', 0)].map(t => t.toFixed(1)).join(), [ck + 8.5, ck + 13].map(t => t.toFixed(1)).join());   // 74H74 clock->Q
+expect('new word: clock ends', m.t('CLK', 0), en + 5.9 + 6.5 + 5.9 + 6.2);        // IC30A, IC2B, IC3A, IC1C
+expect('new word: no strobe, no data valid pulse', [m.t('STROBE', 1), m.t('DATA_VALID_N', 0)].join(), ',');
+
+/* ---- whole cycles: word before, word at the data inputs, data outputs, word afterwards */
+const cycle = (name, word, din, change, extra) => { const r = both(Object.assign({}, mode(name), extra), S => { S.word = word; S.din = din; if (change) change(S); }); return Object.assign(api.words(r.C, r.R), {r}); };
+const WORDS = ['0000000000', '1111111111', '1011001110', '0101010101', ...[...Array(10)].map((_, i) => (1 << i).toString(2).padStart(10, '0'))], not = w => [...w].map(c => c === '1' ? '0' : '1').join('');
+const or = (a, b) => [...a].map((c, i) => c === '1' || b[i] === '1' ? '1' : '0').join('');
+const fails = f => WORDS.filter(w => { const x = f(w); return x.r.broken.length || x.bad; }).join(' ');
+expect('read and write back: words that do not come back', fails(w => { const x = cycle('read and write back', w, not(w)); x.bad = x.after !== w || x.out !== w; return x; }), '');
+expect('write a new word: words that do not arrive', fails(w => { const x = cycle('write a new word', not(w), w); x.bad = x.after !== w || x.out !== null; return x; }) + fails(w => { const x = cycle('write a new word', w, w); x.bad = x.after !== w; return x; }), '');
+expect('read only: words not at the outputs, or cores not cleared', fails(w => { const x = cycle('read only', w, w); x.bad = x.out !== w || x.after !== '0000000000'; return x; }), '');
+expect('write only: only adds ones', fails(w => { const x = cycle('write only', '0011001100', w); x.bad = x.after !== or('0011001100', w); return x; }), '');
+{
+  const x = ['read and write back', 'write a new word'].map(n => cycle(n, '1011001110', '0110100101', null, {MODULE_SEL:'L'})), quiet = r => [['plane:read', 1], ['plane:write', 1], ['STROBE', 1], ['INHIBIT_EN_N', 0], ['DATA_VALID_N', 0]].every(([n, v]) => r.t(n, v) === null);
+  expect('MODULE_SEL low: nothing happens, outputs released', x.map(c => [c.after, quiet(c.r), [...Array(10)].map((_, b) => api.levelAt(c.r.R, 'DOUT' + b, 3999)).join('')].join(' ')).join(', '), Array(2).fill('1011001110 true 1111111111').join(', '));
+}
+{
+  const START2 = 'L 100:H 200:L 1400:H 1500:L', later = t => `L 100:H 200:L ${t}:H ${t + 100}:L`;
+  const x = cycle('write a new word', '1011001110', '0110100101', null, {CYCLE_START:START2, DATA_FROM_EDGE:'H 1200:L'});
+  expect('write a word, then read it: outputs and cores', [x.out, x.after, x.r.broken.length].join(' '), '0110100101 0110100101 0');
+  const seq = (start, enable) => cycle('read and write back', '1011001110', '0110100101', null, {CYCLE_START:start, WRITE_EN_N:enable, READ_EN_N:enable, DATA_FROM_EDGE:'L 1200:H'});
+  expect('write after a read, enables stay low: only zeros', seq(START2, 'L').after, '0000000000');
+  /* READ_EN_N going high at rest starts IC31, and the monoflops run through once with the strobes blocked: the next start has to wait for that */
+  const ok = seq(later(2150), 'L 1150:H 2110:L'), soon = seq(later(1550), 'L 1150:H 1510:L');
+  expect('write after a read, enables high in between, start 1000 ns later: the new word', [ok.after, ok.r.broken.length].join(' '), '0110100101 0');
+  expect('  IC31 runs by itself when READ_EN_N goes high', ok.r.t(Q31, 1, 1100), 1150 + 6.5 + 5.9 + 35);     // IC35A 74H04, IC30A 74H00, IC31 B->Q
+  expect('  without a current', api.levelAt(ok.r.R, 'plane:read', 1400) + ok.r.R.hist.get('plane:read').filter(x => x.v === 1).length, 2);
+  expect('  start 400 ns later: read and write overlap, reported', [soon.after, soon.r.broken.filter(x => /pause between read and write/.test(x)).length].join(' '), '?????????? 2');
+}
+
+/* ---- what has to be reported */
+const WEAK = 'X and Y read current together, long enough to switch a core', LATE = 'Strobe during the sense signal, long enough for the sense amplifier', SUP = 'Strobe while IC22 drives TR1, which makes the negative supply of the sense amplifiers';
+m = both({}, S => { S.corner = 'max'; });
+const a7x = 100 + 28 + 15 + 10 + 55 + 6 * 37;                                     // maximum delays: a pair of 7404 stages 37
+expect('maximum delays: strobe rises only when Q has passed the delay line', m.t('STROBE', 1), a7x + 55 + 3 * 37 + 10 + 10);
+expect('maximum delays: read current off, X', m.t('read:X', 0), 100 + 28 + 15 + 10 + 55 + tw31 + 22 + 45);
+expect('maximum delays: strobe too late, reported', m.broken.sort().join('; '), [WEAK, LATE, SUP].sort().join('; '));
+{
+  let x = cycle('read and write back', '1011001110', '0', S => { S.cap['C:C3'] = 150; S.din = null; });
+  expect('C3 of the core board at 150 pF: strobe after the signal, the word is lost', [x.out, x.after, x.r.broken.includes(LATE)].join(' '), '0000000000 0000000000 true');
+  x = cycle('read and write back', '1011001110', '0110100101', S => { S.plane = {flip:240}; });
+  expect('cores that need 240 ns: undefined and reported', [x.after, x.r.broken.includes(WEAK)].join(' '), '?0??00???0 true');
+  x = cycle('both at once', '1011001110', '0110100101');
+  expect('read and write current at once: undefined', x.after, '??????????');
+  x = cycle('write a new word', '1011001110', '0110100101', null, {WRITE_EN_N:'L', READ_EN_N:'L'});
+  expect('new word without a falling enable: the register never got one', x.after.includes('?'), true);
+  x = cycle('write a new word', '1011001110', '0110100101', null, {DIN9:'L 70:H'});
+  expect('data input changed 8 ns before the clock: reported', x.r.broken.join(), 'Register: data stable before the clock');
+}
+
 /* ---- the interactive model shows the same run */
 const model = fs.readFileSync(path.join(path.dirname(PAGE), 'driver_board_model.html'), 'utf8');
 const block = (s, a, b) => s.slice(s.indexOf(a) + a.length, s.indexOf(b, s.indexOf(a)));
-const NETBLOCK = ['<script id="netlist" type="application/json">', '</script>'], ENGBLOCK = ['/*ENGINE-START*/', '/*ENGINE-END*/'];
-expect('model: same netlist as the simulation page', block(model, ...NETBLOCK) === block(html, ...NETBLOCK), true);
+const NETBLOCK = id => [`<script id="${id}" type="application/json">`, '</script>'], ENGBLOCK = ['/*ENGINE-START*/', '/*ENGINE-END*/'];
+expect('model: same netlists as the simulation page', ['netlist', 'netlist-core'].map(id => block(model, ...NETBLOCK(id)) === block(html, ...NETBLOCK(id))).join(), 'true,true');
 expect('model: same engine as the simulation page', block(model, ...ENGBLOCK) === block(html, ...ENGBLOCK), true);
-const view = new Function(block(model, ...ENGBLOCK) + block(model, '/*VIEW-START*/', '/*VIEW-END*/') + '; return {cycle, PIN, TAP, T0, LOWACT};')();
-const show = (set, inp) => view.cycle(NL, Object.assign({x:13, y:22, bit:1, tap:4, corner:'typ', cap:{}}, set, {in:Object.assign({A4:'H', A24:'P', A5:'L', A6:'L', A9:'H', A10:'H', A70:'L', V5:'ok'}, inp)}));
+const view = new Function(block(model, ...ENGBLOCK) + block(model, '/*VIEW-START*/', '/*VIEW-END*/') + '; return {cycle, PIN, PINC, INP, WAVE, TAP, T0, LOWACT};')();
+const show = (set, inp) => view.cycle(BOTH, Object.assign({x:13, y:22, bit:9, tap:4, corner:'typ', cap:{}}, set, {in:Object.assign({A4:'H', A24:'P', A5:'L', A6:'L', A9:'H', A10:'H', P64:'L', V5:'ok'}, inp)}));
+/* a cycle type of the simulation page as the buttons of the model */
+const buttons = set => Object.fromEntries(Object.entries(set).map(([n, w]) => [Object.keys(view.INP).find(k => view.INP[k] === n), w === view.WAVE.F ? 'F' : w]));
 const spans = (a, v = 1) => { const s = []; a.forEach((x, i) => { if (x === v && a[i - 1] !== v) s.push([i + view.T0, null]); if (x !== v && a[i - 1] === v) s[s.length - 1][1] = i + view.T0; }); return s.map(x => x.join('-')).join(' ') || 'never'; };
 const simSpans = (R, n, v) => { const h = R.hist.get(n) || [], s = []; h.forEach((x, i) => { if (x.v === v) s.push([x.ev ? Math.round(x.t - 100) : view.T0, h[i + 1] ? Math.round(h[i + 1].t - 100) : null]); }); return s.map(x => x.join('-')).join(' ') || 'never'; };
-for (const corner of ['typ', 'max']) for (const mode of api.PROBE.modes) {
-  const r = run(mode.set, S => { S.corner = corner; }), s = show({corner}, mode.set), diff = [];
+for (const corner of ['typ', 'max']) for (const mode of api.PROBE.modes) for (const bit of [9, 8]) {
+  const W = {word:'1101100011', din:'1010001010'}, r = both(mode.set, S => { Object.assign(S, W, {corner}); }), s = show(Object.assign({corner, bit}, W), buttons(mode.set)), diff = [];
   const same = (k, a, b) => { if (a !== b) diff.push(`${k} ${a}, simulation ${b}`); };
-  for (const k in view.PIN) { const [ref, pin] = view.PIN[k].split('.'); same(k, spans(s[k]), simSpans(r.R, NL.parts[ref].pads[pin], view.LOWACT.includes(k) ? 0 : 1)); }
+  const ALL = Object.assign({}, view.PIN, view.PINC), inh = r.C.plane.bits.find(c => c.b === bit).inh[0];
+  for (const k in ALL) { const [ref, pin] = ALL[k].split('.'); same(k, spans(s[k]), simSpans(r.R, BOTH.parts[ref].pads[pin], view.LOWACT.includes(k) ? 0 : 1)); }
+  for (const [k, n] of [['core', `core:${bit}`], ['sense', `sense:${bit}`], ['reg', `REG${bit}`], ['inh', inh]]) for (const [v, x] of [[1, 1], [9, 'X']]) same(`${k} of bit ${bit}`, spans(s[k], v), simSpans(r.R, n, x));
+  same('words', JSON.stringify(s.words), JSON.stringify(api.words(r.C, r.R)));
   if (mode.name !== 'both at once') for (const ax of ['X', 'Y']) for (const [d, v] of [['read', 1], ['write', -1]]) same(`${d} ${ax}`, spans(s['i' + ax.toLowerCase()], v), simSpans(r.R, `${d}:${ax}`, 1));
-  expect(`model, ${mode.name}, ${corner}: times as in the simulation`, diff.join('; '), '');
+  expect(`model, ${mode.name}, ${corner}, bit ${bit}: times as in the simulation`, diff.join('; '), '');
 }
-const v0 = show({}, {}), v1 = show({}, api.PROBE.modes[1].set), v2 = show({}, api.PROBE.modes[2].set), freed = s => +spans(s.le).split('-')[1];
+const v0 = show({}, {}), v1 = show({}, buttons(mode('read only'))), v2 = show({}, buttons(mode('write only'))), freed = s => +spans(s.le).split('-')[1];
 expect('model: address free again in a full cycle, read only, write only', [v0, v1, v2].map(freed).join(' '), [y + 6.5 + 18 + 13, r1 + tw31 + 6 * 12 + 5 * 8 + 6.2 + 6.8 + 6.5 + 18 + 13, 100 + 19 + 8 + 6.2 + 5.9 + 45 + tw36 + 6 * 12 + 5 * 8 + 6.2 + 6.8 + 6.5 + 18 + 13].map(t => Math.round(t - 100)).join(' '));
 {
   const wrong = [];
@@ -190,10 +336,10 @@ expect('model: address free again in a full cycle, read only, write only', [v0, 
   expect('model: write strobe after IC36 as shown', Math.abs(+spans(v0.sa).split('-')[0] - spans(v0.q36).split('-')[0] - v0.toWrite) <= 1, true);
 }
 { /* every setting of the buttons: no undefined level among the signals shown, the model could not draw it */
-  const bad = [], lv = ['L', 'H'];
-  for (const A4 of lv) for (const A5 of lv) for (const A6 of lv) for (const A9 of lv) for (const A10 of lv) for (const A70 of lv) for (const A24 of ['P', 'L']) for (const V5 of ['ok', 'low']) {
-    const inp = {A4, A5, A6, A9, A10, A70, A24, V5}, s = show({}, inp);
-    if (Object.values(view.PIN).some(p => { const [ref, pin] = p.split('.'); return s.R.hist.get(NL.parts[ref].pads[pin]).some(h => h.v === 'X'); })) bad.push(JSON.stringify(inp));
+  const bad = [], lv = ['L', 'H'], en = ['L', 'F', 'H'], pins = [...Object.values(view.PIN), ...Object.values(view.PINC)].map(p => { const [ref, pin] = p.split('.'); return BOTH.parts[ref].pads[pin]; });
+  for (const A4 of lv) for (const A5 of en) for (const A6 of en) for (const A9 of lv) for (const A10 of lv) for (const P64 of lv) for (const A24 of ['P', 'L']) for (const V5 of ['ok', 'low']) {
+    const inp = {A4, A5, A6, A9, A10, P64, A24, V5}, s = show({}, inp);
+    if (pins.some(n => s.R.hist.get(n).some(h => h.v === 'X'))) bad.push(JSON.stringify(inp));
   }
   expect('model: no undefined level in any setting of the inputs', bad.slice(0, 3).join(' '), '');
 }
@@ -213,7 +359,7 @@ expect('model: address free again in a full cycle, read only, write only', [v0, 
   const pins = JSON.parse(fs.readFileSync(path.join(path.dirname(PAGE), 'net_highlight/signal_pins.json'), 'utf8')), bad = [];
   for (const k in pins) { const m = k.match(/^c(\d)\.(\d+)$/), p = pins[k].pins && pins[k].pins[0];
     if (k[0] === '_' || k === 'a32') continue;                    // A32 hangs on TR1, the model shows its driver IC22
-    const got = m ? (api.walkChain(v0.C, NL, 'DL' + m[1])[m[2] - 1] || {}).net : view.PIN[k] && NL.parts[view.PIN[k].split('.')[0]].pads[view.PIN[k].split('.')[1]];
+    const got = m ? (api.walkChain(v0.C, BOTH, 'DL' + m[1])[m[2] - 1] || {}).net : view.PIN[k] && NL.parts[view.PIN[k].split('.')[0]].pads[view.PIN[k].split('.')[1]];
     if (got !== NL.parts[p.split('.')[0]].pads[p.split('.')[1]]) bad.push(k); }
   expect('model: signals on the pins of signal_pins.json', bad.join(' '), '');
 }

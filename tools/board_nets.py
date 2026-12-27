@@ -263,9 +263,10 @@ def via_layers(names, copper):
     return set(copper[min(idx):max(idx) + 1])
 
 
-def load_board(path):
-    with open(path, "rb") as f:
-        root = parse_sexpr(f.read())
+def load_board(path, root=None):       # root: the parsed file, if the caller has it already
+    if root is None:
+        with open(path, "rb") as f:
+            root = parse_sexpr(f.read())
 
     copper = []
     for lay in find(root, "layers")[1:]:

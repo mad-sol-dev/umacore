@@ -44,7 +44,7 @@ A core is a small ferrite ring. It can be magnetised in one of two directions an
 - **Reading:** the currents switch all ten cores to 0. A core that held a 1 gives a small pulse in the sense wire of its field.
 - **Writing:** the currents run the other way and would switch all ten cores to 1. Where a 0 belongs, the inhibit wire of that field cancels part of the current. As reading clears the word, it has to be written back afterwards.
 
-This is how such memories work in general; that this module does the same is *assumed*. The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) shows one cycle for a single core.
+This is how such memories work in general; that this module does the same is *assumed*. The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) shows one cycle for a word of ten bits; the cores in it are a simple model (*assumed*), the rest is [simulated](netlist_simulation.md).
 
 <img src="core_plane_model.svg" width="680" alt="Model of the core plane">
 
@@ -103,7 +103,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | data register, see [control logic](#control-logic) |
 | IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | output gates to the card edge, one per bit, enabled by A1 |
 | IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | IC2: control logic; IC7, IC10: between sense amplifiers and data register |
-| IC4 | SN7404N | hex inverter | all six in a row: delay that sets the length of the sense strobe |
+| IC4 | SN7404N | hex inverter | all six in a row: delay that sets the length of the sense strobe, with slow parts also its start |
 | IC3 | SN74H10N (read as "SN74H010N", not certain) | triple 3-input NAND | control logic: clock gate, sense strobe |
 | IC5 | SN74121N (as far as legible) | monoflop | delay from A7 to the sense strobe |
 | IC1 | "9H00/74H00", second line "PC F 73" (*read* by the maintainer from the photo) | 74H00, quad NAND | control logic: clear, clock, P1.66 |
@@ -179,9 +179,9 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 | Read or write, A70 | P1.64 behind two inverters, IC2A and IC2F (part of the track runs hidden under IC3). Goes to IC5, to the clock gate IC3A and over A70 to IC18 on the driver board | low = read: IC5 can make the sense strobe and IC18 the pulse on P1.66; high = write: the clock gate is open instead |
 | IC1 pin 8 | NOT(A25) OR (P1.64 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge before a write, when the first of P1.5 and P1.11 goes low while no cycle runs. If they stay low, that happens at the end of the cycle before, but only if P1.64 is high by then: after a read cycle the clear wins, and raising P1.64 later gives no clock while both are low. See "Write after a read" below. The start edge itself gives no clock |
 | Output enable, A1 | P1.3 behind two inverters of the driver board (A4 to A1). Reaches all ten output gates IC18 to IC20 (A1 to IC18 pin 1 *measured* by the maintainer, continuity, 26 December 2026; the tracks to IC20 pins 4 and 10 run hidden under IC20) | puts the register on the card edge while P1.3 is high. With P1.3 low the driver board also starts no cycle and blocks its strobes, so P1.3 looks like a module select |
-| P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
+| P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid". It is low from 360 to 415 ns after the start edge; the data outputs are settled by about 361 ns (*calculated*), so its end is the safe moment to take the word |
 
-**Write after a read:** the end of the read cycle clears the register, and if `READ_EN_N` and `WRITE_EN_N` stay low, raising `DATA_FROM_EDGE` (P1.64) afterwards gives no clock. The write cycle would then write only zeros. One order that works: both enables high, then `DATA_FROM_EDGE` high, then the enables low again (*calculated* from the equations of the two boards, without delays). How the control did it is not known.
+**Write after a read:** the end of the read cycle clears the register, and if `READ_EN_N` and `WRITE_EN_N` stay low, raising `DATA_FROM_EDGE` (P1.64) afterwards gives no clock. The write cycle would then write only zeros. One order that works: both enables high, then `DATA_FROM_EDGE` high, then the enables low again (*calculated*, in the [simulation](netlist_simulation.md) too). After the enables have gone high, the next start edge has to wait about 1 µs, because `READ_EN_N` going high sets the monoflops of the driver board off once, without a current ([how to drive it](netlist_simulation.md#how-to-drive-it)). How the control did it is not known.
 
 Where the equations come from: [equations of the joined boards](netlist_simulation.md#equations-of-the-joined-boards). The signal names of the P1 contacts: [the card edge](module.md#the-card-edge).
 
@@ -190,11 +190,12 @@ Where the equations come from: [equations of the joined boards](netlist_simulati
 | Step | Time |
 |---|---|
 | both read currents on ([one cycle](netlist_simulation.md#one-cycle)) | 229 ns |
-| A7 rises 188 ns, IC5 follows after 35 ns and ends its pulse 60 ns later | 283 ns |
-| sense strobe, through IC3C and IC2E, about 60 ns long | 295 to 355 ns |
+| A7 rises at 188 ns, IC5 Q̄ follows after 40 ns and ends its pulse 60 ns later | 288 ns |
+| sense strobe, through IC3C and IC2E, about 55 ns long | 300 to 355 ns |
+| word in the register | 341 ns |
 | read currents off | 395 ns |
 
-So the sense amplifiers look 65 to 125 ns after both currents have been switched on, and are done 40 ns before they go off. At these small values a 74121 can be off by about a third (70 to 150 ns at the test point 80 pF / 2 kΩ in the data sheet); that moves the strobe by about 20 ns either way and it still fits. With all delays at their maximum at once it would come too late: it would start at 465 ns, and the read currents go off at 469 ns.
+So the sense amplifiers look 70 to 125 ns after both currents have been switched on, and are done 40 ns before they go off. At these small values a 74121 can be off by about a third (70 to 150 ns at the test point 80 pF / 2 kΩ in the data sheet); the strobe then comes at 295 to 335 ns or at 320 to 375 ns, and it still fits. With all delays at their maximum at once it comes too late: 516 to 576 ns, while the read currents go off at 469 ns. The six inverters of IC4 are the reason. The strobe can only start when Q of IC5 has passed them, and with slow parts that takes longer than the pulse of IC5 itself; with typical parts it is ready 5 ns before the pulse ends.
 
 Read this way P1.64 low means read and restore, P1.64 high means write new data. With P1.64 low the clock gate IC3A is shut. A low P1.5 still gives a clock edge at the end of the cycle, but the clear follows about one gate later and wins (from the *traced* equations). P1.66 only pulses when reading. Whoever reads has to take the word from the card edge before the cycle ends; P1.66 may be the pulse for that.
 

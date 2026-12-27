@@ -5,9 +5,9 @@
 # Skip for one commit:     git commit --no-verify
 #
 #   schematic changed      -> docs/module_equations.md is written again (tools/module_equations.js)
-#   driver board changed   -> the netlist in docs/sim_probe.html is written again (tools/sim_netlist.py),
+#   either board changed   -> the netlists in docs/sim_probe.html are written again (tools/sim_netlist.py),
 #                             then the simulation is checked (tools/check_sim_probe.js)
-#   simulation page changed -> its netlist and engine are copied into docs/driver_board_model.html
+#   simulation page changed -> its netlists and engine are copied into docs/driver_board_model.html
 #                             (tools/share_engine.js); the check covers the times of the model too
 #
 # Everything runs on a copy of the staged files. KiCad edits that are not staged are neither
@@ -18,7 +18,7 @@ set -euo pipefail
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 
-EQ=docs/module_equations.md PAGE=docs/sim_probe.html MODEL=docs/driver_board_model.html PINS=docs/net_highlight/signal_pins.json PCB=kicad/driver_board/driver_board.kicad_pcb
+EQ=docs/module_equations.md PAGE=docs/sim_probe.html MODEL=docs/driver_board_model.html PINS=docs/net_highlight/signal_pins.json PCB=(kicad/driver_board/driver_board.kicad_pcb kicad/core_board/core_board.kicad_pcb)
 SCH=(kicad/driver_board/driver_board.kicad_sch kicad/core_board/core_board.kicad_sch)
 TOOLS=(tools/module_equations.js tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js)
 SHARE=tools/share_engine.js      # not on branches older than this script; the hook of the main checkout serves all worktrees
@@ -26,7 +26,7 @@ SHARE=tools/share_engine.js      # not on branches older than this script; the h
 staged() { ! git diff --cached --quiet -- "$@"; }
 do_eq=0 do_page=0
 staged "${SCH[@]}" "$EQ" "$PAGE" tools/module_equations.js && do_eq=1
-staged "$PCB" "$PAGE" "$MODEL" "$PINS" "$SHARE" tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js && do_page=1
+staged "${PCB[@]}" "$PAGE" "$MODEL" "$PINS" "$SHARE" tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js && do_page=1
 [ $((do_eq + do_page)) -eq 0 ] && exit 0
 
 for need in kicad-cli node python3; do
@@ -37,7 +37,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 files=("$PAGE" "$MODEL" "$PINS" "${SCH[@]}" "${TOOLS[@]}")
 git cat-file -e ":$SHARE" 2>/dev/null && files+=("$SHARE")
-[ $do_page -eq 1 ] && files+=("$PCB")
+# branches older than the core board in the simulation have the driver board alone in the page
+git show ":$PAGE" | grep -c 'id="netlist-core"' >/dev/null || PCB=("${PCB[0]}")
+[ $do_page -eq 1 ] && files+=("${PCB[@]}")
 git checkout-index --prefix="$tmp/" -- "${files[@]}"
 git cat-file -e ":$EQ" 2>/dev/null && git checkout-index --prefix="$tmp/" -- "$EQ"
 
@@ -56,8 +58,8 @@ refresh() {
 }
 
 if [ $do_page -eq 1 ]; then
-  if ! (cd "$tmp" && python3 tools/sim_netlist.py "$PCB" --check "$PAGE" >/dev/null 2>&1); then
-    (cd "$tmp" && python3 tools/sim_netlist.py "$PCB" --inline "$PAGE" >/dev/null)
+  if ! (cd "$tmp" && python3 tools/sim_netlist.py "${PCB[@]}" --check "$PAGE" >/dev/null 2>&1); then
+    (cd "$tmp" && python3 tools/sim_netlist.py "${PCB[@]}" --inline "$PAGE" >/dev/null)
     refresh "$PAGE"
   fi
   if [ -e "$tmp/$SHARE" ]; then (cd "$tmp" && node "$SHARE" >/dev/null); refresh "$MODEL"; fi

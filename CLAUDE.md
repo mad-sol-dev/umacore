@@ -109,7 +109,7 @@ Run what the change touches:
 | either board, anything visible; `docs/data/signal_names.csv`; `docs/module_nets.html` | `python3 tools/net_highlight.py` (both boards, regenerates `docs/net_highlight/`; with `--stills` also the pictures in the docs), then open the page once |
 | front tracks of the driver board moved | `python3 tools/align_photo.py` (puts the photo of the driver board under them, `docs/net_highlight/driver_board_parts.jpg`) |
 | schematic or the diagram of the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
-| driver board copper, values or net names; `docs/sim_probe.html` | `python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html` (rewrites the netlist in the page), `node tools/share_engine.js` (copies netlist and simulator into the model), then `node tools/check_sim_probe.js` (simulation against sums by hand, times of the model against the simulation; expected values change with the timing parts R22–R30, C21–C24 and the delays in `LIB`) |
+| copper, values or net names of either board; `docs/sim_probe.html` | `python3 tools/sim_netlist.py --inline docs/sim_probe.html` (rewrites both netlists in the page), `node tools/share_engine.js` (copies netlists and simulator into the model), then `node tools/check_sim_probe.js` (simulation against sums by hand, times of the model against the simulation; expected values change with the timing parts R22–R30, C21–C24, on the core board R12, R13, C3, the delays in `LIB` and the assumed core plane `PROBE.plane`) |
 | `docs/driver_board_model.html`, `docs/net_highlight/signal_pins.json` | `node tools/check_sim_probe.js`, then open the page once |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
@@ -125,7 +125,7 @@ clone: `git config core.hooksPath .githooks`). Commit with `git add` and
 
 The hook does not touch the simulated times quoted in the docs. When the
 expected values in `check_sim_probe.js` change, correct those times in the same
-commit: `netlist_simulation.md`, `driver_board_findings.md`,
+commit: `netlist_simulation.md`, `core_board.md` (control logic), `driver_board_findings.md`,
 `driver_board_timing.md`, `driver_board_model.html` (block texts and open points)
 and the README. `grep -rn` for the old value finds them.
 
@@ -140,8 +140,8 @@ says when it is due, pass that on. Project knowledge belongs in this
 file, not in the skill.
 
 A check that prints nothing or "all OK" proves only as much as its claims
-cover. When adding a claim to `check_model_nets.py`, make it fail once on
-purpose to see that it can.
+cover. When adding a claim to `check_model_nets.py` or `check_sim_probe.js`,
+make it fail once on purpose to see that it can.
 
 ## Docs and site
 
@@ -151,9 +151,9 @@ purpose to see that it can.
   `driver_board_circuit.md` (traced circuit, open points),
   `driver_board_findings.md` (entry page: one cycle, open points),
   `driver_board_timing.md` (timing in detail, TR1 measurements),
-  `driver_board_model.html` (interactive cycle model),
-  `netlist_simulation.md` and `sim_probe.html` (one cycle of the
-  driver board, simulated from the netlist), `module_equations.md` (generated check record: equations of the
+  `driver_board_model.html` (interactive cycle model of both boards; the name is older
+  than its content), `netlist_simulation.md` and `sim_probe.html` (one cycle of both
+  boards, simulated from the netlists, the cores as an assumed model), `module_equations.md` (generated check record: equations of the
   joined boards; linked only from `netlist_simulation.md`), `module_nets.html` (nets on the
   copper, both boards; `driver_board_nets.html` only forwards to it),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
@@ -166,7 +166,7 @@ purpose to see that it can.
   Raw phone photos and full-size scans are not linked
   from the docs.
 - Where a number in the model or the findings depends on an unknown part
-  value (C21, C23, C24), say which value it assumes.
+  value (C21, C23, C24, C3 of the core board) or on the assumed core plane, say so.
 - Built by GitHub Pages with Jekyll from `main`. Mermaid via
   `_includes/head-custom.html`. Local preview of `docs/`:
   `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`
