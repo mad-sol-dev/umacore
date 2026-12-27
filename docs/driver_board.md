@@ -215,8 +215,9 @@ In KiCad the names of the parts stand where the original has them printed, as fa
 
 - Only on the KiCad board, not seen in the photo: H1–H5 and the K at the cathodes.
 - Names of contacts: A1, A5, A10, A15, A20, A25, A35, A36, A45, A55, A60 and A73, the ones Claude finds in the backlit photos of the original (*assumed*; the photos are not in the repository). The other contacts have none there.
-- Only on the original, by Claude's reading of the photo (*assumed*): J1–J10 and places of parts that are not fitted. R32 is left out on purpose (maintainer).
-- Open: the outlines of the parts are drawn with 0.12 mm lines (0.1 mm at the ends of the electrolytic capacitors), thinner than the limit above, and run over 52 pads of neighbouring parts (R2–R6 and R8–R12 with the IC below each, CR18 with IC22, CR19 with IC30; the script lists them with `--outlines`).
+- Only on the original, by Claude's reading of the photos (*assumed*): J1–J10 and places of parts that are not fitted. They stay off the KiCad board (maintainer); one of those places is R32.
+- J1–J10 are the vias of the ten latched address lines beside IC19 (J1, J2), IC20 (J3–J6) and IC21 (J7–J10). The vias and their nets are on the KiCad board, only the names are missing. Probably places for wire jumpers (*assumed*); what they would change is open.
+- The outlines of the parts are drawn with 0.15 mm lines, on the board and in the footprints of `kicad/driver_board/umacore.pretty` it uses. They run over 52 pads of neighbouring parts (R2–R6 and R8–R12 with the IC below each, CR18 with IC22, CR19 with IC30; the script lists them with `--outlines`). For the Gerber files, KiCad can leave out the lettering over solder mask openings.
 
 ### Manufacturer and surface
 

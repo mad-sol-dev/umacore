@@ -10,6 +10,7 @@ For every visible text of a part on the silkscreen (reference designators, the K
   - not inside the outline of another part
   - nearer to its own part than to any other part of the same kind (C, CR, IC, R ...); a K nearer to
     pad 1 of its own diode than to a pad of another diode
+The lines of the outlines are to be at least --line wide too.
 Shapes are KiCad's own polygons, not boxes. Height and line keep to the limits PCBWay gives (0.8 and
 0.15 mm, December 2026), the distances are assumed; no manufacturer has been chosen. Not checked:
 whether a label is still visible beside the fitted parts, and the outlines of the parts themselves;
@@ -148,6 +149,8 @@ def main():
             items = [g for g in f.GraphicalItems() if g.GetLayer() == silk]
             lines = [g for g in items if not isinstance(g, pcbnew.PCB_TEXT)]
             shapes = [shape(g, silk) for g in lines]
+            thin = Counter(round(mm(g.GetWidth()), 3) for g in lines if 0 < mm(g.GetWidth()) < a.line - 1e-6)
+            found += [f"outline of {ref}: {k} lines only {w} mm wide" for w, k in thin.items()]
             drawn += [(f"outline of {ref}", s) for s in shapes]
             if pads or lines:
                 parts[ref] = dict(pads=pads, body=body(lines), kind=re.sub(r"\d.*", "", ref), lines=shapes)
