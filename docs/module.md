@@ -44,7 +44,7 @@ flowchart TB
 
 The control puts a 10-bit address and a few control levels on the card edge and gives a start edge. The module runs the cycle by itself and reports that it is busy. Ten data lines go in, ten others come out. An address selects one X wire and one Y wire. Ten cores sit where they cross, one per bit.
 
-In these pages `P1.n` is contact n of the card edge, and an `A` with a number, such as A24, is one of the 73 contacts between the two boards. Names such as `CYCLE_START` are [ours](data/README.md#signal-names), not printed on the boards; `_N` at the end means active low.
+In these pages `P1.n` is contact n of the card edge, and an `A` with a number, such as A24, is one of the 73 contacts between the two boards. Names such as `CYCLE_START` are [ours](data/README.md#signal-names), not printed on the boards; `_N` at the end means active low. Both boards count their parts from 1, so a part number needs its board: IC31 is a voltage regulator on the core board and a pulse generator on the driver board.
 
 ## A read cycle
 
@@ -66,7 +66,7 @@ More on this: [core board](core_board.md), [one cycle of the driver board](drive
 
 ## The card edge
 
-P1 has 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint). In the [photo on the start page](../README.md) it is plugged into the green connector of the carrier, which leads on to a card edge of its own (*assumed*, from the photos). 58 are connected, 38 have no copper. The names are ours, not Vickers' or Fabri-Tek's; `_N` at the end means active low. In the last column, *traced* is where the contact leads. *Job assumed* means that the sentence is Claude's reading of the circuit.
+P1 has 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint). In the [photo on the start page](../README.md) it is plugged into the green connector of the carrier, which leads on to a card edge of its own (*assumed*, from the photos). Whether the parts on the carrier change the signals on the way is not known; the table describes P1 itself. 58 are connected, 38 have no copper. The names are ours, not Vickers' or Fabri-Tek's; `_N` at the end means active low. In the last column, *traced* is where the contact leads. *Job assumed* means that the sentence is Claude's reading of the circuit.
 
 **Can you tell what the control put on these contacts?** Hints are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues). The voltages matter most: only +5 V is clear, from the logic parts it feeds, and nothing has been measured yet.
 
@@ -114,7 +114,7 @@ Each contact goes to one bit of the data register. The bits are numbered like th
 
 ### Data out
 
-Open collector outputs without a pull-up on the module, switched on by `MODULE_SEL`. Low is a 0; for a 1 the output lets go.
+Open collector outputs without a pull-up on the module, switched on by `MODULE_SEL`. Low is a 0; for a 1 the output lets go. The pull-ups have to be outside the module, perhaps on the carrier (*assumed*).
 
 | Contact | Name | What it does | Source |
 |---|---|---|---|

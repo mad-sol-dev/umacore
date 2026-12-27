@@ -28,6 +28,7 @@ As of December 2026, checked at Mouser by Claude. Old stock bought so far, and o
 | SN7524N | no, not listed | old stock only |
 | SN74H01N | no | 7403 or 74S03: same pinout as the 74H01 (TTL Data Book pp. 5-6, 5-7); old stock at e44. Not the 7401 or 74LS01: different pinout |
 | SN74H74N | no | SN74S74N |
+| 74H00 (IC1) | no | SN74S00N, same rated output of 20 mA. Not the 7400: it is rated for 16 mA, and with 74H74 the clock and the clear need up to 40 mA each ([why](core_board.md#wire-links-and-jumpers), *calculated*) |
 | SN74H10N | no | SN74S10N |
 | 2N1132 | not listed | to be checked |
 | **Board-to-board** | | |

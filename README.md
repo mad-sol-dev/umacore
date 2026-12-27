@@ -22,7 +22,7 @@ Help is welcome, especially with:
 
 - the maker or type of the pulse transformer TR1, marked `0514-00`: 4 pins on a 6.35 mm grid, 1:1, about 1.2 mH per winding; it is measured well enough to be rewound ([timing in detail](docs/driver_board_timing.md#tr1-the-pulse-transformer))
 - experience with the TE 87003-2 receptacle (AMP MODU I), our candidate for new spring contacts between the two boards
-- the backplane side of the card edge: which voltages and signals the control put on it. The board side is traced: [what each contact does](docs/module.md#the-card-edge), as far as we understand it
+- the backplane side of the card edge: which voltages and signals the control put on it, above all on P1.89 to P1.92. That feed needs at least 8.5 V for the LM300 regulator, and the currents on the board suggest 9 to 10 V (*assumed*). The board side is traced: [what each contact does](docs/module.md#the-card-edge), as far as we understand it
 - anything known about Fabri-Tek modules for Vickers UMAC controls
 
 Hints, questions and corrections are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues).
@@ -78,7 +78,7 @@ Later: the interactive model is to grow into a simulator of the whole memory. Wr
 - [The whole module](docs/module.md): both boards in one picture, what a read and a write cycle do, and a table of the card edge. Start here
 - [Core board](docs/core_board.md): how the core plane works, the parts and the schematic, the control logic, the regulator of the drive voltage
 - [Driver board: one cycle and findings](docs/driver_board_findings.md): what happens in one memory cycle, what else was found, open points
-- [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html): the same cycle, step by step in the browser
+- [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html): the same cycle, step by step in the browser; simplified, the [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) works with data sheet delays
 - [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html): follow each connection on pictures of both boards, one after another (a "net" is everything joined by the same track)
 
 **To look up:**

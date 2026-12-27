@@ -23,7 +23,7 @@ In this order, if you are new here:
 | [Driver board](driver_board.md) | photos, part numbers, condition, part list, board-to-board contacts, replica plan |
 | [Driver board, circuit structure](driver_board_circuit.md) | the traced circuit block by block: address path, drive switches, timing, net names, connector, open points in the tracing, schematic |
 | [Driver board, timing in detail](driver_board_timing.md) | the reasoning and measurements behind the findings: strobes, inputs and outputs, delay lines, factory changes, TR1, VCC_TIM, decoupling |
-| [Simulation from the netlist](netlist_simulation.md) | one full cycle of the driver board with data sheet delays; how to drive it; what the factory changes did; [simulation page](sim_probe.html) |
+| [Simulation from the netlist](netlist_simulation.md) | one full cycle of the driver board with data sheet delays; how to drive it; what the factory changes did; [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) |
 | [Core plane](core_plane.md) | wiring in detail: model of the plane, wire paths, measurements, diode matrices |
 | [Parts availability](parts_availability.md) | which parts are still made, replacements |
 | [Parts sourcing](parts_sourcing.md) | old stock bought, search for SN75325 alternatives |
@@ -41,6 +41,14 @@ The pages say where a statement comes from:
 - *assumed*: an interpretation, not confirmed; Claude's unless it says otherwise
 
 ## For maintenance: scripts and figures
+
+Checks, all in `tools/`; each script says at its top how it is run:
+
+- `board_nets.py`: copper against the stored nets, both boards
+- `check_core_board.py`, `check_core_schematic.py`: copper of the core board against the structure of its ten bits and against the schematic
+- `check_signal_names.py`: both schematics against the list of signal names
+- `check_model_nets.py`: connections of the interactive model against the schematic
+- `check_sim_probe.js`, `module_equations.js --check`: simulation and equations, see [checking it](netlist_simulation.md#checking-it)
 
 Schematics: `schematics/*.svg` are made by `tools/schematic_svg.py` from the two KiCad schematics; re-run it after a change to either.
 
