@@ -94,7 +94,7 @@ footer{color:var(--mut);font-size:13px}
 <h1>One cycle of the driver board, simulated from the netlist</h1>
 <p><a href="https://mad-sol-dev.github.io/umacore/docs/netlist_simulation.html" style="color:inherit">About this page: method, results, limits</a></p>
 <p class="lede">One start edge on A24, and the board does the rest. The circuit is not written into this page: it is built from the netlist of the traced board, every IC follows the numbers in its data sheet, and the resistor and capacitor values set the pulse widths. Click an edge in the traces to see why it happens and where each number comes from.</p>
-<div class="legend"><span><span class="tag t-bd">board</span> from the traced board</span><span><span class="tag t-ds">data sheet</span> with its source</span><span><span class="tag t-as">assumed</span> a reading, not confirmed</span><span><span class="tag t-op">open</span> not known yet, to be measured</span></div>
+<div class="legend"><span><span class="tag t-bd">board</span> from the traced board</span><span><span class="tag t-ds">data sheet</span> with its source</span><span><span class="tag t-as">assumed</span> an interpretation, not confirmed</span><span><span class="tag t-op">open</span> not known yet, to be measured</span></div>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -803,7 +803,7 @@ function draw() {
     const l = ev.target.closest('[data-net]');
     if (l) netInfo(l.dataset.net);
   };
-  $('tdnote').textContent = `Shaded: a group switch and a line switch of the same axis conduct, so a current can flow; how large it is and how fast it rises is not simulated. Red: level undefined. Before 0 ns the board is at rest. Delays: ${S.corner === 'typ' ? 'typical' : 'maximum'} data sheet values.`;
+  $('tdnote').textContent = `Shaded: a group switch and a line switch of the same axis conduct, so a current can flow; how large it is and how fast it rises is not simulated. Red: level undefined. Before 0 ns the board is at rest. Unless changed, the start edge on A24 is at 100 ns; the documentation counts its times from there. Delays: ${S.corner === 'typ' ? 'typical' : 'maximum'} data sheet values.`;
 }
 function select(id) {
   const e = R.evs[id];

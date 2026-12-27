@@ -282,7 +282,7 @@ md.push(`Not connected on the board, ${edgeFree.length} contacts of P1: ${edgeFr
 md.push('## Core board: strobe, clear, clock, register', ''); table(['Point', 'Equation'], group(rows.core, 1).sort((a, b) => byName(a[0], b[0])), [0, 1]);
 md.push('## Driver board: monoflops and latches', ''); table(['Point', 'Equation'], group(rows.driver, 1).sort((a, b) => byName(a[0], b[0])), [0, 1]);
 md.push('## Driver switches', '', 'When each switch conducts. SN75325: drive lines, SN75453: inhibit lines and TR1.', ''); table(['Switch', 'At', 'Kind', 'On when'], group(rows.sw.map(r => [r[0], ...r.slice(1)]), 1), [0, 3]);
-md.push('## Contacts that do not fit together yet', '', 'Contacts between the boards without a partner on the other side, or with inputs only.', ''); table(['Contact', 'Net on the driver board', 'Driver board', 'Core board', 'Finding'], audit, [0, 1]);
+md.push('## Contacts without a partner', '', 'Contacts between the boards without a partner on the other side, or with inputs only.', ''); table(['Contact', 'Net on the driver board', 'Driver board', 'Core board', 'Finding'], audit, [0, 1]);
 md.push('## Outputs that end open', '', 'Gates that are connected at the input but lead nowhere: a missing track, a test point or a spare.', ''); table(['Output', 'Equation'], rows.open, [0, 1]);
 const lv = [...leaves].filter(([, w]) => w !== 'card edge').sort((a, b) => byName(a[0], b[0]));
 md.push('## Signals without a logic source', '', 'The equations stop at these, and not because of a monoflop, latch or flip-flop.', ''); table(['Name', 'Why'], lv, [0]);

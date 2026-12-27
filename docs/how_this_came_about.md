@@ -43,9 +43,9 @@ The functions in the part lists and the availability check (Mouser, December 202
 
 The maintainer scanned both sides and measured the outline. I rectified the scans to true scale from the board edges, built the KiCad project from the driver board's contact and hole positions, and placed the ICs, RT1 and placeholders for the passive parts from the scans. The maintainer corrected the IC positions and numbered the ICs, placed the diode matrices and the solder pads of the core plane wire ends, and found their silkscreen labels I0–I9 and S0–S9; I named the pads and nets after the labels.
 
-The solder side of the core board went through pcbscan like that of the driver board; the maintainer draws and corrects the tracks in KiCad. I split and named nets, continued the tracks of the left diode matrix from the maintainer's first row, wrote the check against the ten-bit structure (`tools/check_core_board.py`) and generated a schematic drawn by function from the copper. On the maintainer's idea it replaced the unwired parts list as `core_board.kicad_sch`.
+The solder side of the core board went through pcbscan like that of the driver board; the maintainer drew and corrected the tracks in KiCad. I split and named nets, continued the tracks of the left diode matrix from the maintainer's first row, wrote the check against the ten-bit structure (`tools/check_core_board.py`) and generated a schematic drawn by function from the copper. On the maintainer's idea it replaced the unwired parts list as `core_board.kicad_sch`.
 
-The maintainer is mapping the core plane wiring with continuity measurements and photo sketches. I tied the measured contacts to the driver board nets, read wire paths off the scan, drew a model of the whole plane from the maintainer's close-up photos (`tools/core_plane_figure.py`) and checked the measured resistances against it. I also picked and cropped the photos for the documentation.
+The maintainer mapped the core plane wiring with continuity measurements and photo sketches. I tied the measured contacts to the driver board nets, read wire paths off the scan, drew a model of the whole plane from the maintainer's close-up photos (`tools/core_plane_figure.py`) and checked the measured resistances against it. I also picked and cropped the photos for the documentation.
 
 The assumptions about the core board circuit are mine, based on how such memories were usually built.
 
@@ -56,3 +56,5 @@ The maintainer found several pages too complicated for a human reader and agreed
 ## Outside review
 
 In December 2026 the maintainer had Google's Gemini review the start page. It pushed for settling which of the I and S lines are sense; I then followed the copper in the maintainer's solder-side scan ([core plane wire ends](core_plane.md#wire-ends-and-pad-names)). It also found the start page overloaded, which is why this page is separate now.
+
+Later that month the maintainer noticed that the start page read as if only the driver board had been worked on, and asked for a review of the whole project from outside. A separate Claude agent read the pages and ran the checks. It had not followed our conversation, but I had told it what the maintainer had noticed. I compared its findings with the project before changing anything.

@@ -179,7 +179,7 @@ When each switch conducts. SN75325: drive lines, SN75453: inhibit lines and TR1.
 | `D:IC12.10` | A60 (Y_GRP3_SNK) | sink | `D:IC21.Q3@2 & D:IC21.Q4@2 & /WRITE_STROBE_N@1` |
 | `D:IC22.3, D:IC22.5` | TR1 | sink | `P1.3 & /READ_STROBE_N@1` |
 
-## Contacts that do not fit together yet
+## Contacts without a partner
 
 Contacts between the boards without a partner on the other side, or with inputs only.
 

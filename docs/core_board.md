@@ -4,7 +4,7 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-The core board holds the memory itself: the core plane with its 10 240 ferrite cores (*assumed*, counted on photos), and the electronics that read and write it. The [driver board](driver_board.md) sits on top of it and supplies the drive currents. Its tracks are traced, with no missing connection known; what is left is under [open points](#open). What the circuits are for is mostly a reading, not confirmed on the running board.
+The core board holds the memory itself: the core plane with its 10 240 ferrite cores (*assumed*, counted on photos), and the electronics that read and write it. The [driver board](driver_board.md) sits on its back and supplies the drive currents. Its tracks are traced, with no missing connection known; what is left is under [open points](#open). What the circuits are for is mostly interpretation (*assumed*), not confirmed on the running board.
 
 <img src="../photos/module_overview.jpg" width="700" alt="Core plane with the shield removed">
 
@@ -13,7 +13,7 @@ The core board holds the memory itself: the core plane with its 10 240 ferrite c
 ## What is on it
 
 ```mermaid
-flowchart LR
+flowchart TB
   DRV["Driver board<br>X and Y currents"] --> DIO["Diode matrices<br>CL-X00, CL-Y00"]
   DIO --> CORE["Core plane<br>10 fields of 32 × 32 cores"]
   DRV --> CORE
@@ -74,7 +74,7 @@ Much better than the driver board, but several diodes in the diode matrices are 
 
 ## Parts
 
-The markings were read off the parts by the maintainer, the functions are Claude's reading (*assumed*). The values of the resistors and capacitors are in the KiCad board, except for the large tantalum capacitors ([open](#open)); most were read off the parts, some measured, and which ones is not recorded. Values that set times or currents get checked separately. Availability: [parts availability](parts_availability.md).
+The markings were read off the parts by the maintainer, the functions are Claude's interpretation (*assumed*). The values of the resistors and capacitors are in the KiCad board, except for the large tantalum capacitors ([open](#open)); most were read off the parts, some measured, and which ones is not recorded. Values that set times or currents get checked separately. Availability: [parts availability](parts_availability.md).
 
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
@@ -99,9 +99,15 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | L1, L3 | green cylindrical body, the same colour bands on both: broad silver, grey, a faint greenish one, red, silver (Claude's reading of the scan, *assumed*; the faint band also seen by the maintainer) | inductor, probably 8.2 µH ±10 %, taking the faint band as gold = decimal point (*assumed*). In circuit at 1 kHz: L1 1 µH, 0.65 Ω; L3 7.1 µH, 0.716 Ω (*measured* by the maintainer); at 1 kHz the reactance is far below the resistance, so the inductances are only a rough check | L1 filters +5V for the sense amplifiers, L3 the supply of their threshold dividers from A69 (both *traced*) |
 | RN1–RN3 | "CGW", "RN55D", "1210F" (Claude's reading of the maintainer's photo of RN2, *assumed*; RN1 and RN3 not in the photo) | 4 (RN1) or 8 (RN2, RN3) standing metal film resistors on a common bus wire, 121 Ω ±1 % each (*assumed*, from the marking) | presumably the termination of the sense lines at the SN7524 inputs (*assumed*) |
 | L2 | silkscreen "L2"; green cylindrical body without colour bands | presumably a 0 Ω link, judged by the shape (the maintainer's assumption, not measured) | link from A32 to the negative supply of the five SN7524 (*traced*) |
-| CL-I1, CL-X_00, CL-Y_00 | three white wire links (names in KiCad: it needs a digit at the end, and reads CL-X00 as the diode array CL-X0, hence the underscore); silkscreen beside them "C?-I" (partly under the wire), "CL-X00", "CL-Y00" (Claude's reading of the scan, *assumed*) | wire links in series with the inhibit line of bit 8, the X wire at `WL32` and the Y wire at `WR32` (*traced*) | probably "current loop": places to clip a current probe around the inhibit, X and Y current (*assumed*). Leaving one out makes no useful variant: without CL-X_00 or CL-Y_00 the 32 words of X or Y address 0 are dead, without CL-I1 bit 8 can no longer be written to 0 (follows from the *traced* nets; that `WL32` belongs to X line 0 is *assumed*). They are not needed to cross other tracks either: only CL-Y_00 has any under it, two on the solder side (*traced*) |
-| J1–J20, J22 | — | via jumpers, ring 1.63 mm and drilled-out hole 0.8 mm (*measured* by the maintainer); in some the plating is drilled out, which separates the two sides (*read* by the maintainer): drilled J2, J4, J5, J7, J9, J11, J13, J15, J17, J19; plated J1, J3, J6, J8, J10, J12, J14, J16, J18, J20, J22 | J1–J20: one pair per bit, J1/J2 for bit 0, J3/J4 for bit 1 and so on up to J19/J20 for bit 9; only bits 4 and 5 (J11/J12, J9/J10) and bits 6 and 7 (J15/J16, J13/J14) are swapped. The pair decides whether the output gate of the bit gets Q or Q̄ of its flip-flop. In all ten bits Q̄ is connected (for bit 0 `REG0_N` through J1) and Q is drilled out (`REG0` at J2) (*traced*). The output gate inverts, so the word appears on the card edge as it stands in the register; the other way round it would come out inverted (from the *traced* gates). Presumably an option set at the factory (*assumed*). J22 joins the driver of bit 4 to its inhibit line (*traced*) |
+| CL-I1, CL-X_00, CL-Y_00 | three white wire links (names in KiCad: it needs a digit at the end, and reads CL-X00 as the diode array CL-X0, hence the underscore); silkscreen beside them "C?-I" (partly under the wire), "CL-X00", "CL-Y00" (Claude's reading of the scan, *assumed*) | wire links in series with the inhibit line of bit 8, the X wire at `WL32` and the Y wire at `WR32` (*traced*) | probably places to clip on a current probe (*assumed*), see [below](#wire-links-and-jumpers) |
+| J1–J20, J22 | — | via jumpers, ring 1.63 mm and drilled-out hole 0.8 mm (*measured* by the maintainer); in some the plating is drilled out, which separates the two sides (*read* by the maintainer): drilled J2, J4, J5, J7, J9, J11, J13, J15, J17, J19; plated J1, J3, J6, J8, J10, J12, J14, J16, J18, J20, J22 | J1–J20: a pair per bit that sets whether the data come out true or inverted (*traced*), see [below](#wire-links-and-jumpers). J22 joins the driver of bit 4 to its inhibit line (*traced*) |
 | — | three blue wires on the solder side under IC1 (*read* by the maintainer, 27 December 2026) | wire links, IC1 pin 1 to 13, 2 to 12 and 3 to 11; there is no etched track between these pins. In KiCad the maintainer drew them as tracks in place of the wires | with them two gates of IC1 work in parallel for the clear of the register, see [control logic](#control-logic); perhaps one gate was too weak for all ten flip-flops (*assumed*) |
+
+### Wire links and jumpers
+
+**White links CL-I1, CL-X_00, CL-Y_00:** "CL" probably stands for "current loop", a place to clip a current probe around the inhibit, X and Y current (*assumed*). Leaving one out makes no useful variant: without CL-X_00 or CL-Y_00 the 32 words of X or Y address 0 are dead, without CL-I1 bit 8 can no longer be written to 0 (follows from the *traced* nets; that `WL32` belongs to X line 0 is *assumed*). They are not needed to cross other tracks either: only CL-Y_00 has any under it, two on the solder side (*traced*).
+
+**Jumpers J1–J20:** J1/J2 belong to bit 0, J3/J4 to bit 1 and so on up to J19/J20 for bit 9; only bits 4 and 5 (J11/J12, J9/J10) and bits 6 and 7 (J15/J16, J13/J14) are swapped. Each pair decides whether the output gate of the bit gets Q or Q̄ of its flip-flop. In all ten bits Q̄ is connected (for bit 0 `REG0_N` through J1) and Q is drilled out (`REG0` at J2) (*traced*). The output gate inverts, so the word appears on the card edge as it stands in the register; the other way round it would come out inverted (from the *traced* gates). Presumably an option set at the factory (*assumed*).
 
 ### Part numbers
 
@@ -114,7 +120,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 
 ## Connections
 
-The core board carries the card-edge connector to the backplane, P1 in KiCad (Claude's choice, not printed on the board). The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
+The core board carries the card-edge connector to the backplane, P1 in KiCad (Claude's choice, not printed on the board). The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, 1.67 mm in a [second series](driver_board.md#contact-and-hole-geometry), pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
 
 ## Control logic
 
@@ -161,7 +167,7 @@ The SN75325 on the driver board only switch; the current follows from the drive 
 
 <div style="overflow-x:auto"><a href="schematics/core_board_supplies.svg"><img src="schematics/core_board_supplies.svg" alt="Schematic of the supplies and the drive voltage regulator" style="max-width:none"></a></div>
 
-The loop is closed in copper (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). The output is taken between J21 and R11 and goes to A73, so this regulator makes VCC2 for the drivers on the driver board (*traced*; part of the track runs hidden under R11). IC31 pin 5 (reference bypass) is not connected, as the maintainer confirmed on the board (26 December 2026). That is a normal way to use the LM300: the pin only takes an optional capacitor against noise. The data sheet gives the output noise for both cases, 0.005 % without and 0.002 % with 0.1 µF (typical), and its circuits with an external PNP transistor leave the pin open. C1 with 47 pF between pins 6 and 7 is the value of those circuits, too.
+The whole control loop can be followed on the board (*traced*): A68 feeds IC31 and, through R3, the emitter of Q2. IC31 pin 2 drives Q1 through R4, Q1 drives the base of Q2. From the collector of Q2 the way goes through J21 and R11 (both entered as 0 Ω in KiCad) to R9 with RT1 in parallel, then through R7 to the feedback input, IC31 pin 6; R8 and R6 go to GND, C1 sits between pins 6 and 7. RT1 is in the upper part of the divider: if it is an NTC, a warmer stack gives a lower voltage, the direction needed here (*assumed*). The output is taken between J21 and R11 and goes to A73, so this regulator makes VCC2 for the drivers on the driver board (*traced*; part of the track runs hidden under R11). IC31 pin 5 (reference bypass) is not connected, as the maintainer confirmed on the board (26 December 2026). That is a normal way to use the LM300: the pin only takes an optional capacitor against noise. The data sheet gives the output noise for both cases, 0.005 % without and 0.002 % with 0.1 µF (typical), and its circuits with an external PNP transistor leave the pin open. C1 with 47 pF between pins 6 and 7 is the value of those circuits, too.
 
 What the values give:
 
@@ -187,12 +193,14 @@ The project is `kicad/core_board/`, drawn from the component side. The tracks ar
 
 - **Tracks:** the solder side was converted from the scan with [pcbscan](https://github.com/mad-sol-dev/pcbscan) and corrected by hand. `tools/check_core_board.py` compares the copper with the regular structure of the ten data bits: all 262 links are drawn, none is open. The three straight tracks on the solder side under IC1 (pins 1 to 13, 2 to 12, 3 to 11) are not etched copper: the maintainer drew them in place of the blue wires. On the board the `CLK` track to IC1 pin 8 runs straight under the wires (Claude's reading of the scan, *assumed*); in KiCad it is led around these tracks.
 - **Schematic:** `core_board.kicad_sch`, drawn by function. It started as a draft generated by Claude from the copper and is not generated again: the maintainer edits it by hand, Claude changes it by script when asked to. Wires are joined in copper on the board (*traced*), except the three blue wires under IC1. No *assumed* links (dashed orange lines, graphics without a connection) are left. `tools/check_core_schematic.py` compares schematic and copper pin by pin, and the part types.
-- **Outline:** 152.71 × 152.54 mm, edge connector tab 123.4 × 10.15 mm (*measured* by the maintainer); the tab is centred on the outline (*assumed*).
+- **Outline:** 152.71 × 152.54 mm (an earlier measurement: 152.68 × 152.45 mm), edge connector tab 123.4 × 10.15 mm (*measured* by the maintainer); the tab is centred on the outline (*assumed*).
 - **Pins and holes:** A1–A73 and H1–H4 are taken over from the driver board, transposed because the two boards sit back to back.
 - **Scans:** both sides at 1200 dpi, kept locally because they are too large for the repository. The board lay on its pins and parts on the scanner glass, which shrinks it across the scan line and leaves it slightly trapezoidal; `tools/rectify_scan.py` maps a scan to true scale from the four board corners. The rectified solder side is embedded as reference image for [pcbscan](https://github.com/mad-sol-dev/pcbscan).
 - **ICs:** placed from the hole pattern in the scans, positions corrected and numbered by the maintainer.
 - **Resistors and capacitors:** placed from the scans, with the values the maintainer entered; positions and pitches are still to be checked. The maintainer marked 16 positions as not fitted, in KiCad as DNP: C7–C16 (one per inhibit line), C5, C22, C26, C33 and C37 (on the negative supply of the sense amplifiers, *traced*) and R10.
 - **Placed by the maintainer:** the diode matrices, IC31 (LM300), Q1 (2N1132, TO-39), Q2 (2N4919, TO-126), CR2 and the solder pads for the wire ends of the core plane.
-- **RT1:** placed by Claude on the two leads visible in the solder-side scan, a placeholder footprint with 2.5 mm pitch (*assumed*, position to be checked).
+- **RT1:** placed by Claude on the two leads visible in the solder-side scan, a placeholder footprint with the pitch of about 2.5 mm from the [parts table](#parts). The position is *assumed*, to be checked.
 - **Diode arrays:** the silkscreen reads CL-X00 at the left matrix and CL-Y00 at the right one (*read* by the maintainer). In KiCad CL-X0–CL-X7 are on the left, CL-X0 next to the core plane; CL-Y0–CL-Y3 in the upper and CL-Y4–CL-Y7 in the lower row on the right, each row counted from the core plane outwards. This numbering is Claude's choice, not printed on the board. The same two labels stand right beside two white wire links, which are CL-X_00 and CL-Y_00 in KiCad; the print probably means the links, as both sit in the wire of address 0 of their axis (*assumed*). In these pages CL-X00 and CL-Y00 stand for the matrices.
 - **Solder pads `WV1`–`WV16`:** the pads on the solder side below them are `WVB1`–`WVB16`, on the same nets.
+
+Next: [driver board: one cycle and findings](driver_board_findings.md).

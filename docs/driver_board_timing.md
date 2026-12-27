@@ -1,6 +1,6 @@
 # Driver board: timing in detail
 
-[← Findings and hypotheses](driver_board_findings.md)
+[← One cycle and findings](driver_board_findings.md)
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 

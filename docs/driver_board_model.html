@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Driver board function model</title>
+<title>Interactive model: one memory cycle of the driver board</title>
 <meta name="claude:search" content="Interactive function model of the driver board of an old core memory. Play one memory cycle or drag the time marker, choose address, cycle type and pulse widths, and watch in the block diagram which monoflops, delay lines and drivers are active and how the read and write currents run through the core plane. Plain instrument look with a time scale, similar to a logic analyser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -34,8 +34,9 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <header class="band top"><div class="wrap">
 <h1>Driver board, one memory cycle</h1>
-<p class="lede">With ten address bits the board selects one of 1024 cores and sends two currents in turn through the two wires that cross in that core: first the read current, then the write current in the opposite direction. Drag the time marker or press play.</p>
-<div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ve">assumed</span> a reading, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
+<p class="lede">With ten address bits the board selects one of 1024 words and sends two currents in turn through the two wires that cross in its cores: first the read current, then the write current in the opposite direction. The model shows one of the ten cores. Drag the time marker or press play.</p>
+<p class="sub"><a href="https://mad-sol-dev.github.io/umacore/docs/" style="color:inherit">Documentation</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/driver_board_findings.html" style="color:inherit">the same cycle in words</a></p>
+<div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ve">assumed</span> an interpretation, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
 <div class="legend"><span>Lines and boxes:</span><span><i class="sw" style="background:var(--rd)"></i>read path active</span><span><i class="sw" style="background:var(--wr)"></i>write path active</span><span><i class="sw" style="background:var(--ink)"></i>trigger, enable, clear active</span><span><i class="sw" style="background:var(--bad)"></i>conflict</span><span><i class="sw" style="background:var(--line)"></i>idle</span></div>
 <p class="sub" style="max-width:none">Every line drawn on the driver board stands for a traced connection; small gates in between (IC27, IC30, IC32D–F, IC35) are not drawn as blocks. The blocks on the core board are traced too, but not simulated.</p>
 </div></header>

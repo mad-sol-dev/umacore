@@ -4,9 +4,9 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-The module is a memory for 1024 words of 10 bits (*assumed* from the address lines and photos), made of magnetic cores that keep their content without power. It consists of two boards screwed together. The core board carries the cores, the electronics for the data and the card edge to the control. The driver board on top of it holds the address, makes the timing and switches the drive currents.
+The module is a memory for 1024 words of 10 bits (*assumed* from the address lines and photos), made of magnetic cores that keep their content without power. It consists of two boards screwed together. The core board carries the cores, the electronics for the data and the card edge to the control. The driver board on its back holds the address, makes the timing and switches the drive currents.
 
-The connections below are *traced*. What they are for is Claude's reading (*assumed*); the module has not been powered yet.
+The connections below are *traced*. What they are for is Claude's interpretation (*assumed*); the module has not been powered yet.
 
 ## Block diagram
 
@@ -43,6 +43,8 @@ flowchart TB
 ## What goes in and out
 
 The control puts a 10-bit address and a few control levels on the card edge and gives a start edge. The module runs the cycle by itself and reports that it is busy. Ten data lines go in, ten others come out. An address selects one X wire and one Y wire. Ten cores sit where they cross, one per bit.
+
+In these pages `P1.n` is contact n of the card edge, and an `A` with a number, such as A24, is one of the 73 contacts between the two boards. Names such as `CYCLE_START` are [ours](data/README.md#signal-names), not printed on the boards; `_N` at the end means active low.
 
 ## A read cycle
 
@@ -159,3 +161,5 @@ Open collector outputs without a pull-up on the module, switched on by `MODULE_S
 | P1.6, 12, 13, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 37, 38, 40, 42, 44, 46, 48, 50, 52, 58, 60, 62, 68, 70, 71, 72, 73, 74, 75, 76, 80, 82, 93 | none | No copper on the core board. | traced |
 
 The 73 contacts between the two boards are in the [connector summary](driver_board_circuit.md#connector-summary) and, with all names, in the [list of signal names](data/README.md#signal-names).
+
+Next: the [core board](core_board.md).

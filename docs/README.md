@@ -12,9 +12,9 @@ In this order, if you are new here:
 |---|---|
 | [The whole module](module.md) | both boards in one picture, what goes in and out, a read and a write cycle, table of the card edge |
 | [Core board](core_board.md) | how the core plane works, what is on the board, schematic, parts, control logic, temperature compensation |
-| [Driver board, findings and hypotheses](driver_board_findings.md) | one memory cycle in five steps, what else was found, open points |
+| [Driver board: one cycle and findings](driver_board_findings.md) | one memory cycle in five steps, what else was found, open points |
 | [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) | the same cycle animated; address, cycle type, contacts and pulse widths adjustable (from github.com: download [driver_board_model.html](driver_board_model.html) and open it in a browser) |
-| [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html) | the traced copper of both boards over their pictures; one net after another lights up, on both boards if it crosses, with its name, job and pins |
+| [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html) | each connection on pictures of both boards, one after another, with its name, job and pins (a "net" is everything joined by the same track) |
 
 ## To look up
 
@@ -36,11 +36,11 @@ The pages say where a statement comes from:
 
 - *measured*: by the maintainer, on the board
 - *traced*: from the KiCad project (board and schematic)
-- *read*: marking read off the part by the maintainer
+- *read*: seen by the maintainer on the part, the board or a photo, for example a marking
 - *calculated*: simulated from the netlist or worked out from part and data sheet values, not checked on the board
-- *assumed*: Claude's reading, not confirmed
+- *assumed*: an interpretation, not confirmed; Claude's unless it says otherwise
 
-## Scripts and figures
+## For maintenance: scripts and figures
 
 Schematics: `schematics/*.svg` are made by `tools/schematic_svg.py` from the two KiCad schematics; re-run it after a change to either.
 

@@ -4,15 +4,15 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-How the board works: [circuit structure](driver_board_circuit.md), [findings and hypotheses](driver_board_findings.md), [interactive model of one cycle](driver_board_model.html).
+How the board works: [circuit structure](driver_board_circuit.md), [one cycle and findings](driver_board_findings.md), [interactive model of one cycle](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html).
 
 ## Views
 
 <table>
 <tr>
-<td align="center" valign="top"><a href="../photos/driver_board_top_dirty.jpg"><img src="../photos/thumbs/driver_board_top_dirty.jpg" width="260"></a><br><sub>Component side, as found</sub></td>
-<td align="center" valign="top"><a href="../photos/driver_board_top_cleaned.jpg"><img src="../photos/thumbs/driver_board_top_cleaned.jpg" width="260"></a><br><sub>Component side after cleaning (compressed air, then isopropanol and a brush)</sub></td>
-<td align="center" valign="top"><a href="../scans/driver_board_bottom_4800px.jpg"><img src="../scans/driver_board_bottom_small.jpg" width="260"></a><br><sub>Solder side, flatbed scan (4800 px wide, 2.8 MB). Two blue wires, glued down like the rest of the factory work: IC25 pin 10 to IC33 pin 10, and IC28 pin 3 to IC30 pin 5.</sub></td>
+<td align="center" valign="top"><a href="../photos/driver_board_top_dirty.jpg"><img src="../photos/thumbs/driver_board_top_dirty.jpg" alt="Driver board, component side, as found" width="260"></a><br><sub>Component side, as found</sub></td>
+<td align="center" valign="top"><a href="../photos/driver_board_top_cleaned.jpg"><img src="../photos/thumbs/driver_board_top_cleaned.jpg" alt="Driver board, component side, after cleaning" width="260"></a><br><sub>Component side after cleaning (compressed air, then isopropanol and a brush)</sub></td>
+<td align="center" valign="top"><a href="../scans/driver_board_bottom_4800px.jpg"><img src="../scans/driver_board_bottom_small.jpg" alt="Driver board, solder side, with two blue wires" width="260"></a><br><sub>Solder side, flatbed scan (4800 px wide, 2.8 MB). Two blue wires, glued down like the rest of the factory work: IC25 pin 10 to IC33 pin 10, and IC28 pin 3 to IC30 pin 5.</sub></td>
 </tr>
 </table>
 
@@ -114,7 +114,7 @@ The driver board is plugged onto stiff, hammer-head shaped pins staked into the 
 
 The maintainer identified the contacts as **AMP MODU I female contact, vertical, TE 963846-1** (TE customer drawing 963846, rev. C, 2024; the outer dimensions match the parts on the board). The drawing gives a body of max. 2.4 × 3.2 mm and a minimum pitch of 3.18 mm between contacts.
 
-The pins on the core board measure about 0.84 × 1.65 mm (maintainer, caliper, tinned). That fits the AMPMODU MOD I posts of 0.79 × 1.57 mm.
+The pins on the core board measure about 0.84 × 1.65 mm (maintainer, caliper, tinned; 1.67 mm in the series [below](#contact-and-hole-geometry)). That fits the AMPMODU MOD I posts of 0.79 × 1.57 mm.
 
 Availability (December 2026, checked by the maintainer): the 963846-1 is still listed, but only in bulk, minimum order 24 000 pieces at about 0.21 € each. Broker listings exist (integrated-circuit.com, ariat-tech.de), stock not confirmed. Taking the contacts out of the original board would work too, but means desoldering on the original (see [Desoldering](#desoldering)).
 
@@ -157,7 +157,7 @@ Measured by the maintainer with a caliper, all values outside edge to outside ed
 | Left row A1–A35 | 134.25 mm | 133.41 mm |
 | Right row A36–A73 | 134.20 mm | 133.36 mm |
 | Across the rows | 146.48 (A1–A36), 146.50 (A35–A73), up to 146.76 further in | about 144.8 mm |
-| Board outline, core board | 152.68 × 152.45 mm | |
+| Board outline, core board | 152.68 × 152.45 mm (a second measurement, used in KiCad: 152.71 × 152.54 mm) | |
 | Board outline, driver board | 152.30 × 152.46 mm | |
 
 Block structure: left row 35 contacts in blocks of 5, 2, 3, 6, 3, 3, 5, 8 (from A1); right row 38 contacts in blocks of 24 and 14 (from A36). The block positions in the left row come from measurements on the driver board's sockets, not on the core board pins, and are less certain.
@@ -194,11 +194,11 @@ Before a replica is ordered, the contact pattern is checked on a printed or mill
 
 ## Replica
 
-The driver board will be replicated. The original probably still works, but its component side is corroded and taking out CR17 already lifted a track. The KiCad layout is kept clean for that, with the wires, added tracks and cuts of the original worked in. The first schematic was generated from that layout; since then the maintainer edits it by hand, and Claude changes it by script when asked to ([circuit](driver_board_circuit.md#schematics)).
+The driver board will be replicated. The original probably still works, but its component side is corroded and taking out CR17 already lifted a track. The KiCad layout is kept clean for that, with the wires, added tracks and cuts of the original worked in.
 
-If it is replicated, it should be 1:1 and not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Spring contacts](#spring-contacts)).
+The replica is to be 1:1, not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Spring contacts](#spring-contacts)).
 
-The original board stays as it is. Old-stock parts for it are being bought ([parts sourcing](parts_sourcing.md)); whether some of the original ICs move over is open.
+The original board stays as it is. Old-stock parts for the replica are being bought ([parts sourcing](parts_sourcing.md)); whether some of the original ICs move over is open.
 
 ### Desoldering
 

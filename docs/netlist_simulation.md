@@ -4,7 +4,9 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) explains one memory cycle, but its logic is written by hand: each signal is a formula, the pulse widths are sliders in ns, and every gate has the same delay. A check compares its connections with the schematic; how the parts behave is not checked. The maintainer asked for a simulation that does not skip over parts, takes real component values, and is easy to verify.
+This page describes a simulation of one memory cycle of the driver board, built from the traced connections and the data sheets.
+
+The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) explains the same cycle, but its logic is written by hand: each signal is a formula, the pulse widths are sliders in ns, and every gate has the same delay. A check compares its connections with the schematic; how the parts behave is not checked. The maintainer asked for a simulation that does not skip over parts, takes real component values, and is easy to verify.
 
 The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) (from github.com, download [sim_probe.html](sim_probe.html) and open it in a browser) runs one full cycle of the driver board. All 36 ICs are simulated. The only things set by hand are the levels at the contacts and the supply voltages.
 
@@ -38,7 +40,7 @@ Transistors inside the ICs, wiring delays, the real load of each output and the 
 | clear of IC34 | 946 | 1217 |
 | address free again, end of the cycle | 977 | 1266 |
 
-- **It closes by itself.** The window of IC34 ends by the clear from the end of delay line 3, long before its own pulse would (about 1.9 µs). This was a hypothesis so far; in the simulation it follows from the connections.
+- **It closes by itself.** The window of IC34 ends by the clear from the end of delay line 3, long before its own pulse would (about 1.9 µs). In the simulation this follows from the connections; on the board it is not checked.
 - **Both read currents together:** the switches of both axes conduct together for 165 ns, with maximum delays only for 79 ns. A core needs both currents to switch, so this is the time that counts for reading.
 - **Every address selects one path:** seen from the driver board, all 32 combinations on each axis switch exactly one path for reading and one for writing, through the same line in opposite directions. Whether each path reaches a drive wire is decided on the core board, which is not part of this simulation.
 - **The clear pulse is short:** about 41 ns at IC34 pin 5, where the data sheet asks for at least 40 ns. The figure depends on the switching level of IC35, *assumed* 1.5 V.
@@ -74,14 +76,14 @@ With the original wiring put back in a copy of the netlist:
 
 The maintainer's question was whether the two boards can be put together so that the function of the module follows by itself, instead of being written down by hand. For the logic they can: `tools/module_equations.js` joins the schematics of both boards at the contacts A1–A73, replaces each gate by its function from the same part library as the simulation page, and works backwards from every point where the gates end. The result is [what follows from joining the two boards](module_equations.md), one equation per point, with nothing selected by hand. That page is a generated check record, not one to read through.
 
-The equations follow from *traced* connections. What they mean is *assumed*:
+The equations follow from *traced* connections. What they mean is *assumed*. In them `D:` is the driver board and `C:` the core board, `/` means NOT, and `@4` means four gates earlier.
 
 - **Read data is only there during the cycle.** The clear of the register is `D:IC34.Q@4 OR P1.11 OR P1.64`, active low. For a read P1.64 and P1.11 are low, so only the cycle window of IC34 keeps the clear off. About three gates after P1.67 has risen at the end of the cycle, the register is cleared again. No schematic shows this alone: the window is made on the driver board, the gate sits on the core board. The clear reaches all ten bits (*measured* and *traced*, [control logic](core_board.md#control-logic)).
 - **The strobe of the sense amplifiers** is `/C:IC5.Q@2 & C:IC5.Q@8`: a pulse of about six gates that starts when the pulse of IC5 on the core board ends. With R12 and R13 measured the strobe comes about 295 to 355 ns after the start edge, inside the time in which both read currents flow (229 to 395 ns, all *calculated*, see [control logic](core_board.md#control-logic)).
 - **Inhibit** has the same equation for every bit: on where the register holds a 0, from three gates after the IC36 pulse starts until ten gates after it ends. The write switches on the write strobe conduct from seven gates after the start until three after the end. So the inhibit current surrounds the write current whatever the pulse width is, as long as the gates are about equally fast.
 - **P1.3 puts the word on the card edge.** All ten output gates get A1, which is P1.3 behind two inverters. The same signal has to be high for the cycle to start and for both strobes, so P1.3 looks like a module select (*assumed*).
 - **P1.66** is `NOT(/D:IC18.Q@1 & D:IC18.Q@7)`: low for about six gates after the pulse of IC18 on the driver board has ended, perhaps "data valid".
-- **What is missing** falls out as well: no contact is left with inputs but no source. A70 was the last one, it is P1.64 behind two inverters of the core board. A17, A18 and the cycle start A24 come straight from the card edge, P1.47, P1.49 and P1.69, and the inhibit gate A12 goes out on P1.31 as well.
+- **No signal without a source:** no contact is left that feeds inputs but gets its signal from nowhere. A70 is P1.64 behind two inverters of the core board. A17, A18 and the cycle start A24 come straight from the card edge, P1.47, P1.49 and P1.69, and the inhibit gate A12 goes out on P1.31 as well.
 
 This is a derivation, not a proof that the module works: a connection drawn wrong gives a correctly derived wrong equation, and time is only counted in gates.
 
@@ -148,4 +150,4 @@ A git hook (`.githooks/pre-commit`) does this by itself at every commit that tou
 
 ## Why not Verilog
 
-The maintainer suggested a hardware description language such as Verilog. It would suit the gates. The pulse widths, however, come from resistors and capacitors, which plain Verilog would take as fixed times, and changing a value in the browser would not be possible. As I understood it, being able to see the effect of a value mattered most, so the page has its own small simulator in JavaScript.
+The maintainer suggested a hardware description language such as Verilog. It would suit the gates. The pulse widths, however, come from resistors and capacitors, which plain Verilog would take as fixed times, and changing a value in the browser would not be possible. Being able to see the effect of a value mattered most (as Claude understood it), so the page has its own small simulator in JavaScript.
