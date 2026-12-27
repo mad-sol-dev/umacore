@@ -34,7 +34,7 @@ Click an image for the full-size version.
 | Ink stamp, solder side | octagon with FTI, R, I, 4, MECH, LOT ACCEPT; an inspection stamp, *assumed* from the words (same photo) |
 | Printed | 190-1337-00 REV 00P, HK1267, 185-0327-01 REV (letter not legible), numbers *read* by the maintainer (27 December 2026) (`photos/driver_board_top_cleaned.jpg`) |
 
-Logo, UCI mark, stamp and numbers are drawn on the KiCad board as well. The logo and the marks are redrawn, not traced; their footprints are in `kicad/driver_board/umacore.pretty/`. The stamp is there at its original size too, for printing and mirrored for making a rubber stamp: [`kicad/stamp/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad/stamp).
+Logo, UCI mark, stamp and numbers are drawn on the KiCad board as well. The logo and the marks are redrawn, not traced; their footprints are in `kicad/driver_board/umacore.pretty/`. The stamp and the one of the [core board](core_board.md#part-numbers), with a 5 instead of the 4, are there at their original size too, for printing and mirrored for making a rubber stamp: [`kicad/stamp/`](https://github.com/mad-sol-dev/umacore/tree/main/kicad/stamp).
 
 ## Condition
 
@@ -57,7 +57,7 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | IC33 | none left | 7411, triple 3-input AND, identified by the maintainer from the circuit; 7411, 74H11 or 74LS11 open, see [findings](driver_board_findings.md#open-points) | enables the strobes, sets the start of the write strobe |
 | IC27, IC30 | 74H00, 9H00 | 74H00, quad NAND | trigger and tap logic |
 | IC28 | SN7437N | quad NAND buffer | driver strobes, latch enable |
-| IC29 | SN74H50N | expandable AND-OR-invert | selects what starts IC36 |
+| IC29 | SN74H50N | expandable AND-OR-invert | one gate selects what starts IC36, the other ends the cycle |
 | IC22 | SN75453BP | dual peripheral driver | drives TR1 (→ A32, the negative supply of the sense amplifiers on the core board, *traced*) |
 | CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
 | CR17 | not read | Zener diode; *measured* taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown | VCC_TIM to GND; with R13 *assumed* a shunt regulator |

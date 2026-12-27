@@ -148,7 +148,7 @@ To check once the board can be powered: IC28 pin 11 on the scope during a cycle,
 
 ## The second factory change at IC34/IC30
 
-*Measured:* the track from IC34 pin 6 (Q̄) is cut, and a second blue wire, glued down like the first, runs from IC28 pin 3 to IC30 pin 5. The maintainer takes both wires for changes made by the manufacturer, not for repairs in the field; the core board has similar ones.
+*Measured:* the track from IC34 pin 6 (Q̄) is cut, and a second blue wire, glued down like the first, runs from IC28 pin 3 to IC30 pin 5. The maintainer takes both wires for changes made by the manufacturer, not for repairs in the field; the core board has three blue wires too, under [IC1](core_board.md#parts).
 
 *Traced:* IC34 Q̄ now drives nothing. IC28 pin 3 is NOT(IC34 Q) from IC28A, the latch enable; through the wire it also reaches IC30 pin 5, the input of IC30B that forms A25 = A5 OR IC34 Q. Both IC30 gates therefore take IC34 Q through IC28A.
 

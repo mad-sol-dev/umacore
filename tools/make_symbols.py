@@ -18,7 +18,7 @@ Core board parts, where the pin functions come from:
   2N4919    onsemi data sheet 2N4918/D, case 77, style 1: E C B
   2N1132    Central Semiconductor data sheet of the sister type 2N1131, TO-39:
             E B C; no 2N1132 data sheet seen
-The wiring traced on the core board so far fits these pinouts.
+The wiring traced on the core board fits these pinouts.
 
 The schematics are drawn by function, so some parts are also there split into
 units: SN75325 and SN7450 on the driver board; SN7524, SN75453, R_Array_?_Units and
