@@ -104,7 +104,7 @@ Resistors, state of 20 December 2026. "In circuit" says how a value can be check
 
 No sense amplifiers and no inhibit drivers on this board; both are on the core board (see [core board](core_board.md)).
 
-IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R22, R24, R29, R30, R33, C16 and C25 are measured or read; C21, C23, C24 are taken as 100 pF like C25, same type and marking (see the resistor table above and [timing in detail](driver_board_timing.md)).
+IC18, IC31 and IC36 carry no legible type, only "73", probably the date code (1973). Their wiring fits a 74121 pin for pin, with the timing resistor and capacitor on pins 10/11 and Rint (pin 9) open, so they are entered as 74121. Of their timing parts R22, R24, R29, R30, R33 and C16 are measured or read; C21 and C24 are taken as 100 pF like C25, same type and marking (see the resistor table above and [timing in detail](driver_board_timing.md)).
 
 ## Connections to the core board
 

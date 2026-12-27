@@ -4,7 +4,7 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-Based on the KiCad board and schematic (`kicad/driver_board/`, state of 22 December 2026). Both sides are traced; open points are listed at the end. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
+Based on the KiCad board and schematic (`kicad/driver_board/`, state of 27 December 2026). Both sides are traced; open points are listed at the end. How the parts work together in time is in [Findings and hypotheses](driver_board_findings.md), and an interactive model of one cycle in [driver_board_model.html](driver_board_model.html).
 
 Pin functions: SN75325 from the TI Memory Interface Data Book 1977, p. 198. TTL parts from the standard TI pinouts; every IC's supply pins land on the supply nets listed below, which confirms the pin assignments.
 
@@ -145,7 +145,7 @@ The contact order is regular: X_LINE0…7 on A51 down to A44, Y_LINE0…7 on A59
 
 State of 27 December 2026: board and schematic agree net for net, the board check (`tools/board_nets.py`) finds no shorts and no split nets. It reports four loose track ends, none of them a missing connection: both sides of the first factory cut (IC26 pin 10), the far end of the second one (net `LATCH_EN`), and a piece without a net near C11, by its shape the drawn arrow for the soldering direction (*assumed*, see [part numbers](driver_board.md#part-numbers)).
 
-1. Values: IC33 has no marking left, its series (7411, 74H11, 74LS11) is open. Every part has a value in KiCad. C5 is entered as 33u from its marking (CS13BC336K) but measures 22.59 µF. Schematic and board carry the same values (22 December 2026). C21, C23, C24 are not measured and taken as 100 pF like C25, same type and marking; see [driver board, parts](driver_board.md#parts).
+1. Values: IC33 has no marking left, its series (7411, 74H11, 74LS11) is open. Every part has a value in KiCad. C5 is entered as 33u from its marking (CS13BC336K) but measures 22.59 µF. Schematic and board carry the same values (27 December 2026). C21, C23, C24 are not measured and taken as 100 pF like C25, same type and marking; see [driver board, parts](driver_board.md#parts).
 
 ## Schematics
 

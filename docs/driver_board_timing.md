@@ -4,7 +4,7 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-The reasoning and the measurements behind the [short description of one cycle](driver_board_findings.md#one-memory-cycle). *Traced* refers to the state of 22 December 2026. Times are counted in stages, one gate or inverter each, about 10 ns.
+The reasoning and the measurements behind the [short description of one cycle](driver_board_findings.md#one-memory-cycle). *Traced* refers to the state of 27 December 2026. Times are counted in stages, one gate or inverter each, about 10 ns.
 
 - [Strobes](#strobes-which-monoflop-switches-which-current): how the cycle follows from the logic
 - [Inputs and outputs](#inputs-and-outputs-of-the-timing): what each contact does
