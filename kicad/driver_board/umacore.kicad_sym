@@ -12049,6 +12049,464 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "SN7450"
+		(pin_names
+			(offset 0.508)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "IC"
+			(at 0 7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN7450"
+			(at 0 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual 2-wide 2-input AND-OR-invert, one expandable"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SN7450_1_1"
+			(polyline
+				(pts
+					(xy -10.16 1.27) (xy -6.35 1.27) (xy -5.364 1.4) (xy -4.445 1.78) (xy -3.656 2.386) (xy -3.05 3.175) (xy -2.67 4.094) (xy -2.54 5.08) (xy -2.67 6.066) (xy -3.05 6.985) (xy -3.656 7.774) (xy -4.445 8.38) (xy -5.364 8.76) (xy -6.35 8.89) (xy -10.16 8.89) (xy -10.16 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.16 -8.89) (xy -6.35 -8.89) (xy -5.364 -8.76) (xy -4.445 -8.38) (xy -3.656 -7.774) (xy -3.05 -6.985) (xy -2.67 -6.066) (xy -2.54 -5.08) (xy -2.67 -4.094) (xy -3.05 -3.175) (xy -3.656 -2.386) (xy -4.445 -1.78) (xy -5.364 -1.4) (xy -6.35 -1.27) (xy -10.16 -1.27) (xy -10.16 -8.89)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.273 -3.807) (xy 1.636 -3.236) (xy 1.94 -2.631) (xy 2.179 -1.998) (xy 2.352 -1.344) (xy 2.456 -0.676) (xy 2.491 0) (xy 2.456 0.676) (xy 2.352 1.344) (xy 2.179 1.998) (xy 1.94 2.631) (xy 1.636 3.236) (xy 1.273 3.807) (xy 4.468 3.81) (xy 5.045 3.784) (xy 5.612 3.706) (xy 6.16 3.576) (xy 6.679 3.396) (xy 7.16 3.166) (xy 7.595 2.887) (xy 7.976 2.561) (xy 8.298 2.188) (xy 8.553 1.767) (xy 8.739 1.292) (xy 8.852 0.747) (xy 8.89 0) (xy 8.852 -0.747) (xy 8.739 -1.292) (xy 8.553 -1.767) (xy 8.298 -2.188) (xy 7.976 -2.561) (xy 7.595 -2.887) (xy 7.16 -3.166) (xy 6.679 -3.396) (xy 6.16 -3.576) (xy 5.612 -3.706) (xy 5.045 -3.784) (xy 4.468 -3.81) (xy 1.273 -3.807)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 5.08) (xy 0 5.08) (xy 0 2.032) (xy 2.168 2.032)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -5.08) (xy 0 -5.08) (xy 0 -2.032) (xy 2.168 -2.032)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin input line
+				(at -15.24 7.62 0)
+				(length 5.08)
+				(name "1A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 5.08)
+				(name "1B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -2.54 0)
+				(length 5.08)
+				(name "1C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -7.62 0)
+				(length 5.08)
+				(name "1D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output inverted
+				(at 15.24 0 180)
+				(length 6.35)
+				(name "1Y"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -10.16 90)
+				(length 6.604)
+				(name "1X"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -10.16 90)
+				(length 6.35)
+				(name "~{1X}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "SN7450_2_1"
+			(polyline
+				(pts
+					(xy -10.16 1.27) (xy -6.35 1.27) (xy -5.364 1.4) (xy -4.445 1.78) (xy -3.656 2.386) (xy -3.05 3.175) (xy -2.67 4.094) (xy -2.54 5.08) (xy -2.67 6.066) (xy -3.05 6.985) (xy -3.656 7.774) (xy -4.445 8.38) (xy -5.364 8.76) (xy -6.35 8.89) (xy -10.16 8.89) (xy -10.16 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.16 -8.89) (xy -6.35 -8.89) (xy -5.364 -8.76) (xy -4.445 -8.38) (xy -3.656 -7.774) (xy -3.05 -6.985) (xy -2.67 -6.066) (xy -2.54 -5.08) (xy -2.67 -4.094) (xy -3.05 -3.175) (xy -3.656 -2.386) (xy -4.445 -1.78) (xy -5.364 -1.4) (xy -6.35 -1.27) (xy -10.16 -1.27) (xy -10.16 -8.89)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.273 -3.807) (xy 1.636 -3.236) (xy 1.94 -2.631) (xy 2.179 -1.998) (xy 2.352 -1.344) (xy 2.456 -0.676) (xy 2.491 0) (xy 2.456 0.676) (xy 2.352 1.344) (xy 2.179 1.998) (xy 1.94 2.631) (xy 1.636 3.236) (xy 1.273 3.807) (xy 4.468 3.81) (xy 5.045 3.784) (xy 5.612 3.706) (xy 6.16 3.576) (xy 6.679 3.396) (xy 7.16 3.166) (xy 7.595 2.887) (xy 7.976 2.561) (xy 8.298 2.188) (xy 8.553 1.767) (xy 8.739 1.292) (xy 8.852 0.747) (xy 8.89 0) (xy 8.852 -0.747) (xy 8.739 -1.292) (xy 8.553 -1.767) (xy 8.298 -2.188) (xy 7.976 -2.561) (xy 7.595 -2.887) (xy 7.16 -3.166) (xy 6.679 -3.396) (xy 6.16 -3.576) (xy 5.612 -3.706) (xy 5.045 -3.784) (xy 4.468 -3.81) (xy 1.273 -3.807)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 5.08) (xy 0 5.08) (xy 0 2.032) (xy 2.168 2.032)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -5.08) (xy 0 -5.08) (xy 0 -2.032) (xy 2.168 -2.032)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin input line
+				(at -15.24 7.62 0)
+				(length 5.08)
+				(name "2A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 5.08)
+				(name "2B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -2.54 0)
+				(length 5.08)
+				(name "2C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -7.62 0)
+				(length 5.08)
+				(name "2D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output inverted
+				(at 15.24 0 180)
+				(length 6.35)
+				(name "2Y"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "SN7450_3_1"
+			(rectangle
+				(start -5.08 5.08)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(text "VCC"
+				(at 0 3.302 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "GND"
+				(at 0 -3.302 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 12.7 270)
+				(length 7.62)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -12.7 90)
+				(length 7.62)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(symbol "SN7524"
 		(pin_names
 			(offset 0.508)

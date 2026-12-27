@@ -31,7 +31,7 @@ The maintainer identified the contacts from the TE drawing and measured contacts
 
 The maintainer read the part markings and measured in circuit (drive resistor pairs, timing resistors, CR17), then took out capacitors, R13, R33, CR17 and TR1 and measured those, TR1 also with a function generator and oscilloscope. The maintainer identified IC33 as a 7411 from the circuit; I identified IC18, IC31 and IC36 as 74121 from their wiring.
 
-From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis) and read the winding sense and saturation of TR1 off the maintainer's screen photos. I drew the timing sketches and wrote the interactive model, with a script that checks every connection the model relies on against the schematic netlist.
+From the netlist I worked out the timing (delay lines, strobes, the cycle hypothesis) and read the winding sense and saturation of TR1 off the maintainer's screen photos. I drew the timing sketches and wrote the interactive model, with a script that checks every connection the model relies on against the schematic netlist. At the maintainer's request I redrew the driver board schematic by function, first the address path, then the maintainer's own early layout of the timing.
 
 The maintainer asked for a stricter simulation with real component values that is easy to verify, and found the TI data book with the missing delays. I wrote the [simulation from the netlist](netlist_simulation.md), its models and its checks, first for one part of the board and then, at the maintainer's suggestion, for a full cycle.
 

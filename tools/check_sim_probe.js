@@ -35,7 +35,7 @@ function expect(what, got, want) {
   const f = x => typeof x === 'number' ? +x.toFixed(2) : x;
   console.log(`${ok ? 'OK  ' : 'FAIL'} ${what}: ${f(got)}${ok ? '' : ` (expected ${f(want)})`}`);
 }
-const Q34 = 'Net-(IC34-Pad8)', Q31 = '/Net-(IC28-Pad5)', Q36 = 'Net-(IC33-Pad11)', TRIG36 = '/Net-(IC29-Pad6)', END = '/Net-(IC34-Pad6)', CLR = 'Net-(IC34-Pad5)';
+const Q34 = 'CYCLE_BUSY', Q31 = 'READ_PULSE', Q36 = 'WRITE_PULSE', TRIG36 = 'WRITE_START_N', END = 'DL3_TAP12', CLR = 'CYCLE_CLR_N';
 
 /* ---- what is found in the netlist */
 let r = run();
@@ -45,7 +45,7 @@ expect('ICs simulated', Object.values(r.C.parts).filter(p => p.kind === 'IC').le
 expect('parts left out without a reason', (r.C.audit.get('left out, no reason on file') || []).join(' '), '');
 expect('nets with two drivers', [...r.C.nets.values()].filter(n => n.drv.length > 1).length, 0);
 expect('inputs', r.C.stims.map(s => s.ref).join(' '), 'A4 A5 A6 A9 A10 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A24 A70');
-expect('IC33 pin 2, volts', r.C.nets.get('/Net-(C25-Pad2)').volt, 5 * 390 / (330 + 390));
+expect('IC33 pin 2, volts', r.C.nets.get('SUPPLY_SENSE').volt, 5 * 390 / (330 + 390));
 
 /* ---- one full cycle, typical delays. Start edge on A24 at 100 ns. */
 const tw31 = Math.LN2 * (3000 + 1240) * 100e-12 * 1e9;        // ln 2 * (R22 + R24) * C21, values as in KiCad
@@ -70,14 +70,14 @@ const q = s11 + 6.2 + 45;                                     // IC36, 74121 A->
 expect('IC36 Q rises', r.t(Q36, 1), q);
 expect('IC36 pulse width', r.t(Q36, 0) - r.t(Q36, 1), tw36);
 const tap = q + 2 * two;
-expect('tap, stage 4, rises', r.t('/DL3_TAP4', 1), tap);
+expect('tap, stage 4, rises', r.t('DL3_TAP4', 1), tap);
 expect('WRITE_STROBE_N falls', r.t('WRITE_STROBE_N', 0), tap + 27 + 8);                         // IC33, 7411 tPLH 27 max; IC28D, 7437 tPHL 8
 expect('WRITE_STROBE_N rises', r.t('WRITE_STROBE_N', 1), q + tw36 + 19 + 13);                   // 7411 tPHL 19 max, 7437 tPLH 13
 expect('write switches on, X', r.t('write:X', 1), tap + 27 + 8 + 35);
 expect('write switches off, Y', r.t('write:Y', 0), q + tw36 + 19 + 13 + 20);
 expect('delay line 3, stage 12 rises', r.t(END, 1), q + 5 * two + 8 + 6);           // stage 12 is a 74H04, tPLH 6
 const y = q + tw36 + 6 * 12 + 5 * 8 + 6.5 + 6.8;              // stage 12 falls, IC29 pin 8 rises: 74H50 tPLH 6.8
-expect('IC29 pin 8 rises', r.t('/Net-(R23-Pad2)', 1), y);
+expect('IC29 pin 8 rises', r.t('CYCLE_END', 1), y);
 expect('clear falls', r.t(CLR, 0), y + 6.5);                  // IC35C, 74H04 tPHL 6.5
 expect('IC34 Q falls', r.t(Q34, 0), y + 6.5 + 18);            // 74122 clear->Q 18
 expect('address free again', r.t('LATCH_EN', 1), y + 6.5 + 18 + 13);
@@ -129,8 +129,8 @@ for (let a = 0; a < 32; a++) {
 expect('addresses without exactly one read and one write path on their line and group', wrong.join(' '), '');
 expect('different paths per axis', `${seen.X.size} ${seen.Y.size}`, '32 32');
 m = run({A13:'L 10:H'});                         // latch open: 7475 D->Q 16; 7442 output 0 needs the input low (2 levels), output 1 high (3 levels)
-expect('address before the start: decoder output 0 goes off', m.t('/X_LINE0_SEL_N', 1), 10 + 16 + 10);
-expect('address before the start: decoder output 1 goes on', m.t('/X_LINE1_SEL_N', 0), 10 + 16 + 17);
+expect('address before the start: decoder output 0 goes off', m.t('X_LINE0_SEL_N', 1), 10 + 16 + 10);
+expect('address before the start: decoder output 1 goes on', m.t('X_LINE1_SEL_N', 0), 10 + 16 + 17);
 m = run({A13:'L 400:H 900:L', A22:'L 300:H'});
 expect('address changed during the cycle: still one path per axis and direction', m.paths.length, 4);
 m = run({A13:'L 115:H'});
@@ -141,7 +141,7 @@ m = run({}, S => { S.model.IC33 = '74H11'; });
 expect('IC33 as 74H11: WRITE_STROBE_N falls', m.t('WRITE_STROBE_N', 0), tap + 7.6 + 8);
 expect('IC33 as 74H11: WRITE_STROBE_N rises', m.t('WRITE_STROBE_N', 1), q + tw36 + 8.8 + 13);
 m = run({}, S => { S.sup['+5V'] = 3.5; });
-expect('+5V at 3.5 V: IC33 pin 2 undefined', m.C.nets.get('/Net-(C25-Pad2)').v, 'X');
+expect('+5V at 3.5 V: IC33 pin 2 undefined', m.C.nets.get('SUPPLY_SENSE').v, 'X');
 expect('+5V at 3.5 V: no valid WRITE_STROBE_N', m.t('WRITE_STROBE_N', 0), null);
 m = run({}, S => { S.res.R27 = 60; });
 expect('R27 at 60 ohm: clear pulse too short is reported', m.broken.join(), 'IC34: clear pulse long enough');

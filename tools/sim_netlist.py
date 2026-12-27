@@ -5,7 +5,8 @@ sim_netlist.py - export the netlist of the driver board for the simulation page.
 Reads kicad/driver_board/driver_board.kicad_pcb (the traced board is the reference, not the
 schematic) and writes every footprint with its value and the net of each pad as
 JSON. The simulation page (docs/sim_probe.html) builds its circuit from this
-file only; it holds no wiring of its own.
+file only; it holds no wiring of its own. The "/" that KiCad puts in front of a local
+label is left out, so the page does not depend on how a net is labelled in the schematic.
 
 Two checks run on the way, using the copper geometry from board_nets.py:
   - a copper group that carries pads with different net names (short or naming error)
@@ -50,6 +51,10 @@ def main():
 
     raw = open(args.board, "rb").read()
     pads, items, footprints = load_board(args.board)
+    names = {p.net for p in pads if p.net}
+    double = sorted(n for n in names if n.startswith("/") and n[1:] in names)
+    if double:
+        sys.exit(f"local and global net of the same name: {', '.join(double)}")
     dsu, _grid = build_groups(items)
     index = {id(it): i for i, it in enumerate(items)}
 
@@ -62,7 +67,7 @@ def main():
     for p in pads:
         part = parts.setdefault(p.ref, {"value": p.value, "pads": {}})
         part["fp"] = p.fpid
-        net = p.net or ""
+        net = (p.net or "").removeprefix("/")      # the "/" of a local label is not part of the name
         part["pads"][p.num] = net
         g = dsu.find(index[id(p)])
         if net:

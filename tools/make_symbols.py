@@ -21,13 +21,14 @@ Core board parts, where the pin functions come from:
 The wiring traced on the core board so far fits these pinouts.
 
 The schematics are drawn by function, so some parts are also there split into
-units: SN75325 on the driver board; SN7524, SN75453, R_Array_?_Units and
+units: SN75325 and SN7450 on the driver board; SN7524, SN75453, R_Array_?_Units and
 CARD_EDGE_96_Units on the core board. The block symbols of the same parts stay.
 
 Usage: python3 make_symbols.py [out.kicad_sym]
 
 Written with Claude (Anthropic).
 """
+import math
 import sys
 
 P = 2.54
@@ -256,6 +257,39 @@ def sn75453_units():
     return multi("SN75453", "IC", desc, fp, [gate(2, 1, 3), gate(6, 7, 5), supply])
 
 
+def sn7450_units():
+    """Two AND-OR-invert gates, the first with its expander pins, and the supply pins."""
+    def bow(cx, cy, rad, a0, a1, n=12):
+        return [(round(cx + rad * math.cos(math.radians(a0 + (a1 - a0) * i / n)), 3),
+                 round(cy + rad * math.sin(math.radians(a0 + (a1 - a0) * i / n)), 3)) for i in range(n + 1)]
+
+    def and_shape(y):
+        edge = [(-10.16, y - 3.81)] + bow(-6.35, y, 3.81, -90, 90) + [(-10.16, y + 3.81)]
+        return poly(edge + edge[:1], "background")
+
+    def or_shape():                                   # back edge and the two sides meet in the tip at 8.89, 0
+        angles = [math.pi / 2 * i / 12 for i in range(13)]
+        up = [(round(4.468 + 4.422 * math.sin(t), 3), round(abs(3.81 * math.cos(t) ** 0.8), 3)) for t in angles]
+        back = bow(-4.064, 0, 6.555, -35.5, 35.5)
+        edge = back + up + [(x, -y) for x, y in reversed(up[:-1])]
+        return poly(edge + edge[:1], "background")
+
+    def gate(a, b, c, d, y, expander=""):
+        body = (and_shape(5.08) + and_shape(-5.08) + or_shape()
+                + poly([(-2.54, 5.08), (0, 5.08), (0, 2.032), (2.168, 2.032)])
+                + poly([(-2.54, -5.08), (0, -5.08), (0, -2.032), (2.168, -2.032)]))
+        inputs = zip((a, b, c, d), (7.62, 2.54, -2.54, -7.62))
+        return (body, "".join(pin(*p, I, -15.24, at, 0, 5.08) for p, at in inputs)
+                + pin(*y, O, 15.24, 0, 180, 6.35, shape="inverted") + expander)
+    supply = (rect(-5.08, 5.08, 5.08, -5.08) + text("VCC", 0, 3.302) + text("GND", 0, -3.302),
+              pin(14, "VCC", PW, 0, 12.7, 270, 7.62) + pin(7, "GND", PW, 0, -12.7, 90, 7.62))
+    expander = pin(12, "1X", PS, 2.54, -10.16, 90, 6.604) + pin(11, "~{1X}", PS, 5.08, -10.16, 90, 6.35)
+    desc, fp = TYPES["7450"][:2]
+    return multi("SN7450", "IC", desc, fp,
+                 [gate((1, "1A"), (13, "1B"), (9, "1C"), (10, "1D"), (8, "1Y"), expander),
+                  gate((2, "2A"), (3, "2B"), (4, "2C"), (5, "2D"), (6, "2Y")), supply])
+
+
 def resistor_array_units(n):
     """The resistor array with one unit per resistor. Pin 1 of the bus is on every
     resistor, the last unit holds the other bus pins."""
@@ -429,7 +463,7 @@ def main():
                        "umacore:con-edge-96", [(i, "~", PS) for i in range(1, 97, 2)],
                        [(i, "~", PS) for i in range(2, 97, 2)], ref="P"))
     # parts split into units
-    parts += [sn75325_units(), sn7524_units(), sn75453_units(), resistor_array_units(4), resistor_array_units(8), card_edge_units()]
+    parts += [sn75325_units(), sn7450_units(), sn7524_units(), sn75453_units(), resistor_array_units(4), resistor_array_units(8), card_edge_units()]
     parts.append(")\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write("".join(parts))

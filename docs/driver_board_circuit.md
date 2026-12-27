@@ -93,7 +93,17 @@ The names say what a signal does. Every net that reaches a contact, and the thre
 | WRITE_STROBE_N, READ_STROBE_N, READ_STROBE_X_SRC_N | driver strobes (IC28 pins 11 and 6, IC32 pin 4) | |
 | MODULE_SEL, CYCLE_START, …, VEE | control, timing and supply nets at the contacts, see the [list](data/README.md#signal-names) | A1–A35, A68–A73 |
 | LATCH_EN | enable of the address latches, NOT(IC34 Q) from IC28 pin 3; also to IC30 | |
+| MODULE_SEL_N, WRITE_EN, READ_EN | the inputs A4, A5 and A6 behind one inverter of IC35 | |
+| SEQ_BOTH_N, SEQ_BOTH | A9 and A10 both high (IC27 pin 8, IC32 pin 12) | |
+| CYCLE_BUSY | IC34 Q, high while a cycle runs | |
+| SUPPLY_SENSE | divider R25/R26 with C25 on +5V, to IC33 pin 2 (*assumed:* keeps the strobes off while +5V is low) | |
+| STROBE_EN | enable of both strobes, IC33 pin 12 | |
+| READ_PULSE, WRITE_PULSE (_N), VALID_PULSE | outputs of the monoflops IC31, IC36 and IC18 (read and write: *assumed*) | |
+| WRITE_START_N | IC29 pin 6, its falling edge starts IC36 | |
+| DL1_TAP11 | stage 11 of delay line 1 | |
 | DL3_TAP4 | stage 4 of delay line 3, through the factory wire to IC33 pins 9/10 | |
+| DL3_TAP7, DL3_TAP11, DL3_TAP12 | stages 7, 11 and 12 of delay line 3 | |
+| CYCLE_END, CYCLE_CLR, CYCLE_CLR_N | IC29 pin 8, the edge pulse behind C22, and the same inverted at the clear of IC34 | |
 | IC34_QN_CUT | IC34 Q̄, the stub left by the factory cut | |
 | SRCCOL_… | source collectors of a driver pair | |
 
@@ -125,4 +135,4 @@ State of 22 December 2026: board and schematic agree net for net, the board chec
 
 ## Schematics
 
-`kicad/driver_board/driver_board.kicad_sch` is the project's schematic. It started as a label-only sheet generated from the traced board and is edited by hand since: 74121 symbols for IC18, IC31 and IC36, a 7411 for IC33, TE 87003-2 contacts, power symbols for all supplies. The upper half shows the address path in four blocks, X lines, X groups, Y lines and Y groups, with one row per line or group: address contact, latch, decoder, switch, diode, contact to the core board. For this the SN75325 is split into two source switches, two sink switches and the common pins (IC1A to IC1E); the strobes S1 and S2 are drawn on both of their switches. The lower half holds the timing and the supply pins. Symbols not in the KiCad libraries are in `kicad/driver_board/umacore.kicad_sym` (SN75325, SN75453, 7450, passives, contacts, and the diode arrays of the core board matrices, `D_Array_8_CommonK` and `D_Array_8_CommonA`; written by `tools/make_symbols.py`). `tools/check_model_nets.py` checks the connections the [interactive model](driver_board_model.html) relies on against the netlist of this schematic.
+`kicad/driver_board/driver_board.kicad_sch` is the project's schematic. It started as a label-only sheet generated from the traced board and is edited by hand since: 74121 symbols for IC18, IC31 and IC36, a 7411 for IC33, TE 87003-2 contacts, power symbols for all supplies. The upper half shows the address path in four blocks, X lines, X groups, Y lines and Y groups, with one row per line or group: address contact, latch, decoder, switch, diode, contact to the core board. For this the SN75325 is split into two source switches, two sink switches and the common pins (IC1A to IC1E); the strobes S1 and S2 are drawn on both of their switches. The lower half shows the timing, again one block per job: the inputs, the cycle window (IC34), the end of the cycle, read (IC31 with delay line 1), write (IC36 with delay line 3), the valid pulse (IC18 with delay line 2) and the pulse transformer. A wire stays inside its block; a net that goes to another block ends in a flag with its name. `P1.x` at a contact is the contact of the card edge it reaches through the core board. IC29 is split into its two gates, because one starts the write pulse and the other ends the cycle. The two factory changes are drawn in, the cut track to IC33 as a dashed line. Beside the timing are the supply pins, the unused gates and the decoupling. Symbols not in the KiCad libraries are in `kicad/driver_board/umacore.kicad_sym` (SN75325, SN75453, SN7450, passives, contacts, and the diode arrays of the core board matrices, `D_Array_8_CommonK` and `D_Array_8_CommonA`; written by `tools/make_symbols.py`). `tools/check_model_nets.py` checks the connections the [interactive model](driver_board_model.html) relies on against the netlist of this schematic.
