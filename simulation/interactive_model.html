@@ -72,7 +72,7 @@ html.nets body{height:52vh;height:52dvh}
 <style>
 .stage{padding-top:6px}
 .readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:baseline;margin-bottom:10px}
-.tnum{font:500 clamp(34px,5vw,56px)/1 'Geist Mono',ui-monospace,monospace;color:var(--acc);white-space:nowrap;min-width:5.4ch}
+.tnum{font:500 clamp(34px,5vw,56px)/1 'Geist Mono',ui-monospace,monospace;color:var(--acc);white-space:nowrap;min-width:6ch}   /* room for four digits: a column that grows at 1000 ns would wrap the text beside it anew */
 .tnum small{font-size:.45em;color:var(--mut)}
 #phase{font-size:16px;line-height:1.45}
 #phase div{margin:1px 0}
@@ -1438,13 +1438,15 @@ function phaseHTML(i){
   if(v('clr'))L.push('<b>Clear:</b> IC29 1Y has risen at the end of the delay lines; C22 and IC35 clear IC34, the window closes.');
   if(!L.length){
     const ends=['le','q31','q36','q18','a71','sa','sb'].map(k=>last(sim[k]));
-    L.push(i>Math.max(...ends)?'<b>Cycle finished.</b> All monoflops have dropped out'+(v('rclr')?', the register is cleared again':'')+'. The cores hold '+w('core')+'.':'<b>In between.</b>');
+    L.push(i>Math.max(...ends)?'<b>Cycle finished.</b> All monoflops have dropped out'+(v('rclr')&&!w('reg').includes('1')?', the register is cleared again':'')+'. The cores hold '+w('core')+'.':'<b>In between.</b>');
   }
   return L.map(s=>`<div>${s}</div>`).join('');
 }
 function phase(i){$('phase').innerHTML=phaseHTML(i)}
 let phSig='';
-function fixPhase(){const p=$('phase');p.style.minHeight='';let mx=0;for(let t=T0;t<=sim.T1;t+=5){p.innerHTML=phaseHTML(t);mx=Math.max(mx,p.offsetHeight)}p.style.minHeight=mx+'px'}
+/* the height of the longest text of the cycle, every ns looked at, so that the page below does not move while it plays */
+function fixPhase(){const p=$('phase'),all=new Set();for(let t=T0;t<=sim.T1;t++)all.add(phaseHTML(t));
+  p.style.minHeight='';let mx=0;for(const h of all){p.innerHTML=h;mx=Math.max(mx,Math.ceil(p.getBoundingClientRect().height))}p.style.minHeight=mx+'px'}
 addEventListener('resize',()=>sim&&upd());
 if(document.fonts)document.fonts.ready.then(()=>{phSig='';sim&&upd()});
 

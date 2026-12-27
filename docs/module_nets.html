@@ -622,8 +622,14 @@ function drawSim(by,m){
   document.body.classList.add('lit');
   $('nm').textContent=`model at ${m.t} ns`;$('meta').textContent=`${act.length} signals active`;
   $('pins').innerHTML=simRows(m.v||{}).map(esc).join('<br>')||'nothing active, the module is at rest';
+  holdCap();
 }
-function leaveSim(){simMode=false;simBy={};simKey='';links(null);for(const g of Object.values(simLayers)){g.replaceChildren();g.dataset.key=''}$('simst').hidden=true}
+/* while the model plays the caption only grows, so that the controls below it do not move up and down with its lines */
+let capW=0;
+function holdCap(){const c=document.querySelector('.cap');if(document.body.classList.contains('fill')){c.style.minHeight='';return}
+  if(c.clientWidth!==capW){capW=c.clientWidth;c.style.minHeight=''}
+  c.style.minHeight=Math.ceil(c.getBoundingClientRect().height)+'px'}
+function leaveSim(){document.querySelector('.cap').style.minHeight='';capW=0;simMode=false;simBy={};simKey='';links(null);for(const g of Object.values(simLayers)){g.replaceChildren();g.dataset.key=''}$('simst').hidden=true}
 if(SPLIT)addEventListener('message',e=>{if(e.source===parent)onSim(e.data)});
 else try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
 
