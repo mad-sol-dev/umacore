@@ -7,7 +7,7 @@
 	(title_block
 		(title "UMACORE core board")
 		(date "2026-12-27")
-		(comment 1 "Wires: joined in copper on the board (traced).")
+		(comment 1 "Wires: joined in copper on the board (traced), except the three blue wires under IC1.")
 	)
 	(lib_symbols
 		(symbol "74xx:74LS00"
@@ -12566,7 +12566,7 @@
 		)
 		(uuid "6ad96fe5-f06d-4036-b868-2024062dbb44")
 	)
-	(text "Wires: joined in copper on the board (traced)."
+	(text "Wires: joined in copper on the board (traced), except the three blue wires under IC1."
 		(exclude_from_sim no)
 		(at 182 19 0)
 		(effects
