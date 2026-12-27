@@ -76,7 +76,7 @@ P1 has 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint). In th
 |---|---|---|---|
 | P1.1, 2, 4, 94, 95, 96 | `GND` | Ground. | traced |
 | P1.85, 86, 87, 88 | `+5V` | Supplies the logic on both boards. | traced |
-| P1.89, 90, 91, 92 | `VIN_HIGH` | Feeds the drive voltage regulator, the inhibit lines and the supply of the timing parts. **Voltage unknown**; the currents on the core board suggest 9 to 10 V (*assumed*, see [temperature compensation](core_board.md#temperature-compensation)). | traced |
+| P1.89, 90, 91, 92 | `VIN_HIGH` | Feeds the drive voltage regulator, the inhibit lines and the supply of the timing parts. **Voltage unknown**; the hints range from 9 to 15 V (*assumed*, see [open points](core_board.md#open)). | traced |
 
 ### Address
 

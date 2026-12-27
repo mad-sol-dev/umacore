@@ -22,7 +22,7 @@ Help is welcome, especially with:
 
 - the maker or type of the pulse transformer TR1, marked `0514-00`: 4 pins on a 6.35 mm grid, 1:1, about 1.2 mH per winding; it is measured well enough to be rewound ([timing in detail](docs/driver_board_timing.md#tr1-the-pulse-transformer))
 - experience with the TE 87003-2 receptacle (AMP MODU I), our candidate for new spring contacts between the two boards
-- the backplane side of the card edge: which voltages and signals the control put on it, above all on P1.89 to P1.92. That feed needs at least 8.5 V for the LM300 regulator, and the currents on the board suggest 9 to 10 V (*assumed*). The board side is traced: [what each contact does](docs/module.md#the-card-edge), as far as we understand it
+- the backplane side of the card edge: which voltages and signals the control put on it, above all on P1.89 to P1.92. That feed needs at least 8.5 V for the LM300 regulator, and the hints range from 9 to 15 V (*assumed*, see [open points](docs/core_board.md#open)). The board side is traced: [what each contact does](docs/module.md#the-card-edge), as far as we understand it
 - anything known about Fabri-Tek modules for Vickers UMAC controls
 
 Hints, questions and corrections are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues).
