@@ -76,7 +76,7 @@ SUPPLY = {
 STILLS = [
     ("driver_board_copper.jpg", 2400, None),            # driver board page, full size
     ("driver_board_copper_small.jpg", 1040, None),      # driver board page, shown at 520 px
-    ("driver_board_srccol_ic1_ic7.jpg", 1000, "SRCCOL_IC1_IC7"),   # start page preview, shown at 500 px
+    ("driver_board_srccol_ic1_ic7.jpg", 1000, "/SRCCOL_IC1_IC7"),   # start page preview, shown at 500 px
 ]
 
 HERE = os.path.dirname(os.path.abspath(__file__))

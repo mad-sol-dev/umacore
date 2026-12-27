@@ -226,3 +226,16 @@ SEL2_G0_N;Y_GRP0_SEL_N
 SEL2_G1_N;Y_GRP1_SEL_N
 SEL2_G2_N;Y_GRP2_SEL_N
 SEL2_G3_N;Y_GRP3_SEL_N
+# 2026-12-27, address latches, decoders and drive switches redrawn with wires: their names now come from local labels, so KiCad writes them with a "/" in front (93 nets, /X_LINE0); pin 13 of the SN75325 has a pin name now
+Net-(IC1-Pad13);Net-(IC1-R)
+Net-(IC2-Pad13);Net-(IC2-R)
+Net-(IC3-Pad13);Net-(IC3-R)
+Net-(IC4-Pad13);Net-(IC4-R)
+Net-(IC5-Pad13);Net-(IC5-R)
+Net-(IC6-Pad13);Net-(IC6-R)
+Net-(R7-Pad2);Net-(IC7-R)
+Net-(IC8-Pad13);Net-(IC8-R)
+Net-(IC9-Pad13);Net-(IC9-R)
+Net-(IC10-Pad13);Net-(IC10-R)
+Net-(IC11-Pad13);Net-(IC11-R)
+Net-(R12-Pad2);Net-(IC12-R)

@@ -83,9 +83,9 @@ for (const b of BOARDS) {
 }
 const isContact = r => /^A\d+$/.test(r);
 const contacts = Object.keys(part).filter(k => k[0] === 'D' && isContact(k.slice(2))).map(k => k.slice(2));
-const drvName = {};                                            // contact -> net name on the driver board
+const drvName = {};                                            // contact -> net name on the driver board, without the "/" of a local label: here it would read as NOT
 for (const a of contacts) {
-  drvName[a] = netName.get(pinNet.get(`D:${a}.1`));
+  drvName[a] = (netName.get(pinNet.get(`D:${a}.1`)) || '').replace(/^\//, '');
   if (!pinNet.has(`C:${a}.1`)) throw new Error(`contact ${a} is missing on the core board`);
 }
 /* the state of both boards before they are joined, for the contact table */

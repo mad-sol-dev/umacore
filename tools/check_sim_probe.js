@@ -129,8 +129,8 @@ for (let a = 0; a < 32; a++) {
 expect('addresses without exactly one read and one write path on their line and group', wrong.join(' '), '');
 expect('different paths per axis', `${seen.X.size} ${seen.Y.size}`, '32 32');
 m = run({A13:'L 10:H'});                         // latch open: 7475 D->Q 16; 7442 output 0 needs the input low (2 levels), output 1 high (3 levels)
-expect('address before the start: decoder output 0 goes off', m.t('X_LINE0_SEL_N', 1), 10 + 16 + 10);
-expect('address before the start: decoder output 1 goes on', m.t('X_LINE1_SEL_N', 0), 10 + 16 + 17);
+expect('address before the start: decoder output 0 goes off', m.t('/X_LINE0_SEL_N', 1), 10 + 16 + 10);
+expect('address before the start: decoder output 1 goes on', m.t('/X_LINE1_SEL_N', 0), 10 + 16 + 17);
 m = run({A13:'L 400:H 900:L', A22:'L 300:H'});
 expect('address changed during the cycle: still one path per axis and direction', m.paths.length, 4);
 m = run({A13:'L 115:H'});

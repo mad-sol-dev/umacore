@@ -20,9 +20,9 @@ Core board parts, where the pin functions come from:
             E B C; no 2N1132 data sheet seen
 The wiring traced on the core board so far fits these pinouts.
 
-The core board schematic is drawn by function, so some of its parts are also
-there split into units: SN7524, SN75453, R_Array_?_Units, CARD_EDGE_96_Units.
-The block symbols of the same parts stay for the driver board and for lists.
+The schematics are drawn by function, so some parts are also there split into
+units: SN75325 on the driver board; SN7524, SN75453, R_Array_?_Units and
+CARD_EDGE_96_Units on the core board. The block symbols of the same parts stay.
 
 Usage: python3 make_symbols.py [out.kicad_sym]
 
@@ -118,9 +118,9 @@ def prop(name, val, x, y, hide=False, just=None):
             f'\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t){j}\n\t\t\t)\n\t\t)\n')
 
 
-def pin(num, name, typ, x, y, ang, length=P):
+def pin(num, name, typ, x, y, ang, length=P, shape="line"):
     hide = "\n\t\t\t\t(hide yes)" if typ == NC and False else ""
-    return (f'\t\t\t(pin {typ} line\n\t\t\t\t(at {fmt(x)} {fmt(y)} {ang})\n\t\t\t\t(length {fmt(length)}){hide}\n'
+    return (f'\t\t\t(pin {typ} {shape}\n\t\t\t\t(at {fmt(x)} {fmt(y)} {ang})\n\t\t\t\t(length {fmt(length)}){hide}\n'
             f'\t\t\t\t(name "{name}"\n\t\t\t\t\t(effects\n\t\t\t\t\t\t(font\n\t\t\t\t\t\t\t(size 1.27 1.27)\n'
             f'\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n'
             f'\t\t\t\t(number "{num}"\n\t\t\t\t\t(effects\n\t\t\t\t\t\t(font\n\t\t\t\t\t\t\t(size 1.27 1.27)\n'
@@ -151,6 +151,11 @@ def circle(x, y, r, fill="none"):
     return (f'\t\t\t(circle\n\t\t\t\t(center {fmt(x)} {fmt(y)})\n\t\t\t\t(radius {fmt(r)})\n'
             f'\t\t\t\t(stroke\n\t\t\t\t\t(width 0.254)\n\t\t\t\t\t(type default)\n\t\t\t\t)\n'
             f'\t\t\t\t(fill\n\t\t\t\t\t(type {fill})\n\t\t\t\t)\n\t\t\t)\n')
+
+
+def text(t, x, y):
+    return (f'\t\t\t(text "{t}"\n\t\t\t\t(at {fmt(x)} {fmt(y)} 0)\n'
+            f'\t\t\t\t(effects\n\t\t\t\t\t(font\n\t\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n')
 
 
 def symbol(name, ref, value, desc, footprint, body, pins, pin_names=True, pin_numbers=True,
@@ -211,6 +216,30 @@ def sn7524_units():
               + pin(13, "GND2", PW, 10.16, -5.08, 180) + pin(10, "NC", PS, 10.16, -7.62, 180))
     desc, fp = TYPES["7524"][:2]
     return multi("SN7524", "IC", desc, fp, [amp(2, 3, 15, 14), amp(6, 7, 11, 12), supply], pin_names=True)
+
+
+def sn75325_units():
+    """Two source switches, two sink switches and the common pins. S1 switches both
+    sources and S2 both sinks, so each strobe pin is on two units. The bubbles follow the
+    function table: a switch is on with its input and its strobe low. The arrow is the
+    direction of the current: out of a source, into a sink."""
+    def switch(kind, a, s, y, typ):
+        tip = [(4.318, -2.032), (5.08, -2.54), (4.318, -3.048)] if kind == "source" else \
+              [(3.302, -2.032), (2.54, -2.54), (3.302, -3.048)]
+        return (rect(-7.62, 2.54, 7.62, -5.08) + text(kind, -1.27, -1.27)
+                + poly([(2.54, -2.54), (5.08, -2.54)]) + poly(tip),
+                pin(*a, I, -10.16, 0, 0, shape="inverted") + pin(*s, I, -10.16, -2.54, 0, shape="inverted")
+                + pin(*y, typ, 10.16, 0, 180))
+    s1, s2 = (4, "S1"), (5, "S2")
+    common = (rect(-10.16, 7.62, 10.16, -7.62),
+              pin(13, "R", PS, -7.62, 10.16, 270) + pin(9, "VCC1", PW, 0, 10.16, 270)
+              + pin(16, "VCC2", PW, 7.62, 10.16, 270) + pin(1, "SRC", PS, -7.62, -10.16, 90)
+              + pin(8, "GND", PW, 0, -10.16, 90) + pin(12, "Rint", PS, 7.62, -10.16, 90))
+    desc, fp = TYPES["75325"][:2]
+    return multi("SN75325", "IC", desc, fp,
+                 [switch("source", (3, "A"), s1, (2, "W"), PS), switch("source", (14, "B"), s1, (15, "X"), PS),
+                  switch("sink", (6, "C"), s2, (7, "Y"), OC), switch("sink", (11, "D"), s2, (10, "Z"), OC), common],
+                 pin_names=True)
 
 
 def sn75453_units():
@@ -399,8 +428,8 @@ def main():
     parts.append(block("CARD_EDGE_96", "Card edge 2x48: odd pins on the back, even pins on the front",
                        "umacore:con-edge-96", [(i, "~", PS) for i in range(1, 97, 2)],
                        [(i, "~", PS) for i in range(2, 97, 2)], ref="P"))
-    # core board parts split into units
-    parts += [sn7524_units(), sn75453_units(), resistor_array_units(4), resistor_array_units(8), card_edge_units()]
+    # parts split into units
+    parts += [sn75325_units(), sn7524_units(), sn75453_units(), resistor_array_units(4), resistor_array_units(8), card_edge_units()]
     parts.append(")\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write("".join(parts))
