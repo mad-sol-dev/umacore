@@ -4,7 +4,7 @@
 
 Written by Claude with the maintainer, see [How this came about](how_this_came_about.md). What *measured*, *traced*, *read*, *calculated* and *assumed* stand for: [markers](README.md#markers).
 
-Old stock (NOS) bought or on order for the driver board and core board replica. Prices in EUR incl. VAT.
+Old stock (NOS) bought or on order for the replica of the driver board, and spares. The core board is not to be rebuilt: threading 10 240 cores by hand is not realistic. The SN7524N are spares for it. Prices in EUR incl. VAT.
 
 ## Stock
 

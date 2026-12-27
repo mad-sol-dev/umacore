@@ -38,7 +38,7 @@ Logo, UCI mark, stamp and numbers are drawn on the KiCad board as well. The logo
 
 ## Condition
 
-The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. *Seen by the maintainer:* taking out CR17 (20 December 2026) lifted a track; repairable, but the board is to be rebuilt anyway (see [Replica](#replica)). Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
+The solder side is in good shape. The component side lay dusty and partly damp: rust on the IC leads, the tinned copper tracks visibly corroded but not broken through (`photos/driver_board_top_dirty.jpg`). This is the board that needs the work; the core board looks much better. *Seen by the maintainer:* taking out CR17 (20 December 2026) lifted a track; repairable, but the board is to be rebuilt anyway (see [Replica](#replica)). The parts taken out for measuring are not back in their places; they are kept in an envelope, and R28 is still held by one lead (27 December 2026). The original cannot run in this state. Before the parts could be read, the component side was cleaned: dust blown off with compressed air, then isopropanol and a brush.
 
 ## Parts
 
@@ -62,7 +62,7 @@ Markings as read on the parts by the maintainer and entered in the KiCad project
 | CR1–CR16 | 1N4150 | switching diode | source side of the line switches |
 | CR17 | not read | Zener diode; *measured* taken out (20 December 2026): 0.71 V forward, 4.597 V breakdown | VCC_TIM to GND; with R13 *assumed* a shunt regulator |
 | CR18 | 1N4150 | switching diode | TR1 → A32 |
-| CR19 | 1N4150 | switching diode | clamps the clear pulse of IC34 (C22/R27) |
+| CR19 | 1N4150 | switching diode; the glass was splintered, the maintainer then broke it completely in a test (reported 27 December 2026), has to be replaced | clamps the clear pulse of IC34 (C22/R27) |
 | TR1 | `0514-00`, logo like a T, date code 7324 | pulse transformer, 4 pins; type not found, probably a house number. *Measured* taken out (20 December 2026): windings 1–2 and 3–4, about 0.19 Ω DC each (22 December 2026, test leads nulled), 1184.0 and 1182.6 µH at 1 kHz, MΩ between them; on the oscilloscope (21 and 22 December 2026) 1:1, pins 1 and 4 like ends, saturation from about 40–45 µVs. Replacement data in [timing in detail](driver_board_timing.md#tr1-the-pulse-transformer) | driven by IC22, out on A32 through CR18 |
 
 Capacitors, as read by the maintainer on 15, 17, 19 and 20 December 2026; all measured parts were taken out first:
@@ -194,7 +194,7 @@ Before a replica is ordered, the contact pattern is checked on a printed or mill
 
 ## Replica
 
-The driver board will be replicated. The original may still work, but IC36 has to be checked first ([parts](#parts)), the component side is corroded and taking out CR17 already lifted a track. The KiCad layout is kept clean for that, with the wires, added tracks and cuts of the original worked in.
+The driver board will be replicated. The original may still work once its parts are back in, but IC36 has to be checked first ([parts](#parts)), the component side is corroded and taking out CR17 already lifted a track. The KiCad layout is kept clean for that, with the wires, added tracks and cuts of the original worked in.
 
 The replica is to be 1:1, not a redesign. In a core memory the layout is part of the circuit: current loops, ground routing and line lengths shape the drive currents and their edges. With the original routing the replica should behave like the original without re-tuning. The critical mechanical parts are the spring contacts and the milled slots for them (see [Spring contacts](#spring-contacts)).
 

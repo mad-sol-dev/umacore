@@ -15,6 +15,7 @@ As of December 2026, checked at Mouser by Claude. Old stock bought so far, and o
 | SN75453BP | yes, in stock | |
 | SN7404N | yes, in stock | |
 | 1N4150 | yes, plenty | |
+| FDH600 (diode matrices, type *assumed*) | no, listed as obsolete at DigiKey | 1N4150, same values in the data book ([core board](core_board.md#condition)) |
 | SN74H04N | no | SN74S04N |
 | 7411 / 74H11 (IC33; series open) | no, neither SN7411N nor SN74H11N listed | SN74LS11N in stock; SN74S11N not listed; old stock 74H11 and 7411 at e44 |
 | 74H00 | no | SN74S00N, or SN7400N |

@@ -3,8 +3,8 @@
 # Rules for every session on this project
 
 1. **Every statement in the docs says where it comes from:** *measured* (by the
-   maintainer, on the board), *traced* (from the KiCad project), *read* (marking
-   read off the part by the maintainer), *calculated* (simulated from the
+   maintainer, on the board), *traced* (from the KiCad project), *read* (seen by the
+   maintainer on the part, the board or a photo, for example a marking), *calculated* (simulated from the
    netlist or worked out from part and data sheet values, not checked on the
    board; name any *assumed* value it depends on), *assumed* (Claude's reading,
    not confirmed). A session never writes *measured* or *read* on its own; only

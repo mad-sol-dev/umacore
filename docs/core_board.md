@@ -63,14 +63,34 @@ Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 
 ## Open
 
-- The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([table](module.md#the-card-edge)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured.
+- The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([table](module.md#the-card-edge)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured. For A31/A68 there are two hints that disagree: the currents on the board suggest [9 to 10 V](#temperature-compensation), while the Fabri-Tek Model 8, a different product of the same years, runs its drive lines from +15 V and −15 V ([manual](../README.md#references), p. 1-3 and section 3) (*assumed*). The voltage printed on C2, C4, C17 or C18, which sit on this feed (*traced*), would set an upper limit, if it can be read in place.
 - Why there are 20 inhibit driver channels for ten I lines. In each of IC21 to IC30 both channels are in parallel, inputs and outputs (*traced*). Possibly because of the current: each channel then carries only about half of the [inhibit current](#temperature-compensation) (*assumed*).
 - The values of the large tantalum capacitors C2, C4, C6, C17, C18, C20 and C38. The maintainer has not taken them out, so they are neither read nor measured. All seven sit between a supply rail and GND (*traced*), none of them sets a time. KiCad has "C?" for them; the numbers in brackets there, for example "(0.08)", mean nothing.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
 
 ## Condition
 
-Much better than the driver board, but several diodes in the diode matrices are visibly chipped and have to be replaced. How many and which ones is not recorded yet, and no replacement type has been looked for.
+Much better than the driver board, but several diodes in the diode matrices are visibly damaged, mostly in the outermost rows of the left matrix, CL-X7 at the board edge and CL-X0 at the core plane (*seen by the maintainer*, 27 December 2026).
+
+<img src="../photos/core_board/diodes_cl_x7.jpg" width="700" alt="Four glass diodes of the outermost row, the glass of the second and the fourth splintered">
+
+*Diodes 5 to 8 of CL-X7, from left to right, seen from the board edge.*
+
+Judged by Claude from the maintainer's photos (*assumed*), the maintainer agrees with the list. Diodes are counted from the top as the board lies in KiCad; the pad numbers are those of the KiCad footprint.
+
+| Diode | Pad | State |
+|---|---|---|
+| CL-X7, 6 | 4 | glass splintered, replace |
+| CL-X7, 8 | 2 | glass splintered over a large area, replace |
+| CL-X7, 7 | 3 | bright spots in the glass, suspect |
+| CL-X7, 1 | 9 | cloudy, suspect |
+| CL-X0, 6 | 4 | chip at the top of the glass, suspect |
+| CL-X0, 7 | 3 | pale, suspect |
+| CL-Y0, 8 | 9 | lower half cloudy, watch |
+
+The inner rows are mostly hidden in the photos, and fibres cover diodes 4 to 6 of CL-Y4. None of the diodes has been tested yet. A diode test with the module unpowered works between the common strip and the lower solder joint, without touching the wires of the plane.
+
+**Type:** the maintainer reads "FOH 600" or "EOH 600" (*read*, not certain). That is probably the Fairchild FDH600 (*assumed*). The Fairchild Diode Data Book of 1978 (p. 3-28 and 3-67, summary table) gives it the same values as the 1N4150: 75 V breakdown, 1.0 V at most at 200 mA, 4 ns, 2.5 pF, DO-35. So the 1N4150, which is [still made](parts_availability.md), should do as a replacement (*assumed*).
 
 ## Parts
 
@@ -120,7 +140,7 @@ Values as the maintainer entered them in KiCad, connections *traced*, jobs *assu
 | R1 | 150 Ω 5 % | collector of Q1 to GND | collector load of Q1 |
 | R5 | 1 kΩ | IC31 pins 1 (current limit) and 8 (regulated output), joined, to GND | load of the LM300 itself; its current limit seems not to be used |
 | R9 with RT1, R7, R8, R6 | 1.95 kΩ 1 %, 9.174 kΩ 1 %, 110 kΩ, 4.177 kΩ 1 % | divider from the output to IC31 pin 6 | set the drive voltage, see [temperature compensation](#temperature-compensation) |
-| J21, R11 | 0 Ω | in the path from Q2 to the output and from there to R9 | links |
+| J21, R11 | 0 Ω; J21 is a green 0 Ω link (*read* by the maintainer) | in the path from Q2 to the output and from there to R9 | links |
 | C21; C24, C30, C40 | 10 nF, 50 V | +5V; `VCC_SENSE` | decoupling |
 
 ### Wire links and jumpers

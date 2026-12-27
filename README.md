@@ -38,7 +38,7 @@ Hints, questions and corrections are welcome as [issues on GitHub](https://githu
 
 The module is a sandwich of two boards, screwed together back to back. The core board carries the core plane, the electronics for the data and the card edge that leads to the control. The driver board plugs onto 73 pins of the core board; it holds the address, makes the timing and switches the drive currents. Details per board are on separate pages, see [Documentation](#documentation).
 
-In the first photo this sandwich sits in a carrier with the handle. The green connector on the card edge leads through wires to a second card edge on the carrier, and there are parts on the carrier, too, at least one IC among them (*assumed*, from the photos). The carrier is not described in these pages yet.
+In the first photo this sandwich sits in a carrier with the handle. The green connector on the card edge leads through wires to a second card edge on the carrier, and there are parts on the carrier, too, at least one IC among them (*assumed*, from the photos). The carrier and other boards of the control still exist, in rather poor condition; they are not described in these pages yet.
 
 ## Status
 
@@ -55,9 +55,9 @@ Done:
 
 Open:
 
-- **Supply voltages:** which contacts feed which part is traced, but not which voltages the control put there. Only the +5 V of the logic ICs is clear.
+- **Supply voltages:** which contacts feed which part is traced, but not which voltages the control put there. Only the +5 V of the logic ICs is clear; for the main feed the hints range from 9 to 15 V ([open points](docs/core_board.md#open)).
 - **Carrier:** what its parts do between the module and the control.
-- **Repair, core board:** several diodes in the diode matrices are visibly chipped and have to be replaced ([condition](docs/core_board.md#condition)).
+- **Repair, core board:** two diodes in the diode matrices have splintered glass and have to be replaced, five more are suspect or to be watched ([condition](docs/core_board.md#condition)).
 - **Part values, driver board:** C21, C23 and C24 (not measured, *assumed* 100 pF), R25 (faded bands, only measured in circuit), C5 (marked 33 µF, *measured* 22.59 µF), and whether IC33 is a 7411, 74H11 or 74LS11 ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
 - **Part values, core board:** seven large tantalum capacitors, all between a supply and ground, and RT1, presumably the temperature sensor ([open points](docs/core_board.md#open)).
 - **Core plane:** the contacts of every second X wire are not measured yet, and the exact order of some wires is open; it only decides where a bit sits in the plane ([open points](docs/core_plane.md#open-points)).
