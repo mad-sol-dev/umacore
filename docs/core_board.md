@@ -31,7 +31,7 @@ In KiCad the nets of the ten bits are named alike, here for bit 0: the sense wir
 
 *The data path of bits 0 and 1 from the KiCad schematic, the other eight are alike. Scroll sideways, or click it to open it alone. The [whole schematic](schematics/core_board.svg) is large; zoom in there.*
 
-Five small logic ICs (IC1 to IC5) turn the timing signals of the driver board into the strobe of the sense amplifiers and the clear and clock of the data register. One contact, P1.64, seems to decide whether the register takes the word read from the cores or a new one from the card edge (*assumed*). After reading, the word stays in the register only until the end of the cycle. In detail: [control logic](#control-logic).
+Five small logic ICs (IC1 to IC5) turn the timing signals of the driver board into the strobe of the sense amplifiers and the clear and clock of the data register. One signal, `DATA_FROM_EDGE` (P1.64), seems to decide whether the register takes the word read from the cores or a new one from the card edge (*assumed*). After reading, the word stays in the register only until the end of the cycle. In detail: [control logic](#control-logic).
 
 A supply section with IC31, Q1 and Q2 makes the drive voltage VCC2 of the driver board (*traced*), see [temperature compensation](#temperature-compensation).
 
@@ -120,7 +120,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 
 ## Connections
 
-The core board carries the card-edge connector to the backplane, P1 in KiCad (Claude's choice, not printed on the board). The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, 1.67 mm in a [second series](driver_board.md#contact-and-hole-geometry), pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
+The core board carries the card edge that leads to the control, P1 in KiCad (Claude's choice, not printed on the board). The driver board is connected through 73 stiff, hammer-head shaped pins staked into the core board (about 0.84 × 1.65 mm, 1.67 mm in a [second series](driver_board.md#contact-and-hole-geometry), pitch 3.175 mm, measured by the maintainer), which go into AMP MODU I spring contacts on the driver board. Pin and mounting hole positions: [driver board, connections to the core board](driver_board.md#connections-to-the-core-board).
 
 ## Control logic
 
@@ -133,9 +133,11 @@ IC1 to IC5 turn the timing signals of the driver board into strobe, clear and cl
 | Sense strobe, IC2 pin 10 | IC5 (74121) is started by A7 while P1.64 is low. IC3C combines its Q̄ with its Q after the six inverters of IC4; IC2E inverts the result. Reaches all ten sense amplifiers | a pulse of about six gate delays that starts when the IC5 pulse ends |
 | Clear, IC1 pins 3 and 11 (two gates in parallel, joined by the three [blue wires](#parts)) | low while P1.64 and A26 are both low. A26 is P1.11 OR IC34 Q on the driver board, so with P1.64 and P1.11 low the clear is on at rest, is released during the cycle and comes back about three gates after P1.67 rises. Reaches all ten flip-flops (IC17 *traced*, IC13 to IC16 *measured* by the maintainer, continuity, 26 December 2026) | holds the register cleared between read cycles; a word that was read stays in it only until the end of the cycle |
 | Read or write, A70 | P1.64 behind two inverters, IC2A and IC2F (part of the track runs hidden under IC3). Goes to IC5, to the clock gate IC3A and over A70 to IC18 on the driver board | low = read: IC5 can make the sense strobe and IC18 the pulse on P1.66; high = write: the clock gate is open instead |
-| IC1 pin 8 | NOT(A25) OR (P1.64 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge before a write, when the first of P1.5 and P1.11 goes low while no cycle runs. If they stay low, that happens at the end of the cycle before, but only if P1.64 is high by then: after a read cycle the clear wins, and raising P1.64 later gives no clock while both are low. One order that works is in [a write cycle](module.md#a-write-cycle) (*calculated* from the equations, without delays). The start edge itself gives no clock |
+| IC1 pin 8 | NOT(A25) OR (P1.64 AND A27 AND NOT A26); reaches all ten flip-flops, IC13 to IC17 (*measured* by the maintainer, continuity, 26 December 2026) | clock: takes over the data from the card edge before a write, when the first of P1.5 and P1.11 goes low while no cycle runs. If they stay low, that happens at the end of the cycle before, but only if P1.64 is high by then: after a read cycle the clear wins, and raising P1.64 later gives no clock while both are low. See "Write after a read" below. The start edge itself gives no clock |
 | Output enable, A1 | P1.3 behind two inverters of the driver board (A4 to A1). Reaches all ten output gates IC18 to IC20 (A1 to IC18 pin 1 *measured* by the maintainer, continuity, 26 December 2026; the tracks to IC20 pins 4 and 10 run hidden under IC20) | puts the register on the card edge while P1.3 is high. With P1.3 low the driver board also starts no cycle and blocks its strobes, so P1.3 looks like a module select |
 | P1.66 | NAND of A71 and A72 | a short low pulse after IC18 on the driver board has ended, perhaps "data valid" |
+
+**Write after a read:** the end of the read cycle clears the register, and if `READ_EN_N` and `WRITE_EN_N` stay low, raising `DATA_FROM_EDGE` (P1.64) afterwards gives no clock. The write cycle would then write only zeros. One order that works: both enables high, then `DATA_FROM_EDGE` high, then the enables low again (*calculated* from the equations of the two boards, without delays). How the control did it is not known.
 
 Where the equations come from: [equations of the joined boards](netlist_simulation.md#equations-of-the-joined-boards). The signal names of the P1 contacts: [the card edge](module.md#the-card-edge).
 

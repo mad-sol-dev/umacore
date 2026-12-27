@@ -54,7 +54,7 @@ This follows from the simulation; nobody has tried it, and the supply voltages o
 3. Give A24 a pulse of at least 40 ns. It has to be low again before the clear ends, about 987 ns after the start edge in a full cycle, otherwise the board starts again by itself.
 4. Wait for the end of the cycle.
 
-With the core board connected, a write right after a read needs a new edge on the enables `WRITE_EN_N` (A5) and `READ_EN_N` (A6), otherwise zeros are written (*calculated*), see [a write cycle](module.md#a-write-cycle).
+With the core board connected, a write right after a read needs a new edge on the enables `WRITE_EN_N` (A5) and `READ_EN_N` (A6), otherwise zeros are written (*calculated*), see [control logic](core_board.md#control-logic).
 
 | Cycle | A5 | A6 | A9 | A10 | Start edge to end |
 |---|---|---|---|---|---|

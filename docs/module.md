@@ -60,15 +60,13 @@ For this cycle `READ_EN_N` and `WRITE_EN_N` are low, `SEQ_A`, `SEQ_B` and `MODUL
 
 The same cycle, but with `DATA_FROM_EDGE` high. The read half only erases the old word; the sense amplifiers stay off. The register holds the new word from the card edge, and the second half writes it.
 
-The register takes the new word when the first of `WRITE_EN_N` and `READ_EN_N` goes low while no cycle is running; if they stay low, it does so at the end of the cycle before (from the *traced* gates). So the data has to be there before the start edge.
-
-After a read cycle that is not enough: the end of the cycle clears the register instead, and if both enables stay low, raising `DATA_FROM_EDGE` afterwards gives no clock. The write cycle would then write only zeros. One order that works: both enables high, then `DATA_FROM_EDGE` high, then the enables low again (*calculated* from the equations of the two boards, without delays). How the control did it is not known.
+The register takes the new word when the first of `WRITE_EN_N` and `READ_EN_N` goes low while no cycle is running; if they stay low, it does so at the end of the cycle before (from the *traced* gates). So the data has to be there before the start edge. A write directly after a read needs one step more, see [control logic](core_board.md#control-logic).
 
 More on this: [core board](core_board.md), [one cycle of the driver board](driver_board_findings.md) and the [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html).
 
 ## The card edge
 
-P1 has 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint). 58 are connected, 38 have no copper. The names are ours, not Vickers' or Fabri-Tek's; `_N` at the end means active low. In the last column, *traced* is where the contact leads. *Job assumed* means that the sentence is Claude's reading of the circuit.
+P1 has 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint). In the [photo on the start page](../README.md) it is plugged into the green connector of the carrier, which leads on to a card edge of its own (*assumed*, from the photos). 58 are connected, 38 have no copper. The names are ours, not Vickers' or Fabri-Tek's; `_N` at the end means active low. In the last column, *traced* is where the contact leads. *Job assumed* means that the sentence is Claude's reading of the circuit.
 
 **Can you tell what the control put on these contacts?** Hints are welcome as [issues on GitHub](https://github.com/mad-sol-dev/umacore/issues). The voltages matter most: only +5 V is clear, from the logic parts it feeds, and nothing has been measured yet.
 
@@ -78,7 +76,7 @@ P1 has 96 contacts, 48 per side, 2.54 mm pitch (from the KiCad footprint). 58 ar
 |---|---|---|---|
 | P1.1, 2, 4, 94, 95, 96 | `GND` | Ground. | traced |
 | P1.85, 86, 87, 88 | `+5V` | Supplies the logic on both boards. | traced |
-| P1.89, 90, 91, 92 | `VIN_HIGH` | Feeds the drive voltage regulator, the inhibit lines and the supply of the timing parts. **Voltage unknown.** | traced |
+| P1.89, 90, 91, 92 | `VIN_HIGH` | Feeds the drive voltage regulator, the inhibit lines and the supply of the timing parts. **Voltage unknown**; the currents on the core board suggest 9 to 10 V (*assumed*, see [temperature compensation](core_board.md#temperature-compensation)). | traced |
 
 ### Address
 
