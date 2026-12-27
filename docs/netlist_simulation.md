@@ -6,7 +6,7 @@ Written by Claude with the maintainer, see [How this came about](how_this_came_a
 
 This page describes a simulation of one memory cycle of the driver board, built from the traced connections and the data sheets.
 
-The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) explains the same cycle, but its logic is written by hand: each signal is a formula, the pulse widths are sliders in ns, and every gate has the same delay. A check compares its connections with the schematic; how the parts behave is not checked. The maintainer asked for a simulation that does not skip over parts, takes real component values, and is easy to verify.
+The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) shows the same run as a block diagram, with the same times. Its first version had formulas written by hand and the same delay for every gate. The maintainer asked for a simulation that does not skip over parts, takes real component values, and is easy to verify.
 
 The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) (from github.com, download [sim_probe.html](sim_probe.html) and open it in a browser) runs one full cycle of the driver board. All 36 ICs are simulated. The only things set by hand are the levels at the contacts and the supply voltages.
 
@@ -20,6 +20,8 @@ The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html)
 - **Limits:** the run is held against the data sheet limits (length of trigger and clear pulses, setup and hold time of the address latches) and against source and sink of one line being on together.
 
 A click on an edge in the traces lists what caused it, back to the start edge, with each delay, its source and the sum. Cycle type, address, resistors, capacitors, supplies, delays and input levels can be changed. A list accounts for every part on the board: simulated, or left out and why.
+
+The interactive model carries a copy of the netlist, the part library and the simulator, so that each page still works as a single file. `tools/share_engine.js` writes the copy; it is never edited by hand. The core, its sense pulse, the register and the inhibit current in the model are a simple picture of the core board, not a simulation.
 
 Transistors inside the ICs, wiring delays, the real load of each output and the currents through the core plane are not simulated. The page shows when the switches conduct, not how fast the current rises.
 
@@ -132,21 +134,22 @@ TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, page
 
 ## Next
 
-The simulation can now replace the hand-written logic of the interactive model. The core board is traced now and can follow the same way; the functions of its ICs are already in the part library, the delays of 74H01, 74H74 and SN7524 are not.
+The core board is traced now and can be simulated the same way; the functions of its ICs are already in the part library, the delays of 74H01, 74H74 and SN7524 are not.
 
 ## Checking it
 
 ```bash
 python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html   # after a change to the board
 python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --check docs/sim_probe.html    # is the page up to date?
-node tools/check_sim_probe.js                                                                        # simulation against sums by hand
+node tools/share_engine.js                                                                           # after a change to sim_probe.html: copy it into the interactive model
+node tools/check_sim_probe.js                                                                        # simulation against sums by hand, model against simulation
 node tools/module_equations.js                                                                       # after a change to a schematic
 node tools/module_equations.js --check                                                               # are the equations up to date?
 ```
 
 A git hook (`.githooks/pre-commit`) does this by itself at every commit that touches the schematics, the driver board or these files, and shows which equations changed. It has to be switched on once per clone: `git config core.hooksPath .githooks`.
 
-`check_sim_probe.js` compares the simulated times with sums written out from the data sheet values (60 checks, all passing on 27 December 2026): the whole cycle, the other cycle types, all addresses, and that broken limits are reported. It shows that the simulation adds up correctly, not that the board behaves this way. `module_equations.js` compares every shortened equation with the full truth table of its gates.
+`check_sim_probe.js` compares the simulated times with sums written out from the data sheet values (77 checks, all passing on 27 December 2026): the whole cycle, the other cycle types, all addresses, and that broken limits are reported. It also compares the times in the interactive model with the simulation, for every cycle type with typical and maximum delays. It shows that the simulation adds up correctly, not that the board behaves this way. `module_equations.js` compares every shortened equation with the full truth table of its gates.
 
 ## Why not Verilog
 

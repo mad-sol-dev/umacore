@@ -13,7 +13,7 @@ In this order, if you are new here:
 | [The whole module](module.md) | both boards in one picture, what goes in and out, a read and a write cycle, table of the card edge |
 | [Core board](core_board.md) | how the core plane works, what is on the board, schematic, parts, control logic, temperature compensation |
 | [Driver board: one cycle and findings](driver_board_findings.md) | one memory cycle in five steps, what else was found, open points |
-| [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) | the same cycle animated; address, cycle type, contacts and pulse widths adjustable (from github.com: download [driver_board_model.html](driver_board_model.html) and open it in a browser) |
+| [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) | the same cycle animated; address, cycle type, contacts and timing capacitors adjustable (from github.com: download [driver_board_model.html](driver_board_model.html) and open it in a browser) |
 | [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html) | each connection on pictures of both boards, one after another, with its name, job and pins (a "net" is everything joined by the same track) |
 
 ## To look up

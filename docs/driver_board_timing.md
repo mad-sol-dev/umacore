@@ -45,7 +45,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 pulse 13 units (estimate from R33 and C16).*
 
-*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns; the [simulation from the netlist](netlist_simulation.md#one-cycle), with the delays of each type, gives about 980 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) its pulse is about 1.9 µs, longer than the cycle, and the clear ends the window. The data sheet formula tw = 0.32 · R · C · (1 + 0.7/R) (R in kΩ, C in pF, tw in ns) alone would give 1.5 µs, but it is given for capacitors above 1000 pF; the curve for smaller ones (TI TTL Data Book, p. 6-81) shows about 2 µs.
+*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns, without the trigger delays of the monoflops; the [simulation from the netlist](netlist_simulation.md#one-cycle) and the interactive model, with the delays of each type, give about 980 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) its pulse is about 1.9 µs, longer than the cycle, and the clear ends the window. The data sheet formula tw = 0.32 · R · C · (1 + 0.7/R) (R in kΩ, C in pF, tw in ns) alone would give 1.5 µs, but it is given for capacitors above 1000 pF; the curve for smaller ones (TI TTL Data Book, p. 6-81) shows about 2 µs.
 
 ## Inputs and outputs of the timing
 

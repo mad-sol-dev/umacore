@@ -78,7 +78,7 @@ Later: the interactive model is to grow into a simulator of the whole memory. Wr
 - [The whole module](docs/module.md): both boards in one picture, what a read and a write cycle do, and a table of the card edge. Start here
 - [Core board](docs/core_board.md): how the core plane works, the parts and the schematic, the control logic, the regulator of the drive voltage
 - [Driver board: one cycle and findings](docs/driver_board_findings.md): what happens in one memory cycle, what else was found, open points
-- [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html): the same cycle, step by step in the browser; simplified, the [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) works with data sheet delays
+- [Interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html): the same cycle, step by step in the browser. The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html) shows the same run signal by signal and the cause of each edge
 - [Nets on the copper](https://mad-sol-dev.github.io/umacore/docs/module_nets.html): follow each connection on pictures of both boards, one after another (a "net" is everything joined by the same track)
 
 **To look up:**

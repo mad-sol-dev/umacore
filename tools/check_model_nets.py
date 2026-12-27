@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""check_model_nets.py - check the connections the function model (docs/driver_board_model.html)
-relies on against the netlist of the KiCad schematic.
+"""check_model_nets.py - check the connections drawn and described in the function model
+(docs/driver_board_model.html) against the netlist of the KiCad schematic. Its signals and times come from the
+simulation and are checked by check_sim_probe.js.
 
 Usage:
     kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch

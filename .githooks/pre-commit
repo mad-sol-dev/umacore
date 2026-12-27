@@ -7,6 +7,8 @@
 #   schematic changed      -> docs/module_equations.md is written again (tools/module_equations.js)
 #   driver board changed   -> the netlist in docs/sim_probe.html is written again (tools/sim_netlist.py),
 #                             then the simulation is checked (tools/check_sim_probe.js)
+#   simulation page changed -> its netlist and engine are copied into docs/driver_board_model.html
+#                             (tools/share_engine.js); the check covers the times of the model too
 #
 # Everything runs on a copy of the staged files. KiCad edits that are not staged are neither
 # read nor committed. A refreshed file is added to the commit and its new lines are shown.
@@ -16,14 +18,15 @@ set -euo pipefail
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 
-EQ=docs/module_equations.md PAGE=docs/sim_probe.html PCB=kicad/driver_board/driver_board.kicad_pcb
+EQ=docs/module_equations.md PAGE=docs/sim_probe.html MODEL=docs/driver_board_model.html PINS=docs/net_highlight/signal_pins.json PCB=kicad/driver_board/driver_board.kicad_pcb
 SCH=(kicad/driver_board/driver_board.kicad_sch kicad/core_board/core_board.kicad_sch)
 TOOLS=(tools/module_equations.js tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js)
+SHARE=tools/share_engine.js      # not on branches older than this script; the hook of the main checkout serves all worktrees
 
 staged() { ! git diff --cached --quiet -- "$@"; }
 do_eq=0 do_page=0
 staged "${SCH[@]}" "$EQ" "$PAGE" tools/module_equations.js && do_eq=1
-staged "$PCB" "$PAGE" tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js && do_page=1
+staged "$PCB" "$PAGE" "$MODEL" "$PINS" "$SHARE" tools/sim_netlist.py tools/board_nets.py tools/check_sim_probe.js && do_page=1
 [ $((do_eq + do_page)) -eq 0 ] && exit 0
 
 for need in kicad-cli node python3; do
@@ -32,7 +35,8 @@ done
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-files=("$PAGE" "${SCH[@]}" "${TOOLS[@]}")
+files=("$PAGE" "$MODEL" "$PINS" "${SCH[@]}" "${TOOLS[@]}")
+git cat-file -e ":$SHARE" 2>/dev/null && files+=("$SHARE")
 [ $do_page -eq 1 ] && files+=("$PCB")
 git checkout-index --prefix="$tmp/" -- "${files[@]}"
 git cat-file -e ":$EQ" 2>/dev/null && git checkout-index --prefix="$tmp/" -- "$EQ"
@@ -56,6 +60,7 @@ if [ $do_page -eq 1 ]; then
     (cd "$tmp" && python3 tools/sim_netlist.py "$PCB" --inline "$PAGE" >/dev/null)
     refresh "$PAGE"
   fi
+  if [ -e "$tmp/$SHARE" ]; then (cd "$tmp" && node "$SHARE" >/dev/null); refresh "$MODEL"; fi
   if ! out=$(cd "$tmp" && node tools/check_sim_probe.js "$PAGE" 2>&1); then
     echo "$out" | grep -v '^OK' || true
     echo "pre-commit: tools/check_sim_probe.js fails. If a value was changed on purpose, change the sums in that script too."; exit 1

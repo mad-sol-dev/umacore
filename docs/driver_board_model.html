@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive model: one memory cycle of the driver board</title>
-<meta name="claude:search" content="Interactive function model of the driver board of an old core memory. Play one memory cycle or drag the time marker, choose address, cycle type and pulse widths, and watch in the block diagram which monoflops, delay lines and drivers are active and how the read and write currents run through the core plane. Plain instrument look with a time scale, similar to a logic analyser.">
+<meta name="claude:search" content="Interactive function model of the driver board of an old core memory. Play one memory cycle or drag the time marker, choose address, cycle type and timing capacitors, and watch in the block diagram which monoflops, delay lines and drivers are active and how the read and write currents run through the core plane. Plain instrument look with a time scale, similar to a logic analyser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
@@ -36,7 +36,7 @@ button,select,input{font:inherit;color:inherit}
 <h1>Driver board, one memory cycle</h1>
 <p class="lede">With ten address bits the board selects one of 1024 words and sends two currents in turn through the two wires that cross in its cores: first the read current, then the write current in the opposite direction. The model shows one of the ten cores. Drag the time marker or press play.</p>
 <p class="sub"><a href="https://mad-sol-dev.github.io/umacore/docs/" style="color:inherit">Documentation</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/driver_board_findings.html" style="color:inherit">the same cycle in words</a></p>
-<div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ve">assumed</span> an interpretation, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
+<div class="legend"><span><span class="tag t-ab">traced</span> from the KiCad board</span><span><span class="tag t-ge">measured</span> on the board</span><span><span class="tag t-ab">calculated</span> simulated from the netlist</span><span><span class="tag t-ve">assumed</span> an interpretation, not confirmed</span><span><span class="tag t-al">general</span> core memory principle</span></div>
 <div class="legend"><span>Lines and boxes:</span><span><i class="sw" style="background:var(--rd)"></i>read path active</span><span><i class="sw" style="background:var(--wr)"></i>write path active</span><span><i class="sw" style="background:var(--ink)"></i>trigger, enable, clear active</span><span><i class="sw" style="background:var(--bad)"></i>conflict</span><span><i class="sw" style="background:var(--line)"></i>idle</span></div>
 <p class="sub" style="max-width:none">Every line drawn on the driver board stands for a traced connection; small gates in between (IC27, IC30, IC32D–F, IC35) are not drawn as blocks. The blocks on the core board are traced too, but not simulated.</p>
 </div></header>
@@ -103,10 +103,10 @@ button,select,input{font:inherit;color:inherit}
 <button class="btn" id="play" type="button">Play</button>
 <button class="btn ghost" id="back" type="button" aria-label="Step back">−10 ns</button>
 <button class="btn ghost" id="fwd" type="button" aria-label="Step forward">+10 ns</button>
-<input type="range" id="tslide" min="-40" max="900" step="1" value="200" aria-label="Time marker">
+<input type="range" id="tslide" min="-40" max="1050" step="1" value="300" aria-label="Time marker">
 <select id="speed" aria-label="Playback speed" class="btn ghost"><option value="60">slow</option><option value="150" selected>medium</option><option value="400">fast</option></select>
 </div>
-<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current green and up, write current blue and down. Each gate and inverter counts as one stage delay; the trigger delays of the monoflops (about 30–50 ns each) are left out, so the cycle here ends after about 860 ns, in the simulation from the netlist after about 980 ns. Model by Claude from the traced board, not a measurement (<a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">how this came about</a>). Point at a block or a stage of a delay line to see its delay; click for details.</p>
+<p class="note">Strobes and currents are drawn as “on”; electrically the strobes are active low. Read current green and up, write current blue and down. Times count from the start edge on A24. They come from the same simulation as on the <a href="https://mad-sol-dev.github.io/umacore/docs/sim_probe.html">simulation page</a>: built from the traced netlist, with the data sheet delay of every gate; there each edge can be followed back to its cause. Model by Claude from the traced board, not a measurement (<a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">how this came about</a>). Point at a block or a stage of a delay line to see its delay; click for details. With the page <a href="https://mad-sol-dev.github.io/umacore/docs/module_nets.html">nets on the copper</a> open in a second tab, the active nets light up there.</p>
 </div></section>
 
 <style>
@@ -165,17 +165,21 @@ button,select,input{font:inherit;color:inherit}
 <p class="sub" id="taptxt"></p>
 </div>
 <div class="card">
-<h3>Pulse widths and delay</h3>
-<div class="row"><span>IC34 own time <span class="tag t-ve">estimated</span></span><output id="o34"></output></div>
-<input type="range" id="w34" min="100" max="2000" step="10" value="1900" aria-label="Pulse width IC34">
-<div class="row"><span>IC31 read <span class="tag t-ve">estimated</span></span><output id="o31"></output></div>
-<input type="range" id="w31" min="100" max="700" step="10" value="290" aria-label="Pulse width IC31">
-<div class="row"><span>IC36 write <span class="tag t-ve">estimated</span></span><output id="o36"></output></div>
-<input type="range" id="w36" min="100" max="700" step="10" value="290" aria-label="Pulse width IC36">
-<div class="row"><span>IC18 <span class="tag t-ve">estimated</span></span><output id="o18"></output></div>
-<input type="range" id="w18" min="20" max="400" step="10" value="130" aria-label="Pulse width IC18">
-<div class="row"><span>Delay per inverter stage</span><output id="ots"></output></div>
-<input type="range" id="ts" min="5" max="20" step="1" value="10" aria-label="Gate delay">
+<h3>Pulse widths and delays <span class="tag t-ab">calculated</span></h3>
+<div class="row"><span>IC34 own time, C23 <span class="tag t-ve">assumed</span></span><output id="oC23"></output></div>
+<input type="range" id="C23" min="10" max="150" step="5" aria-label="Capacitor C23, pulse width of IC34">
+<div class="row"><span>IC31 read, C21 <span class="tag t-ve">assumed</span></span><output id="oC21"></output></div>
+<input type="range" id="C21" min="40" max="240" step="5" aria-label="Capacitor C21, pulse width of IC31">
+<div class="row"><span>IC36 write, C24 <span class="tag t-ve">assumed</span></span><output id="oC24"></output></div>
+<input type="range" id="C24" min="40" max="240" step="5" aria-label="Capacitor C24, pulse width of IC36">
+<div class="row"><span>IC18 pulse, C16 <span class="tag t-ge">measured</span></span><output id="oC16"></output></div>
+<input type="range" id="C16" min="19.3" max="299.3" step="10" aria-label="Capacitor C16, pulse width of IC18">
+<div class="row"><span>Delays from the data sheets</span></div>
+<div class="seg" id="corner">
+<button type="button" data-v="typ" aria-pressed="true">Typical</button>
+<button type="button" data-v="max" aria-pressed="false">Maximum</button>
+</div>
+<p class="sub">Each slider changes the capacitor at the monoflop; the pulse width follows from it and from the resistors on the board. More values can be changed on the <a href="https://mad-sol-dev.github.io/umacore/docs/sim_probe.html" style="color:inherit">simulation page</a>.</p>
 </div>
 </div></section>
 
@@ -212,78 +216,677 @@ ul.open li{margin:0 0 9px;font-size:15.5px}
 <div>
 <h2>What is still open</h2>
 <ul class="open">
-<li><b>C23 and the IC34 window.</b> Both strobes are only enabled while IC34 Q is high. Normally the clear at the end of delay line 3 ends it; with C23 = 100 pF <span class="tag t-ve">assumed</span> (like C25) its own pulse is about 1.9 µs, longer than the cycle. Move the IC34 slider below the cycle length to see it. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">times assumed</span></li>
+<li><b>C23 and the IC34 window.</b> Both strobes are only enabled while IC34 Q is high. Normally the clear at the end of delay line 3 ends it; with C23 = 100 pF <span class="tag t-ve">assumed</span> (like C25) its own pulse is about 1.9 µs, longer than the cycle. Move the C23 slider to 35 pF to see the window end before the clear comes, to 25 pF to see it cut the write pulse short. <span class="tag t-ab">logic traced</span> <span class="tag t-ab">times calculated</span></li>
 <li><b>IC33 pin 2 and A4.</b> The strobe enable also needs A4 high and a divider R25/R26 from +5V, probably a check that +5V is present. The model takes both as high. <span class="tag t-ve">assumed</span></li>
 <li><b>X starts later.</b> In the read, group switches IC1/IC7 are only enabled by stage 13 of delay line 1, about 120 ns after Y. In the write both axes start together. The purpose is not known. <span class="tag t-ab">traced</span></li>
 <li><b>The core board.</b> Its sense amplifiers, data register and inhibit drivers are traced, but not part of this model. A7 starts the strobe there, A25, A26 and A27 go to the clear and clock of the register, A12 to the inhibit drivers; A70 comes from there. <span class="tag t-ab">traced</span></li>
-<li><b>Values.</b> C25, marked “100G”, is 100 pF <span class="tag t-ge">measured</span>; C21, C23 and C24 carry the same marking and are taken as 100 pF too; the pulse widths above are still estimates, since the 74121 factor K is. C16, marked CM05FDD 101J03 (100 pF ±5 %), is 99.3 pF <span class="tag t-ge">measured</span>. With R33 = 1.83 kΩ <span class="tag t-ge">measured</span> the IC18 pulse is estimated at 110–145 ns, inside the read pulse. VCC_TIM through R13 and CR17 is probably a Zener shunt regulator for the monoflops. <span class="tag t-ve">assumed</span></li>
+<li><b>Values.</b> C25, marked “100G”, is 100 pF <span class="tag t-ge">measured</span>; C21, C23 and C24 carry the same marking and are taken as 100 pF too <span class="tag t-ve">assumed</span>. The pulse widths of the 74121 follow the data sheet formula ln 2 · R · C, which is stated for larger capacitors; at 100 pF ±15 % is realistic. C16, marked CM05FDD 101J03 (100 pF ±5 %), is 99.3 pF <span class="tag t-ge">measured</span>. With R33 = 1.83 kΩ <span class="tag t-ge">measured</span> the IC18 pulse is about 126 ns <span class="tag t-ab">calculated</span>, inside the read pulse. VCC_TIM through R13 and CR17 is probably a Zener shunt regulator for the monoflops. <span class="tag t-ve">assumed</span></li>
 <li><b>Inputs.</b> Which levels A4, A5, A6, A9, A10 and A70 get from outside is unknown; the three cycle types are derived from the gate logic.</li>
 </ul>
 </div>
 </div></section>
 
+<!-- Copied from sim_probe.html by tools/share_engine.js, do not edit here: the netlist of the traced board, the simulator and its part library. -->
+<script id="netlist" type="application/json">{"source":{"file":"kicad/driver_board/driver_board.kicad_pcb","sha1":"f9d594d2539e","tool":"tools/sim_netlist.py"},"parts":{"A1":{"value":"TE 87003-2","pads":{"1":"MODULE_SEL_BUF"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A2":{"value":"TE 87003-2","pads":{"1":"GND"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A3":{"value":"TE 87003-2","pads":{"1":"GND"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A4":{"value":"TE 87003-2","pads":{"1":"MODULE_SEL"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A5":{"value":"TE 87003-2","pads":{"1":"WRITE_EN_N"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A6":{"value":"TE 87003-2","pads":{"1":"READ_EN_N"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A7":{"value":"TE 87003-2","pads":{"1":"READ_PULSE_DLY"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A8":{"value":"TE 87003-2","pads":{"1":"unconnected-(A8-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A9":{"value":"TE 87003-2","pads":{"1":"SEQ_A"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A10":{"value":"TE 87003-2","pads":{"1":"SEQ_B"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A11":{"value":"TE 87003-2","pads":{"1":"unconnected-(A11-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A12":{"value":"TE 87003-2","pads":{"1":"INHIBIT_EN_N"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A13":{"value":"TE 87003-2","pads":{"1":"ADDR_X_L0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A14":{"value":"TE 87003-2","pads":{"1":"ADDR_Y_L2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A15":{"value":"TE 87003-2","pads":{"1":"ADDR_X_L1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A16":{"value":"TE 87003-2","pads":{"1":"ADDR_X_L2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A17":{"value":"TE 87003-2","pads":{"1":"ADDR_X_G1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A18":{"value":"TE 87003-2","pads":{"1":"ADDR_X_G0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A19":{"value":"TE 87003-2","pads":{"1":"ADDR_Y_L0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A20":{"value":"TE 87003-2","pads":{"1":"ADDR_Y_L1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A21":{"value":"TE 87003-2","pads":{"1":"ADDR_Y_G1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A22":{"value":"TE 87003-2","pads":{"1":"ADDR_Y_G0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A23":{"value":"TE 87003-2","pads":{"1":"CYCLE_BUSY_N"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A24":{"value":"TE 87003-2","pads":{"1":"CYCLE_START"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A25":{"value":"TE 87003-2","pads":{"1":"WRITE_EN_N_OR_CYCLE"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A26":{"value":"TE 87003-2","pads":{"1":"READ_EN_N_OR_CYCLE"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A27":{"value":"TE 87003-2","pads":{"1":"SEQ_A_BUF"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A28":{"value":"TE 87003-2","pads":{"1":"unconnected-(A28-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A29":{"value":"TE 87003-2","pads":{"1":"+5V"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A30":{"value":"TE 87003-2","pads":{"1":"unconnected-(A30-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A31":{"value":"TE 87003-2","pads":{"1":"VIN_HIGH"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A32":{"value":"TE 87003-2","pads":{"1":"VEE"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A33":{"value":"TE 87003-2","pads":{"1":"unconnected-(A33-~-Pad1)_1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A34":{"value":"TE 87003-2","pads":{"1":"GND"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A35":{"value":"TE 87003-2","pads":{"1":"VCC_TIM"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A36":{"value":"TE 87003-2","pads":{"1":"X_GRP3_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A37":{"value":"TE 87003-2","pads":{"1":"X_GRP3_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A38":{"value":"TE 87003-2","pads":{"1":"X_GRP1_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A39":{"value":"TE 87003-2","pads":{"1":"X_GRP1_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A40":{"value":"TE 87003-2","pads":{"1":"X_GRP0_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A41":{"value":"TE 87003-2","pads":{"1":"X_GRP0_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A42":{"value":"TE 87003-2","pads":{"1":"X_GRP2_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A43":{"value":"TE 87003-2","pads":{"1":"X_GRP2_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A44":{"value":"TE 87003-2","pads":{"1":"X_LINE7"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A45":{"value":"TE 87003-2","pads":{"1":"X_LINE6"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A46":{"value":"TE 87003-2","pads":{"1":"X_LINE5"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A47":{"value":"TE 87003-2","pads":{"1":"X_LINE4"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A48":{"value":"TE 87003-2","pads":{"1":"X_LINE3"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A49":{"value":"TE 87003-2","pads":{"1":"X_LINE2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A50":{"value":"TE 87003-2","pads":{"1":"X_LINE1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A51":{"value":"TE 87003-2","pads":{"1":"X_LINE0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A52":{"value":"TE 87003-2","pads":{"1":"Y_LINE7"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A53":{"value":"TE 87003-2","pads":{"1":"Y_LINE6"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A54":{"value":"TE 87003-2","pads":{"1":"Y_LINE5"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A55":{"value":"TE 87003-2","pads":{"1":"Y_LINE4"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A56":{"value":"TE 87003-2","pads":{"1":"Y_LINE3"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A57":{"value":"TE 87003-2","pads":{"1":"Y_LINE2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A58":{"value":"TE 87003-2","pads":{"1":"Y_LINE1"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A59":{"value":"TE 87003-2","pads":{"1":"Y_LINE0"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A60":{"value":"TE 87003-2","pads":{"1":"Y_GRP3_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A61":{"value":"TE 87003-2","pads":{"1":"Y_GRP3_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A62":{"value":"TE 87003-2","pads":{"1":"Y_GRP2_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A63":{"value":"TE 87003-2","pads":{"1":"Y_GRP2_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A64":{"value":"TE 87003-2","pads":{"1":"Y_GRP1_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A65":{"value":"TE 87003-2","pads":{"1":"Y_GRP1_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A66":{"value":"TE 87003-2","pads":{"1":"Y_GRP0_SNK"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A67":{"value":"TE 87003-2","pads":{"1":"Y_GRP0_SRC"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A68":{"value":"TE 87003-2","pads":{"1":"VIN_HIGH"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A69":{"value":"TE 87003-2","pads":{"1":"VCC_TIM"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A70":{"value":"TE 87003-2","pads":{"1":"DATA_FROM_EDGE_BUF"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A71":{"value":"TE 87003-2","pads":{"1":"VALID_PULSE_DLY"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A72":{"value":"TE 87003-2","pads":{"1":"VALID_PULSE_N"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"A73":{"value":"TE 87003-2","pads":{"1":"VCC2"},"fp":"umacore:TE_87003_Receptacle_MOD-I_PlatedSlot"},"C1":{"value":"33u","pads":{"1":"+5V","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C2":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P5.00mm"},"C3":{"value":"10n","pads":{"1":"GND","2":"VCC_TIM"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C4":{"value":"33u","pads":{"1":"VCC_TIM","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C5":{"value":"33u","pads":{"1":"+5V","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C6":{"value":"15u","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C7":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC3_IC9"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C8":{"value":"15u","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C9":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC1_IC7"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C10":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC6_IC12"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C11":{"value":"15u","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:CP_Axial_L18.0mm_D6.5mm_P23.30mm_Horizontal"},"C12":{"value":"10n","pads":{"1":"VCC2","2":"SRCCOL_IC5_IC11"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C13":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C14":{"value":"10n","pads":{"1":"VCC2","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C15":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C16":{"value":"100p","pads":{"1":"Net-(IC18-RCext)","2":"Net-(IC18-Cext)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C17":{"value":"10n","pads":{"1":"GND","2":"VCC2"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C18":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C19":{"value":"10n","pads":{"1":"GND","2":"+5V"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C20":{"value":"10n","pads":{"1":"GND","2":"+5V"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C21":{"value":"100p","pads":{"1":"Net-(IC31-RCext)","2":"Net-(IC31-Cext)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C22":{"value":"470p","pads":{"1":"CYCLE_END","2":"CYCLE_CLR"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C23":{"value":"100p","pads":{"1":"Net-(IC34-R{slash}Cext)","2":"Net-(IC34-Cext)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C24":{"value":"100p","pads":{"1":"Net-(IC36-RCext)","2":"Net-(IC36-Cext)"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C25":{"value":"100p","pads":{"1":"GND","2":"SUPPLY_SENSE"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C26":{"value":"10n","pads":{"1":"+5V","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P6.30mm"},"C27":{"value":"10n","pads":{"1":"VCC_TIM","2":"GND"},"fp":"umacore:C_Disc_D6.0mm_W2.5mm_P5.00mm"},"CR1":{"value":"TSC 1N4150","pads":{"1":"X_LINE7","2":"X_LINE7_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR2":{"value":"TSC 1N4150","pads":{"1":"X_LINE5","2":"X_LINE5_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR3":{"value":"TSC 1N4150","pads":{"1":"X_LINE6","2":"X_LINE6_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR4":{"value":"TSC 1N4150","pads":{"1":"X_LINE4","2":"X_LINE4_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR5":{"value":"TSC 1N4150","pads":{"1":"X_LINE3","2":"X_LINE3_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR6":{"value":"TSC 1N4150","pads":{"1":"X_LINE1","2":"X_LINE1_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR7":{"value":"TSC 1N4150","pads":{"1":"X_LINE2","2":"X_LINE2_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR8":{"value":"TSC 1N4150","pads":{"1":"X_LINE0","2":"X_LINE0_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR9":{"value":"TSC 1N4150","pads":{"1":"Y_LINE7","2":"Y_LINE7_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR10":{"value":"TSC 1N4150","pads":{"1":"Y_LINE5","2":"Y_LINE5_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR11":{"value":"TSC 1N4150","pads":{"1":"Y_LINE6","2":"Y_LINE6_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR12":{"value":"TSC 1N4150","pads":{"1":"Y_LINE4","2":"Y_LINE4_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR13":{"value":"TSC 1N4150","pads":{"1":"Y_LINE3","2":"Y_LINE3_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR14":{"value":"TSC 1N4150","pads":{"1":"Y_LINE1","2":"Y_LINE1_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR15":{"value":"TSC 1N4150","pads":{"1":"Y_LINE2","2":"Y_LINE2_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR16":{"value":"TSC 1N4150","pads":{"1":"Y_LINE0","2":"Y_LINE0_SRC"},"fp":"umacore:D_DO-41_SOD81_P10.16mm_Horizontal_board"},"CR17":{"value":"Z 4V6","pads":{"1":"VCC_TIM","2":"GND"},"fp":"umacore:D_DO-41_SOD81_P12.70mm_Horizontal"},"CR18":{"value":"1N4150","pads":{"1":"Net-(CR18-K)","2":"VEE"},"fp":"umacore:D_DO-41_SOD81_P12.70mm_Horizontal"},"CR19":{"value":"1N4150","pads":{"1":"CYCLE_CLR","2":"GND"},"fp":"umacore:D_DO-41_SOD81_P12.70mm_Horizontal"},"G1":{"value":"FabriTek_Box_Small_Cu","pads":{}},"G2":{"value":"FabriTek_Wordmark_Small_Cu","pads":{}},"G3":{"value":"UCI_1_Cu","pads":{}},"H1":{"value":"MountingHole","pads":{}},"H2":{"value":"MountingHole","pads":{}},"H3":{"value":"MountingHole","pads":{}},"H4":{"value":"MountingHole","pads":{}},"H5":{"value":"MountingHole","pads":{}},"IC1":{"value":"SN75325N","pads":{"1":"SRCCOL_IC1_IC7","2":"X_GRP2_SRC","3":"X_GRP2_SEL_N","4":"READ_STROBE_X_SRC_N","5":"WRITE_STROBE_N","6":"X_GRP0_SEL_N","7":"X_GRP0_SNK","8":"GND","9":"+5V","10":"X_GRP1_SNK","11":"X_GRP1_SEL_N","12":"unconnected-(IC1-Rint-Pad12)","13":"Net-(IC1-R)","14":"X_GRP3_SEL_N","15":"X_GRP3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC2":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"X_LINE6_SRC","3":"X_LINE6_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"X_LINE4_SEL_N","7":"X_LINE4","8":"GND","9":"+5V","10":"X_LINE5","11":"X_LINE5_SEL_N","12":"unconnected-(IC2-Rint-Pad12)","13":"Net-(IC2-R)","14":"X_LINE7_SEL_N","15":"X_LINE7_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC3":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"X_LINE2_SRC","3":"X_LINE2_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"X_LINE0_SEL_N","7":"X_LINE0","8":"GND","9":"+5V","10":"X_LINE1","11":"X_LINE1_SEL_N","12":"unconnected-(IC3-Rint-Pad12)","13":"Net-(IC3-R)","14":"X_LINE3_SEL_N","15":"X_LINE3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC4":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"Y_LINE6_SRC","3":"Y_LINE6_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"Y_LINE4_SEL_N","7":"Y_LINE4","8":"GND","9":"+5V","10":"Y_LINE5","11":"Y_LINE5_SEL_N","12":"unconnected-(IC4-Rint-Pad12)","13":"Net-(IC4-R)","14":"Y_LINE7_SEL_N","15":"Y_LINE7_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC5":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"Y_LINE2_SRC","3":"Y_LINE2_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"Y_LINE0_SEL_N","7":"Y_LINE0","8":"GND","9":"+5V","10":"Y_LINE1","11":"Y_LINE1_SEL_N","12":"unconnected-(IC5-Rint-Pad12)","13":"Net-(IC5-R)","14":"Y_LINE3_SEL_N","15":"Y_LINE3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC6":{"value":"SN75325N","pads":{"1":"SRCCOL_IC6_IC12","2":"Y_GRP2_SRC","3":"Y_GRP2_SEL_N","4":"READ_STROBE_N","5":"WRITE_STROBE_N","6":"Y_GRP0_SEL_N","7":"Y_GRP0_SNK","8":"GND","9":"+5V","10":"Y_GRP1_SNK","11":"Y_GRP1_SEL_N","12":"unconnected-(IC6-Rint-Pad12)","13":"Net-(IC6-R)","14":"Y_GRP3_SEL_N","15":"Y_GRP3_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC7":{"value":"SN75325N","pads":{"1":"SRCCOL_IC1_IC7","2":"X_GRP0_SRC","3":"X_GRP0_SEL_N","4":"READ_STROBE_X_SRC_N","5":"WRITE_STROBE_N","6":"X_GRP2_SEL_N","7":"X_GRP2_SNK","8":"GND","9":"+5V","10":"X_GRP3_SNK","11":"X_GRP3_SEL_N","12":"unconnected-(IC7-Rint-Pad12)","13":"Net-(IC7-R)","14":"X_GRP1_SEL_N","15":"X_GRP1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC8":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"X_LINE4_SRC","3":"X_LINE4_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"X_LINE6_SEL_N","7":"X_LINE6","8":"GND","9":"+5V","10":"X_LINE7","11":"X_LINE7_SEL_N","12":"unconnected-(IC8-Rint-Pad12)","13":"Net-(IC8-R)","14":"X_LINE5_SEL_N","15":"X_LINE5_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC9":{"value":"SN75325N","pads":{"1":"SRCCOL_IC3_IC9","2":"X_LINE0_SRC","3":"X_LINE0_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"X_LINE2_SEL_N","7":"X_LINE2","8":"GND","9":"+5V","10":"X_LINE3","11":"X_LINE3_SEL_N","12":"unconnected-(IC9-Rint-Pad12)","13":"Net-(IC9-R)","14":"X_LINE1_SEL_N","15":"X_LINE1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC10":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"Y_LINE4_SRC","3":"Y_LINE4_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"Y_LINE6_SEL_N","7":"Y_LINE6","8":"GND","9":"+5V","10":"Y_LINE7","11":"Y_LINE7_SEL_N","12":"unconnected-(IC10-Rint-Pad12)","13":"Net-(IC10-R)","14":"Y_LINE5_SEL_N","15":"Y_LINE5_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC11":{"value":"SN75325N","pads":{"1":"SRCCOL_IC5_IC11","2":"Y_LINE0_SRC","3":"Y_LINE0_SEL_N","4":"WRITE_STROBE_N","5":"READ_STROBE_N","6":"Y_LINE2_SEL_N","7":"Y_LINE2","8":"GND","9":"+5V","10":"Y_LINE3","11":"Y_LINE3_SEL_N","12":"unconnected-(IC11-Rint-Pad12)","13":"Net-(IC11-R)","14":"Y_LINE1_SEL_N","15":"Y_LINE1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC12":{"value":"SN75325N","pads":{"1":"SRCCOL_IC6_IC12","2":"Y_GRP0_SRC","3":"Y_GRP0_SEL_N","4":"READ_STROBE_N","5":"WRITE_STROBE_N","6":"Y_GRP2_SEL_N","7":"Y_GRP2_SNK","8":"GND","9":"+5V","10":"Y_GRP3_SNK","11":"Y_GRP3_SEL_N","12":"unconnected-(IC12-Rint-Pad12)","13":"Net-(IC12-R)","14":"Y_GRP1_SEL_N","15":"Y_GRP1_SRC","16":"VCC2"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC13":{"value":"SN7442AN","pads":{"1":"X_GRP0_SEL_N","2":"X_GRP1_SEL_N","3":"X_GRP2_SEL_N","4":"X_GRP3_SEL_N","5":"unconnected-(IC13-4-Pad5)","6":"unconnected-(IC13-5-Pad6)","7":"unconnected-(IC13-6-Pad7)","8":"GND","9":"unconnected-(IC13-7-Pad9)","10":"unconnected-(IC13-8-Pad10)","11":"unconnected-(IC13-9-Pad11)","12":"GND","13":"GND","14":"ADDR_X_G1_LATCHED","15":"ADDR_X_G0_LATCHED","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC14":{"value":"SN7442AN","pads":{"1":"X_LINE0_SEL_N","2":"X_LINE1_SEL_N","3":"X_LINE2_SEL_N","4":"X_LINE3_SEL_N","5":"X_LINE4_SEL_N","6":"X_LINE5_SEL_N","7":"X_LINE6_SEL_N","8":"GND","9":"X_LINE7_SEL_N","10":"unconnected-(IC14-8-Pad10)","11":"unconnected-(IC14-9-Pad11)","12":"GND","13":"ADDR_X_L2_LATCHED","14":"ADDR_X_L1_LATCHED","15":"ADDR_X_L0_LATCHED","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC15":{"value":"SN7442AN","pads":{"1":"Y_LINE0_SEL_N","2":"Y_LINE1_SEL_N","3":"Y_LINE2_SEL_N","4":"Y_LINE3_SEL_N","5":"Y_LINE4_SEL_N","6":"Y_LINE5_SEL_N","7":"Y_LINE6_SEL_N","8":"GND","9":"Y_LINE7_SEL_N","10":"unconnected-(IC15-8-Pad10)","11":"unconnected-(IC15-9-Pad11)","12":"GND","13":"ADDR_Y_L2_LATCHED","14":"ADDR_Y_L1_LATCHED","15":"ADDR_Y_L0_LATCHED","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC16":{"value":"SN7442AN","pads":{"1":"Y_GRP0_SEL_N","2":"Y_GRP1_SEL_N","3":"Y_GRP2_SEL_N","4":"Y_GRP3_SEL_N","5":"unconnected-(IC16-4-Pad5)","6":"unconnected-(IC16-5-Pad6)","7":"unconnected-(IC16-6-Pad7)","8":"GND","9":"unconnected-(IC16-7-Pad9)","10":"unconnected-(IC16-8-Pad10)","11":"unconnected-(IC16-9-Pad11)","12":"GND","13":"GND","14":"ADDR_Y_G1_LATCHED","15":"ADDR_Y_G0_LATCHED","16":"+5V"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC17":{"value":"SPRAGUE US7404A","pads":{"1":"VALID_PULSE","2":"Net-(IC17-Pad13)","3":"Net-(IC17-Pad12)","4":"Net-(IC17-Pad11)","5":"Net-(IC17-Pad10)","6":"Net-(IC17-Pad6)","7":"GND","8":"VALID_PULSE_DLY","9":"Net-(IC17-Pad6)","10":"Net-(IC17-Pad10)","11":"Net-(IC17-Pad11)","12":"Net-(IC17-Pad12)","13":"Net-(IC17-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC18":{"value":"74121","pads":{"1":"VALID_PULSE_N","2":"unconnected-(IC18-NC-Pad2)","3":"DATA_FROM_EDGE_BUF","4":"DATA_FROM_EDGE_BUF","5":"READ_PULSE_DLY","6":"VALID_PULSE","7":"GND","8":"unconnected-(IC18-NC-Pad8)","9":"unconnected-(IC18-Rint-Pad9)","10":"Net-(IC18-Cext)","11":"Net-(IC18-RCext)","12":"unconnected-(IC18-NC-Pad12)","13":"unconnected-(IC18-NC-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC19":{"value":"SN7475N","pads":{"1":"unconnected-(IC19-~{Q0}-Pad1)","2":"ADDR_X_G0","3":"ADDR_X_G1","4":"LATCH_EN","5":"+5V","6":"unconnected-(IC19-D2-Pad6)","7":"unconnected-(IC19-D3-Pad7)","8":"unconnected-(IC19-~{Q3}-Pad8)","9":"unconnected-(IC19-Q3-Pad9)","10":"unconnected-(IC19-Q2-Pad10)","11":"unconnected-(IC19-~{Q2}-Pad11)","12":"GND","13":"LATCH_EN","14":"unconnected-(IC19-~{Q1}-Pad14)","15":"ADDR_X_G1_LATCHED","16":"ADDR_X_G0_LATCHED"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC20":{"value":"SW7475-J","pads":{"1":"unconnected-(IC20-~{Q0}-Pad1)","2":"ADDR_X_L2","3":"ADDR_X_L1","4":"LATCH_EN","5":"+5V","6":"ADDR_X_L0","7":"ADDR_Y_L2","8":"unconnected-(IC20-~{Q3}-Pad8)","9":"ADDR_Y_L2_LATCHED","10":"ADDR_X_L0_LATCHED","11":"unconnected-(IC20-~{Q2}-Pad11)","12":"GND","13":"LATCH_EN","14":"unconnected-(IC20-~{Q1}-Pad14)","15":"ADDR_X_L1_LATCHED","16":"ADDR_X_L2_LATCHED"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC21":{"value":"SW7475-J","pads":{"1":"unconnected-(IC21-~{Q0}-Pad1)","2":"ADDR_Y_L1","3":"ADDR_Y_L0","4":"LATCH_EN","5":"+5V","6":"ADDR_Y_G1","7":"ADDR_Y_G0","8":"unconnected-(IC21-~{Q3}-Pad8)","9":"ADDR_Y_G0_LATCHED","10":"ADDR_Y_G1_LATCHED","11":"unconnected-(IC21-~{Q2}-Pad11)","12":"GND","13":"LATCH_EN","14":"unconnected-(IC21-~{Q1}-Pad14)","15":"ADDR_Y_L0_LATCHED","16":"ADDR_Y_L1_LATCHED"},"fp":"Package_DIP:DIP-16_W7.62mm_Socket_w_IC"},"IC22":{"value":"SN75453BP","pads":{"1":"READ_STROBE_N","2":"MODULE_SEL_N","3":"Net-(IC22-1Y)","4":"GND","5":"Net-(IC22-1Y)","6":"MODULE_SEL_N","7":"READ_STROBE_N","8":"+5V"},"fp":"Package_DIP:DIP-8_W7.62mm_Socket_w_IC"},"IC23":{"value":"U97404A","pads":{"1":"READ_PULSE","2":"Net-(IC23-Pad13)","3":"Net-(IC23-Pad12)","4":"Net-(IC23-Pad11)","5":"Net-(IC23-Pad10)","6":"Net-(IC23-Pad6)","7":"GND","8":"Net-(IC23-Pad8)","9":"Net-(IC23-Pad6)","10":"Net-(IC23-Pad10)","11":"Net-(IC23-Pad11)","12":"Net-(IC23-Pad12)","13":"Net-(IC23-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC24":{"value":"U97404A","pads":{"1":"Net-(IC23-Pad8)","2":"Net-(IC24-Pad13)","3":"Net-(IC24-Pad12)","4":"Net-(IC24-Pad11)","5":"Net-(IC24-Pad10)","6":"DL1_TAP11","7":"GND","8":"READ_PULSE_DLY","9":"DL1_TAP11","10":"Net-(IC24-Pad10)","11":"Net-(IC24-Pad11)","12":"Net-(IC24-Pad12)","13":"Net-(IC24-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC25":{"value":"U97404A","pads":{"1":"WRITE_PULSE","2":"Net-(IC25-Pad13)","3":"Net-(IC25-Pad12)","4":"Net-(IC25-Pad11)","5":"DL3_TAP4","6":"Net-(IC25-Pad6)","7":"GND","8":"Net-(IC25-Pad8)","9":"Net-(IC25-Pad6)","10":"DL3_TAP4","11":"Net-(IC25-Pad11)","12":"Net-(IC25-Pad12)","13":"Net-(IC25-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC26":{"value":"U97404A","pads":{"1":"Net-(IC25-Pad8)","2":"DL3_TAP7","3":"Net-(IC26-Pad12)","4":"Net-(IC26-Pad11)","5":"Net-(IC26-Pad10)","6":"DL3_TAP11","7":"GND","8":"unconnected-(IC26-Pad8)","9":"DL3_TAP11","10":"Net-(IC26-Pad10)","11":"Net-(IC26-Pad11)","12":"Net-(IC26-Pad12)","13":"DL3_TAP7","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC27":{"value":"74H00","pads":{"1":"DL3_TAP7","2":"WRITE_PULSE_N","3":"Net-(IC27-Pad3)","4":"unconnected-(IC27-Pad4)","5":"unconnected-(IC27-Pad5)","6":"unconnected-(IC27-Pad6)","7":"GND","8":"SEQ_BOTH_N","9":"SEQ_A_BUF","10":"SEQ_B","11":"Net-(IC29-1C)","12":"DL3_TAP11","13":"DL1_TAP11","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC28":{"value":"SN7437N","pads":{"1":"CYCLE_BUSY","2":"CYCLE_BUSY","3":"LATCH_EN","4":"STROBE_EN","5":"READ_PULSE","6":"READ_STROBE_N","7":"GND","8":"INHIBIT_EN_N","9":"Net-(IC27-Pad3)","10":"Net-(IC27-Pad3)","11":"WRITE_STROBE_N","12":"Net-(IC28-Pad12)","13":"STROBE_EN","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC29":{"value":"SN74H50N","pads":{"1":"DL3_TAP12","2":"SEQ_BOTH_N","3":"WRITE_EN_N_OR_CYCLE","4":"SEQ_BOTH","5":"DL1_TAP11","6":"WRITE_START_N","7":"GND","8":"CYCLE_END","9":"Net-(IC29-1C)","10":"SEQ_BOTH_N","11":"unconnected-(IC29-~{1X}-Pad11)","12":"unconnected-(IC29-1X-Pad12)","13":"SEQ_BOTH","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC30":{"value":"9H00 / 74H00*","pads":{"1":"READ_EN","2":"LATCH_EN","3":"READ_EN_N_OR_CYCLE","4":"WRITE_EN","5":"LATCH_EN","6":"WRITE_EN_N_OR_CYCLE","7":"GND","8":"unconnected-(IC30-Pad8)","9":"unconnected-(IC30-Pad9)","10":"unconnected-(IC30-Pad10)","11":"unconnected-(IC30-Pad11)","12":"unconnected-(IC30-Pad12)","13":"unconnected-(IC30-Pad13)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC31":{"value":"74121","pads":{"1":"unconnected-(IC31-~{Q}-Pad1)","2":"unconnected-(IC31-NC-Pad2)","3":"GND","4":"GND","5":"READ_EN_N_OR_CYCLE","6":"READ_PULSE","7":"GND","8":"unconnected-(IC31-NC-Pad8)","9":"unconnected-(IC31-Rint-Pad9)","10":"Net-(IC31-Cext)","11":"Net-(IC31-RCext)","12":"unconnected-(IC31-NC-Pad12)","13":"unconnected-(IC31-NC-Pad13)","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC32":{"value":"SN74H04N","pads":{"1":"DL3_TAP11","2":"DL3_TAP12","3":"READ_PULSE_DLY","4":"READ_STROBE_X_SRC_N","5":"unconnected-(IC32-Pad5)","6":"unconnected-(IC32-Pad6)","7":"GND","8":"SEQ_A_BUF","9":"Net-(IC32-Pad10)","10":"Net-(IC32-Pad10)","11":"SEQ_A","12":"SEQ_BOTH","13":"SEQ_BOTH_N","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC33":{"value":"7411","pads":{"1":"MODULE_SEL_BUF","2":"SUPPLY_SENSE","3":"unconnected-(IC33-Pad3)","4":"unconnected-(IC33-Pad4)","5":"unconnected-(IC33-Pad5)","6":"unconnected-(IC33-Pad6)","7":"GND","8":"Net-(IC28-Pad12)","9":"DL3_TAP4","10":"DL3_TAP4","11":"WRITE_PULSE","12":"STROBE_EN","13":"CYCLE_BUSY","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC34":{"value":"SN74122N","pads":{"1":"WRITE_EN_N_OR_CYCLE","2":"READ_EN_N_OR_CYCLE","3":"MODULE_SEL_BUF","4":"CYCLE_START","5":"CYCLE_CLR_N","6":"IC34_QN_CUT","7":"GND","8":"CYCLE_BUSY","9":"unconnected-(IC34-Rint-Pad9)","10":"","11":"Net-(IC34-Cext)","12":"","13":"Net-(IC34-R{slash}Cext)","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC35":{"value":"SN74H04N","pads":{"1":"READ_EN_N","2":"READ_EN","3":"MODULE_SEL","4":"MODULE_SEL_N","5":"CYCLE_CLR","6":"CYCLE_CLR_N","7":"GND","8":"CYCLE_BUSY_N","9":"CYCLE_BUSY","10":"MODULE_SEL_BUF","11":"MODULE_SEL_N","12":"WRITE_EN","13":"WRITE_EN_N","14":"+5V"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"IC36":{"value":"74121","pads":{"1":"WRITE_PULSE_N","2":"unconnected-(IC36-NC-Pad2)","3":"WRITE_START_N","4":"WRITE_START_N","5":"VCC_TIM","6":"WRITE_PULSE","7":"GND","8":"unconnected-(IC36-NC-Pad8)","9":"unconnected-(IC36-Rint-Pad9)","10":"Net-(IC36-Cext)","11":"Net-(IC36-RCext)","12":"unconnected-(IC36-NC-Pad12)","13":"unconnected-(IC36-NC-Pad13)","14":"VCC_TIM"},"fp":"Package_DIP:DIP-14_W7.62mm_Socket_w_IC"},"R1":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC1-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R2":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC2-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R3":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC3-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R4":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC4-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R5":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC5-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R6":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC6-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R7":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC7-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R8":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC8-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R9":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC9-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R10":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC10-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R11":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC11-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R12":{"value":"270 10%","pads":{"1":"VCC2","2":"Net-(IC12-R)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R13":{"value":"80R6 1% 2.5W","pads":{"1":"VIN_HIGH","2":"VCC_TIM"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P20.32mm_Horizontal_board"},"R14":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC3_IC9"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R15":{"value":"82","pads":{"1":"VCC2","2":"SRCCOL_IC3_IC9"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R16":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC1_IC7"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R17":{"value":"150","pads":{"1":"VCC2","2":"SRCCOL_IC1_IC7"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R18":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC6_IC12"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R19":{"value":"220","pads":{"1":"VCC2","2":"SRCCOL_IC6_IC12"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R20":{"value":"33R2 1%","pads":{"1":"VCC2","2":"SRCCOL_IC5_IC11"},"fp":"umacore:R_Axial_DIN0516_L15.5mm_D5.0mm_P23.50mm_Horizontal"},"R21":{"value":"130","pads":{"1":"VCC2","2":"SRCCOL_IC5_IC11"},"fp":"umacore:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal_board"},"R22":{"value":"3k 1% 1/4W","pads":{"1":"Net-(R22-~-Pad1)","2":"VCC_TIM"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R23":{"value":"330 10%","pads":{"1":"+5V","2":"CYCLE_END"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R24":{"value":"1k24 1% 1/4W **","pads":{"1":"Net-(R22-~-Pad1)","2":"Net-(IC31-RCext)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R25":{"value":"330 10%","pads":{"1":"SUPPLY_SENSE","2":"+5V"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R26":{"value":"390","pads":{"1":"SUPPLY_SENSE","2":"GND"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R27":{"value":"130","pads":{"1":"GND","2":"CYCLE_CLR"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R28":{"value":"47k5 1% 1/4W","pads":{"1":"VCC_TIM","2":"Net-(IC34-R{slash}Cext)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R29":{"value":"3k","pads":{"1":"Net-(R29-~-Pad1)","2":"VCC_TIM"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R30":{"value":"1k21 1% 1/4W","pads":{"1":"Net-(R29-~-Pad1)","2":"Net-(IC36-RCext)"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R31":{"value":"1k2 5%","pads":{"1":"GND","2":"CYCLE_START"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"R33":{"value":"1k8 5%","pads":{"1":"Net-(IC18-RCext)","2":"+5V"},"fp":"umacore:R_Axial_DIN0207_L6.3mm_D2.5mm_P12.70mm_Horizontal"},"TR1":{"value":"0514-00","pads":{"1":"Net-(IC22-1Y)","2":"+5V","3":"GND","4":"Net-(CR18-K)"},"fp":"umacore:L_Radial_L9.1mm_W9.1mm_Px6.35mm_Py6.35mm_Pulse_4-pin_board"}},"nets":{"+5V":["A29.1","A29.1","C1.1","C2.1","C5.1","C13.1","C15.1","C18.1","C19.2","C20.2","C26.1","IC1.9","IC2.9","IC3.9","IC4.9","IC5.9","IC6.9","IC7.9","IC8.9","IC9.9","IC10.9","IC11.9","IC12.9","IC13.16","IC14.16","IC15.16","IC16.16","IC17.14","IC18.14","IC19.5","IC20.5","IC21.5","IC22.8","IC23.14","IC24.14","IC25.14","IC26.14","IC27.14","IC29.14","IC30.14","IC32.14","IC34.14","IC35.14","R23.1","R25.2","R33.2","TR1.2"],"ADDR_X_G0":["A18.1","A18.1","IC19.2"],"ADDR_X_G0_LATCHED":["IC13.15","IC19.16"],"ADDR_X_G1":["A17.1","A17.1","IC19.3"],"ADDR_X_G1_LATCHED":["IC13.14","IC19.15"],"ADDR_X_L0":["A13.1","A13.1","IC20.6"],"ADDR_X_L0_LATCHED":["IC14.15","IC20.10"],"ADDR_X_L1":["A15.1","A15.1","IC20.3"],"ADDR_X_L1_LATCHED":["IC14.14","IC20.15"],"ADDR_X_L2":["A16.1","A16.1","IC20.2"],"ADDR_X_L2_LATCHED":["IC14.13","IC20.16"],"ADDR_Y_G0":["A22.1","A22.1","IC21.7"],"ADDR_Y_G0_LATCHED":["IC16.15","IC21.9"],"ADDR_Y_G1":["A21.1","A21.1","IC21.6"],"ADDR_Y_G1_LATCHED":["IC16.14","IC21.10"],"ADDR_Y_L0":["A19.1","A19.1","IC21.3"],"ADDR_Y_L0_LATCHED":["IC15.15","IC21.15"],"ADDR_Y_L1":["A20.1","A20.1","IC21.2"],"ADDR_Y_L1_LATCHED":["IC15.14","IC21.16"],"ADDR_Y_L2":["A14.1","A14.1","IC20.7"],"ADDR_Y_L2_LATCHED":["IC15.13","IC20.9"],"CYCLE_BUSY":["IC28.1","IC28.2","IC33.13","IC34.8","IC35.9"],"CYCLE_BUSY_N":["A23.1","A23.1","IC35.8"],"CYCLE_CLR":["C22.2","CR19.1","IC35.5","R27.2"],"CYCLE_CLR_N":["IC34.5","IC35.6"],"CYCLE_END":["C22.1","IC29.8","R23.2"],"CYCLE_START":["A24.1","A24.1","IC34.4","R31.2"],"DATA_FROM_EDGE_BUF":["A70.1","A70.1","IC18.3","IC18.4"],"DL1_TAP11":["IC24.6","IC24.9","IC27.13","IC29.5"],"DL3_TAP4":["IC25.5","IC25.10","IC33.9","IC33.10"],"DL3_TAP7":["IC26.2","IC26.13","IC27.1"],"DL3_TAP11":["IC26.6","IC26.9","IC27.12","IC32.1"],"DL3_TAP12":["IC29.1","IC32.2"],"GND":["A2.1","A2.1","A3.1","A3.1","A34.1","A34.1","C1.2","C2.2","C3.1","C4.2","C5.2","C6.2","C8.2","C11.2","C13.2","C14.2","C15.2","C17.1","C18.2","C19.1","C20.1","C25.1","C26.2","C27.2","CR17.2","CR19.2","IC1.8","IC2.8","IC3.8","IC4.8","IC5.8","IC6.8","IC7.8","IC8.8","IC9.8","IC10.8","IC11.8","IC12.8","IC13.8","IC13.12","IC13.13","IC14.8","IC14.12","IC15.8","IC15.12","IC16.8","IC16.12","IC16.13","IC17.7","IC18.7","IC19.12","IC20.12","IC21.12","IC22.4","IC23.7","IC24.7","IC25.7","IC26.7","IC27.7","IC28.7","IC29.7","IC30.7","IC31.3","IC31.4","IC31.7","IC32.7","IC33.7","IC34.7","IC35.7","IC36.7","R26.2","R27.1","R31.1","TR1.3"],"IC34_QN_CUT":["IC34.6"],"INHIBIT_EN_N":["A12.1","A12.1","IC28.8"],"LATCH_EN":["IC19.4","IC19.13","IC20.4","IC20.13","IC21.4","IC21.13","IC28.3","IC30.2","IC30.5"],"MODULE_SEL":["A4.1","A4.1","IC35.3"],"MODULE_SEL_BUF":["A1.1","A1.1","IC33.1","IC34.3","IC35.10"],"MODULE_SEL_N":["IC22.2","IC22.6","IC35.4","IC35.11"],"Net-(CR18-K)":["CR18.1","TR1.4"],"Net-(IC1-R)":["IC1.13","R1.2"],"Net-(IC2-R)":["IC2.13","R2.2"],"Net-(IC3-R)":["IC3.13","R3.2"],"Net-(IC4-R)":["IC4.13","R4.2"],"Net-(IC5-R)":["IC5.13","R5.2"],"Net-(IC6-R)":["IC6.13","R6.2"],"Net-(IC7-R)":["IC7.13","R7.2"],"Net-(IC8-R)":["IC8.13","R8.2"],"Net-(IC9-R)":["IC9.13","R9.2"],"Net-(IC10-R)":["IC10.13","R10.2"],"Net-(IC11-R)":["IC11.13","R11.2"],"Net-(IC12-R)":["IC12.13","R12.2"],"Net-(IC17-Pad6)":["IC17.6","IC17.9"],"Net-(IC17-Pad10)":["IC17.5","IC17.10"],"Net-(IC17-Pad11)":["IC17.4","IC17.11"],"Net-(IC17-Pad12)":["IC17.3","IC17.12"],"Net-(IC17-Pad13)":["IC17.2","IC17.13"],"Net-(IC18-Cext)":["C16.2","IC18.10"],"Net-(IC18-RCext)":["C16.1","IC18.11","R33.1"],"Net-(IC22-1Y)":["IC22.3","IC22.5","TR1.1"],"Net-(IC23-Pad6)":["IC23.6","IC23.9"],"Net-(IC23-Pad8)":["IC23.8","IC24.1"],"Net-(IC23-Pad10)":["IC23.5","IC23.10"],"Net-(IC23-Pad11)":["IC23.4","IC23.11"],"Net-(IC23-Pad12)":["IC23.3","IC23.12"],"Net-(IC23-Pad13)":["IC23.2","IC23.13"],"Net-(IC24-Pad10)":["IC24.5","IC24.10"],"Net-(IC24-Pad11)":["IC24.4","IC24.11"],"Net-(IC24-Pad12)":["IC24.3","IC24.12"],"Net-(IC24-Pad13)":["IC24.2","IC24.13"],"Net-(IC25-Pad6)":["IC25.6","IC25.9"],"Net-(IC25-Pad8)":["IC25.8","IC26.1"],"Net-(IC25-Pad11)":["IC25.4","IC25.11"],"Net-(IC25-Pad12)":["IC25.3","IC25.12"],"Net-(IC25-Pad13)":["IC25.2","IC25.13"],"Net-(IC26-Pad10)":["IC26.5","IC26.10"],"Net-(IC26-Pad11)":["IC26.4","IC26.11"],"Net-(IC26-Pad12)":["IC26.3","IC26.12"],"Net-(IC27-Pad3)":["IC27.3","IC28.9","IC28.10"],"Net-(IC28-Pad12)":["IC28.12","IC33.8"],"Net-(IC29-1C)":["IC27.11","IC29.9"],"Net-(IC31-Cext)":["C21.2","IC31.10"],"Net-(IC31-RCext)":["C21.1","IC31.11","R24.2"],"Net-(IC32-Pad10)":["IC32.9","IC32.10"],"Net-(IC34-Cext)":["C23.2","IC34.11"],"Net-(IC34-R{slash}Cext)":["C23.1","IC34.13","R28.2"],"Net-(IC36-Cext)":["C24.2","IC36.10"],"Net-(IC36-RCext)":["C24.1","IC36.11","R30.2"],"Net-(R22-~-Pad1)":["R22.1","R24.1"],"Net-(R29-~-Pad1)":["R29.1","R30.1"],"READ_EN":["IC30.1","IC35.2"],"READ_EN_N":["A6.1","A6.1","IC35.1"],"READ_EN_N_OR_CYCLE":["A26.1","A26.1","IC30.3","IC31.5","IC34.2"],"READ_PULSE":["IC23.1","IC28.5","IC31.6"],"READ_PULSE_DLY":["A7.1","A7.1","IC18.5","IC24.8","IC32.3"],"READ_STROBE_N":["IC2.5","IC3.5","IC4.5","IC5.5","IC6.4","IC8.5","IC9.5","IC10.5","IC11.5","IC12.4","IC22.1","IC22.7","IC28.6"],"READ_STROBE_X_SRC_N":["IC1.4","IC7.4","IC32.4"],"SEQ_A":["A9.1","A9.1","IC32.11"],"SEQ_A_BUF":["A27.1","A27.1","IC27.9","IC32.8"],"SEQ_B":["A10.1","A10.1","IC27.10"],"SEQ_BOTH":["IC29.4","IC29.13","IC32.12"],"SEQ_BOTH_N":["IC27.8","IC29.2","IC29.10","IC32.13"],"SRCCOL_IC1_IC7":["C9.2","IC1.1","IC7.1","R16.2","R17.2"],"SRCCOL_IC3_IC9":["C7.2","IC2.1","IC3.1","IC8.1","IC9.1","R14.2","R15.2"],"SRCCOL_IC5_IC11":["C12.2","IC4.1","IC5.1","IC10.1","IC11.1","R20.2","R21.2"],"SRCCOL_IC6_IC12":["C10.2","IC6.1","IC12.1","R18.2","R19.2"],"STROBE_EN":["IC28.4","IC28.13","IC33.12"],"SUPPLY_SENSE":["C25.2","IC33.2","R25.1","R26.1"],"unconnected-(A8-~-Pad1)":["A8.1"],"unconnected-(A8-~-Pad1)_1":["A8.1"],"unconnected-(A11-~-Pad1)":["A11.1"],"unconnected-(A11-~-Pad1)_1":["A11.1"],"unconnected-(A28-~-Pad1)":["A28.1"],"unconnected-(A28-~-Pad1)_1":["A28.1"],"unconnected-(A30-~-Pad1)":["A30.1"],"unconnected-(A30-~-Pad1)_1":["A30.1"],"unconnected-(A33-~-Pad1)":["A33.1"],"unconnected-(A33-~-Pad1)_1":["A33.1"],"unconnected-(IC1-Rint-Pad12)":["IC1.12"],"unconnected-(IC2-Rint-Pad12)":["IC2.12"],"unconnected-(IC3-Rint-Pad12)":["IC3.12"],"unconnected-(IC4-Rint-Pad12)":["IC4.12"],"unconnected-(IC5-Rint-Pad12)":["IC5.12"],"unconnected-(IC6-Rint-Pad12)":["IC6.12"],"unconnected-(IC7-Rint-Pad12)":["IC7.12"],"unconnected-(IC8-Rint-Pad12)":["IC8.12"],"unconnected-(IC9-Rint-Pad12)":["IC9.12"],"unconnected-(IC10-Rint-Pad12)":["IC10.12"],"unconnected-(IC11-Rint-Pad12)":["IC11.12"],"unconnected-(IC12-Rint-Pad12)":["IC12.12"],"unconnected-(IC13-4-Pad5)":["IC13.5"],"unconnected-(IC13-5-Pad6)":["IC13.6"],"unconnected-(IC13-6-Pad7)":["IC13.7"],"unconnected-(IC13-7-Pad9)":["IC13.9"],"unconnected-(IC13-8-Pad10)":["IC13.10"],"unconnected-(IC13-9-Pad11)":["IC13.11"],"unconnected-(IC14-8-Pad10)":["IC14.10"],"unconnected-(IC14-9-Pad11)":["IC14.11"],"unconnected-(IC15-8-Pad10)":["IC15.10"],"unconnected-(IC15-9-Pad11)":["IC15.11"],"unconnected-(IC16-4-Pad5)":["IC16.5"],"unconnected-(IC16-5-Pad6)":["IC16.6"],"unconnected-(IC16-6-Pad7)":["IC16.7"],"unconnected-(IC16-7-Pad9)":["IC16.9"],"unconnected-(IC16-8-Pad10)":["IC16.10"],"unconnected-(IC16-9-Pad11)":["IC16.11"],"unconnected-(IC18-NC-Pad2)":["IC18.2"],"unconnected-(IC18-NC-Pad8)":["IC18.8"],"unconnected-(IC18-NC-Pad12)":["IC18.12"],"unconnected-(IC18-NC-Pad13)":["IC18.13"],"unconnected-(IC18-Rint-Pad9)":["IC18.9"],"unconnected-(IC19-D2-Pad6)":["IC19.6"],"unconnected-(IC19-D3-Pad7)":["IC19.7"],"unconnected-(IC19-Q2-Pad10)":["IC19.10"],"unconnected-(IC19-Q3-Pad9)":["IC19.9"],"unconnected-(IC19-~{Q0}-Pad1)":["IC19.1"],"unconnected-(IC19-~{Q1}-Pad14)":["IC19.14"],"unconnected-(IC19-~{Q2}-Pad11)":["IC19.11"],"unconnected-(IC19-~{Q3}-Pad8)":["IC19.8"],"unconnected-(IC20-~{Q0}-Pad1)":["IC20.1"],"unconnected-(IC20-~{Q1}-Pad14)":["IC20.14"],"unconnected-(IC20-~{Q2}-Pad11)":["IC20.11"],"unconnected-(IC20-~{Q3}-Pad8)":["IC20.8"],"unconnected-(IC21-~{Q0}-Pad1)":["IC21.1"],"unconnected-(IC21-~{Q1}-Pad14)":["IC21.14"],"unconnected-(IC21-~{Q2}-Pad11)":["IC21.11"],"unconnected-(IC21-~{Q3}-Pad8)":["IC21.8"],"unconnected-(IC26-Pad8)":["IC26.8"],"unconnected-(IC27-Pad4)":["IC27.4"],"unconnected-(IC27-Pad5)":["IC27.5"],"unconnected-(IC27-Pad6)":["IC27.6"],"unconnected-(IC29-1X-Pad12)":["IC29.12"],"unconnected-(IC29-~{1X}-Pad11)":["IC29.11"],"unconnected-(IC30-Pad8)":["IC30.8"],"unconnected-(IC30-Pad9)":["IC30.9"],"unconnected-(IC30-Pad10)":["IC30.10"],"unconnected-(IC30-Pad11)":["IC30.11"],"unconnected-(IC30-Pad12)":["IC30.12"],"unconnected-(IC30-Pad13)":["IC30.13"],"unconnected-(IC31-NC-Pad2)":["IC31.2"],"unconnected-(IC31-NC-Pad8)":["IC31.8"],"unconnected-(IC31-NC-Pad12)":["IC31.12"],"unconnected-(IC31-NC-Pad13)":["IC31.13"],"unconnected-(IC31-Rint-Pad9)":["IC31.9"],"unconnected-(IC31-~{Q}-Pad1)":["IC31.1"],"unconnected-(IC32-Pad5)":["IC32.5"],"unconnected-(IC32-Pad6)":["IC32.6"],"unconnected-(IC33-Pad3)":["IC33.3"],"unconnected-(IC33-Pad4)":["IC33.4"],"unconnected-(IC33-Pad5)":["IC33.5"],"unconnected-(IC33-Pad6)":["IC33.6"],"unconnected-(IC34-Rint-Pad9)":["IC34.9"],"unconnected-(IC36-NC-Pad2)":["IC36.2"],"unconnected-(IC36-NC-Pad8)":["IC36.8"],"unconnected-(IC36-NC-Pad12)":["IC36.12"],"unconnected-(IC36-NC-Pad13)":["IC36.13"],"unconnected-(IC36-Rint-Pad9)":["IC36.9"],"VALID_PULSE":["IC17.1","IC18.6"],"VALID_PULSE_DLY":["A71.1","A71.1","IC17.8"],"VALID_PULSE_N":["A72.1","A72.1","IC18.1"],"VCC2":["A73.1","A73.1","C6.1","C7.1","C8.1","C9.1","C10.1","C11.1","C12.1","C14.1","C17.2","IC1.16","IC2.16","IC3.16","IC4.16","IC5.16","IC6.16","IC7.16","IC8.16","IC9.16","IC10.16","IC11.16","IC12.16","R1.1","R2.1","R3.1","R4.1","R5.1","R6.1","R7.1","R8.1","R9.1","R10.1","R11.1","R12.1","R14.1","R15.1","R16.1","R17.1","R18.1","R19.1","R20.1","R21.1"],"VCC_TIM":["A35.1","A35.1","A69.1","A69.1","C3.2","C4.1","C27.1","CR17.1","IC28.14","IC31.14","IC33.14","IC36.5","IC36.14","R13.2","R22.2","R28.1","R29.2"],"VEE":["A32.1","A32.1","CR18.2"],"VIN_HIGH":["A31.1","A31.1","A68.1","A68.1","R13.1"],"WRITE_EN":["IC30.4","IC35.12"],"WRITE_EN_N":["A5.1","A5.1","IC35.13"],"WRITE_EN_N_OR_CYCLE":["A25.1","A25.1","IC29.3","IC30.6","IC34.1"],"WRITE_PULSE":["IC25.1","IC33.11","IC36.6"],"WRITE_PULSE_N":["IC27.2","IC36.1"],"WRITE_START_N":["IC29.6","IC36.3","IC36.4"],"WRITE_STROBE_N":["IC1.5","IC2.4","IC3.4","IC4.4","IC5.4","IC6.5","IC7.5","IC8.4","IC9.4","IC10.4","IC11.4","IC12.5","IC28.11"],"X_GRP0_SEL_N":["IC1.6","IC7.3","IC13.1"],"X_GRP0_SNK":["A41.1","A41.1","IC1.7"],"X_GRP0_SRC":["A40.1","A40.1","IC7.2"],"X_GRP1_SEL_N":["IC1.11","IC7.14","IC13.2"],"X_GRP1_SNK":["A38.1","A38.1","IC1.10"],"X_GRP1_SRC":["A39.1","A39.1","IC7.15"],"X_GRP2_SEL_N":["IC1.3","IC7.6","IC13.3"],"X_GRP2_SNK":["A43.1","A43.1","IC7.7"],"X_GRP2_SRC":["A42.1","A42.1","IC1.2"],"X_GRP3_SEL_N":["IC1.14","IC7.11","IC13.4"],"X_GRP3_SNK":["A36.1","A36.1","IC7.10"],"X_GRP3_SRC":["A37.1","A37.1","IC1.15"],"X_LINE0":["A51.1","A51.1","CR8.1","IC3.7"],"X_LINE0_SEL_N":["IC3.6","IC9.3","IC14.1"],"X_LINE0_SRC":["CR8.2","IC9.2"],"X_LINE1":["A50.1","A50.1","CR6.1","IC3.10"],"X_LINE1_SEL_N":["IC3.11","IC9.14","IC14.2"],"X_LINE1_SRC":["CR6.2","IC9.15"],"X_LINE2":["A49.1","A49.1","CR7.1","IC9.7"],"X_LINE2_SEL_N":["IC3.3","IC9.6","IC14.3"],"X_LINE2_SRC":["CR7.2","IC3.2"],"X_LINE3":["A48.1","A48.1","CR5.1","IC9.10"],"X_LINE3_SEL_N":["IC3.14","IC9.11","IC14.4"],"X_LINE3_SRC":["CR5.2","IC3.15"],"X_LINE4":["A47.1","A47.1","CR4.1","IC2.7"],"X_LINE4_SEL_N":["IC2.6","IC8.3","IC14.5"],"X_LINE4_SRC":["CR4.2","IC8.2"],"X_LINE5":["A46.1","A46.1","CR2.1","IC2.10"],"X_LINE5_SEL_N":["IC2.11","IC8.14","IC14.6"],"X_LINE5_SRC":["CR2.2","IC8.15"],"X_LINE6":["A45.1","A45.1","CR3.1","IC8.7"],"X_LINE6_SEL_N":["IC2.3","IC8.6","IC14.7"],"X_LINE6_SRC":["CR3.2","IC2.2"],"X_LINE7":["A44.1","A44.1","CR1.1","IC8.10"],"X_LINE7_SEL_N":["IC2.14","IC8.11","IC14.9"],"X_LINE7_SRC":["CR1.2","IC2.15"],"Y_GRP0_SEL_N":["IC6.6","IC12.3","IC16.1"],"Y_GRP0_SNK":["A66.1","A66.1","IC6.7"],"Y_GRP0_SRC":["A67.1","A67.1","IC12.2"],"Y_GRP1_SEL_N":["IC6.11","IC12.14","IC16.2"],"Y_GRP1_SNK":["A64.1","A64.1","IC6.10"],"Y_GRP1_SRC":["A65.1","A65.1","IC12.15"],"Y_GRP2_SEL_N":["IC6.3","IC12.6","IC16.3"],"Y_GRP2_SNK":["A62.1","A62.1","IC12.7"],"Y_GRP2_SRC":["A63.1","A63.1","IC6.2"],"Y_GRP3_SEL_N":["IC6.14","IC12.11","IC16.4"],"Y_GRP3_SNK":["A60.1","A60.1","IC12.10"],"Y_GRP3_SRC":["A61.1","A61.1","IC6.15"],"Y_LINE0":["A59.1","A59.1","CR16.1","IC5.7"],"Y_LINE0_SEL_N":["IC5.6","IC11.3","IC15.1"],"Y_LINE0_SRC":["CR16.2","IC11.2"],"Y_LINE1":["A58.1","A58.1","CR14.1","IC5.10"],"Y_LINE1_SEL_N":["IC5.11","IC11.14","IC15.2"],"Y_LINE1_SRC":["CR14.2","IC11.15"],"Y_LINE2":["A57.1","A57.1","CR15.1","IC11.7"],"Y_LINE2_SEL_N":["IC5.3","IC11.6","IC15.3"],"Y_LINE2_SRC":["CR15.2","IC5.2"],"Y_LINE3":["A56.1","A56.1","CR13.1","IC11.10"],"Y_LINE3_SEL_N":["IC5.14","IC11.11","IC15.4"],"Y_LINE3_SRC":["CR13.2","IC5.15"],"Y_LINE4":["A55.1","A55.1","CR12.1","IC4.7"],"Y_LINE4_SEL_N":["IC4.6","IC10.3","IC15.5"],"Y_LINE4_SRC":["CR12.2","IC10.2"],"Y_LINE5":["A54.1","A54.1","CR10.1","IC4.10"],"Y_LINE5_SEL_N":["IC4.11","IC10.14","IC15.6"],"Y_LINE5_SRC":["CR10.2","IC10.15"],"Y_LINE6":["A53.1","A53.1","CR11.1","IC10.7"],"Y_LINE6_SEL_N":["IC4.3","IC10.6","IC15.7"],"Y_LINE6_SRC":["CR11.2","IC4.2"],"Y_LINE7":["A52.1","A52.1","CR9.1","IC10.10"],"Y_LINE7_SEL_N":["IC4.14","IC10.11","IC15.9"],"Y_LINE7_SRC":["CR9.2","IC4.15"]},"checks":[]}</script>
+<script>
+/*ENGINE-START*/
+/* ============================================================
+   Sources. Every number in LIB points to one of these.
+   ============================================================ */
+const SRC = {
+  ttl2: {short:'TI, The TTL Data Book for Design Engineers, 2nd ed.', text:'switching characteristics at VCC 5 V, 25 °C; pages dated 10/76'},
+  ti7404: {short:'TI SN7404 data sheet SDLS029C (2004)', text:'switching characteristics, VCC 5 V, 25 °C, RL 400 Ω, CL 15 pF', url:'https://ti.com/lit/gpn/sn7404'},
+  ns7411: {short:'National DM7411 data sheet (1989)', text:'switching characteristics, VCC 5 V, 25 °C, CL 15 pF, RL 400 Ω; the sheet gives maximum values only', url:'https://www.scribd.com/document/719632566/7411'},
+  fs121: {short:'Fairchild DM74121 data sheet DS006538 (1999)', text:'switching characteristics (maximum values) and operating rules', url:'https://faculty-web.msoe.edu/meier/ce3101/74121.pdf'},
+  if77: {short:'TI, Memory Interface Data Book (1977)', text:'function tables, pin assignments, switching characteristics'},
+  if81: {short:'TI, The Interface Circuits Data Book for Design Engineers, 2nd ed. (1981)', text:'function tables, pin assignments, switching characteristics'},
+  ttl: {short:'TTL input levels', text:'VIH min 2.0 V, VIL max 0.8 V (recommended operating conditions, e.g. National DM7437)', url:'https://manualmachine.com/nationalsemiconductor/5437/8381545-technical-data'},
+};
+
+/* ============================================================
+   Model library. Pin numbers as in the data sheets (DIP-14).
+   units: gate name -> [[input pins], output pin]
+   ============================================================ */
+const INV6 = {A:[[1],2],B:[[3],4],C:[[5],6],D:[[9],8],E:[[11],10],F:[[13],12]};
+const LIB = {
+  '7404': {name:'7404, hex inverter', fn:'NOT', units:INV6, vcc:14, t:{typ:{tPLH:12,tPHL:8}, max:{tPLH:22,tPHL:15}}, src:'ti7404'},
+  '74H04': {name:'74H04, hex inverter (high speed)', fn:'NOT', units:INV6, vcc:14, t:{typ:{tPLH:6,tPHL:6.5}, max:{tPLH:10,tPHL:10}}, src:'ttl2', page:'6-3', load:'CL 25 pF, RL 280 Ω'},
+  '7411': {name:'7411, triple 3-input AND', fn:'AND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, t:{max:{tPLH:27,tPHL:19}}, src:'ns7411'},
+  '74H11': {name:'74H11, triple 3-input AND (high speed)', fn:'AND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, t:{typ:{tPLH:7.6,tPHL:8.8}, max:{tPLH:12,tPHL:12}}, src:'ttl2', page:'6-11', load:'CL 25 pF, RL 280 Ω'},
+  '7437': {name:'7437, quad 2-input NAND buffer', fn:'NAND', units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, t:{typ:{tPLH:13,tPHL:8}, max:{tPLH:22,tPHL:15}}, src:'ttl2', page:'6-21', load:'CL 45 pF, RL 133 Ω'},
+  '74121': {name:'74121, monostable multivibrator', fn:'MONO121', vcc:14,
+            pins:{Qn:1,A1:3,A2:4,B:5,Q:6,Rint:9,Cext:10,RC:11},
+            t:{typ:{AQ:45,BQ:35,AQn:50,BQn:40}, max:{AQ:70,BQ:55,AQn:80,BQn:65}}, src:'ttl2', page:'6-66', load:'CL 15 pF, RL 400 Ω, Cext 80 pF, Rint to VCC',
+            Rint:2000, Rext:[1400,40000], minIn:50, minInPage:'6-65',
+            check:[{C:80e-12,R:2000,lo:70,hi:150},{C:100e-12,R:10000,lo:600,hi:800}]},
+
+  /* fsrc, fpage: source and page of pin assignment and function table; src, page: of the delays.
+     Types without t have no delays yet; they are used by tools/module_equations.js only.
+     oc: open collector, only pulls low. sw: driver switch, listed as "on" when it conducts. */
+  '74H00': {name:'74H00, quad 2-input NAND', fn:'NAND', units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, t:{typ:{tPLH:5.9,tPHL:6.2}, max:{tPLH:10,tPHL:10}}, src:'ttl2', page:'6-3', load:'CL 25 pF, RL 280 Ω', fsrc:'ttl2', fpage:'5-6'},
+  '74H01': {name:'74H01, quad 2-input NAND, open collector', fn:'NAND', oc:true, units:{A:[[1,2],3],B:[[4,5],6],C:[[9,10],8],D:[[12,13],11]}, vcc:14, fsrc:'ttl2', fpage:'5-6'},
+  '74H10': {name:'74H10, triple 3-input NAND', fn:'NAND', units:{A:[[1,2,13],12],B:[[3,4,5],6],C:[[9,10,11],8]}, vcc:14, t:{typ:{tPLH:5.9,tPHL:6.3}, max:{tPLH:10,tPHL:10}}, src:'ttl2', page:'6-3', load:'CL 25 pF, RL 280 Ω', fsrc:'ttl2', fpage:'5-8'},
+  '74H50': {name:'74H50, dual AND-OR-invert', fn:'AOI', units:{1:[[1,13,9,10],8],2:[[2,3,4,5],6]}, vcc:14, t:{typ:{tPLH:6.8,tPHL:6.2}, max:{tPLH:11,tPHL:11}}, src:'ttl2', page:'6-41', load:'CL 25 pF, RL 280 Ω, expander pins open',
+            out:{VOH:3.4, VOL:0.2, IOS:[0.040,0.100], page:'6-39'}, fsrc:'ttl2', fpage:'5-16'},
+  '7442': {name:'7442, BCD to decimal decoder', fn:'DEC', units:Object.fromEntries([1,2,3,4,5,6,7,9,10,11].map((p, n) => [n, [[15,14,13,12], p, n]])), vcc:16, gnd:[8],
+           t:{typ:{tPLH2:10,tPLH3:17,tPHL2:14,tPHL3:17}, max:{tPLH2:25,tPLH3:30,tPHL2:25,tPHL3:30}}, src:'ttl2', page:'7-17', load:'CL 15 pF, RL 400 Ω', fsrc:'ttl2', fpage:'5-14'},
+  'SN75453': {name:'SN75453, dual peripheral OR driver', fn:'OR', sw:'sink', units:{1:[[1,2],3],2:[[6,7],5]}, vcc:8, gnd:[4], t:{typ:{on:16,off:18}, max:{on:25,off:25}}, src:'if81', page:'4-57', load:'CL 15 pF, RL 50 Ω, 200 mA', fsrc:'if81', fpage:'4-57'},
+  'SN75325': {name:'SN75325, memory core driver', fn:'OR', sw:'by unit', units:{W:[[3,4],2,'source'],X:[[14,4],15,'source'],Y:[[6,5],7,'sink'],Z:[[11,5],10,'sink']}, vcc:9, gnd:[8],
+             t:{typ:{srcOn:35,srcOff:35,snkOn:20,snkOff:20}, max:{srcOn:50,srcOff:50,snkOn:45,snkOff:45}}, src:'if77', page:'200', load:'VCC2 15 V, RL 24 Ω, CL 25 pF', fsrc:'if77', fpage:'198'},
+  '74122': {name:'74122, retriggerable monoflop with clear', fn:'MONO122', state:[{Q:8, Qn:6, in:{A1:1,A2:2,B1:3,B2:4,clear:5}}], pins:{Rint:9,Cext:11,RC:13}, vcc:14,
+            t:{typ:{AQ:22,BQ:19,AQn:30,BQn:27,CQ:18,CQn:30}, max:{AQ:33,BQ:28,AQn:40,BQn:36,CQ:27,CQn:40}}, src:'ttl2', page:'6-78', load:'CL 15 pF, RL 400 Ω, Cext 0, Rext 5 kΩ',
+            Rint:10000, Rext:[5000,50000], minIn:40, minInPage:'6-78', K:0.32, Cint:45 / (0.32 * 5 * (1 + 0.7 / 5)) * 1e-12, fsrc:'ttl2', fpage:'5-36'},
+  '7475': {name:'7475, quad latch', fn:'LATCH', state:[{Q:16, Qn:1, in:{D:2,enable:13}},{Q:15, Qn:14, in:{D:3,enable:13}},{Q:10, Qn:11, in:{D:6,enable:4}},{Q:9, Qn:8, in:{D:7,enable:4}}], vcc:5, gnd:[12],
+           t:{typ:{DQ1:16,DQ0:14,DQn1:24,DQn0:7,GQ1:16,GQ0:7,GQn1:16,GQn0:7}, max:{DQ1:30,DQ0:25,DQn1:40,DQn0:15,GQ1:30,GQ0:15,GQn1:30,GQn0:15}}, src:'ttl2', page:'7-37', load:'CL 15 pF, RL 400 Ω', setup:20, hold:5, fsrc:'ttl2', fpage:'5-23'},
+  '74H74': {name:'74H74, dual D flip-flop', fn:'DFF', state:[{Q:5, Qn:6, in:{D:2,clock:3,clear:1,preset:4}},{Q:9, Qn:8, in:{D:12,clock:11,clear:13,preset:10}}], vcc:14, fsrc:'ttl2', fpage:'5-22'},
+  'SN7524': {name:'SN7524, dual sense amplifier', fn:'SENSE', state:[{Q:14, in:{strobe:15}},{Q:12, in:{strobe:11}}], vcc:16, gnd:[9,13], fsrc:'if77', fpage:'42'},
+};
+/* part marking on the board -> model */
+const VALUE_MODEL = {'U97404A':'7404', 'SPRAGUE US7404A':'7404', 'SN7404N':'7404', 'SN74H04N':'74H04', '74H04N':'74H04',
+  '7411':'7411', 'SN7437N':'7437', '74121':'74121', 'SN74121':'74121', '74H00':'74H00', '9H00 / 74H00*':'74H00', '9H00/74H00':'74H00',
+  'SN74H01N':'74H01', 'SN74H10N':'74H10', 'SN74H50N':'74H50', 'SN7442AN':'7442', 'SN7475N':'7475', 'SW7475-J':'7475', 'SN74122N':'74122',
+  'SN74H74N':'74H74', 'SN75325N':'SN75325', 'SN75453BP':'SN75453', 'SN7524N':'SN7524'};
+const TTL = {VIH:2.0, VIL:0.8};
+const FNLABEL = {NOT:'inverter', AND:'AND', NAND:'NAND', AOI:'AND-OR-invert', OR:'OR', DEC:'decoder'};
+const VTH = 1.5;                   // level at which the TTL data book measures its delays, used for the C22/R27 pulse
+
+/* ============================================================
+   What the page simulates and shows. The wiring comes from the
+   netlist: all ICs, all inputs (contacts that drive an IC and
+   have no source), the delay lines and the timing parts are
+   found there. This only holds supplies, input levels and views.
+   ============================================================ */
+const PROBE = {
+  supplies: {'+5V':5.0, 'VCC_TIM':4.7, 'GND':0},
+  supplyTag: {'+5V':'board', 'VCC_TIM':'assumed', 'GND':'board'},
+  supplyNote: {'VCC_TIM':'fed through R13 (80.6 Ω) with the Zener diode CR17 to GND; CR17 breaks down at 4.597 V at a few mA (measured by the maintainer), the voltage at working current is assumed'},
+  /* measured values of the parts on this board, in ohm and pF. They go before the value in KiCad,
+     which is the nominal one, the value to buy for a new board. Not listed: the nominal value counts. */
+  res: {
+    R22: {R:2995, note:'measured in circuit by the maintainer'},
+    R23: {R:338, note:'measured in circuit by the maintainer'},
+    R24: {R:1241, note:'measured in circuit by the maintainer'},
+    R26: {R:396, note:'measured in circuit by the maintainer'},
+    R29: {R:2966, note:'measured in circuit by the maintainer, one leg of R30 lifted'},
+    R33: {R:1830, note:'measured by the maintainer taken out'},
+  },
+  caps: {
+    C16: {pF:99.3, tag:'board', note:'marked 101J, 99.3 pF measured by the maintainer taken out'},
+    C21: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25 (same type, same marking)'},
+    C22: {pF:452.6, tag:'board', note:'marked 471K; 452.6 pF measured by the maintainer'},
+    C23: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25'},
+    C24: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25'},
+    C25: {tag:'board', note:'100 pF, measured by the maintainer taken out; on the divider it only filters'},
+  },
+  /* level at each input contact; a contact that is not listed is open and reads high */
+  inputs: {
+    A24: {label:'A24, cycle start', wave:'L 100:H 200:L', note:'the length of the start pulse is assumed'},
+    A4:  {label:'A4, enable', wave:'H', note:'low blocks the start and both strobes'},
+    A5:  {label:'A5, blocks IC36 when high', wave:'L'},
+    A6:  {label:'A6, blocks IC31 when high', wave:'L'},
+    A9:  {label:'A9, order of the pulses', wave:'H'},
+    A10: {label:'A10, order of the pulses', wave:'H'},
+    A70: {label:'A70, enables IC18 when low', wave:'L', note:'P1.64 behind two inverters of the core board; low = read, so that A71 and A72 can be seen'},
+    A13: {wave:'L'}, A14: {wave:'L'}, A15: {wave:'L'}, A16: {wave:'L'}, A17: {wave:'L'},
+    A18: {wave:'L'}, A19: {wave:'L'}, A20: {wave:'L'}, A21: {wave:'L'}, A22: {wave:'L'},
+  },
+  modes: [
+    {name:'read and write back', set:{A5:'L', A6:'L', A9:'H', A10:'H'}},
+    {name:'read only', set:{A5:'H', A6:'L', A9:'L', A10:'H'}},
+    {name:'write only', set:{A5:'L', A6:'H', A9:'L', A10:'H'}},
+    {name:'both at once', set:{A5:'L', A6:'L', A9:'L', A10:'H'}},
+  ],
+  chains: {DL1:{from:['IC31',6], name:'delay line 1'}, DL2:{from:['IC18',6], name:'delay line 2'}, DL3:{from:['IC36',6], name:'delay line 3'}},
+  rows: [
+    {head:'Start'},
+    {net:'CYCLE_START', label:'A24, cycle start'},
+    {net:'CYCLE_BUSY', label:'IC34 Q, cycle window'},
+    {net:'LATCH_EN', label:'Address latches (low = held)'},
+    {net:'STROBE_EN', label:'IC33 pin 12, strobe enable'},
+    {head:'Read'},
+    {net:'READ_PULSE', label:'IC31 Q, read pulse'},
+    {chain:'DL1'},
+    {net:'READ_PULSE_DLY', label:'A7, delay line 1 stage 12'},
+    {net:'READ_STROBE_N', label:'READ_STROBE_N (active low)'},
+    {net:'READ_STROBE_X_SRC_N', label:'S1 of IC1/IC7 (active low)'},
+    {paths:'read'},
+    {net:'VALID_PULSE', label:'IC18 Q'},
+    {chain:'DL2'},
+    {net:'VALID_PULSE_DLY', label:'A71, delay line 2 end'},
+    {head:'Write back'},
+    {net:'WRITE_START_N', label:'IC36 A1/A2, trigger'},
+    {net:'WRITE_PULSE', label:'IC36 Q, write pulse'},
+    {chain:'DL3'},
+    {net:'WRITE_STROBE_N', label:'WRITE_STROBE_N (active low)'},
+    {paths:'write'},
+    {net:'INHIBIT_EN_N', label:'A12, inhibit timing'},
+    {head:'End'},
+    {net:'DL3_TAP12', label:'Delay line 3 stage 12'},
+    {net:'CYCLE_END', label:'IC29 pin 8, end of cycle'},
+    {net:'CYCLE_CLR', label:'C22/R27, edge pulse'},
+    {net:'CYCLE_CLR_N', label:'IC34 clear (active low)'},
+  ],
+  measures: [
+    {label:'Start edge → IC34 Q, window opens', a:['CYCLE_START',1], b:['CYCLE_BUSY',1]},
+    {label:'Start edge → address held', a:['CYCLE_START',1], b:['LATCH_EN',0]},
+    {label:'Start edge → read switches on, Y', a:['CYCLE_START',1], b:['read:Y',1]},
+    {label:'Read switches on, Y', a:['read:Y',1], b:['read:Y',0]},
+    {label:'Read switches on, X', a:['read:X',1], b:['read:X',0]},
+    {label:'Read off → write on, X', a:['read:X',0], b:['write:X',1]},
+    {label:'Write switches on, X', a:['write:X',1], b:['write:X',0]},
+    {label:'IC34 Q, length of the window', a:['CYCLE_BUSY',1], b:['CYCLE_BUSY',0]},
+    {label:'Start edge → address free again, whole cycle', a:['CYCLE_START',1], b:['LATCH_EN',1]},
+  ],
+  select: ['WRITE_STROBE_N',0],
+};
+
+/* ---------------------------------------------------------------- helpers */
+function parseValue(s) {            // '2k9' -> 2900, '378,4' -> 378.4, '1k2 1% 1/4W' -> 1200
+  const w = String(s).trim().split(/\s+/)[0].replace(',', '.');
+  const m = w.match(/^(\d*\.?\d*)([pnuµmkM]?)(\d*)$/);
+  if (!m || (!m[1] && !m[3])) return NaN;
+  const mult = {'':1, p:1e-12, n:1e-9, u:1e-6, 'µ':1e-6, m:1e-3, k:1e3, M:1e6}[m[2]];
+  const num = m[3] ? (m[1] || '0') + '.' + m[3] : m[1];
+  return parseFloat(num) * mult;
+}
+function parseWave(s) {             // 'H 100:L 300:H' -> {init:1, edges:[[100,0],[300,1]]}
+  const tok = String(s).trim().split(/\s+/).filter(Boolean);
+  const lv = c => c.toUpperCase() === 'H' ? 1 : c.toUpperCase() === 'L' ? 0 : NaN;
+  const out = {init:lv(tok[0] || ''), edges:[], err:null};
+  if (isNaN(out.init)) out.err = 'first entry must be H or L';
+  for (const t of tok.slice(1)) {
+    const m = t.match(/^(\d+(?:\.\d+)?):([HLhl])$/);
+    if (!m) { out.err = `cannot read “${t}”, write time:level, e.g. 100:L`; continue; }
+    out.edges.push([parseFloat(m[1]), lv(m[2])]);
+  }
+  out.edges.sort((a, b) => a[0] - b[0]);
+  return out;
+}
+const nsFmt = x => (Math.round(x * 10) / 10).toLocaleString('en-US', {maximumFractionDigits:1});
+const ohm = r => r >= 1000 ? `${+(r / 1000).toFixed(3)} kΩ` : `${nsFmt(r)} Ω`;
+const pf = c => `${nsFmt(c * 1e12)} pF`;
+const isSupply = n => Object.prototype.hasOwnProperty.call(PROBE.supplies, n);
+
+function modelTiming(key, corner, ovr) {
+  const notes = [];
+  let M = LIB[key], used = key;
+  if (M.standin) { notes.push({tag:'assumed', text:`${M.name}: ${M.note}.`}); used = M.standin; M = LIB[used]; }
+  let c = corner, t = M.t[corner];
+  if (!t) { c = 'max'; t = M.t.max; notes.push({tag:'assumed', text:`${M.name}: the source gives no ${corner} values, the maximum values are used.`}); }
+  const vals = Object.assign({}, t), edited = {};
+  for (const k in (ovr[key] || {})) { vals[k] = ovr[key][k]; edited[k] = true; }
+  return {vals, corner:c, used, src:SRC[M.src], srcTyp:M.srcTyp ? SRC[M.srcTyp] : null, edited, notes};
+}
+
+/* ---------------------------------------------------------------- build */
+const isNC = n => n.startsWith('unconnected-');
+const byRef = (a, b) => { const p = x => x.match(/^(\D+)(\d*)/), x = p(a), y = p(b); return x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : x[2] - y[2]; };
+/* contact a net leads to: its own, or through a diode in the direction of the current */
+function contactOf(NL, net) {
+  const own = (NL.nets[net] || []).map(p => p.split('.')[0]).find(r => /^A\d+$/.test(r));
+  if (own) return {ref:own, net};
+  for (const p of NL.nets[net] || []) { const [r, pin] = p.split('.');
+    if (/^CR\d/.test(r) && pin === '2') { const k = NL.parts[r].pads['1'], c = contactOf(NL, k); if (c) return {ref:c.ref, net:k, via:r}; } }
+  return null;
+}
+function build(NL, S) {
+  const W = [];                                 // notes for “what the page does not know”
+  const warn = (tag, text) => { if (!W.some(w => w.text === text)) W.push({tag, text}); };
+  const nets = new Map();
+  const N = name => { if (!nets.has(name)) nets.set(name, {name, drv:[], ld:[], res:[], caps:[], stim:null, sup:null}); return nets.get(name); };
+  const gates = [], latches = [], monos = [], edges = [], Rs = [], Cs = [], spare = [];
+  const parts = {}, lowVcc = new Map();
+
+  for (const ref of Object.keys(NL.parts).filter(r => /^(IC|R|C)\d/.test(r)).sort(byRef)) {
+    const part = NL.parts[ref];
+    const pad = p => part.pads[String(p)] || `unconnected-(${ref}-Pad${p})`;
+    if (/^R\d/.test(ref)) {
+      const m = PROBE.res[ref];
+      const r = {ref, R:S.res[ref] != null ? S.res[ref] : m ? m.R : parseValue(part.value), board:part.value, cfg:m || {}, a:pad(1), b:pad(2), used:null};
+      Rs.push(r); N(r.a).res.push(r); N(r.b).res.push(r); parts[ref] = {kind:'R', r}; continue;
+    }
+    if (/^C\d/.test(ref)) {
+      const m = PROBE.caps[ref], bv = m && m.pF ? m.pF : parseValue(part.value) * 1e12, pF = S.cap[ref] != null ? S.cap[ref] : isNaN(bv) ? null : bv;
+      const c = {ref, C:pF * 1e-12, a:pad(1), b:pad(2), cfg:m || {}, used:null, open:pF == null};
+      Cs.push(c); N(c.a).caps.push(c); N(c.b).caps.push(c); parts[ref] = {kind:'C', c}; continue;
+    }
+    const key = S.model[ref] || VALUE_MODEL[part.value], M = LIB[key];
+    if (!M || !(M.t || M.standin)) { warn('open', `${ref} (${part.value}): no model with delays in the library.`); continue; }
+    const tm = modelTiming(key, S.corner, S.ovr);
+    tm.notes.forEach(n => warn(n.tag, n.text.replace(M.name, `${ref} (${M.name})`)));
+    const vccNet = pad(M.vcc), vcc = PROBE.supplies[vccNet] != null ? S.sup[vccNet] : null;
+    if (vcc == null) warn('open', `${ref}: supply pin on ${vccNet}, not a known supply.`);
+    else if (vcc < 4.75 || vcc > 5.25) { const k = `${nsFmt(vcc * 10) / 10} V on ${vccNet}`; if (!lowVcc.has(k)) lowVcc.set(k, []); lowVcc.get(k).push(ref); }
+    parts[ref] = {kind:'IC', ref, key, M, tm, value:part.value, vccNet};
+    const add = (el, ins, outs, list) => { ins.forEach(n => N(n).ld.push(el)); outs.forEach(n => N(n).drv.push(el)); list.push(el); };
+    if (M.fn === 'MONO121') {
+      const P = M.pins, m = {kind:'mono', ref, id:ref, key, M, tm,
+        A1:pad(P.A1), A2:pad(P.A2), B:pad(P.B), Q:pad(P.Q), Qn:pad(P.Qn), Cx:pad(P.Cext), RC:pad(P.RC), Ri:pad(P.Rint)};
+      add(m, [m.A1, m.A2, m.B], [m.Q, m.Qn], monos);
+    } else if (M.fn === 'MONO122') {
+      const s = M.state[0], P = M.pins, m = {kind:'mono122', ref, id:ref, key, M, tm,
+        A1:pad(s.in.A1), A2:pad(s.in.A2), B1:pad(s.in.B1), B2:pad(s.in.B2), clear:pad(s.in.clear), Q:pad(s.Q), Qn:pad(s.Qn), Cx:pad(P.Cext), RC:pad(P.RC), Ri:pad(P.Rint)};
+      add(m, [m.A1, m.A2, m.B1, m.B2, m.clear], [m.Q, m.Qn], monos);
+    } else if (M.fn === 'LATCH') {
+      M.state.forEach((s, i) => {
+        const l = {kind:'latch', ref, id:`${ref}.${i + 1}`, key, M, tm, D:pad(s.in.D), G:pad(s.in.enable), Q:pad(s.Q), Qn:pad(s.Qn), pin:{D:s.in.D, G:s.in.enable, Q:s.Q, Qn:s.Qn}, pend:{}};
+        if (isNC(l.D) && isNC(l.Q) && isNC(l.Qn)) { spare.push(l.id); return; }
+        add(l, [l.D, l.G], [l.Q, l.Qn], latches);
+      });
+    } else {
+      for (const [u, [ins, out, n]] of Object.entries(M.units || {})) {
+        const real = pad(out), sw = M.sw && (M.sw === 'by unit' ? n : M.sw);
+        if (ins.every(p => isNC(pad(p))) && isNC(real)) { spare.push(/^\d/.test(u) ? `${ref} gate ${u}` : ref + u); continue; }
+        const g = {kind:'gate', ref, unit:u, id:/^\d/.test(u) ? `${ref} gate ${u}` : ref + u, key, M, fn:M.fn, n, sw, real, tm, ins:ins.map(p => ({pin:p, net:pad(p)})), out:{pin:out, net:sw ? `on:${ref}.${out}` : real}};
+        add(g, g.ins.map(i => i.net), [g.out.net], gates);
+      }
+    }
+  }
+  for (const [k, refs] of lowVcc) warn('assumed', `${refs.join(', ')} run${refs.length > 1 ? '' : 's'} at ${k}, outside 4.75–5.25 V; the data sheet delays are not specified there, the page still uses them.`);
+
+  /* timing components of the monoflops, found in the netlist */
+  for (const m of monos) {
+    const cx = Cs.filter(c => (c.a === m.Cx && c.b === m.RC) || (c.a === m.RC && c.b === m.Cx));
+    cx.forEach(c => { c.used = `pulse width of ${m.ref}`; if (c.open) warn('open', `${c.ref}: no value known.`); });
+    const Cext = cx.reduce((s, c) => s + (c.C || 0), 0);
+    const chain = []; let net = m.RC, end = null, err = null; const seen = new Set();
+    for (let i = 0; i < 8; i++) {
+      const cand = N(net).res.filter(r => !seen.has(r));
+      if (cand.length !== 1) { err = cand.length ? `${cand.length} resistors branch at ${net}` : `no resistor found on ${net}`; break; }
+      const r = cand[0]; seen.add(r); chain.push(r); r.used = `pulse width of ${m.ref}`;
+      const other = r.a === net ? r.b : r.a;
+      if (isSupply(other) && other !== 'GND') { end = other; break; }
+      net = other;
+    }
+    const Rext = chain.reduce((s, r) => s + r.R, 0);
+    const rintOn = isSupply(m.Ri) && m.Ri !== 'GND';
+    const RT = end && rintOn ? 1 / (1 / Rext + 1 / m.M.Rint) : end ? Rext : rintOn ? m.M.Rint : NaN;
+    const k = RT / 1000;
+    const tw = m.kind === 'mono122' ? m.M.K * k * (Cext + m.M.Cint) * 1e12 * (1 + 0.7 / k) : Math.LN2 * RT * Cext * 1e9;
+    m.calc = {cx, Cext, chain, end, err, Rext, rintOn, RT, tw}; m.tw = tw;
+    if (err && !rintOn) warn('open', `${m.ref}: timing resistor not found (${err}).`);
+    if (end && (Rext < m.M.Rext[0] || Rext > m.M.Rext[1])) warn('assumed', `${m.ref}: Rext ${ohm(Rext)} is outside the data sheet range ${ohm(m.M.Rext[0])}–${ohm(m.M.Rext[1])}.`);
+    if (m.kind === 'mono122') warn('assumed', `${m.ref}: the data sheet formula is stated for Cext above 1000 pF. The page adds ${pf(m.M.Cint)} to Cext, the amount that gives the 45 ns the data sheet lists without a capacitor (see Models and sources). This pulse only matters when the clear does not come.`);
+    if (m.kind === 'mono' && tw < 40) warn('assumed', `${m.ref}: computed pulse ${nsFmt(tw)} ns is below the 40 ns that TI names as the shortest pulse with external timing parts (TTL Data Book p. 6-64); the real pulse would be longer.`);
+  }
+
+  const small = monos.filter(m => m.kind === 'mono' && m.calc.Cext < 1000e-12).map(m => m.ref);
+  if (small.length) warn('assumed', `${small.join(', ')}: the data sheet formula is stated for Cext above 1000 pF and refers to design curves below. The page uses tw = ln 2 × RT × Cext all the same; it matches the data sheet test points (see Models and sources).`);
+
+  /* capacitor from a gate output to a gate input with a resistor to GND: makes a pulse from a rising edge */
+  for (const c of Cs) for (const [x, y] of [[c.a, c.b], [c.b, c.a]]) {
+    const X = N(x), Y = N(y), src = X.drv.find(g => g.kind === 'gate' && !g.sw), rg = Y.res.find(r => (r.a === y ? r.b : r.a) === 'GND');
+    if (!src || !rg || !Y.ld.length || Y.drv.length) continue;
+    const pull = X.res.find(r => { const o = r.a === x ? r.b : r.a; return isSupply(o) && o !== 'GND'; });
+    const clamp = (NL.nets[y] || []).find(p => /^CR\d+\.1$/.test(p) && NL.parts[p.split('.')[0]].pads['2'] === 'GND');
+    const O = src.M.out; if (!O) { warn('open', `${c.ref}: output data of ${src.key} missing, edge pulse not calculated.`); continue; }
+    const Ro = O.VOH / ((O.IOS[0] + O.IOS[1]) / 2), gs = 1 / Ro + (pull ? 1 / pull.R : 0);
+    const vs = (O.VOH / Ro + (pull ? S.sup[pull.a === x ? pull.b : pull.a] / pull.R : 0)) / gs, Rs = 1 / gs;
+    const V0 = (vs - O.VOL) * rg.R / (rg.R + Rs), tau = (rg.R + Rs) * c.C * 1e9, tw = V0 > VTH ? tau * Math.log(V0 / VTH) : 0;
+    const el = {kind:'edge', ref:c.ref, id:c.ref, in:x, out:y, c, rg, pull, clamp:clamp && clamp.split('.')[0], src, Ro, vs, Rs, V0, tau, tw};
+    c.used = rg.used = 'edge pulse'; if (pull) pull.used = 'edge pulse';
+    X.ld.push(el); Y.drv.push(el); edges.push(el);
+    warn('assumed', `${c.ref} with ${rg.ref}: the edge pulse is calculated with an output resistance of ${ohm(Ro)} for ${src.ref} (middle of the short-circuit current ${O.IOS.map(i => i * 1000).join('–')} mA, TTL Data Book p. ${O.page}) and a switching level of ${VTH} V; both vary from part to part.`);
+    if (!(tw > 0)) warn('open', `${c.ref} with ${rg.ref}: the edge does not reach ${VTH} V, no pulse.`);
+  }
+
+  /* roles of the nets; every contact that drives an IC and has no source is an input */
+  const stims = [];
+  for (const ref of Object.keys(NL.parts).filter(r => /^A\d+$/.test(r)).sort(byRef)) {
+    const net = NL.parts[ref].pads['1'], n = nets.get(net);
+    if (!n || !n.ld.length || n.drv.length || isSupply(net) || n.stim) continue;
+    const cfg = PROBE.inputs[ref] || {}, adr = net.match(/^ADDR_([XY])_([LG])(\d)$/);
+    if (!cfg.wave) warn('assumed', `${ref} (${net}) has no level set, open inputs read as high.`);
+    const s = Object.assign({ref, net, adr, label:adr ? `${ref}, ${adr[1]} address, ${adr[2] === 'L' ? 'line' : 'group'} bit ${adr[3]}` : ref, wave:'H'}, cfg);
+    s.w = parseWave(S.wave[net] != null ? S.wave[net] : s.wave);
+    if (s.w.err) warn('open', `Input ${s.label}: ${s.w.err}.`);
+    n.stim = s; stims.push(s);
+  }
+  for (const [name] of Object.entries(PROBE.supplies)) if (nets.has(name)) nets.get(name).sup = S.sup[name];
+  const floats = [];
+  for (const n of nets.values()) {
+    const loads = n.ld.length, drv = n.drv.length;
+    if (drv > 1) warn('open', `${n.name} has ${drv} drivers.`);
+    if (n.sup != null) { n.role = 'supply'; n.v = n.sup >= TTL.VIH ? 1 : n.sup <= TTL.VIL ? 0 : 'X'; n.volt = n.sup; continue; }
+    if (n.stim) { n.role = 'stim'; continue; }
+    if (drv) { n.role = 'logic'; continue; }
+    if (n.res.length && loads) {                // resistors to supplies: Millman
+      let g = 0, i = 0, ok = true;
+      for (const r of n.res) { const o = r.a === n.name ? r.b : r.a; if (!isSupply(o)) { ok = false; break; } g += 1 / r.R; i += S.sup[o] / r.R; }
+      if (ok) { n.role = 'analog'; n.volt = i / g; n.rth = 1 / g; n.v = n.volt >= TTL.VIH ? 1 : n.volt <= TTL.VIL ? 0 : 'X';
+        n.res.forEach(r => { r.used = 'divider'; }); n.caps.forEach(c => { c.used = 'filters the divider'; });
+        if (n.v === 'X') warn('open', `${n.name}: ${n.volt.toFixed(2)} V lies between VIL 0.8 V and VIH 2.0 V; the gate input is undefined (X).`);
+        continue; }
+    }
+    if (loads) { n.role = 'float'; n.v = 1; floats.push(n.name.replace(/^unconnected-\((.*)\)$/, '$1').replace(/-Pad(\d+)$/, ' pin $1').replace(/-/g, ' ')); continue; }
+    n.role = 'nc';
+  }
+  if (floats.length) warn('assumed', `Open TTL inputs read as high: ${floats.join(', ')}.`);
+  return {nets, gates, latches, monos, edges, Rs, Cs, parts, stims, spare, W, audit:auditParts(NL, parts, edges)};
+}
+
+/* what happens with every part on the board: simulated, or left out and why */
+function auditParts(NL, parts, edges) {
+  const out = new Map(), put = (k, ref) => { if (!out.has(k)) out.set(k, []); out.get(k).push(ref); };
+  const clamps = edges.map(e => e.clamp);
+  for (const ref of Object.keys(NL.parts).sort(byRef)) {
+    const p = NL.parts[ref], P = parts[ref], ns = Object.values(p.pads), sup = n => isSupply(n) || n === 'VCC2';
+    if (P && P.kind === 'IC') put('simulated', ref);
+    else if (P && (P.r || P.c).used) put('simulated, value used', ref);
+    else if (/^(A|H)\d/.test(ref)) put(ref[0] === 'A' ? 'contact' : 'mounting hole', ref);
+    else if (/^G\d/.test(ref)) put('logo or mark in the copper', ref);
+    else if (/^C\d/.test(ref) && ns.every(sup)) put('supply filter, no effect here', ref);
+    else if (/^[RC]\d/.test(ref) && ns.some(n => /^SRCCOL_/.test(n))) put('drive current from VCC2, not simulated', ref);
+    else if (/^R\d/.test(ref) && ns.includes('VCC2')) put('base current of the source switches, not simulated', ref);
+    else if (/^CR\d/.test(ref) && ns.some(n => /^[XY]_LINE\d_SRC$/.test(n))) put('from source switch to line, only its direction is used', ref);
+    else if (clamps.includes(ref)) put('clamps the negative edge pulse, no effect on the logic', ref);
+    else if (ns.includes('VCC_TIM')) put('makes VCC_TIM, whose voltage is set by hand', ref);
+    else if (P && P.r && parts[ref].r && ns.includes('GND') && ns.some(n => !sup(n) && contactOf(NL, n))) put('holds an open input low, not needed while the input is set', ref);
+    else if (ref === 'TR1' || ns.includes('VEE')) put('A32 output, only its driver IC22 is simulated', ref);
+    else put('left out, no reason on file', ref);
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- simulate */
+function gateFn(fn, vs, n) {                    // n: output number of a decoder
+  if (fn === 'NOT') return vs[0] === 'X' ? 'X' : 1 - vs[0];
+  const and = vs.includes(0) ? 0 : vs.includes('X') ? 'X' : 1;
+  if (fn === 'AND') return and;
+  if (fn === 'NAND') return and === 'X' ? 'X' : 1 - and;
+  if (fn === 'OR') return vs.includes(1) ? 1 : vs.includes('X') ? 'X' : 0;
+  if (fn === 'AOI') { const o = gateFn('OR', [gateFn('AND', vs.slice(0, 2)), gateFn('AND', vs.slice(2))]); return o === 'X' ? 'X' : 1 - o; }
+  if (fn === 'DEC') return vs.includes('X') ? 'X' : vs[0] + 2 * vs[1] + 4 * vs[2] + 8 * vs[3] === n ? 0 : 1;
+  return 'X';
+}
+/* output of a gate; a driver switch is given as 1 = conducts, which is its output pulled low (OR low) */
+function gateOut(g, get) { const v = gateFn(g.fn, g.ins.map(i => get(i.net)), g.n); return g.sw && v !== 'X' ? 1 - v : v; }
+function gateDelay(g, v, pins) {                // -> [name of the data sheet value, ns]
+  const t = g.tm.vals, pick = ks => ks.reduce((a, b) => t[b] > t[a] ? b : a);
+  let ks;
+  if (g.key === 'SN75325') { const s = g.sw === 'source' ? 'src' : 'snk'; ks = v === 'X' ? [s + 'On', s + 'Off'] : [s + (v ? 'On' : 'Off')]; }
+  else if (g.sw) ks = v === 'X' ? ['on', 'off'] : [v ? 'on' : 'off'];
+  else if (g.fn === 'DEC') {                    // an input that has to be high for this output passes one inverter more
+    const lv = [...new Set(pins.map(p => (g.n >> g.ins.findIndex(i => i.pin === p)) & 1 ? 3 : 2))];
+    ks = (v === 'X' ? ['tPLH', 'tPHL'] : [v ? 'tPLH' : 'tPHL']).flatMap(n => lv.map(l => n + l));
+  } else ks = v === 'X' ? ['tPLH', 'tPHL'] : [v ? 'tPLH' : 'tPHL'];
+  const k = pick(ks); return [k, t[k]];
+}
+function simulate(C, tEnd) {
+  const val = new Map(), hist = new Map(), evs = [];
+  const heap = [];
+  const less = (a, b) => a.t < b.t || (a.t === b.t && a.id < b.id);
+  const push = e => { heap.push(e); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (!less(heap[i], heap[p])) break; [heap[i], heap[p]] = [heap[p], heap[i]]; i = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && less(heap[l], heap[m])) m = l; if (r < heap.length && less(heap[r], heap[m])) m = r; if (m === i) break; [heap[i], heap[m]] = [heap[m], heap[i]]; i = m; } } return top; };
+  const sched = (t, net, v, info) => { const e = Object.assign({id:evs.length, t, net, v, dead:false}, info); evs.push(e); push(e); return e; };
+  const get = n => val.has(n) ? val.get(n) : 'X';
+  const checks = [];                            // events to hold against data sheet limits, see limits()
+
+  /* steady state before t = 0: monoflops at rest */
+  for (const n of C.nets.values()) {
+    if (n.role === 'stim') val.set(n.name, n.stim.w.init);
+    else if (n.v != null && n.role !== 'logic') val.set(n.name, n.v);
+  }
+  for (const m of C.monos) { val.set(m.Q, 0); val.set(m.Qn, 1); }
+  for (const x of C.edges) val.set(x.out, 0);
+  for (let pass = 0; pass < 100; pass++) {
+    let ch = false;
+    const put = (n, v) => { if (get(n) !== v) { val.set(n, v); ch = true; } };
+    for (const g of C.gates) put(g.out.net, gateOut(g, get));
+    for (const l of C.latches) if (get(l.G) === 1) { const d = get(l.D); put(l.Q, d); put(l.Qn, d === 'X' ? 'X' : 1 - d); }
+    if (!ch) break;
+  }
+  for (const [n, v] of val) hist.set(n, [{t:0, v, ev:null}]);
+
+  /* trigger condition of a monoflop: 1 active, 0 not, X undefined */
+  const trig = m => {
+    const a1 = get(m.A1), a2 = get(m.A2), hi = m.kind === 'mono' ? [get(m.B)] : [get(m.B1), get(m.B2), get(m.clear)];
+    if (hi.includes(0) || (a1 === 1 && a2 === 1)) return 0;
+    return !hi.includes('X') && (a1 === 0 || a2 === 0) ? 1 : 'X';
+  };
+  for (const m of C.monos) { m.T = trig(m); m.busyTo = -1; m.fut = []; m.ignored = []; }
+
+  for (const s of C.stims) for (const [t, v] of s.w.edges) sched(t, s.net, v, {by:null, stim:s});
+
+  /* inertial output: a change that is taken back before the delay is over does not appear */
+  const drive = (el, slot, net, v, e, d, info) => {
+    const p = el[slot];
+    if (p && !p.dead && p.t > e.t) { if (p.v === v) return; p.dead = true; p.killedBy = e; el[slot] = null; }
+    if (v === get(net)) return;
+    el[slot] = sched(e.t + d, net, v, Object.assign({by:el, cause:e, delay:d}, info));
+  };
+  const evalGate = (g, e) => {
+    const v = gateOut(g, get), pins = g.ins.filter(i => i.net === e.net).map(i => i.pin);
+    const [pk, d] = gateDelay(g, v, pins);
+    drive(g, 'pend', g.out.net, v, e, d, {dname:pk, pk, pins});
+  };
+  const evalLatch = (l, e) => {
+    const g = get(l.G), d = get(l.D);
+    if (e.net === l.D) { l.lastD = e; if (l.closed && e.t > l.closed.t) checks.push({kind:'hold', el:l, got:e.t - l.closed.t, ev:e}); }
+    if (e.net === l.G && g === 0) { l.closed = e; checks.push({kind:'setup', el:l, got:l.lastD ? e.t - l.lastD.t : Infinity, ev:e}); return; }   // keeps what is on its way
+    if (e.net === l.G) l.closed = null;
+    if (g !== 1) return;
+    const src = e.net === l.D ? 'D' : 'G', dn = d === 'X' ? 'X' : 1 - d;
+    for (const [slot, net, v] of [['Q', l.Q, d], ['Qn', l.Qn, dn]]) {
+      const pk = v === 'X' ? src + slot + '1' : src + slot + v;
+      drive(l.pend, slot, net, v, e, l.tm.vals[pk], {by:l, dname:`${src}→${slot === 'Q' ? 'Q' : 'Q̄'}`, pk, pins:[l.pin[src]]});
+    }
+  };
+  const fire = (m, e, x) => {
+    const tv = m.tm.vals, on = {by:m, cause:e, inp:x}, old = m.fut.filter(f => f.end && !f.dead && f.t > e.t);
+    m.fut = m.fut.filter(f => !f.dead && f.t > e.t);
+    let q, qn;
+    if (get(m.Q) === 1) { old.forEach(f => { f.dead = true; }); q = qn = e; }       // retriggered: the running pulse is extended
+    else {
+      q = sched(e.t + tv[x + 'Q'], m.Q, 1, Object.assign({delay:tv[x + 'Q'], dname:`t${x}→Q`, pk:x + 'Q'}, on));
+      qn = sched(e.t + tv[x + 'Qn'], m.Qn, 0, Object.assign({delay:tv[x + 'Qn'], dname:`t${x}→Q̄`, pk:x + 'Qn'}, on));
+      m.fut.push(q, qn);
+    }
+    m.fut.push(sched(q.t + m.tw, m.Q, 0, {by:m, cause:q, delay:m.tw, dname:'tw', end:true}), sched(qn.t + m.tw, m.Qn, 1, {by:m, cause:qn, delay:m.tw, dname:'tw', end:true}));
+    m.busyTo = q.t + m.tw;
+    checks.push(e.net === m.clear ? {kind:'restart', el:m, ev:q} : {kind:'input', el:m, net:e.net, v:e.v, ev:e});
+  };
+  const evalMono = (m, e) => {
+    const T = trig(m), was = m.T; m.T = T;
+    if (m.kind === 'mono122' && e.net === m.clear && e.v === 0) {
+      m.fut.forEach(f => { if (f.t > e.t) f.dead = true; }); m.fut = [];
+      const tv = m.tm.vals;
+      checks.push({kind:'input', el:m, net:e.net, v:0, ev:e});
+      sched(e.t + tv.CQ, m.Q, 0, {by:m, cause:e, delay:tv.CQ, dname:'clear→Q', pk:'CQ', cleared:true});
+      sched(e.t + tv.CQn, m.Qn, 1, {by:m, cause:e, delay:tv.CQn, dname:'clear→Q̄', pk:'CQn', cleared:true});
+      return;
+    }
+    if (!(was === 0 && T === 1)) return;
+    if (m.kind === 'mono' && e.t < m.busyTo) { m.ignored.push(e); return; }
+    fire(m, e, e.net === m.A1 || e.net === m.A2 ? 'A' : 'B');                         // no figure for a start by the clear: B is used
+  };
+  const evalEdge = (x, e) => {
+    if (x.end && !x.end.dead && x.end.t > e.t) x.end.dead = true;
+    if (e.v !== 1) { x.low = e; if (get(x.out) !== 0) sched(e.t, x.out, 0, {by:x, cause:e, delay:0, dname:'edge'}); return; }
+    if (!(x.tw > 0)) return;
+    if (x.low) checks.push({kind:'rest', el:x, got:e.t - x.low.t, ev:e});
+    const up = sched(e.t, x.out, 1, {by:x, cause:e, delay:0, dname:'edge'});
+    x.end = sched(e.t + x.tw, x.out, 0, {by:x, cause:up, delay:x.tw, dname:'decay', end:true});
+  };
+  let guard = 0;
+  while (heap.length && guard++ < 200000) {
+    const e = pop();
+    if (e.dead) continue;
+    if (e.t > tEnd) break;
+    if (get(e.net) === e.v) { e.noop = true; continue; }
+    val.set(e.net, e.v);
+    if (!hist.has(e.net)) hist.set(e.net, [{t:0, v:'X', ev:null}]);
+    hist.get(e.net).push({t:e.t, v:e.v, ev:e});
+    const n = C.nets.get(e.net);
+    if (n) for (const el of n.ld) (el.kind === 'gate' ? evalGate : el.kind === 'latch' ? evalLatch : el.kind === 'edge' ? evalEdge : evalMono)(el, e);
+  }
+  return {val, hist, evs, checks, tEnd};
+}
+
+/* A current flows only while a group switch and a line switch of the same axis conduct, one as source,
+   one as sink. Which contacts belong to an axis comes from the net names. Adds the traces read:X, write:X … */
+function currentPaths(C, R, NL) {
+  const sw = [];
+  for (const g of C.gates) if (g.key === 'SN75325') {
+    const h = R.hist.get(g.out.net) || [], m = g.real.match(/^([XY])_(LINE|GRP)(\d)/), c = contactOf(NL, g.real);
+    if (m && c && h.some(x => x.v === 1)) sw.push({g, h, type:m[2], axis:m[1], no:+m[3], c});
+  }
+  const paths = [];
+  for (const a of sw.filter(s => s.type === 'GRP')) for (const b of sw.filter(s => s.type === 'LINE' && s.axis === a.axis && s.g.sw !== a.g.sw)) {
+    const at = (h, t) => { let v = 0; for (const x of h) if (x.t <= t) v = x.v; return v; };
+    const hist = [];
+    for (const x of [...a.h, ...b.h].sort((p, q) => p.t - q.t || (p.ev ? p.ev.id : -1) - (q.ev ? q.ev.id : -1))) {
+      const v = at(a.h, x.t) === 1 && at(b.h, x.t) === 1 ? 1 : 0;
+      if (!hist.length) hist.push({t:0, v, ev:null}); else if (hist[hist.length - 1].v !== v) hist.push({t:x.t, v, ev:x.ev});
+    }
+    if (!hist.some(x => x.v)) continue;
+    const dir = b.g.sw === 'sink' ? 'read' : 'write', from = dir === 'read' ? a : b, to = dir === 'read' ? b : a;
+    let net = `${dir}:${a.axis}`; if (paths.some(p => p.net === net)) net += `:${paths.length}`;
+    paths.push({net, dir, axis:a.axis, group:a, line:b, from, to, hist}); R.hist.set(net, hist);
+  }
+  paths.sort((p, q) => p.dir < q.dir ? -1 : p.dir > q.dir ? 1 : p.hist.find(x => x.v).t - q.hist.find(x => x.v).t);
+  R.paths = paths;
+  return paths;
+}
+
+/* the run held against the limits in the data sheets; need: smallest allowed value in ns */
+function limits(C, R) {
+  const out = [], add = (what, got, need, src, ev, tag) => { const o = out.find(x => x.what === what); if (!o) out.push({what, got, need, src, ev, tag, ok:got >= need}); else if (got < o.got) Object.assign(o, {got, ev, ok:got >= need}); };
+  for (const c of R.checks) {
+    if (c.kind === 'setup' || c.kind === 'hold') { const M = c.el.M; if (c.got < 1000) add(`${c.el.ref}: address ${c.kind === 'setup' ? 'stable before' : 'kept after'} the latch closes`, c.got, M[c.kind], `TTL Data Book, p. ${M.page}`, c.ev, 'datasheet'); }
+    else if (c.kind === 'input') {
+      const h = R.hist.get(c.net) || [], i = h.findIndex(x => x.ev === c.ev), next = h[i + 1], M = c.el.M;
+      if (next) add(`${c.el.ref}: ${c.net === c.el.clear ? 'clear pulse' : 'trigger level'} long enough`, next.t - c.ev.t, M.minIn, `TTL Data Book, p. ${M.minInPage}`, next.ev, 'datasheet');
+    } else if (c.kind === 'restart') { if (!out.some(o => o.got === null)) out.push({what:`${c.el.ref}: started again by the end of its own clear, because the start input is still high`, got:null, need:null, src:`TTL Data Book, p. ${c.el.M.fpage}`, ev:c.ev, tag:'datasheet', ok:false}); }
+    else if (c.kind === 'rest') add(`${c.el.ref}: time to recharge before the edge pulse`, c.got, 3 * c.el.rg.R * c.el.c.C * 1e9, '3 × R × C', c.ev, 'assumed');
+  }
+  const on = p => { const s = []; p.hist.forEach((x, i) => { if (x.v === 1) s.push([x.t, p.hist[i + 1] ? p.hist[i + 1].t : R.tEnd, x.ev]); }); return s; };
+  for (const p of R.paths || []) for (const q of R.paths) if (p.dir === 'read' && q.dir === 'write' && p.axis === q.axis) {
+    let gap = Infinity, ev = null;
+    for (const a of on(p)) for (const b of on(q)) { const g = Math.max(b[0] - a[1], a[0] - b[1]); if (g < gap) { gap = g; ev = b[2]; } }
+    add(`${p.axis}: pause between read and write switches`, gap, 0, 'both on at once would short a source to a sink', ev, 'assumed');
+  }
+  return out;
+}
+
+/* chain of an inverter delay line, walked in the netlist */
+function walkChain(C, NL, which) {
+  const [ref, pin] = PROBE.chains[which].from;
+  let net = NL.parts[ref].pads[String(pin)];
+  const out = [];
+  for (let k = 0; k < 40; k++) {
+    const nx = C.gates.filter(g => g.fn === 'NOT' && g.ins[0].net === net && !isNC(g.out.net));
+    if (nx.length !== 1) break;
+    out.push({net:nx[0].out.net, gate:nx[0]});
+    net = nx[0].out.net;
+  }
+  return out;
+}
+
+/* nth edge (1-based) of a net with value v at or after t0 */
+function findEdge(R, net, v, t0) {
+  const h = R.hist.get(net) || [];
+  return h.find(x => x.ev && x.v === v && x.t >= (t0 || 0)) || null;
+}
+/*ENGINE-END*/
+</script>
+
 <script>
 {
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg';
-const S={x:13,y:22,bit:1,tap:4,in:{A4:'H',A24:'P',A5:'L',A6:'L',A9:'H',A10:'H',A70:'L',V5:'ok'},focus:null,ts:10,w34:1900,w31:290,w36:290,w18:130,t:200,play:false};
-const T0=-40;
+const NL=JSON.parse($('netlist').textContent);
+const CAPS=['C23','C21','C24','C16'];                 /* timing capacitors with a slider */
+const S={x:13,y:22,bit:1,tap:4,in:{A4:'H',A24:'P',A5:'L',A6:'L',A9:'H',A10:'H',A70:'L',V5:'ok'},focus:null,corner:'typ',cap:{},t:300,play:false};
 let sim=null;
 
-/* ---------- simulation, 1 ns steps ---------- */
-function run(){
-  const ts=S.ts, est=S.w31+14*ts+S.w36+16*ts+120;
-  const T1=Math.ceil(Math.max(500,est)/10)*10, N=T1-T0+1;
-  const Z=()=>new Int8Array(N), K=v=>new Int8Array(N).fill(v);
-  const pulse=(s,w)=>{const a=Z();for(let i=0;i<N;i++){const t=i+T0;a[i]=t>=s&&t<s+w?1:0}return a};
-  const dl=(a,d)=>{d=Math.round(d);const b=Z();for(let i=0;i<N;i++){const j=i-d;b[i]=j<0?a[0]:j>=N?a[N-1]:a[j]}return b};
-  const nt=a=>a.map(v=>1-v), and=(a,b)=>a.map((v,i)=>v&b[i]), or=(a,b)=>a.map((v,i)=>v|b[i]);
-  const rise=a=>{const r=[];for(let i=1;i<N;i++)if(a[i]&&!a[i-1])r.push(i+T0);return r};
-  const mono=(edges,w)=>{const a=Z();let busy=-1e9;for(const e of edges){if(e<busy)continue;busy=e+w;for(let t=e;t<e+w&&t<=T1;t++)a[t-T0]=1}return a};
-  const I=S.in, hi=k=>I[k]==='H'||I[k]==='o';
-  const lv={A4:hi('A4'),A5:hi('A5'),A6:hi('A6'),A9:hi('A9'),A10:hi('A10'),A70:hi('A70'),A24:I.A24==='P',V5:I.V5==='ok'};
-  const A9A10=lv.A9&&lv.A10, enOK=lv.A4&&lv.V5;
-  const start=lv.A24&&lv.A4&&!(lv.A5&&lv.A6);            /* IC34: rising edge of B1·B2·NOT(A1·A2) */
-  const q34o=start?pulse(0,1e6):Z();                      /* rising edge of IC34 Q; its end follows below */
-  const q31=mono(rise(dl(or(K(lv.A6?1:0),q34o),2*ts)),S.w31); /* IC28A, IC30A: A26 = A6 OR IC34 Q */
-  const c1=[...Array(13)].map((_,k)=>dl(q31,k*ts));
-  const s17=dl(q31,13*ts);
-  const q18=lv.A70?Z():mono(rise(c1[12]),S.w18);          /* 74121: B rises while A1/A2 (A70) are low */
-  const c2=[...Array(7)].map((_,k)=>dl(q18,k*ts)), a71=c2[6], a72=nt(q18);
-  const y2=A9A10?dl(q31,12*ts):dl(nt(or(K(lv.A5?1:0),q34o)),3*ts); /* IC28A, IC30B, IC29 */
-  const q36=mono(rise(nt(y2)),S.w36);
-  const c3=[...Array(13)].map((_,k)=>dl(q36,k*ts));
-  /* IC29 1Y: rising edge clears IC34 through C22 and IC35 */
-  const y1=A9A10?nt(dl(q36,13*ts)):and(nt(dl(q31,13*ts)),nt(dl(q36,13*ts)));
-  const tc=start?rise(y1).find(t=>t>0):undefined, tclr=tc===undefined?1e9:tc+ts;
-  const q34=start?pulse(0,Math.min(S.w34,tclr)):Z();
-  const en=dl(and(q34,K(enOK?1:0)),ts);                   /* IC33 gate 1: IC34 Q, A4, +5V divider */
-  const sb=dl(and(q31,en),ts);                            /* IC28B */
-  const g3=dl(and(q36,c3[S.tap]),ts);                     /* IC33 gate 3: IC36 Q AND the tap */
-  const sa=dl(and(g3,en),ts);                             /* IC28D */
-  const hasRead=q31.includes(1), hasWrite=q36.includes(1);
-  const a12=dl(nt(or(q36,c3[7])),2*ts), a23=dl(nt(q34),ts), a25=dl(or(K(lv.A5?1:0),q34),2*ts), a26=dl(or(K(lv.A6?1:0),q34),2*ts), a32=dl(and(sb,K(lv.A4?1:0)),ts);
-  const cur=(r,w)=>r.map((v,i)=>v&&w[i]?9:v?1:w[i]?-1:0);
-  const iy=cur(sb,sa), ix=cur(and(sb,s17),sa);
-  const core=Z(), sense=Z(), inh=Z();
-  let c=hasRead?S.bit:0, reg=hasRead?null:(hasWrite?S.bit:null), senseAt=null, readSeen=false, flipAt=null, readAt=hasRead?null:(hasWrite?T0:null);
+/*VIEW-START*/
+/* ---------- what the model shows, taken from one run of the simulation above ----------
+   Times in ns from the start edge on A24, one array entry per ns, edges rounded to the nearest ns.
+   Names as in net_highlight/signal_pins.json. The core, its sense pulse, the register and the inhibit
+   current are the model's own simple picture; the core board is not simulated.
+   tools/check_sim_probe.js runs this part too and compares its times with the simulation. */
+const T0=-40, TE=parseWave(PROBE.inputs.A24.wave).edges[0][0];     /* the start edge in the simulation */
+const PIN={q34:'IC34.8',le:'IC28.3',en:'IC33.12',q31:'IC31.6',sb:'IC28.6',s17:'IC32.4',q36:'IC36.6',y2:'IC29.6',g3:'IC33.8',sa:'IC28.11',q18:'IC18.6',
+  a71:'A71.1',a72:'A72.1',a12:'A12.1',a23:'A23.1',a24:'A24.1',a25:'A25.1',a26:'A26.1',clr:'IC34.5'};
+const LOWACT=['le','sb','s17','sa','clr'];            /* active low, shown as on while low */
+const TAP={4:'IC25.10',10:'IC26.10'};                 /* IC33 pins 9 and 10: factory wire today, track of the original */
+const LOW5=1.4;                                       /* +5V low enough for a sure low (0.8 V) on IC33 pin 2 */
+const netOf=(nl,p)=>{const [ref,pin]=p.split('.');return nl.parts[ref].pads[pin]};
+const first=a=>{const i=a.indexOf(1);return i<0?null:i+T0}, last=a=>{const i=a.lastIndexOf(1);return i<0?-1e9:i+T0};
+function cycle(NL,S){
+  const nl=S.tap===4?NL:JSON.parse(JSON.stringify(NL)), I=S.in, wave={};
+  if(S.tap!==4)for(const p of ['9','10'])nl.parts.IC33.pads[p]=netOf(NL,TAP[S.tap]);
+  for(const k of ['A4','A5','A6','A9','A10','A70'])wave[netOf(nl,k+'.1')]=I[k]==='L'?'L':'H';    /* open reads as high */
+  if(I.A24!=='P')wave[netOf(nl,'A24.1')]='L';                                                    /* open: R31 pulls it low */
+  for(const n in nl.nets){const m=n.match(/^ADDR_([XY])_([LG])(\d)$/);if(m){const w=m[1]==='X'?S.x:S.y;wave[n]=(m[2]==='L'?w&7:w>>3)>>m[3]&1?'H':'L'}}
+  const C=build(nl,{corner:S.corner,ovr:{},res:{},cap:S.cap,model:{},wave,sup:Object.assign({},PROBE.supplies,I.V5==='ok'?{}:{'+5V':LOW5})});
+  const R=simulate(C,4000), paths=currentPaths(C,R,nl);
+  const end=Math.max(...[...R.hist.values()].map(h=>h[h.length-1].t))-TE;
+  const T1=Math.max(500,Math.ceil((end+40)/50)*50), N=T1-T0+1;
+  const arr=(h,on)=>{const a=new Int8Array(N);h.forEach((x,k)=>a.fill(on(x.v)?1:0,k?Math.max(0,Math.min(N,Math.round(x.t-TE)-T0)):0));return a};
+  const hist=n=>R.hist.get(n), o={};
+  for(const k in PIN)o[k]=arr(hist(netOf(nl,PIN[k])),LOWACT.includes(k)?v=>v===0:v=>v===1);
+  o.a32=arr(hist(C.gates.find(g=>g.ref==='IC22').out.net),v=>v===1);
+  /* delay lines: a stage is on while the pulse is in it, whatever its polarity; d: delay of the leading and of the trailing edge */
+  for(const [n,k,q] of [[1,'DL1','q31'],[2,'DL2','q18'],[3,'DL3','q36']]){
+    const ch=walkChain(C,nl,k);let a=0,b=0;
+    o['c'+n]=[o[q],...ch.map(c=>{const h=hist(c.net);return arr(h,v=>v!==h[0].v)})];
+    o['d'+n]=ch.map((c,j)=>{const t=c.gate.tm.vals;a+=j%2?t.tPLH:t.tPHL;b+=j%2?t.tPHL:t.tPLH;return [a,b]});
+  }
+  const flow=(ax,dir)=>{const a=new Int8Array(N);for(const p of paths)if(p.axis===ax&&p.dir===dir)arr(p.hist,v=>v===1).forEach((v,i)=>{if(v)a[i]=1});return a};
+  const cur=ax=>{const r=flow(ax,'read'),w=flow(ax,'write');return r.map((v,i)=>v&&w[i]?9:v?1:w[i]?-1:0)};
+  const ix=cur('X'), iy=cur('Y');
+  const hi=k=>I[k]!=='L', lv={A4:hi('A4'),A5:hi('A5'),A6:hi('A6'),A9:hi('A9'),A10:hi('A10'),A70:hi('A70'),A24:I.A24==='P',V5:I.V5==='ok'};
+  const start=o.q34.includes(1), hasRead=o.q31.includes(1), hasWrite=o.q36.includes(1);
+  /* the core and the core board, simplified */
+  const core=new Int8Array(N), sense=new Int8Array(N), inh=new Int8Array(N);
+  let c=hasRead?S.bit:0, reg=hasRead?null:(hasWrite?S.bit:null), senseAt=null, readSeen=false, readAt=hasRead?null:(hasWrite?T0:null);
   for(let i=0;i<N;i++){
     const rd=ix[i]===1&&iy[i]===1, wr=ix[i]===-1&&iy[i]===-1;
-    if(rd){if(!readSeen){readSeen=true;readAt=i+T0;if(c===1){c=0;senseAt=i+T0;reg=1}else reg=0}}
-    if(sa[i]&&reg===0)inh[i]=1;
-    if(wr&&reg!==0&&c===0){c=1;flipAt=i+T0}
+    if(rd&&!readSeen){readSeen=true;readAt=i+T0;if(c===1){c=0;senseAt=i+T0;reg=1}else reg=0}
+    if(!o.a12[i]&&reg===0)inh[i]=1;                   /* A12 gates the inhibit drivers, active low */
+    if(wr&&reg!==0&&c===0)c=1;
     core[i]=c;
   }
-  if(senseAt!==null)for(let t=senseAt;t<senseAt+40&&t<=T1;t++)sense[t-T0]=1;
-  sim={N,T1,q34,q31,sb,s17,q18,a71,a72,q36,sa,g3,en,tclr:tc===undefined?null:tclr,ix,iy,core,sense,inh,c1,c2,c3,y2,senseAt,flipAt,reg,readAt,a12,a23,a25,a26,a32,lv,A9A10,enOK,start,hasRead,hasWrite};
-  $('tslide').max=T1;
-  if(S.t>T1)S.t=T1;
+  if(senseAt!==null)sense.fill(1,senseAt-T0,senseAt-T0+40);
+  let trig36=first(o.q36);if(trig36!==null)while(trig36>T0&&!o.y2[trig36-T0-1])trig36--;
+  const g=ref=>C.parts[ref].tm.vals;
+  return Object.assign(o,{N,T1,C,R,paths,ix,iy,core,sense,inh,reg,readAt,lv,A9A10:lv.A9&&lv.A10,enOK:lv.A4&&lv.V5,start,hasRead,hasWrite,
+    tclr:first(o.clr),trig36,tw:Object.fromEntries(C.monos.map(m=>[m.ref,m.tw])),toWrite:o.d3[S.tap-1][0]+g('IC33').tPLH+g('IC28').tPHL});
+}
+/*VIEW-END*/
+
+let runSig='';
+function run(){
+  const sig=JSON.stringify([S.in,S.x,S.y,S.bit,S.tap,S.corner,S.cap]);
+  if(sig===runSig)return false;
+  runSig=sig;sim=cycle(NL,S);
+  $('tslide').max=sim.T1;if(S.t>sim.T1)S.t=sim.T1;
+  return true;
+}
+const ns=v=>`${+v.toFixed(1)} ns`, tw=ref=>`${Math.round(sim.tw[ref])} ns`;
+const pfVal=ref=>+(sim.C.Cs.find(c=>c.ref===ref).C*1e12).toFixed(1), pfOf=ref=>pfVal(ref)+' pF';
+const gate=ref=>{const t=sim.C.parts[ref].tm.vals;return `output rising ${t.tPLH} ns, falling ${t.tPHL} ns`};
+
+/* The nets page (module_nets.html) lights the nets of these signals while they are not at rest; message format there.
+   Nothing is sent before the marker or a setting moves, so that opening the model does not stop its tour. */
+let bc=null, sent='';
+try{bc=new BroadcastChannel('umacore-sim')}catch(e){}
+function send(t){
+  const key=runSig+t, quiet=!sent;
+  if(!bc||key===sent)return;
+  sent=key;if(quiet)return;
+  const v={}, on=a=>a[t-T0]!==a[0]?1:0;
+  for(const k of [...Object.keys(PIN),'a32'])v[k]=on(sim[k]);
+  for(const n of [1,2,3])for(let k=1;k<sim['c'+n].length;k++)v[`c${n}.${k}`]=on(sim['c'+n][k]);
+  bc.postMessage({type:'umacore-sim',t,v});
 }
 
 const TX={
  left:n=>n+' ns left',
- dl:(k,n,ts)=>`Delay line ${k} · ${n} × ${ts} = ${n*ts} ns`,
- cell:(c,k,ts,src)=>`Stage ${k} · ${c[0]} · ${k*ts} ns after ${src}`+(c[1]?' · '+c[1]:''),
+ dl:(k,ch)=>`Delay line ${k} · ${ch.length} stages, ${ns(ch[ch.length-1][0])}`,
+ cell:(c,k,d,src)=>`Stage ${k} · ${c[0]} · ${ns(d[0])} after ${src}`+(d[1]===d[0]?'':`, end of the pulse ${ns(d[1])}`)+(c[1]?' · '+c[1]:''),
  dln:{dl1:'Delay line 1',dl2:'Delay line 2',dl3:'Delay line 3',outs:'Outputs',out:'Outputs A71, A72'},
  ctl:'Inputs', wire:'factory wire',
  s34:['strobes enabled','strobes blocked'], s29:['after line 1','held (A5)','with the cycle'],
@@ -291,14 +894,15 @@ const TX={
  bit:['What the selected core holds before the cycle.','Here: the bit to be written.'],
  indef:'Click a level to see what the contact drives and what happens without it. Open TTL inputs read as high.',
  tt:{
-  ic31:(ts)=>`IC31: pulse width ${S.w31} ns (estimate)`,
-  ic36:(ts)=>`IC36: pulse width ${S.w36} ns (estimate)`,
-  ic34:(ts)=>`IC34: own time ${S.w34} ns`+(sim.tclr!==null?`, cleared at ${sim.tclr} ns`:''),
-  ic18:(ts)=>`IC18: pulse width ${S.w18} ns (estimated); `+(sim.lv.A70?'blocked, A70 high':'enabled, A70 low'),
-  ic29:(ts)=>`IC29: one gate, about ${ts} ns`,
-  ic33:(ts)=>`IC33: one gate, about ${ts} ns. The write strobe starts ${(S.tap+2)*ts} ns after IC36 (${S.tap} stages + IC33 + IC28)`,
-  ic28:(ts)=>`IC28: one gate, about ${ts} ns`,
-  ic32:(ts)=>`IC32B: stage 13, ${13*ts} ns after IC31`}
+  ic31:()=>`IC31: pulse width ${tw('IC31')} with C21 = ${pfOf('C21')}`,
+  ic36:()=>`IC36: pulse width ${tw('IC36')} with C24 = ${pfOf('C24')}`,
+  ic34:()=>`IC34: own time ${tw('IC34')} with C23 = ${pfOf('C23')}`+(sim.tclr!==null?`, cleared at ${sim.tclr} ns`:''),
+  ic18:()=>`IC18: pulse width ${tw('IC18')} with C16 = ${pfOf('C16')}; `+(sim.lv.A70?'blocked, A70 high':'enabled, A70 low'),
+  ic29:()=>`IC29: one gate, ${gate('IC29')}`,
+  ic33:()=>`IC33: one gate, ${gate('IC33')} (the 7411 data sheet has maximum values only). The write strobe starts ${ns(sim.toWrite)} after IC36 (${S.tap} stages + IC33 + IC28)`,
+  ic28:()=>`IC28: one gate, ${gate('IC28')}`,
+  ic32:()=>`IC32B: stage 13, ${ns(sim.d1[12][0])} after IC31`
+}
 };
 const DL1=[['IC23A (1 → 2)'],['IC23F (13 → 12)'],['IC23B (3 → 4)'],['IC23E (11 → 10)'],['IC23C (5 → 6)'],['IC23D (9 → 8)'],['IC24A (1 → 2)'],['IC24F (13 → 12)'],['IC24B (3 → 4)'],['IC24E (11 → 10)'],['IC24C (5 → 6)','→ IC29 2D, IC27'],['IC24D (9 → 8)','→ A7, IC18, IC32']];
 const DL2=[['IC17A (1 → 2)'],['IC17F (13 → 12)'],['IC17B (3 → 4)'],['IC17E (11 → 10)'],['IC17C (5 → 6)'],['IC17D (9 → 8)','→ A71']];
@@ -312,8 +916,8 @@ const IN=[
  ['A9','IC27, A27',OPT,`A9 goes through IC32E and IC32D to A27 and IC27 pin 9. A9 and A10 both high: IC36 starts at the end of delay line 1 (after the read), and the cycle ends after delay line 3. Otherwise IC36 starts with the cycle unless A5 is high. Open: reads as high. <span class="tag t-ab">traced</span>`],
  ['A10','IC27',OPT,`A10 goes to IC27 pin 10, together with A9, see there. Open: reads as high. <span class="tag t-ab">traced</span>`],
  ['A70','IC18 A1/A2',OPT,`A70 goes to A1 and A2 of IC18. A 74121 starts on a rising B only while an A input is low: A70 low lets IC18 start with stage 12 of delay line 1, and A71 and A72 pulse. High or open: IC18 stays off, A71 low, A72 high. For IC18 the enable is active low. On the core board A70 is P1.64 behind two inverters. <span class="tag t-ab">traced</span> Low probably means read. <span class="tag t-ve">assumed</span>`],
- ['V5','divider at IC33 pin 2',[['ok','5.0 V'],['low','< 3.7 V']],`+5V goes through R25 (330 Ω) and R26 (390 Ω) to IC33 pin 2. At 5.0 V the pin sits at 2.73 V (with the measured 396 Ω of R26); below about 3.7 V it drops under the 2.0 V input high level, and IC33 blocks both strobes while IC28, IC31, IC33 and IC36 keep running on VCC_TIM. <span class="tag t-ab">calculated</span> A guard against a missing or low +5V. <span class="tag t-ve">assumed</span> The model keeps the other +5V parts running so that only this guard shows; without +5V at all, IC34 and the input inverters stop as well.`]];
-const PRE={rr:{A5:'L',A6:'L',A9:'H',A10:'H'},ro:{A5:'H',A6:'L',A9:'L',A10:'H'},wo:{A5:'L',A6:'H',A9:'L',A10:'H'}};
+ ['V5','divider at IC33 pin 2',[['ok','5.0 V'],['low','1.4 V']],`+5V goes through R25 (330 Ω) and R26 (390 Ω) to IC33 pin 2. At 5.0 V the pin sits at 2.73 V (with the measured 396 Ω of R26); below about 3.7 V it drops under the 2.0 V input high level, below about 1.5 V under the 0.8 V input low level; in between the data sheet does not say what the gate does. At 1.4 V IC33 blocks both strobes while IC28, IC31, IC33 and IC36 keep running on VCC_TIM. <span class="tag t-ab">calculated</span> A guard against a missing or low +5V. <span class="tag t-ve">assumed</span> The model keeps the other +5V parts running so that only this guard shows; without +5V at all, IC34 and the input inverters stop as well.`]];
+const PRE={rr:PROBE.modes[0].set,ro:PROBE.modes[1].set,wo:PROBE.modes[2].set};   /* the cycle types of the simulation page */
 /* ---------- block diagram ---------- */
 const bd=$('bd');
 const el=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(parent||bd).appendChild(e);return e};
@@ -406,7 +1010,7 @@ function draw(){
 /* ---------- block texts ---------- */
 const INFO={
  in:['Address','A13–A22',`Ten address bits come in on contacts A13–A22. Five bits select the X wire, five the Y wire. <span class="tag t-ab">traced</span> Which bit sits on which contact is in the netlist. One half reaches the X wires of the core plane, the other the Y wires <span class="tag t-ge">measured</span>.`],
- lat:['Latches','IC19, IC20, IC21 (7475)',`Hold the address while IC34 runs: IC28A turns IC34 Q into the enable, which is then low. Both strobes are only enabled during that time, so the address is held for as long as they can switch current; it only has to be stable from outside around the start edge. Afterwards the latches are transparent again. <span class="tag t-ab">traced</span> In the simulation from the netlist the write switches go off about 110 ns before that. <span class="tag t-ab">calculated</span>`],
+ lat:['Latches','IC19, IC20, IC21 (7475)',`Hold the address while IC34 runs: IC28A turns IC34 Q into the enable, which is then low. Both strobes are only enabled during that time, so the address is held for as long as they can switch current; it only has to be stable from outside around the start edge. Afterwards the latches are transparent again. <span class="tag t-ab">traced</span> In the full cycle with typical delays the write switches go off about 110 ns before that. <span class="tag t-ab">calculated</span>`],
  dec:['Decoders','IC13 IC14 IC15 IC16 (7442)',`Turn 2 + 3 + 3 + 2 bits into one active line each: IC13 selects the X group (1 of 4), IC14 the X line (1 of 8), IC16 and IC15 the same for Y. The upper inputs are tied to GND. <span class="tag t-ab">traced</span>`],
  g1:['Group switches, X','IC1/IC7 (SN75325)',`Each decoder output goes to the source select of one chip and the sink select of the other. Source (Q) on: current in the read direction, enabled through IC32 pin 4, stage 13 of delay line 1. Sink (S) on: write direction, through the write strobe. <span class="tag t-ab">traced</span>`],
  l1:['Line switches, X','IC3/IC9 (lines 0–3), IC2/IC8 (4–7)',`Sink on with the read strobe (read), source on with the write strobe (write). The source side runs through diodes CR1–CR8. <span class="tag t-ab">traced</span>`],
@@ -416,28 +1020,31 @@ const INFO={
  reg:['Data register','core board',`Reading clears the core, so the bit has to be held somewhere until it is written back. <span class="tag t-al">general</span> Five 74H74 on the core board, IC13–IC17 there <span class="tag t-ab">traced</span>.`],
  inh:['Inhibit drivers','core board',`During the write they drive a counter-current through the bit plane where a 0 belongs, so that the core there does not switch. Has to run together with the write strobe. <span class="tag t-al">general</span> Ten SN75453 on the core board, IC21–IC30 there, gated by A12. <span class="tag t-ab">traced</span>`],
  ctl:['Inputs','A4, A5, A6, A9, A10, A24, A70',`Set the levels in the “Input contacts” card. IC34 starts on the rising edge of B1·B2·NOT(A1·A2): B1 = A4, B2 = A24, A1 = A5 OR IC34 Q, A2 = A6 OR IC34 Q. IC31 starts on a rising edge of A6 OR IC34 Q (IC30A). IC36 starts through IC29: with A9 and A10 both high at the end of delay line 1, otherwise with A5 OR IC34 Q. A70 low lets IC18 start. Open TTL inputs read as high; R31 holds A24 low. <span class="tag t-ab">logic traced</span> <span class="tag t-ve">meaning assumed</span>`],
- ic34:['IC34','74122, cycle monoflop',`Starts on the rising edge of B1·B2·NOT(A1·A2): A24 (B2) with A4 high (B1), unless A5 and A6 are both high. Since A1/A2 = A5/A6 OR Q, Q high also blocks retriggering. While Q is high, the latches hold the address and IC33 gate 1 enables both strobes; the rising edge also starts IC31 through IC30A. Normally the clear from IC35 pin 6 ends it, an edge pulse made by C22/R27 when IC29 1Y rises at the end of delay line 3. Own time set by R28 (47.5 kΩ) and C23, about 1.9 µs with 100 pF (assumed like C25). Q̄ (pin 6) drives nothing: its track to IC30 pins 2 and 5 is cut at the factory, and a second wire runs from IC28 pin 3 to IC30 pin 5, so both IC30 gates take IC34 Q through IC28A <span class="tag t-ge">measured</span>. <span class="tag t-ab">traced</span> <span class="tag t-ve">times assumed</span>`],
- ic31:['IC31','74121, read monoflop',`A1/A2 on GND <span class="tag t-ge">measured</span>, started on B. Q enables the read strobe (IC28B) and runs into delay line 1. Timing by R22 + R24 (4.24 kΩ, measured) and C21, estimated 255–340 ns with C21 = 100 pF <span class="tag t-ve">assumed</span>. <span class="tag t-ab">traced</span>`],
+ ic34:['IC34','74122, cycle monoflop',`Starts on the rising edge of B1·B2·NOT(A1·A2): A24 (B2) with A4 high (B1), unless A5 and A6 are both high. Since A1/A2 = A5/A6 OR Q, Q high also blocks retriggering. While Q is high, the latches hold the address and IC33 gate 1 enables both strobes; the rising edge also starts IC31 through IC30A. Normally the clear from IC35 pin 6 ends it, an edge pulse made by C22/R27 when IC29 1Y rises at the end of delay line 3. Own time set by R28 (47.5 kΩ) and C23, about 1.9 µs with 100 pF (assumed like C25). Q̄ (pin 6) drives nothing: its track to IC30 pins 2 and 5 is cut at the factory, and a second wire runs from IC28 pin 3 to IC30 pin 5, so both IC30 gates take IC34 Q through IC28A <span class="tag t-ge">measured</span>. <span class="tag t-ab">traced</span> <span class="tag t-ab">times calculated</span>`],
+ ic31:['IC31','74121, read monoflop',`A1/A2 on GND <span class="tag t-ge">measured</span>, started on B. Q enables the read strobe (IC28B) and runs into delay line 1. Timing by R22 + R24 (4.24 kΩ, measured) and C21, about 294 ns with C21 = 100 pF <span class="tag t-ve">assumed</span>, ±15 % <span class="tag t-ab">calculated</span>. <span class="tag t-ab">traced</span>`],
  ic29:['IC29','74H50, AND-OR-invert',`2Y = NOT(2A·2B + 2C·2D) starts IC36 on its falling edge: 2A = NOT(A9·A10) from IC27C, 2B = A25 = A5 OR IC34 Q, 2C = A9·A10 from IC32F, 2D = stage 11 of delay line 1. With A9 = A10 = high it follows stage 11 of delay line 1, otherwise A5 OR IC34 Q. 1Y ends the cycle: 1A = stage 12 of delay line 3 (IC32A), 1B = A9·A10, 1C = NAND of stage 11 of delay lines 1 and 3 (IC27D), 1D = NOT(A9·A10); its rising edge clears IC34 through C22 and IC35C. A9 and A10 reach IC29 through IC27 and IC32; that path is not drawn as a line. <span class="tag t-ab">traced</span>`],
- ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and to IC33 pin 11 (gate 3, the write strobe). Timing by R29 + R30 (4.18 kΩ, measured and read) and C24, estimated 250–335 ns with C24 = 100 pF <span class="tag t-ve">assumed</span>. <span class="tag t-ab">traced</span>`],
+ ic36:['IC36','74121, write monoflop',`B on VCC_TIM, started on A1/A2 from IC29. Q runs into delay line 3 and to IC33 pin 11 (gate 3, the write strobe). Timing by R29 + R30 (4.18 kΩ, measured and read) and C24, about 289 ns with C24 = 100 pF <span class="tag t-ve">assumed</span>, ±15 % <span class="tag t-ab">calculated</span>. <span class="tag t-ab">traced</span>`],
  ic33:['IC33','7411, three AND gates with three inputs',`Gate 3: IC36 Q (pin 11) AND the tap of delay line 3 on pins 9/10, output pin 8 to the write strobe. The write strobe therefore starts when the tap arrives and ends with the IC36 pulse. The tap is stage 4, through a wire glued in at the factory from IC25 pin 10 to pin 10; the original track from stage 10 to pin 9 is cut <span class="tag t-ge">measured</span>. Gate 1: IC34 Q (pin 13) AND MODULE_SEL_BUF = A4 (pin 1) AND the divider R25/R26 from +5V (pin 2), enables both strobes. <span class="tag t-ab">traced</span> The marking is not legible; the maintainer identified the 7411 from the circuit: as a hex inverter, pin 10 would be an output tied to the output IC25 pin 10. Whether 7411, 74H11 or 74LS11 is open.`],
  ic32:['IC32B','stage 13 of delay line 1',`Inverts stage 12 of delay line 1 and drives S1, the source strobe, of IC1/IC7 (net READ_STROBE_X_SRC_N): X gets the read current about 13 stages after IC31 starts, Y at once. IC18 is fed from stage 12 directly, not from IC32B. The other gates of IC32: IC32A is stage 12 of delay line 3, IC32E/IC32D buffer A9 to A27 and IC27, IC32F turns NOT(A9·A10) into A9·A10 for IC29. <span class="tag t-ab">traced</span>`],
- ic18:['IC18','74121',`A1/A2 on A70, B on stage 12 of delay line 1. A 74121 starts on a rising B only while an A input is low: A70 low enables IC18, A70 high or open blocks it. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72; nothing else on this board uses them. Timing by R33 (to +5V) 1.83 kΩ and C16 99.3 pF <span class="tag t-ge">measured</span>: about 110–145 ns, the slider starts at 130 ns. <span class="tag t-ab">traced</span> <span class="tag t-ve">purpose assumed</span>`],
+ ic18:['IC18','74121',`A1/A2 on A70, B on stage 12 of delay line 1. A 74121 starts on a rising B only while an A input is low: A70 low enables IC18, A70 high or open blocks it. Q runs through six inverters of IC17 (delay line 2) to A71, Q̄ goes straight to A72; nothing else on this board uses them. Timing by R33 (to +5V) 1.83 kΩ and C16 99.3 pF <span class="tag t-ge">measured</span>: about 126 ns, ±15 % <span class="tag t-ab">calculated</span>. <span class="tag t-ab">traced</span> <span class="tag t-ve">purpose assumed</span>`],
  ic28:['IC28','7437, strobe buffer',`The read strobe = NAND(IC31 Q, IC33 pin 12): line sinks and group sources IC6/IC12. The write strobe = NAND(IC33 pin 8, IC33 pin 12): line sources and all group sinks. IC33 pin 12 is the enable from IC34. Active low per the DS75325 truth table. <span class="tag t-ab">traced</span>`],
  vt:['VCC_TIM','R13, CR17, C3, C4, C27',`Separate supply for IC28, IC31, IC33, IC36 and the timing resistors, through R13 from A31/A68, CR17 to GND. R13 is marked “CAL-R”, “SA-30”, 2.5 W, 1 % <span class="tag t-ge">read on the part</span> and measures 80.29 Ω taken out; CR17 is a Zener with 4.597 V breakdown <span class="tag t-ge">measured</span>. Probably a shunt regulator so that the pulse widths do not follow +5 V, fed on A31/A68 from well above 5 V. <span class="tag t-ab">traced</span> <span class="tag t-ve">function assumed</span>`]
 };
-INFO.dl1=()=>['Delay line 1','IC23, IC24 (7404), 12 stages',`Each inverter delays the edge of IC31 Q by about ${S.ts} ns (SN7404: 12 ns L→H, 8 ns H→L typical); 12 stages make ${12*S.ts} ns. Taps: stage 11 (${11*S.ts} ns) → IC29 2D and IC27, starts IC36 after the read; stage 12 (${12*S.ts} ns) → A7 and IC18; IC32B adds stage 13 (${13*S.ts} ns) → sources of IC1/IC7. Point at a stage for its inverter. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
-INFO.dl3=()=>['Delay line 3','IC25, IC26 (7404) and IC32A, 12 stages',`Each inverter delays the edge of IC36 Q by about ${S.ts} ns; 12 stages make ${12*S.ts} ns. Taps: stage ${S.tap} (${S.tap*S.ts} ns) → IC33 pins 9/10, start of the write strobe (stage 4 through the factory wire, originally stage 10); stage 7 → IC27 → A12; stage 11 → IC27 → IC29 1C; stage 12 → IC29 1A, whose rising edge after the pulse clears IC34. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
-INFO.dl2=()=>['Delay line 2','IC17 (7404), 6 stages',`Delays IC18 Q by six inverters, about ${6*S.ts} ns, to A71. An even number of stages, so A71 has the polarity of Q. <span class="tag t-ab">traced</span> <span class="tag t-ve">delay per stage assumed</span>`];
-INFO.out=()=>['A71, A72','outputs to the core board',`A71 = IC18 Q after six inverters (IC17), about ${6*S.ts} ns later; A72 = IC18 Q̄, directly. Both only go to the connector. Idle, or with A70 high: A71 low, A72 high. <span class="tag t-ab">traced</span> On the core board both go to one gate that drives P1.66 on the card edge <span class="tag t-ab">traced</span>; together perhaps a “data valid” pulse <span class="tag t-ve">assumed</span>. The strobe of the sense amplifiers does not come from here but from A7.`];
+const inv=()=>{const t=sim.C.parts.IC23.tm.vals;return `by ${t.tPLH} ns when its output rises and ${t.tPHL} ns when it falls (SN7404, ${S.corner==='typ'?'typical':'maximum'})`};
+const CALC='<span class="tag t-ab">traced</span> <span class="tag t-ab">delays calculated</span>';
+INFO.dl1=()=>['Delay line 1','IC23, IC24 (7404), 12 stages',`Each inverter delays an edge of IC31 Q ${inv()}; 12 stages make ${ns(sim.d1[11][0])}. Taps: stage 11 (${ns(sim.d1[10][0])}, for the end of the pulse ${ns(sim.d1[10][1])}) → IC29 2D and IC27, starts IC36 after the read; stage 12 (${ns(sim.d1[11][0])}) → A7 and IC18; IC32B adds stage 13 (${ns(sim.d1[12][0])}) → sources of IC1/IC7. Point at a stage for its inverter. ${CALC}`];
+INFO.dl3=()=>['Delay line 3','IC25, IC26 (7404) and IC32A (74H04), 12 stages',`Each inverter delays an edge of IC36 Q ${inv()}, IC32A is faster; 12 stages make ${ns(sim.d3[11][0])}, for the end of the pulse ${ns(sim.d3[11][1])}. Taps: stage ${S.tap} (${ns(sim.d3[S.tap-1][0])}) → IC33 pins 9/10, start of the write strobe (stage 4 through the factory wire, originally stage 10); stage 7 → IC27 → A12; stage 11 → IC27 → IC29 1C; stage 12 → IC29 1A, whose rising edge after the pulse clears IC34. ${CALC}`];
+INFO.dl2=()=>['Delay line 2','IC17 (7404), 6 stages',`Delays IC18 Q by six inverters, ${ns(sim.d2[5][0])}, to A71. An even number of stages, so A71 has the polarity of Q. ${CALC}`];
+INFO.out=()=>['A71, A72','outputs to the core board',`A71 = IC18 Q after six inverters (IC17), ${ns(sim.d2[5][0])} later; A72 = IC18 Q̄, directly. Both only go to the connector. Idle, or with A70 high: A71 low, A72 high. <span class="tag t-ab">traced</span> On the core board both go to one gate that drives P1.66 on the card edge <span class="tag t-ab">traced</span>; together perhaps a “data valid” pulse <span class="tag t-ve">assumed</span>. The strobe of the sense amplifiers does not come from here but from A7.`];
 INFO.outs=['Outputs','A1, A7, A12, A23, A25, A26, A27, A32, A71, A72',`All from the schematic; where they go on the core board is traced too: A7, A12, A25, A26, A27, A71 and A72 reach logic there, A23 the card edge, A32 the negative supply of the sense amplifiers, A1 enables all ten output gates. A1 = A4 through two inverters of IC35 (MODULE_SEL_BUF). A7 = stage 12 of delay line 1. A12 = NOT(IC36 Q OR stage 7 of delay line 3) through IC27A and IC28C: low from the start of the IC36 pulse until 7 stages after its end. A23 = IC34 Q inverted (IC35D). A25 = A5 OR IC34 Q, A26 = A6 OR IC34 Q (IC28A, IC30). A27 = A9 buffered (IC32E, IC32D). A32: IC22 (75453) pulls TR1 pin 1 low while the read strobe is on and A4 is high; the secondary reaches A32 through CR18 (anode at A32), and pins 1 and 4 are like ends (measured), so A32 is pulled down from the start of the read strobe (shown as ~ while IC22 is on). A71 and A72 come from IC18. <span class="tag t-ab">traced</span>`];
-function info(id){let d=INFO[id];if(!d)return;if(typeof d==='function')d=d();$('info').innerHTML=`<h3>${d[0]} <span>${d[1]}</span></h3><p>${d[2]}</p>`}
+let shown='ic31';
+function info(id){let d=INFO[id];if(!d)return;shown=id;if(typeof d==='function')d=d();$('info').innerHTML=`<h3>${d[0]} <span>${d[1]}</span></h3><p>${d[2]}</p>`}
 
 /* ---------- update diagram for time t ---------- */
 const at=(a,t)=>a[Math.max(0,Math.min(sim.N-1,Math.round(t)-T0))];
 function upd(){
-  run();
-  {const sig=JSON.stringify([S.in,S.x,S.y,S.bit,S.tap,S.ts,S.w34,S.w31,S.w36,S.w18,$('phase').clientWidth]);if(sig!==phSig){phSig=sig;fixPhase()}}
+  if(run()){steps();info(shown);widths()}
+  {const sig=runSig+$('phase').clientWidth;if(sig!==phSig){phSig=sig;fixPhase()}}
   const t=S.t, i=Math.round(t);
   const v=k=>at(sim[k],i);
   $('tnum').innerHTML=`${i} <small>ns</small>`;$('tslide').value=i;
@@ -449,12 +1056,12 @@ function upd(){
   const q34=v('q34'),q31=v('q31'),q36=v('q36'),sb=v('sb'),sa=v('sa'),s17=v('s17'),q18=v('q18'),ix=v('ix'),iy=v('iy'),core=v('core'),inh=v('inh');
   const PC={ic36:'wonly',inh:'wonly',ic34:'onk',lat:'onk',reg:'onk'};
   const on=(id,c)=>B[id].g.classList.toggle(PC[id]||'on',!!c);
-  on('ic34',q34);on('ic31',q31);on('ic36',q36);on('ic18',q18);on('lat',q34);on('ic32',s17);
-  B.lat.st.textContent=q34?'holding the address':'transparent';
+  on('ic34',q34);on('ic31',q31);on('ic36',q36);on('ic18',q18);on('lat',v('le'));on('ic32',s17);
+  B.lat.st.textContent=v('le')?'holding the address':'transparent';
   B.ic34.st.textContent=q34?TX.s34[sim.enOK?0:1]:'';
   const left=k=>{const a=sim[k];let e=i-T0;while(e<a.length&&a[e])e++;return e+T0-i};
-  B.ic31.st.textContent=q31?TX.left(left('q31')):'tw '+S.w31+' ns';B.ic36.st.textContent=q36?TX.left(left('q36')):'tw '+S.w36+' ns';
-  B.ic18.st.textContent=q18?TX.left(left('q18')):sim.lv.A70?TX.off18:'tw '+S.w18+' ns';
+  B.ic31.st.textContent=q31?TX.left(left('q31')):'tw '+tw('IC31');B.ic36.st.textContent=q36?TX.left(left('q36')):'tw '+tw('IC36');
+  B.ic18.st.textContent=q18?TX.left(left('q18')):sim.lv.A70?TX.off18:'tw '+tw('IC18');
   const chip=(r,cls,c)=>r.setAttribute('class','chip'+(c?' '+cls:''));
   chip(B.sA,'wa',sa);chip(B.sB,'ra',sb);
   chip(B.g1.src,'ra',s17);chip(B.g1.snk,'wa',sa);
@@ -468,20 +1075,20 @@ function upd(){
   {const a71=v('a71'),a72=v('a72');B.o71.setAttribute('class','chip'+(a71?' ra':''));B.o72.setAttribute('class','chip'+(a72?'':' ra'));B.o71t.textContent='A71 '+(a71?'H':'L');B.o72t.textContent='A72 '+(a72?'H':'L')}
   const w4=S.tap===4;for(const e of [LN.wire,B.wireL,B.cutX])e.setAttribute('visibility',w4?'visible':'hidden');
   const lit=(k,c,cls)=>LN[k]&&LN[k].setAttribute('class','ln'+(c?' '+(cls||'on'):''));
-  const cc=c=>c===1?'on':c===-1?'onw':'bad', tsd=S.ts;
-  const st31=sim.q31.indexOf(1), st36=sim.q36.indexOf(1);
+  const cc=c=>c===1?'on':c===-1?'onw':'bad';
+  const st31=first(sim.q31), st36=first(sim.q36);
   lit('o1',ix,cc(ix));lit('o2',ix,cc(ix));lit('o3',iy,cc(iy));lit('o4',iy,cc(iy));
   const lv=sim.lv;
-  lit('trg34',sim.start&&i>=0&&i<50,'onk');lit('a6',lv.A6,'onk');lit('a25',lv.A5||q34,'onk');lit('a70',!lv.A70,'onk');
-  lit('trg31',st31>=0&&i>=st31+T0&&i<st31+T0+2*tsd);lit('q31',q31);lit('q31b',q31);
+  lit('trg34',sim.start&&v('a24'),'onk');lit('a6',lv.A6,'onk');lit('a25',lv.A5||q34,'onk');lit('a70',!lv.A70,'onk');
+  lit('trg31',st31!==null&&q34&&i<st31+20);lit('q31',q31);lit('q31b',q31);
   lit('s11',at(sim.c1[11],i));lit('s12',at(sim.c1[12],i));lit('s12b',at(sim.c1[12],i));lit('q18',q18);lit('a71l',v('a71'));lit('a72l',q18);
-  lit('trg36',st36>=0&&i>=st36+T0-tsd&&i<st36+T0+tsd,'onw');lit('q36',q36,'onw');lit('g3',v('g3'),'onw');
+  lit('trg36',st36!==null&&i>=sim.trig36&&i<st36+20,'onw');lit('q36',q36,'onw');lit('g3',v('g3'),'onw');
   lit('wire',w4&&at(sim.c3[4],i),'onw');if(w4)LN.trk.setAttribute('class','ln cut');else lit('trk',at(sim.c3[10],i),'onw');
-  lit('s12c',at(sim.c3[sim.A9A10?12:11],i),'onw');lit('clr',sim.tclr!==null&&i>=sim.tclr&&i<sim.tclr+2*tsd,'onk');
-  lit('en',q34,'onk');lit('en2',v('en'),'onk');lit('q36b',q36,'onw');lit('le',q34,'onk');lit('str',sa||sb,sa&&sb?'bad':sa?'onw':'on');
-  B.dl1L.textContent=TX.dl(1,12,tsd);B.dl2L.textContent=TX.dl(2,6,tsd);B.dl3L.textContent=TX.dl(3,12,tsd);
-  B.c1t.forEach((e,k)=>e.textContent=TX.cell(DL1[k],k+1,tsd,'IC31'));B.c2t.forEach((e,k)=>e.textContent=TX.cell(DL2[k],k+1,tsd,'IC18'));B.c3t.forEach((e,k)=>e.textContent=TX.cell(DL3[k],k+1,tsd,'IC36'));
-  for(const k in TX.tt)B[k].tt.textContent=TX.tt[k](tsd);
+  lit('s12c',at(sim.c3[sim.A9A10?12:11],i),'onw');lit('clr',v('clr'),'onk');
+  lit('en',q34,'onk');lit('en2',v('en'),'onk');lit('q36b',q36,'onw');lit('le',v('le'),'onk');lit('str',sa||sb,sa&&sb?'bad':sa?'onw':'on');
+  B.dl1L.textContent=TX.dl(1,sim.d1.slice(0,12));B.dl2L.textContent=TX.dl(2,sim.d2);B.dl3L.textContent=TX.dl(3,sim.d3);
+  B.c1t.forEach((e,k)=>e.textContent=TX.cell(DL1[k],k+1,sim.d1[k],'IC31'));B.c2t.forEach((e,k)=>e.textContent=TX.cell(DL2[k],k+1,sim.d2[k],'IC18'));B.c3t.forEach((e,k)=>e.textContent=TX.cell(DL3[k],k+1,sim.d3[k],'IC36'));
+  for(const k in TX.tt)B[k].tt.textContent=TX.tt[k]();
   B.ic33.st.textContent=(sim.lv.V5?'':'2:L ')+'8:'+(v('g3')?'H':'L')+' 12:'+(v('en')?'H':'L');
   {const lt=k=>{const r=S.in[k];if(k==='A24')return 'A24 '+(r==='P'?'↑':r==='L'?'L':'(L)');if(k==='V5')return '5V '+TX.v5[r==='ok'?0:1];return k+' '+(r==='o'?'(H)':r)};['A4','A24','A5','A6','A9','A10','A70','V5'].forEach((k,j)=>B.ctlT[j].textContent=lt(k));B.ctl.st.textContent=TX.start[sim.start?0:1]}
   B.ic29.st.textContent=sim.A9A10?TX.s29[0]:sim.lv.A5?TX.s29[1]:TX.s29[2];$('bittxt').textContent=TX.bit[sim.hasRead?0:1];
@@ -497,34 +1104,35 @@ function upd(){
   on('sns',v('sense'));on('inh',inh);on('reg',regOn);
   B.sns.st.textContent=v('sense')?'pulse':'';B.inh.st.textContent=inh?'counter-current':'';
   B.reg.st.textContent=regOn?'holds '+sim.reg:'';
-  phase(i);drawTD();
+  phase(i);drawTD();send(i);
 }
 function phaseHTML(i){
   const v=k=>at(sim[k],i), L=[], lv=sim.lv;
   const ix=v('ix'),iy=v('iy');
   if(i<0)L.push('<b>Idle.</b> The address is applied, the latches are transparent, the decoders have already selected their outputs.');
   if(!sim.start&&i>=0){const r=[];if(!lv.A24)r.push('A24 has no start pulse (R31 holds it low)');if(!lv.A4)r.push('A4 is low (B1 of IC34)');if(lv.A5&&lv.A6)r.push('A5 and A6 are both high (A1 and A2 of IC34)');L.push('<b>No cycle:</b> IC34 does not start, '+r.join('; ')+'.')}
-  if(v('q34'))L.push(sim.enOK?'<b>IC34 running:</b> the latches hold the address, both strobes are enabled.':'<b>IC34 running, strobes blocked:</b> IC33 pin 2 is low (+5V below about 3.7 V), no current flows.');
-  else if(i>0&&(v('q31')||v('q36')))L.push('<b>IC34 has dropped out early:</b> both strobes are blocked although a monoflop is still running.');
+  if(sim.start&&i>=0&&i<first(sim.q34))L.push('<b>Start edge on A24.</b> IC34 answers '+first(sim.q34)+' ns later: every part on the board adds its own delay.');
+  if(v('q34'))L.push(sim.enOK?'<b>IC34 running:</b> the latches hold the address, both strobes are enabled.':'<b>IC34 running, strobes blocked:</b> IC33 pin 2 is low (+5V much too low), no current flows.');
+  else if(i>0&&sim.start&&i>first(sim.q34)&&(v('q31')||v('q36')))L.push('<b>IC34 has dropped out early:</b> both strobes are blocked although a monoflop is still running.');
   if(ix===9||iy===9)L.push('<b>Conflict:</b> source and sink of the same wires are on at the same time; that would be a continuous current through the drivers.');
   else if(ix===1&&iy===1)L.push('<b>Read, full current:</b> both wires carry half the current in the read direction, the core at the crossing switches to 0.');
   else if(iy===1)L.push('<b>Read, Y only:</b> the read strobe is on, IC1/IC7 still wait for stage 13 of delay line 1. Half the current alone switches no core.');
   else if(ix===1)L.push('<b>Read, X only.</b>');
-  if(ix===-1&&iy===-1)L.push('<b>'+(!v('q36')?'Write current without an IC36 pulse':sim.hasRead?'Write back':'Write')+':</b> counter-current on both wires'+(v('inh')?', the inhibit current cancels it in the bit plane: the core stays 0.':', the core switches to 1.'));
+  if(ix===-1&&iy===-1)L.push('<b>'+(sim.hasRead?'Write back':'Write')+':</b> counter-current on both wires'+(v('inh')?', the inhibit current cancels it in the bit plane: the core stays 0.':', the core switches to 1.')+(v('q36')?'':' The IC36 pulse is over; strobe and switches follow a little later.'));
   else if(ix===-1||iy===-1)L.push('<b>Write current on one wire.</b>');
   if(v('sense'))L.push('<b>Sense pulse:</b> the core held a 1 and has switched.');
   if(v('q18'))L.push('<b>IC18 running</b> (stage 12 of delay line 1, A70 low): A72 goes low at once, A71 follows six stages later through IC17.');
   else if(lv.A70&&at(sim.c1[12],i))L.push('<b>IC18 stays off:</b> A70 is high, stage 12 cannot start it; A71 stays low, A72 high.');
-  const st36=sim.q36.indexOf(1);
-  if(sim.A9A10&&sim.hasRead&&i>0&&!v('q31')&&!v('q36')&&!ix&&!iy&&st36>=0&&i<st36+T0)L.push('<b>Hand-over:</b> the read pulse is over, its edge runs through delay line 1; at stage 11 IC29 starts the write monoflop IC36.');
+  const st36=first(sim.q36), end31=last(sim.q31);
+  if(sim.A9A10&&sim.hasRead&&i>end31&&!v('q31')&&!v('q36')&&!ix&&!iy&&st36!==null&&i<st36)L.push('<b>Hand-over:</b> the read pulse is over, its edge runs through delay line 1; at stage 11 IC29 starts the write monoflop IC36.');
   if(sim.A9A10&&sim.start&&!sim.hasRead&&i>=0)L.push('<b>No write either:</b> with A9 and A10 high, IC36 waits for the end of delay line 1, but IC31 does not run (A6 high).');
   if(!ix&&!iy&&v('q34')&&sim.enOK){
-    if(v('q31'))L.push('<b>IC31 running,</b> the read strobe follows through IC28.');
-    if(v('q36'))L.push('<b>IC36 has started,</b> the write strobe follows once stage '+S.tap+' of delay line 3 reaches IC33.');
+    if(v('q31'))L.push('<b>IC31 running,</b> the read strobe follows through IC28, then the driver switches.');
+    if(v('q36'))L.push('<b>IC36 has started,</b> the write strobe follows once stage '+S.tap+' of delay line 3 reaches IC33, then the driver switches.');
   }
-  if(sim.tclr!==null&&i>=sim.tclr&&i<sim.tclr+3*S.ts)L.push('<b>Clear:</b> IC29 1Y has risen at the end of the delay lines; C22 and IC35 clear IC34, the window closes.');
+  if(v('clr'))L.push('<b>Clear:</b> IC29 1Y has risen at the end of the delay lines; C22 and IC35 clear IC34, the window closes.');
   if(!L.length){
-    const ends=['q31','q36','q18','a71','sa','sb'].map(k=>{const a=sim[k];for(let j=a.length-1;j>=0;j--)if(a[j])return j+T0;return -1e9});
+    const ends=['le','q31','q36','q18','a71','sa','sb'].map(k=>last(sim[k]));
     L.push(i>Math.max(...ends)?'<b>Cycle finished.</b> All monoflops have dropped out.':'<b>In between.</b>');
   }
   return L.map(s=>`<div>${s}</div>`).join('');
@@ -537,14 +1145,15 @@ if(document.fonts)document.fonts.ready.then(()=>{phSig='';sim&&upd()});
 
 /* ---------- timing diagram ---------- */
 const td=$('td');
-const ROWS=[['q34','IC34 cycle'],['q31','IC31 read'],['sb','read strobe'],['s17','IC32.4 X'],['q18','IC18'],['a71','A71'],['a72','A72'],['q36','IC36 write'],['sa','write strobe'],['ix','current X',1],['iy','current Y',1],['core','core'],['sense','sense pulse'],['inh','inhibit']];
-const RC={q34:'ink',q31:'rd',sb:'rd',s17:'rd',q18:'mut',a71:'mut',a72:'mut',q36:'wr',sa:'wr',core:'ink',sense:'rd',inh:'wr'};
+const ROWS=[['q34','IC34 cycle'],['le','address held'],['q31','IC31 read'],['sb','read strobe'],['s17','IC32.4 X'],['q18','IC18'],['a71','A71'],['a72','A72'],['q36','IC36 write'],['sa','write strobe'],['ix','current X',1],['iy','current Y',1],['core','core'],['sense','sense pulse'],['inh','inhibit']];
+const RC={q34:'ink',le:'ink',q31:'rd',sb:'rd',s17:'rd',q18:'mut',a71:'mut',a72:'mut',q36:'wr',sa:'wr',core:'ink',sense:'rd',inh:'wr'};
 function drawTD(){
   const W=td.clientWidth||800, LW=Math.min(130,W*.3), RH=22, H=ROWS.length*RH+26;
   td.setAttribute('viewBox',`0 0 ${W} ${H}`);td.setAttribute('height',H);
   const x=t=>LW+(t-T0)/(sim.T1-T0)*(W-LW-6);
   let o='';
-  for(let t=0;t<=sim.T1;t+=100)o+=`<line x1="${x(t)}" y1="0" x2="${x(t)}" y2="${H-20}" stroke="var(--line)" stroke-dasharray="2 3"/>`+(x(t)<W-24?`<text class="ax" x="${x(t)}" y="${H-6}" text-anchor="middle">${t}</text>`:'');
+  const st=[100,200,500].find(d=>x(d)-x(0)>=26)||1000;
+  for(let t=0;t<=sim.T1;t+=st)o+=`<line x1="${x(t)}" y1="0" x2="${x(t)}" y2="${H-20}" stroke="var(--line)" stroke-dasharray="2 3"/>`+(x(t)<W-24?`<text class="ax" x="${x(t)}" y="${H-6}" text-anchor="middle">${t}</text>`:'');
   ROWS.forEach(([k,l,bip],r)=>{
     const y0=r*RH+RH-5, a=sim[k], amp=bip?7:12, mid=bip?y0-8:y0;
     o+=`<text x="0" y="${y0-2}">${l}</text>`;
@@ -577,14 +1186,14 @@ td.addEventListener('pointerup',()=>drag=false);
 /* ---------- steps ---------- */
 function steps(){
   const f=a=>{const s=a.indexOf(1);if(s<0)return null;let e=s;while(e<a.length&&a[e])e++;return [s+T0,e+T0]};
-  const z=f(sim.q34), rdY=f(sim.iy.map(v=>v===1?1:0)), rdX=f(sim.ix.map(v=>v===1?1:0)), w=f(sim.ix.map(v=>v===-1?1:0)), q36=f(sim.q36);
+  const z=f(sim.q34), le=f(sim.le), rdY=f(sim.iy.map(v=>v===1?1:0)), rdX=f(sim.ix.map(v=>v===1?1:0)), w=f(sim.ix.map(v=>v===-1?1:0)), q36=f(sim.q36);
   const r=x=>x?`${x[0]}–${x[1]} ns`:'none';
   const H=[
-   ['Open the window',r(z),'IC34 starts, the latches hold the address, IC33 gate 1 enables both strobes. IC31 starts on the same edge.'],
+   ['Open the window',r(z),'IC34 starts, the latches hold the address, IC33 gate 1 enables both strobes. IC31 starts two gates later.'],
    ['Read',rdY?`Y ${r(rdY)}, X ${rdX?'from '+rdX[0]+' ns':'never'}`:'no read current','The read strobe switches the line sinks and group sources. X only follows with stage 13 of delay line 1; the core switches only once both wires carry current.'],
    ['Hand-over',q36&&sim.A9A10&&sim.hasRead?`IC36 from ${q36[0]} ns`:'none','The edge of the read pulse runs through delay line 1. Stage 12 starts IC18 if A70 is low (→ delay line 2, A71/A72); after the pulse IC29 starts the write monoflop through stage 11.'],
    [sim.hasRead?'Write back':'Write',w?r(w):'no write current','The write strobe switches the line sources and group sinks, from stage '+S.tap+' of delay line 3 to the end of the IC36 pulse: current in the opposite direction on both axes at once. Where a 0 belongs, the inhibit current cancels it.'],
-   ['Close',!z?'none':sim.tclr!==null&&sim.tclr<z[1]+1?`clear at ${sim.tclr} ns`:'IC34 runs out','IC29 1Y rises at the end of the delay lines; C22 and IC35 turn the edge into a clear pulse for IC34. The window closes, the latches are transparent again.']];
+   ['Close',!z?'none':(sim.tclr!==null&&sim.tclr<z[1]+1?`clear at ${sim.tclr} ns`:'IC34 runs out')+(le&&le[1]<=sim.T1?`, address free at ${le[1]} ns`:''),'IC29 1Y rises at the end of the delay lines; C22 and IC35 turn the edge into a clear pulse for IC34. The window closes, the latches are transparent again.']];
   $('steps').innerHTML=H.map(h=>`<div class="step"><h3>${h[0]}</h3><div class="when">${h[1]}</div><p>${h[2]}</p></div>`).join('');
 }
 
@@ -592,29 +1201,31 @@ function steps(){
 const TXT={rr:'A5 = A6 = L, A9 = A10 = H: IC31 starts with the cycle, IC36 after the read at the end of delay line 1.',ro:'A5 = H, A6 = L, A9 = L: only IC31 runs, IC29 holds IC36 off. The core stays cleared, the bit is in the register.',wo:'A5 = L, A6 = H, A9 = L: IC31 gets no edge, IC36 starts with IC34. Assumption: the core was cleared before.',custom:'Own setting of the inputs, see the input contacts.'};
 function preset(){for(const p in PRE)if(Object.entries(PRE[p]).every(([k,v])=>S.in[k]===v))return p;return null}
 function buildInputs(){const box=$('inputs');box.innerHTML=IN.map(([k,lab,opts])=>`<div class="r"><span><b>${k==='V5'?'+5V':k}</b><small>${lab}</small></span><div class="seg" data-k="${k}" role="group" aria-label="${k}">${opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div></div>`).join('');
- box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentNode.dataset.k;S.in[k]=b.dataset.v;S.focus=k;sync();upd();steps()})}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentNode.dataset.k;S.in[k]=b.dataset.v;S.focus=k;sync();upd()})}
 function syncIn(){const p=preset();for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.v===p);$('modetxt').textContent=TXT[p||'custom'];
  for(const g of $('inputs').querySelectorAll('.seg'))for(const b of g.children)b.setAttribute('aria-pressed',S.in[g.dataset.k]===b.dataset.v);
  const f=IN.find(r=>r[0]===S.focus);$('intxt').innerHTML=f?`<b>${f[0]==='V5'?'+5V':f[0]}:</b> ${f[3]}`:TX.indef}
 
 function seg(id,key,cast){const box=$(id);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=cast(b.dataset.v);for(const x of box.children)x.setAttribute('aria-pressed',x===b);sync();upd()})}
-seg('bit','bit',Number);seg('tap','tap',Number);
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(S.in,PRE[b.dataset.v]);S.focus=null;sync();upd();steps()});
-for(const k of ['w34','w31','w36','w18','ts'])$(k).addEventListener('input',e=>{S[k]=+e.target.value;sync();upd()});
+seg('bit','bit',Number);seg('tap','tap',Number);seg('corner','corner',String);
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(S.in,PRE[b.dataset.v]);S.focus=null;sync();upd()});
+for(const k of CAPS)$(k).addEventListener('input',e=>{S.cap[k]=+e.target.value;upd()});
 $('xa').addEventListener('input',e=>{S.x=+e.target.value;upd()});
 $('ya').addEventListener('input',e=>{S.y=+e.target.value;upd()});
 $('tslide').addEventListener('input',e=>{S.t=+e.target.value;upd()});
 $('back').addEventListener('click',()=>{S.t=Math.max(T0,S.t-10);upd()});
 $('fwd').addEventListener('click',()=>{S.t=Math.min(sim.T1,S.t+10);upd()});
-function sync(){
-  syncIn();$('taptxt').textContent=`IC33 waits for stage ${S.tap} of delay line 3: the write strobe starts about ${S.tap+2} stages after IC36 and ends with it.`;
-  $('o34').textContent=S.w34+' ns';$('o31').textContent=S.w31+' ns';$('o36').textContent=S.w36+' ns';$('o18').textContent=S.w18+' ns';$('ots').textContent=S.ts+' ns';
+function sync(){syncIn()}
+/* what the settings make of the pulse widths; the simulation has to have run */
+function widths(){
+  $('taptxt').textContent=`IC33 waits for stage ${S.tap} of delay line 3: the write strobe starts ${ns(sim.toWrite)} after IC36 and ends two gates after the IC36 pulse.`;
+  for(const [k,ic] of [['C23','IC34'],['C21','IC31'],['C24','IC36'],['C16','IC18']]){const o=`${pfOf(k)} → ${tw(ic)}`;$('o'+k).textContent=o;$(k).setAttribute('aria-valuetext',o)}
 }
-let last=0,raf=0;
-function tick(now){if(!S.play)return;const dt=last?(now-last)/1000:0;last=now;S.t+=dt*(+$('speed').value);if(S.t>sim.T1)S.t=T0;upd();raf=requestAnimationFrame(tick)}
-$('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play';if(S.play){last=0;if(S.t>=sim.T1-1)S.t=T0;raf=requestAnimationFrame(tick)}});
-buildInputs();draw();run();sync();info('ic31');upd();steps();
-for(const id of ['bit','tap','w34','w31','w36','w18','ts'])$(id).addEventListener(id==='bit'||id==='tap'?'click':'input',()=>steps());
+let before=0,raf=0;
+function tick(now){if(!S.play)return;const dt=before?(now-before)/1000:0;before=now;S.t+=dt*(+$('speed').value);if(S.t>sim.T1)S.t=T0;upd();raf=requestAnimationFrame(tick)}
+$('play').addEventListener('click',()=>{S.play=!S.play;$('play').textContent=S.play?'Pause':'Play';if(S.play){before=0;if(S.t>=sim.T1-1)S.t=T0;raf=requestAnimationFrame(tick)}});
+buildInputs();draw();run();for(const k of CAPS)$(k).value=pfVal(k);
+runSig='';sync();upd();
 }
 </script>
 </body>

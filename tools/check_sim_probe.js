@@ -9,11 +9,16 @@ The expected values are written out as sums below, so they can be checked agains
 the data sheet tables without reading the simulator. This proves that the simulator
 adds up what it is given, not that the board behaves this way.
 
+The last part looks at docs/driver_board_model.html (in the same folder): it has to carry the
+same netlist and engine (tools/share_engine.js), and the times it shows have to be those of
+the simulation.
+
 Written by Claude (Anthropic) for the maintainer.
 */
 'use strict';
-const fs = require('fs');
-const html = fs.readFileSync(process.argv[2] || 'docs/sim_probe.html', 'utf8');
+const fs = require('fs'), path = require('path');
+const PAGE = process.argv[2] || 'docs/sim_probe.html';
+const html = fs.readFileSync(PAGE, 'utf8');
 const NL = JSON.parse(html.match(/<script id="netlist" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const engine = html.match(/\/\*ENGINE-START\*\/([\s\S]*?)\/\*ENGINE-END\*\//)[1];
 const api = new Function(engine + '; return {build, simulate, currentPaths, limits, walkChain, findEdge, PROBE};')();
@@ -155,6 +160,63 @@ expect('  same end of the cycle as today', m.t(Q34, 0), r.t(Q34, 0));
 m = run({}, S => { S.corner = 'max'; }, old);
 expect('  with maximum delays READ_STROBE_N falls', m.t('READ_STROBE_N', 0), 100 + 36 + 10 + 55 + 15);      // today 223
 expect('  data sheet limits broken', m.broken.length, 0);
+
+/* ---- the interactive model shows the same run */
+const model = fs.readFileSync(path.join(path.dirname(PAGE), 'driver_board_model.html'), 'utf8');
+const block = (s, a, b) => s.slice(s.indexOf(a) + a.length, s.indexOf(b, s.indexOf(a)));
+const NETBLOCK = ['<script id="netlist" type="application/json">', '</script>'], ENGBLOCK = ['/*ENGINE-START*/', '/*ENGINE-END*/'];
+expect('model: same netlist as the simulation page', block(model, ...NETBLOCK) === block(html, ...NETBLOCK), true);
+expect('model: same engine as the simulation page', block(model, ...ENGBLOCK) === block(html, ...ENGBLOCK), true);
+const view = new Function(block(model, ...ENGBLOCK) + block(model, '/*VIEW-START*/', '/*VIEW-END*/') + '; return {cycle, PIN, TAP, T0, LOWACT};')();
+const show = (set, inp) => view.cycle(NL, Object.assign({x:13, y:22, bit:1, tap:4, corner:'typ', cap:{}}, set, {in:Object.assign({A4:'H', A24:'P', A5:'L', A6:'L', A9:'H', A10:'H', A70:'L', V5:'ok'}, inp)}));
+const spans = (a, v = 1) => { const s = []; a.forEach((x, i) => { if (x === v && a[i - 1] !== v) s.push([i + view.T0, null]); if (x !== v && a[i - 1] === v) s[s.length - 1][1] = i + view.T0; }); return s.map(x => x.join('-')).join(' ') || 'never'; };
+const simSpans = (R, n, v) => { const h = R.hist.get(n) || [], s = []; h.forEach((x, i) => { if (x.v === v) s.push([x.ev ? Math.round(x.t - 100) : view.T0, h[i + 1] ? Math.round(h[i + 1].t - 100) : null]); }); return s.map(x => x.join('-')).join(' ') || 'never'; };
+for (const corner of ['typ', 'max']) for (const mode of api.PROBE.modes) {
+  const r = run(mode.set, S => { S.corner = corner; }), s = show({corner}, mode.set), diff = [];
+  const same = (k, a, b) => { if (a !== b) diff.push(`${k} ${a}, simulation ${b}`); };
+  for (const k in view.PIN) { const [ref, pin] = view.PIN[k].split('.'); same(k, spans(s[k]), simSpans(r.R, NL.parts[ref].pads[pin], view.LOWACT.includes(k) ? 0 : 1)); }
+  if (mode.name !== 'both at once') for (const ax of ['X', 'Y']) for (const [d, v] of [['read', 1], ['write', -1]]) same(`${d} ${ax}`, spans(s['i' + ax.toLowerCase()], v), simSpans(r.R, `${d}:${ax}`, 1));
+  expect(`model, ${mode.name}, ${corner}: times as in the simulation`, diff.join('; '), '');
+}
+const v0 = show({}, {}), v1 = show({}, api.PROBE.modes[1].set), v2 = show({}, api.PROBE.modes[2].set), freed = s => +spans(s.le).split('-')[1];
+expect('model: address free again in a full cycle, read only, write only', [v0, v1, v2].map(freed).join(' '), [y + 6.5 + 18 + 13, r1 + tw31 + 6 * 12 + 5 * 8 + 6.2 + 6.8 + 6.5 + 18 + 13, 100 + 19 + 8 + 6.2 + 5.9 + 45 + tw36 + 6 * 12 + 5 * 8 + 6.2 + 6.8 + 6.5 + 18 + 13].map(t => Math.round(t - 100)).join(' '));
+{
+  const wrong = [];
+  for (const [d, c, mono] of [['d1', 'c1', 'q31'], ['d2', 'c2', 'q18'], ['d3', 'c3', 'q36']]) v0[d].forEach(([a, b], k) => {
+    const m = spans(v0[mono]).split('-'), s = spans(v0[c][k + 1]).split('-');
+    if (Math.abs(s[0] - m[0] - a) > 1 || Math.abs(s[1] - m[1] - b) > 1) wrong.push(`${c}.${k + 1}`);
+  });
+  expect('model: delays shown at the stages fit the traces', wrong.join(' '), '');
+  expect('model: write strobe after IC36 as shown', Math.abs(+spans(v0.sa).split('-')[0] - spans(v0.q36).split('-')[0] - v0.toWrite) <= 1, true);
+}
+{ /* every setting of the buttons: no undefined level among the signals shown, the model could not draw it */
+  const bad = [], lv = ['L', 'H'];
+  for (const A4 of lv) for (const A5 of lv) for (const A6 of lv) for (const A9 of lv) for (const A10 of lv) for (const A70 of lv) for (const A24 of ['P', 'L']) for (const V5 of ['ok', 'low']) {
+    const inp = {A4, A5, A6, A9, A10, A70, A24, V5}, s = show({}, inp);
+    if (Object.values(view.PIN).some(p => { const [ref, pin] = p.split('.'); return s.R.hist.get(NL.parts[ref].pads[pin]).some(h => h.v === 'X'); })) bad.push(JSON.stringify(inp));
+  }
+  expect('model: no undefined level in any setting of the inputs', bad.slice(0, 3).join(' '), '');
+}
+{ /* the switch chips named in the diagram: groups IC1/IC7 and IC6/IC12, lines 0-3 IC3/IC9 and IC5/IC11, lines 4-7 IC2/IC8 and IC4/IC10 */
+  const bad = [], chips = {X:['IC1 IC7', 'IC3 IC9', 'IC2 IC8'], Y:['IC6 IC12', 'IC5 IC11', 'IC4 IC10']};
+  for (let a = 0; a < 32; a++) for (const p of show({x:a, y:a}, {}).paths) {
+    const has = (s, g) => s.split(' ').includes(g.g.ref), [g, lo, hi] = chips[p.axis];
+    if (p.group.no !== a >> 3 || p.line.no !== (a & 7) || !has(g, p.group) || !has((a & 7) < 4 ? lo : hi, p.line)) bad.push(`${p.axis}${a}`);
+  }
+  expect('model: the switches in the diagram belong to the address', bad.join(' '), '');
+}
+{ /* the original wiring at IC33: 60 ns less write current, see "What the factory changes did" */
+  const len = s => { const [a, b] = spans(s.ix, -1).split('-'); return b - a; };
+  expect('model: write switches on, with the wire and with the original track', [len(v0), len(show({tap:10}, {}))].join(' '), [q + tw36 + 19 + 13 + 20 - tap - 27 - 8 - 35, q + tw36 + 19 + 13 + 20 - tap - 3 * two - 27 - 8 - 35].map(Math.round).join(' '));
+}
+{ /* names and pins of the signals sent to the page of the nets */
+  const pins = JSON.parse(fs.readFileSync(path.join(path.dirname(PAGE), 'net_highlight/signal_pins.json'), 'utf8')), bad = [];
+  for (const k in pins) { const m = k.match(/^c(\d)\.(\d+)$/), p = pins[k].pins && pins[k].pins[0];
+    if (k[0] === '_' || k === 'a32') continue;                    // A32 hangs on TR1, the model shows its driver IC22
+    const got = m ? (api.walkChain(v0.C, NL, 'DL' + m[1])[m[2] - 1] || {}).net : view.PIN[k] && NL.parts[view.PIN[k].split('.')[0]].pads[view.PIN[k].split('.')[1]];
+    if (got !== NL.parts[p.split('.')[0]].pads[p.split('.')[1]]) bad.push(k); }
+  expect('model: signals on the pins of signal_pins.json', bad.join(' '), '');
+}
 
 console.log(bad ? `${bad} of ${count} FAILED` : `all ${count} OK`);
 process.exit(bad ? 1 : 0);

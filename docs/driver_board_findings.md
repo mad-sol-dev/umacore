@@ -6,7 +6,7 @@ Written by Claude with the maintainer, see [How this came about](how_this_came_a
 
 What the driver board seems to do in one memory cycle, and what is still open. The connections are *traced*; what they mean is Claude's interpretation (*assumed*), as the board has not been powered yet. How they were traced is in [circuit structure](driver_board_circuit.md). The reasoning, the measurements and the delay lines stage by stage are in [timing in detail](driver_board_timing.md).
 
-The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) plays the same cycle step by step (from github.com, download [driver_board_model.html](driver_board_model.html) and open it in a browser). The connections it relies on are checked against the netlist of the KiCad schematic by `tools/check_model_nets.py` (92 checks, all passing on 27 December 2026).
+The [interactive model](https://mad-sol-dev.github.io/umacore/docs/driver_board_model.html) plays the same cycle step by step (from github.com, download [driver_board_model.html](driver_board_model.html) and open it in a browser). Its times come from the [simulation from the netlist](netlist_simulation.md). The connections drawn in its diagram are checked against the netlist of the KiCad schematic by `tools/check_model_nets.py` (92 checks, all passing on 27 December 2026).
 
 ## One memory cycle
 
@@ -24,7 +24,7 @@ Reading a core memory clears the word, so it has to be written back. The driver 
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement.*
 
-The whole cycle takes about 980 ns. The table gives the times of the strobes; the drive switches follow 20 to 35 ns later. About 75 ns pass between the start edge and the read strobe. The durations come from the [simulation from the netlist](netlist_simulation.md#one-cycle) with typical data sheet delays; the timing capacitors C21, C23 and C24 are not measured and *assumed* 100 pF like C25. The sketch counts 10 ns for every gate and comes to 860 ns. How the board would be driven is described [there](netlist_simulation.md#how-to-drive-it) too.
+The whole cycle takes about 980 ns. The table gives the times of the strobes; the drive switches follow 20 to 35 ns later. About 75 ns pass between the start edge and the read strobe. The durations come from the [simulation from the netlist](netlist_simulation.md#one-cycle) with typical data sheet delays; the timing capacitors C21, C23 and C24 are not measured and *assumed* 100 pF like C25. The interactive model shows the same times. The sketch above comes to about 860 ns, because it counts 10 ns for every gate and leaves out the trigger delays of the monoflops. How the board would be driven is described [there](netlist_simulation.md#how-to-drive-it) too.
 
 ## What else was found
 

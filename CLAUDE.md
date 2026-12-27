@@ -108,8 +108,9 @@ Run what the change touches:
 | net names at the contacts, either schematic; `docs/data/signal_names.csv` | export both netlists with `kicad-cli` as in the rows for the schematics, then `python3 tools/check_signal_names.py --core /tmp/core.net --driver /tmp/sch.net` (contacts against the list of names; one board alone: give only its option) |
 | either board, anything visible; `docs/data/signal_names.csv`; `docs/module_nets.html` | `python3 tools/net_highlight.py` (both boards, regenerates `docs/net_highlight/`; with `--stills` also the pictures in the docs), then open the page once |
 | front tracks of the driver board moved | `python3 tools/align_photo.py` (puts the photo of the driver board under them, `docs/net_highlight/driver_board_parts.jpg`) |
-| schematic or the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
-| driver board copper, values or net names; `docs/sim_probe.html` | `python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html` (rewrites the netlist in the page), then `node tools/check_sim_probe.js` (simulation against sums by hand; expected values change with the timing parts R22–R30, C21–C24 and the delays in `LIB`) |
+| schematic or the diagram of the model | `kicad-cli sch export netlist --format kicadsexpr -o /tmp/sch.net kicad/driver_board/driver_board.kicad_sch` then `python3 tools/check_model_nets.py /tmp/sch.net` |
+| driver board copper, values or net names; `docs/sim_probe.html` | `python3 tools/sim_netlist.py kicad/driver_board/driver_board.kicad_pcb --inline docs/sim_probe.html` (rewrites the netlist in the page), `node tools/share_engine.js` (copies netlist and simulator into the model), then `node tools/check_sim_probe.js` (simulation against sums by hand, times of the model against the simulation; expected values change with the timing parts R22–R30, C21–C24 and the delays in `LIB`) |
+| `docs/driver_board_model.html`, `docs/net_highlight/signal_pins.json` | `node tools/check_sim_probe.js`, then open the page once |
 | timing assumptions | `tools/timing_sketch_ic36.py`, `tools/timing_sketch_cycle.py` (figures in `docs/`) |
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then the schematic check above |
 | either schematic; `LIB` or `VALUE_MODEL` in `docs/sim_probe.html` | `node tools/module_equations.js` (writes `docs/module_equations.md`, never edit that page by hand; read the diff, it shows what the change does to the logic; new findings go into `docs/netlist_simulation.md`) |
@@ -117,19 +118,20 @@ Run what the change touches:
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
 | common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
 
-The hook `.githooks/pre-commit` runs `sim_netlist.py`, `check_sim_probe.js` and
-`module_equations.js` on the staged files and adds what it refreshed (once per
+The hook `.githooks/pre-commit` runs `sim_netlist.py`, `share_engine.js`,
+`check_sim_probe.js` and `module_equations.js` on the staged files and adds what it refreshed (once per
 clone: `git config core.hooksPath .githooks`). Commit with `git add` and
 `git commit`, without naming paths. The other checks are still run by hand.
 
 The hook does not touch the simulated times quoted in the docs. When the
 expected values in `check_sim_probe.js` change, correct those times in the same
 commit: `netlist_simulation.md`, `driver_board_findings.md`,
-`driver_board_timing.md`, `driver_board_model.html` (text and the IC34 slider)
+`driver_board_timing.md`, `driver_board_model.html` (block texts and open points)
 and the README. `grep -rn` for the old value finds them.
 
 Each IC is described once, in `LIB` in `docs/sim_probe.html`: no second part
-library and no second simulator.
+library and no second simulator. The copy in `docs/driver_board_model.html` is
+written by `tools/share_engine.js`: never edit it there.
 
 `/umacare` (`.claude/skills/umacare/`) is the caretaker: it looks for statements
 that newer commits have overtaken, repairs the clear ones in its own commit and
