@@ -102,6 +102,26 @@ details.disp summary{cursor:pointer;color:var(--mut)}
 .sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 22px;margin-top:6px}
 .sl label{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center}
 .sl output{font:13px 'Geist Mono',ui-monospace,monospace;text-align:right}
+/* supply nets: moving (default), a steady highlight that follows the slider of the lit net, or off */
+body.suplit .sup{animation:none;opacity:calc(var(--net)*.6)}
+body.suplit #flow,body.supoff #flow,body.supoff .sup{display:none}
+/* buttons on the picture */
+.tools{position:absolute;top:8px;right:8px;display:flex;gap:4px;transition:opacity .3s}
+.tools button{width:32px;height:32px;padding:6px;border:1px solid #4a4e54;border-radius:6px;background:#1c1e21cc;color:#e9eaec;cursor:pointer}
+.tools button:hover,.tools button[aria-pressed=true]{background:#33363b;border-color:#9a9fa6}
+.tools svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* the picture fills the browser window; full screen is the same layout on the whole screen */
+body.fill{overflow:hidden}
+body.fill main{position:fixed;inset:0;z-index:10;padding:0;background:var(--bg)}
+body.fill .wrap.wide{max-width:none;height:100%;display:flex;flex-direction:column}
+body.fill .stage{flex:1;width:100%;min-height:0;max-height:none;aspect-ratio:auto!important;border-radius:0;touch-action:none}
+body.fill .cap{flex:none;height:7em;min-height:0;margin:0;padding:8px 14px;overflow:auto;align-content:start}
+@media (min-width:820px){body.fill .cap{grid-template:auto 1fr/minmax(240px,26%) 1fr}body.fill .meta{grid-area:2/1;text-align:left}body.fill .pins{grid-area:1/2/3/3}}
+body.fill .ctl{flex:none;margin:0;padding:0 14px 10px;max-height:45vh;overflow:auto}
+body.fill:not(.ctls) .ctl,body.fill .note,body:not(.fill) #t-ctl{display:none}
+body.fill.idle .stage,body.fill.idle #bd{cursor:none}body.fill.idle .tools{opacity:0}
+:root:fullscreen #t-fill{display:none}
+body.embed .tools{display:none}
 body.embed header,body.embed .ctl,body.embed .note{display:none}
 body.embed .band{padding:0}
 body.embed .stage{border-radius:0;max-height:none}
@@ -148,6 +168,12 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 <g id="links"></g>
 <g id="ttl" class="ttl"></g>
 </svg>
+<div class="tools">
+<button type="button" id="t-ctl" aria-pressed="false" aria-label="Show controls" title="Show controls"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h6M12 5h4M2 13h3M9 13h7"/><circle cx="10" cy="5" r="2"/><circle cx="7" cy="13" r="2"/></svg></button>
+<button type="button" id="t-reset" aria-label="Reset view" title="Reset view: show the whole picture again"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 6.5A6.2 6.2 0 1 1 2.8 10M3 2.5v4h4"/></svg></button>
+<button type="button" id="t-fill" aria-pressed="false" aria-label="Fill the browser window" title="Fill the browser window (Esc to leave)"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="1.5"/><path d="M2 6.5h14"/></svg></button>
+<button type="button" id="t-full" aria-pressed="false" aria-label="Full screen" title="Full screen (Esc to leave)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6.5v-4h4M11.5 2.5h4v4M15.5 11.5v4h-4M6.5 15.5h-4v-4"/></svg></button>
+</div>
 </div>
 <div class="cap" aria-live="polite">
 <div class="nm" id="nm">&nbsp;</div><div class="meta" id="meta"></div>
@@ -164,18 +190,19 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
 <label>Order <select id="order"><option value="shuffle" selected>shuffled</option><option value="name">by name</option><option value="size">by size</option></select></label>
 <input type="search" id="find" list="netlist" placeholder="net or pin, e.g. DIN0, P1.33, A13" aria-label="find a net by name or pin">
 <datalist id="netlist"></datalist>
+<label>Supply <select id="supply"><option value="flow" selected>animated</option><option value="lit">highlighted</option><option value="off">off</option></select></label>
 <label><input type="checkbox" id="cu" checked> all copper</label>
 <label><input type="checkbox" id="zoom"> zoom to net</label>
 <span id="simst" class="tag t-ve" hidden>model</span>
 <details class="disp"><summary>Display</summary><div class="sl">
-<label>Photo <input type="range" id="s-photo" min="0" max="200" value="115"><output></output></label>
+<label>Photo brightness <input type="range" id="s-photo" min="0" max="200" value="115"><output></output></label>
 <label>Copper <input type="range" id="s-cu" min="0" max="100" value="40"><output></output></label>
 <label>Lit net <input type="range" id="s-glow" min="0" max="100" value="70"><output></output></label>
 <label>Supply glow <input type="range" id="s-sup" min="0" max="100" value="19"><output></output></label>
 <label>Supply flow <input type="range" id="s-flow" min="0" max="100" value="28"><output></output></label>
 <label>Photo saturation <input type="range" id="s-psat" min="0" max="150" value="97"><output></output></label>
 <label>Copper saturation <input type="range" id="s-csat" min="0" max="150" value="71"><output></output></label>
-</div></details>
+</div><button type="button" id="defaults" style="margin-top:8px">Default values</button></details>
 </div>
 <p class="note" id="note"></p>
 </div></main>
@@ -189,13 +216,13 @@ body.still .sup{animation:none;opacity:calc(var(--sup)*.7)}body.still #flow{disp
    .driver (geometry per net), window.UMACORE_NAMES (docs/data/signal_names.csv).
    Model link: the page listens for {type:'umacore-sim', t, v:{signal:value}} on BroadcastChannel('umacore-sim')
    and as window message (when embedded in an iframe). Signal keys and their pins: net_highlight/signal_pins.json.
-   URL: ?net=NAME &board=both|core|driver &side=parts|backlit|solder &nets=cross|all &layout=wide|tall &still=1 &embed=1 */
+   URL: ?net=NAME &board=both|core|driver &side=parts|backlit|solder &nets=cross|all &supply=lit|off &fill=1 &layout=wide|tall &still=1 &embed=1 */
 const BD=window.UMACORE_BOARDS, NAMES=window.UMACORE_NAMES||{}, KEYS=['core','driver'], NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 if(Q.has('embed'))document.body.classList.add('embed');
 const STILL=Q.has('still');
 if(STILL)document.body.classList.add('embed','still');
-for(const [id,k] of [['board','board'],['side','side'],['pool','nets']]){const o=[...$(id).options].find(o=>o.value===Q.get(k));if(o)$(id).value=o.value}
+for(const [id,k] of [['board','board'],['side','side'],['pool','nets'],['supply','supply']]){const o=[...$(id).options].find(o=>o.value===Q.get(k));if(o)$(id).value=o.value}
 const svg=$('bd'), base=$('base'), mode=()=>$('board').value;
 const LONG=40;   /* mm, diagonal of the net's extent on one board: the tour shows nets at least that long */
 const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
@@ -238,7 +265,7 @@ const box=(b,v)=>{const p=tf(b,[v[0],v[1]]),q=tf(b,[v[2],v[3]]);return[Math.min(
 const viewBB=b=>{const v=BD[b].view;return[v[0],v[1],v[0]+v[2],v[1]+v[3]]};
 const join=(a,b)=>a?[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]:b.slice();
 const shown=b=>mode()==='both'||mode()===b;
-const setVB=()=>{const v=vb.map(v=>v.toFixed(3)).join(' ');for(const e of document.querySelectorAll('#stage svg'))e.setAttribute('viewBox',v);
+const setVB=()=>{const v=vb.map(v=>v.toFixed(3)).join(' ');for(const e of document.querySelectorAll('#stage>svg,#sups>svg'))e.setAttribute('viewBox',v);
   $('stage').classList.toggle('in',vb[2]<scene[2]*.98)};
 function place(){
   const id=[1,0,0,1,0,0];M={core:id,driver:id};
@@ -301,11 +328,13 @@ if(!CALM)for(const b of KEYS){const fg=on($('flowG'),b);
    second are enough for a slow soft streak and leave the browser time for the rest */
 const FLOW_V=2.5;
 if(!CALM){let fs=0,last=0;
-  const tick=now=>{if(now-last>=39){fs=(fs+Math.min(.1,(now-last)/1000)*FLOW_V)%30;last=now;$('flow').style.setProperty('--s',fs.toFixed(3))}requestAnimationFrame(tick)};
+  const tick=now=>{if($('supply').value==='flow'&&now-last>=39){fs=(fs+Math.min(.1,(now-last)/1000)*FLOW_V)%30;last=now;$('flow').style.setProperty('--s',fs.toFixed(3))}requestAnimationFrame(tick)};
   requestAnimationFrame(tick)}
 
 /* narrow screens: boards one above the other */
-const wantTall=()=>Q.get('layout')?Q.get('layout')==='tall':innerWidth<820&&innerHeight>innerWidth*.8;
+const filled=()=>document.body.classList.contains('fill');
+if(Q.has('fill')&&!Q.has('embed')&&!STILL)document.body.classList.add('fill');
+const wantTall=()=>Q.get('layout')?Q.get('layout')==='tall':filled()?innerHeight>innerWidth:innerWidth<820&&innerHeight>innerWidth*.8;
 tall=wantTall();
 function setPhotos(){for(const g of $('photo').children){const p=photoOf(g.dataset.b),im=g.firstChild;
   /* a hidden board does not load its picture */
@@ -409,7 +438,24 @@ $('order').onchange=reorder;$('pool').onchange=reorder;
 function setBoard(){cancelAnimationFrame(vbAnim);setPhotos();place();reorder();if(pos>=0&&!simMode)show(order[pos])}
 $('board').onchange=setBoard;
 $('side').onchange=()=>{setPhotos();const v=vb.slice();place();vb=v;setVB();filters();writeURL()};
-addEventListener('resize',()=>{const t=wantTall();if(t!==tall){tall=t;place();if(pos>=0&&!simMode)links(order[pos])}});
+function relayout(){const t=wantTall();if(t!==tall){tall=t;cancelAnimationFrame(vbAnim);place();if(pos>=0&&!simMode)links(order[pos])}}
+addEventListener('resize',relayout);
+function setSupply(){const v=$('supply').value;document.body.classList.toggle('suplit',v==='lit');document.body.classList.toggle('supoff',v==='off')}
+$('supply').onchange=()=>{setSupply();writeURL()};setSupply();
+
+/* buttons on the picture. Full screen uses the layout that fills the window; leaving it goes back to the layout before */
+function resetView(){$('zoom').checked=false;animVB(scene)}
+$('t-reset').onclick=resetView;
+const press=(id,v)=>$(id).setAttribute('aria-pressed',v);
+function setFill(v){document.body.classList.toggle('fill',v);press('t-fill',v);if(!v)wake();relayout();writeURL()}
+$('t-fill').onclick=()=>setFill(!filled());
+$('t-ctl').onclick=()=>press('t-ctl',document.body.classList.toggle('ctls'));
+let fillBefore=false;
+if(!document.fullscreenEnabled)$('t-full').hidden=true;
+$('t-full').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();return}
+  fillBefore=filled();setFill(true);document.documentElement.requestFullscreen().catch(()=>setFill(fillBefore))};
+document.addEventListener('fullscreenchange',()=>{const v=!!document.fullscreenElement;press('t-full',v);if(!v)setFill(fillBefore);else writeURL()});
+press('t-fill',filled());
 
 /* display sliders, also settable by URL: ?photo=&cu=&glow=&sup= (percent) */
 const SL={photo:'',cu:'--cu',glow:'--net',sup:'--sup',flow:'--flow',psat:'',csat:''};
@@ -425,18 +471,22 @@ function filters(){const cs=$('s-csat').value/100;
 for(const k in SL){const r=$('s-'+k);if(Q.has(k))r.value=Q.get(k);
   const f=()=>{if(SL[k])document.documentElement.style.setProperty(SL[k],r.value/100);r.nextElementSibling.textContent=r.value+'%';filters()};
   r.oninput=f;r.onchange=writeURL;f()}
+$('defaults').onclick=()=>{for(const k in SL){const r=$('s-'+k);r.value=r.defaultValue;r.oninput()}writeURL()};
 function writeURL(){if(Q.has('embed')||STILL)return;const u=new URLSearchParams();
   if(pos>=0&&!simMode)u.set('net',G[order[pos]].key);
   if(mode()!=='both')u.set('board',mode());
   if($('side').value!=='parts')u.set('side',$('side').value);
   if($('pool').value!=='long')u.set('nets',$('pool').value);
+  if($('supply').value!=='flow')u.set('supply',$('supply').value);
+  if(document.fullscreenElement?fillBefore:filled())u.set('fill',1);
   if(Q.has('layout'))u.set('layout',Q.get('layout'));
   for(const k in SL){const r=$('s-'+k);if(r.value!==r.defaultValue)u.set(k,r.value)}
   history.replaceState(null,'','?'+u.toString())}
 $('cu').onchange=()=>document.body.classList.toggle('nocu',!$('cu').checked);
 $('zoom').onchange=()=>{if(!$('zoom').checked)animVB(scene);else if(pos>=0)show(order[pos])};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
-  if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '){e.preventDefault();$('play').click()}});
+  if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '){e.preventDefault();$('play').click()}
+  else if(e.key==='Escape'&&filled()&&!document.fullscreenElement)setFill(false)});
 
 /* find by net name (with or without KiCad's leading "/"), contact or pin; "core:" or "driver:" in front names the board */
 function find(q){q=q.trim();if(!q)return -1;
@@ -474,17 +524,25 @@ function hovOn(i){let h=hov.get(i);
   links(i);h.g.classList.remove('show');requestAnimationFrame(()=>h.g.classList.add('show'))}
 function hovOff(i){const h=hov.get(i);if(!h)return;links(null);h.g.classList.remove('show');
   h.t=setTimeout(()=>{h.g.remove();hov.delete(i)},800)}
-$('stage').addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||simMode)return;
-  hovering=true;clearTimeout(timer);links(null);cur.classList.remove('show');alt.classList.remove('show');document.body.classList.add('lit')});
+function hoverStart(){if(simMode||hovering)return;
+  hovering=true;clearTimeout(timer);links(null);cur.classList.remove('show');alt.classList.remove('show');document.body.classList.add('lit')}
+/* filling the window, the mouse is always over the boards: there the tour goes on, and pointer and buttons
+   disappear, when the mouse has not moved for IDLE ms */
+const IDLE=4000;let idleT=0;
+function wake(){clearTimeout(idleT);document.body.classList.remove('idle');
+  if(filled())idleT=setTimeout(()=>{if(drag||!playing||$('stage').querySelector('.tools :focus-visible'))return;document.body.classList.add('idle');hoverEnd()},IDLE)}
+$('stage').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverStart()});
+$('stage').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hoverStart();wake()},true);
 svg.addEventListener('pointermove',e=>{if(!hovering||(drag&&moved))return;const x=e.clientX,y=e.clientY;
   cancelAnimationFrame(hovRaf);hovRaf=requestAnimationFrame(()=>{const k=netAt(x,y,true);if(k===hovI)return;
     if(hovI!==null)hovOff(hovI);hovI=k;if(k!==null){hovOn(k);caption(k)}})});
-$('stage').addEventListener('pointerleave',()=>{if(!hovering)return;hovering=false;cancelAnimationFrame(hovRaf);
+function hoverEnd(){if(!hovering)return;hovering=false;cancelAnimationFrame(hovRaf);
   if(hovI!==null)hovOff(hovI);hovI=null;
-  if(!simMode&&pos>=0){const k=order[pos];show(k);caption(k)}sched()});
+  if(!simMode&&pos>=0){const k=order[pos];show(k);caption(k)}sched()}
+$('stage').addEventListener('pointerleave',()=>{clearTimeout(idleT);document.body.classList.remove('idle');hoverEnd()});
 svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(vbAnim);const [bx,by]=toScene(e.clientX,e.clientY),f=Math.exp(e.deltaY*.0015);
   const w=Math.min(scene[2]*1.2,Math.max(6,vb[2]*f)),k=w/vb[2];vb=[bx-(bx-vb[0])*k,by-(by-vb[1])*k,w,vb[3]*k];setVB()},{passive:false});
-svg.addEventListener('dblclick',()=>animVB(scene));
+svg.addEventListener('dblclick',resetView);
 
 /* model link: light the nets of the active model signals */
 let simMode=false, simTimer=0;
@@ -517,7 +575,7 @@ try{new BroadcastChannel('umacore-sim').onmessage=e=>onSim(e.data)}catch(e){}
 window.addEventListener('message',e=>{if(e.origin===location.origin||location.protocol==='file:')onSim(e.data)});
 
 {const crossing=G.filter(g=>g.cross.length&&!g.supply).length;
-$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); they are left out of the tour. With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photos, aligned by the maintainer in KiCad, except the photo of the driver board, which <code>tools/align_photo.py</code> puts under the tracks. <a href="driver_board_model.html">Function model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
+$('note').innerHTML=`Front copper is drawn red, back copper blue, as in KiCad. Not everything blue is etched copper: five blue wires on the solder sides are drawn as tracks too, three on the core board (IC1 pin 1 to 13, 2 to 12, 3 to 11) and two on the driver board (IC25 pin 10 to IC33 pin 10, IC28 pin 3 to IC30 pin 5). The supply nets glow slowly and flow away from where they are fed (GND back to its contacts); they are left out of the tour. “Supply” switches them to a steady highlight or off. With the mouse over a board the tour pauses and the net under the pointer lights up; click to keep it. Scroll to zoom, drag to pan, double-click to reset. The buttons on the picture reset the view, fill the browser window or the whole screen (Esc leaves); there the tour goes on once the mouse rests.</p><p class="note">${crossing} signals cross from one board to the other. Names are ours, from the <a href="https://mad-sol-dev.github.io/umacore/docs/module.html#the-card-edge">list of names</a>; <code>_N</code> at the end means active low, “unnamed net at …” is KiCad's automatic name. Pins: <b>P1.…</b> card edge, <b>A…</b> contacts between the boards, the others are parts as numbered in KiCad. The mapping to the model and the direction of the supply flow are Claude's reading <span class="tag t-ve">assumed</span>.</p><p class="note">Copper from <code>${esc(BD.core.source)}</code> and <code>${esc(BD.driver.source)}</code> (state of ${BD.core.generated}), page and <code>tools/net_highlight.py</code> written by Claude; the pictures are the maintainer's scans and photos, aligned by the maintainer in KiCad, except the photo of the driver board, which <code>tools/align_photo.py</code> puts under the tracks. <a href="driver_board_model.html">Function model</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/module.html">The whole module</a> · <a href="https://mad-sol-dev.github.io/umacore/docs/how_this_came_about.html">How this came about</a>`}
 
 /* start */
 const startNet=Q.get('net');
