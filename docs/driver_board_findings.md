@@ -17,14 +17,14 @@ Reading a core memory clears the word, so it has to be written back. The driver 
 | 1. Start | an edge on A24 starts the cycle; the address is held and the strobes are enabled | IC34 | until step 5 |
 | 2. Read | the read strobe switches the read current on, first through one of the two drive wires, about 120 ns later also through the other | IC31 | about 300 ns |
 | 3. Hand-over | the end of the read pulse runs through a chain of inverters and starts the write pulse | delay line 1, IC36, first stages of delay line 3 | about 225 ns |
-| 4. Write back | the write strobe switches the current in the opposite direction | IC36 | about 240 ns |
+| 4. Write back | the write strobe switches the current in the opposite direction | IC36 | about 245 ns |
 | 5. End | the end of the write pulse runs through a second chain and resets IC34; the address is released | delay line 3 | about 130 ns |
 
 ![Cycle sketch](driver_board_timing_cycle.svg)
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement.*
 
-The whole cycle takes about 970 ns. The durations come from the [simulation from the netlist](netlist_simulation.md#one-cycle) with typical data sheet delays; of the 100 pF timing capacitors only C25 is measured. The sketch counts 10 ns for every gate and comes to 860 ns. How the board would be driven is described [there](netlist_simulation.md#how-to-drive-it) too.
+The whole cycle takes about 980 ns. The durations come from the [simulation from the netlist](netlist_simulation.md#one-cycle) with typical data sheet delays; of the 100 pF timing capacitors only C25 is measured. The sketch counts 10 ns for every gate and comes to 860 ns. How the board would be driven is described [there](netlist_simulation.md#how-to-drive-it) too.
 
 ## What else was found
 

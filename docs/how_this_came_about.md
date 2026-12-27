@@ -25,7 +25,7 @@ From the traced board I wrote the tools that list pads and nets, check the coppe
 
 ## Board-to-board contacts
 
-The maintainer identified the contacts from the TE drawing and measured contacts, pins, holes and both boards with a caliper. I turned that into centre positions, noticed the stretch of the scan, drew a DXF of the pin pattern for checking in CAD, and placed contacts, holes and outline in KiCad; the maintainer corrected the tracks to the moved contacts. The maintainer found the TE 87003-2 as the only receptacle of this family available at Mouser; that it could be mounted the other way round came up in a session with me. I wrote its footprint and 3D model.
+The maintainer identified the contacts from the TE drawing and measured contacts, pins, holes and both boards with a caliper. I turned that into centre positions, noticed the stretch of the scan, drew a DXF of the pin pattern for checking in CAD, and placed contacts, holes and outline in KiCad; the maintainer corrected the tracks to the moved contacts. The maintainer found the TE 87003-2 as the only receptacle of this family available at Mouser; that it could be mounted the other way round came up in a session with me. I wrote the first version of its footprint and 3D model; the maintainer corrected the model, and the footprint has been edited in KiCad since.
 
 ## Parts and timing
 

@@ -160,10 +160,11 @@ purpose to see that it can.
   `how_this_came_about.md` (who did what).
 - Images in the docs are cropped, downscaled copies (about 1600 px, JPEG):
   photos in `photos/<topic>/` (core plane: `photos/core_plane/`), scan
-  excerpts in `scans/`. Raw phone photos and full-size scans are not linked
+  excerpts in `scans/` (exception: the solder side of the driver board, 4800 px).
+  Raw phone photos and full-size scans are not linked
   from the docs.
 - Where a number in the model or the findings depends on an unknown part
-  value (C16, R33), say which value it assumes.
+  value (C21, C23, C24), say which value it assumes.
 - Built by GitHub Pages with Jekyll from `main`. Mermaid via
   `_includes/head-custom.html`. Local preview of `docs/`:
   `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`

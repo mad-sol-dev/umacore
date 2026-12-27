@@ -189,10 +189,20 @@ const PROBE = {
   supplies: {'+5V':5.0, 'VCC_TIM':4.7, 'GND':0},
   supplyTag: {'+5V':'board', 'VCC_TIM':'assumed', 'GND':'board'},
   supplyNote: {'VCC_TIM':'fed through R13 (80.6 Ω) with the Zener diode CR17 to GND; CR17 breaks down at 4.597 V at a few mA (measured by the maintainer), the voltage at working current is assumed'},
+  /* measured values of the parts on this board, in ohm and pF. They go before the value in KiCad,
+     which is the nominal one, the value to buy for a new board. Not listed: the nominal value counts. */
+  res: {
+    R22: {R:2995, note:'measured in circuit by the maintainer'},
+    R23: {R:338, note:'measured in circuit by the maintainer'},
+    R24: {R:1241, note:'measured in circuit by the maintainer'},
+    R26: {R:396, note:'measured in circuit by the maintainer'},
+    R29: {R:2966, note:'measured in circuit by the maintainer, one leg of R30 lifted'},
+    R33: {R:1830, note:'measured by the maintainer taken out'},
+  },
   caps: {
-    C16: {tag:'board', note:'marked 101J, 99.3 pF measured by the maintainer taken out'},
+    C16: {pF:99.3, tag:'board', note:'marked 101J, 99.3 pF measured by the maintainer taken out'},
     C21: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25 (same type, same marking)'},
-    C22: {tag:'board', note:'marked 471K; 452.6 pF measured by the maintainer'},
+    C22: {pF:452.6, tag:'board', note:'marked 471K; 452.6 pF measured by the maintainer'},
     C23: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25'},
     C24: {tag:'assumed', note:'marked “100G”; not measured, taken as 100 pF like C25'},
     C25: {tag:'board', note:'100 pF, measured by the maintainer taken out; on the divider it only filters'},
@@ -282,7 +292,7 @@ function parseWave(s) {             // 'H 100:L 300:H' -> {init:1, edges:[[100,0
   return out;
 }
 const nsFmt = x => (Math.round(x * 10) / 10).toLocaleString('en-US', {maximumFractionDigits:1});
-const ohm = r => r >= 1000 ? `${+(r / 1000).toFixed(2)} kΩ` : `${nsFmt(r)} Ω`;
+const ohm = r => r >= 1000 ? `${+(r / 1000).toFixed(3)} kΩ` : `${nsFmt(r)} Ω`;
 const pf = c => `${nsFmt(c * 1e12)} pF`;
 const isSupply = n => Object.prototype.hasOwnProperty.call(PROBE.supplies, n);
 
@@ -320,12 +330,13 @@ function build(NL, S) {
     const part = NL.parts[ref];
     const pad = p => part.pads[String(p)] || `unconnected-(${ref}-Pad${p})`;
     if (/^R\d/.test(ref)) {
-      const r = {ref, R:S.res[ref] != null ? S.res[ref] : parseValue(part.value), board:part.value, a:pad(1), b:pad(2), used:null};
+      const m = PROBE.res[ref];
+      const r = {ref, R:S.res[ref] != null ? S.res[ref] : m ? m.R : parseValue(part.value), board:part.value, cfg:m || {}, a:pad(1), b:pad(2), used:null};
       Rs.push(r); N(r.a).res.push(r); N(r.b).res.push(r); parts[ref] = {kind:'R', r}; continue;
     }
     if (/^C\d/.test(ref)) {
-      const bv = parseValue(part.value) * 1e12, pF = S.cap[ref] != null ? S.cap[ref] : isNaN(bv) ? null : bv;
-      const c = {ref, C:pF * 1e-12, a:pad(1), b:pad(2), cfg:PROBE.caps[ref] || {}, used:null, open:pF == null};
+      const m = PROBE.caps[ref], bv = m && m.pF ? m.pF : parseValue(part.value) * 1e12, pF = S.cap[ref] != null ? S.cap[ref] : isNaN(bv) ? null : bv;
+      const c = {ref, C:pF * 1e-12, a:pad(1), b:pad(2), cfg:m || {}, used:null, open:pF == null};
       Cs.push(c); N(c.a).caps.push(c); N(c.b).caps.push(c); parts[ref] = {kind:'C', c}; continue;
     }
     const key = S.model[ref] || VALUE_MODEL[part.value], M = LIB[key];
@@ -901,8 +912,8 @@ function values() {
   for (const n of ['+5V', 'VCC_TIM']) sup += `<tr><td>${n} ${tag(PROBE.supplyTag[n])}${PROBE.supplyNote[n] ? `<div class="note">${esc(PROBE.supplyNote[n])}</div>` : ''}</td><td class="num"><input type="number" step="0.05" min="0" max="7" data-sup="${n}" value="${S.sup[n]}" class="${S.sup[n] !== PROBE.supplies[n] ? 'edited' : ''}"></td><td>${S.sup[n] !== PROBE.supplies[n] ? `<button class="rst" data-rsup="${n}">reset</button>` : ''}</td></tr>`;
   sup += '</table>';
   const div = [...C.nets.values()].filter(n => n.role === 'analog').map(n => `<p class="note">Divider on ${esc((NL.nets[n.name] || []).filter(p => /^IC/.test(p)).join(', '))}: ${n.res.map(r => `${esc(r.ref)} ${ohm(r.R)} to ${esc(r.a === n.name ? r.b : r.a)}`).join(', ')} give <b>${n.volt.toFixed(2)} V</b>, ${n.v === 1 ? 'high' : n.v === 0 ? 'low' : 'undefined'} (VIH ${TTL.VIH.toFixed(1)} V, VIL ${TTL.VIL.toFixed(1)} V, ${link(SRC.ttl)}). Input current is left out.</p>`).join('');
-  let rc = '<table><tr><th>Part</th><th>On the board</th><th class="num" style="text-align:right">Value</th><th></th></tr>';
-  for (const r of C.Rs.filter(r => r.used)) { const ed = S.res[r.ref] != null; rc += `<tr><td>${r.ref}</td><td>${esc(r.board)} ${tag('board')} <span class="note">${esc(r.used)}</span></td><td class="num"><input type="number" step="1" min="1" data-res="${r.ref}" value="${+r.R.toFixed(3)}" class="${ed ? 'edited' : ''}"> Ω</td><td>${ed ? `<button class="rst" data-rres="${r.ref}">reset</button>` : ''}</td></tr>`; }
+  let rc = '<table><tr><th>Part</th><th>In KiCad</th><th class="num" style="text-align:right">Value</th><th></th></tr>';
+  for (const r of C.Rs.filter(r => r.used)) { const ed = S.res[r.ref] != null; rc += `<tr><td>${r.ref}</td><td>${esc(r.board)} ${tag('board')} <span class="note">${esc(r.used)}${r.cfg.note ? `; ${ohm(r.cfg.R)} ${esc(r.cfg.note)}` : ''}</span></td><td class="num"><input type="number" step="1" min="1" data-res="${r.ref}" value="${+r.R.toFixed(3)}" class="${ed ? 'edited' : ''}"> Ω</td><td>${ed ? `<button class="rst" data-rres="${r.ref}">reset</button>` : ''}</td></tr>`; }
   for (const c of C.Cs.filter(c => c.used)) { const ed = S.cap[c.ref] != null; rc += `<tr><td>${c.ref}</td><td>${tag(c.cfg.tag)} <span class="note">${esc(c.used)}; ${esc(c.cfg.note || '')}</span></td><td class="num"><input type="number" step="1" min="0" data-cap="${c.ref}" value="${+(c.C * 1e12).toFixed(3)}" class="${ed ? 'edited' : ''}"> pF</td><td>${ed ? `<button class="rst" data-rcap="${c.ref}">reset</button>` : ''}</td></tr>`; }
   rc += '</table>';
   const ICs = Object.values(C.parts).filter(p => p.kind === 'IC');

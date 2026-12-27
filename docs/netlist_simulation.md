@@ -10,7 +10,7 @@ The [simulation page](https://mad-sol-dev.github.io/umacore/docs/sim_probe.html)
 
 ## How it works
 
-- **Wiring:** `tools/sim_netlist.py` reads the traced board and writes every part, value and net into the page. The simulation finds the rest there: the inputs (contacts that lead into an IC and have no source), the delay lines, the timing parts of the four monoflops, and the pairs of driver switches that conduct together.
+- **Wiring:** `tools/sim_netlist.py` reads the traced board and writes every part, nominal value and net into the page. The values *measured* on this board stand in the page itself (`PROBE.res`, `PROBE.caps`) and go before the nominal ones. The simulation finds the rest there: the inputs (contacts that lead into an IC and have no source), the delay lines, the timing parts of the four monoflops, and the pairs of driver switches that conduct together.
 - **ICs:** each type has a function table and the delays from its data sheet. A pulse shorter than the delay of a gate does not get through.
 - **Monoflops:** the pulse width is calculated from the resistors and the capacitor at each IC.
 - **End of the cycle:** C22 and R27 turn an edge into a short pulse. Its length is calculated from C22, R23, R27 and the output of IC29.
@@ -23,7 +23,7 @@ Transistors inside the ICs, wiring delays, the real load of each output and the 
 
 ## One cycle
 
-*Calculated*, not measured, with the KiCad values of 25 December 2026 (C21, C23, C24 = 100 pF *assumed*). One edge on A24, everything else follows from the circuit. Times in ns from that edge, with typical and with maximum data sheet delays:
+*Calculated*, not measured. Where a part was *measured* on this board, the simulation takes that value (R22, R23, R24, R26, R29, R33, C16, C22), otherwise the nominal value in KiCad (C21, C23, C24 = 100 pF *assumed*). One edge on A24, everything else follows from the circuit. Times in ns from that edge, with typical and with maximum data sheet delays:
 
 | Event | Typical | Maximum |
 |---|---|---|
@@ -34,14 +34,14 @@ Transistors inside the ICs, wiring delays, the real load of each output and the 
 | read switches off, both axes | 395 | 469 |
 | IC36 starts the write pulse | 525 | 690 |
 | write switches on, both axes | 635 | 856 |
-| write switches off | 862 | 1061 |
-| clear of IC34 | 942 | 1213 |
-| address free again, end of the cycle | 973 | 1262 |
+| write switches off | 866 | 1065 |
+| clear of IC34 | 946 | 1217 |
+| address free again, end of the cycle | 977 | 1266 |
 
 - **It closes by itself.** The window of IC34 ends by the clear from the end of delay line 3, long before its own pulse would (about 1.9 µs). This was a hypothesis so far; in the simulation it follows from the connections.
 - **Both read currents together:** the switches of both axes conduct together for 165 ns, with maximum delays only for 79 ns. A core needs both currents to switch, so this is the time that counts for reading.
 - **Every address selects one path:** seen from the driver board, all 32 combinations on each axis switch exactly one path for reading and one for writing, through the same line in opposite directions. Whether each path reaches a drive wire is decided on the core board, which is not part of this simulation.
-- **The clear pulse is short:** about 43 ns at IC34 pin 5, where the data sheet asks for at least 40 ns. The figure depends on the switching level of IC35, *assumed* 1.5 V.
+- **The clear pulse is short:** about 41 ns at IC34 pin 5, where the data sheet asks for at least 40 ns. The figure depends on the switching level of IC35, *assumed* 1.5 V.
 
 ## How to drive it
 
@@ -49,16 +49,16 @@ This follows from the simulation; nobody has tried it, and the supply voltages o
 
 1. Set the cycle type with A5, A6, A9 and A10 (table below). A4 is high.
 2. Put the address on A13–A22. It has to be stable from 7 to 32 ns after the start edge (23 to 48 ns with maximum delays); after that it is held.
-3. Give A24 a pulse of at least 40 ns. It has to be low again before the clear ends, about 985 ns after the start edge in a full cycle, otherwise the board starts again by itself.
+3. Give A24 a pulse of at least 40 ns. It has to be low again before the clear ends, about 987 ns after the start edge in a full cycle, otherwise the board starts again by itself.
 4. Wait for the end of the cycle.
 
 With the core board connected, a write right after a read needs a new edge on the enables `WRITE_EN_N` (A5) and `READ_EN_N` (A6), otherwise zeros are written (*calculated*), see [a write cycle](module.md#a-write-cycle).
 
 | Cycle | A5 | A6 | A9 | A10 | Start edge to end |
 |---|---|---|---|---|---|
-| read and write back | L | L | H | H | 973 ns |
+| read and write back | L | L | H | H | 977 ns |
 | read only | H | L | L | H | 524 ns |
-| write only | L | H | L | H | 531 ns |
+| write only | L | H | L | H | 536 ns |
 | not usable | L | L | L | H | read and write switches overlap by about 200 ns, a source works against a sink |
 
 With A9 and A10 both high and A6 high nothing is read or written; the window then ends by the pulse of IC34 itself. With A5 and A6 both high the board does not start. The cycle names are *assumed*, the switching behind them is calculated. Where the levels come from on the card edge is listed in [the card edge](module.md#the-card-edge); A24 comes from P1.69.
@@ -67,7 +67,7 @@ With A9 and A10 both high and A6 high nothing is read or written; the window the
 
 With the original wiring put back in a copy of the netlist:
 
-- **Wire at IC33:** the write switches conduct for 227 ns instead of 167 ns. With maximum delays it is 205 ns instead of 94 ns. *Assumed:* slow parts left too little write current, and the wire fixed that.
+- **Wire at IC33:** the write switches conduct for 231 ns instead of 171 ns. With maximum delays it is 210 ns instead of 98 ns. *Assumed:* slow parts left too little write current, and the wire fixed that.
 - **Wire at IC30:** IC30 pins 2 and 5 were fed from IC34 Q̄ before (*traced*, see [timing in detail](driver_board_timing.md#the-second-factory-change-at-ic34ic30)). With typical delays read, write and the end of the cycle come at the same times; with maximum delays the read strobe came 7 ns earlier. Neither breaks a data sheet limit. The reason for the change stays open.
 
 ## Equations of the joined boards
@@ -122,7 +122,7 @@ TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, page
 - **Pulse width of IC34:** the 74122 formula also holds above 1000 pF only. *Assumed:* 24.7 pF are added to C23, so that the formula gives the 45 ns the data sheet lists without a capacitor. It then also fits the other test point (1000 pF) and the curve on p. 6-81. The width only matters when the clear does not come.
 - **Clear pulse:** calculated with a switching level of 1.5 V and the middle of the short-circuit current of IC29 (p. 6-39). With 2.0 V, the highest level a TTL input may need, it would be about 20 ns.
 - **VCC_TIM:** set to 4.7 V (*assumed*). That is just below the 4.75 V minimum of the 74 series; the delays used are those for 5 V.
-- **R29:** the board file says 2.9 kΩ, the part *measured* 2.966 kΩ in circuit. With the measured value the pulse is about 5 ns longer.
+- **R29:** *measured* 2.966 kΩ in circuit, that value is used here. For a new board take 3.0 kΩ, the nearest E24 value (*calculated*); the write pulse would be about 2 ns longer. Which value the original part was made for is [open](driver_board.md#parts). KiCad still says 2.9 kΩ, which is not a standard value.
 - **IC36:** no legible type, taken as a 74121 from its wiring. Its [diode test](driver_board.md#parts) differs from IC31, so the part itself may be faulty.
 - **IC33:** the 7411 has only maximum delays on file, used for both columns. A 74H11 would start `WRITE_STROBE_N` 19 ns earlier and make it 9 ns longer.
 - **Maximum delays:** all parts at their limit at once is the worst case, not a likely one.

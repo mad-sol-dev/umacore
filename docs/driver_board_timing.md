@@ -27,7 +27,7 @@ A current path needs a group switch and a line switch of the same axis (X: IC1/I
 
 *Traced:* IC33 pin 12 (gate 1) = AND(IC34 Q, `MODULE_SEL_BUF`, divider). `MODULE_SEL_BUF` is A4 through two inverters of IC35; the same net is B1 of IC34 and goes out on A1. The divider is R25 (330 Ω, see [parts](driver_board.md#parts)) from +5V and R26 (390 Ω) to GND, with C25 to GND, on pin 2. Both strobes can only be on while IC34 Q is high, A4 is high and the divider is high.
 
-*Assumed:* the divider is a coarse supply check. IC33 runs on VCC_TIM, the divider on +5V. At 5.0 V it puts 2.71 V on pin 2 (calculated); below about 3.7 V on +5V the pin drops under the 2.0 V input high level, and the strobes stay off while +5V is missing or low.
+*Assumed:* the divider is a coarse supply check. IC33 runs on VCC_TIM, the divider on +5V. At 5.0 V it puts 2.73 V on pin 2 (*calculated*, with the *measured* 396 Ω of R26); below about 3.7 V on +5V the pin drops under the 2.0 V input high level, and the strobes stay off while +5V is missing or low.
 
 *Traced:* IC36 is started by IC29 2Y. With A9 and A10 both high, IC27 pin 8 is low and 2Y follows IC24 pin 6 (stage 11): IC36 starts when delay line 1 has passed the end of the IC31 pulse. Otherwise 2Y is NOT(A5 OR IC34 Q) (via IC30B), and IC36 starts with the cycle. IC31 is started by A6 OR IC34 Q (IC30A).
 
@@ -45,7 +45,7 @@ In the other setting of A9/A10, 1Y is AND(stage 11 of delay line 1, stage 11 of 
 
 *Unit-delay sketch by Claude (`tools/timing_sketch_cycle.py`), not a measurement. IC34 pulse taken as longer than the cycle, A4 high, IC18 pulse 13 units (estimate from R33 and C16).*
 
-*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns; the [simulation from the netlist](netlist_simulation.md#one-cycle), with the delays of each type, gives about 970 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) its pulse is about 1.9 µs, longer than the cycle, and the clear ends the window. The data sheet formula tw = 0.32 · R · C · (1 + 0.7/R) (R in kΩ, C in pF, tw in ns) alone would give 1.5 µs, but it is given for capacitors above 1000 pF; the curve for smaller ones (TI TTL Data Book, p. 6-81) shows about 2 µs.
+*Assumed:* the IC34 pulse is a fallback, not the normal end of the cycle. In the sketch one cycle takes about 86 stages, roughly 860 ns; the [simulation from the netlist](netlist_simulation.md#one-cycle), with the delays of each type, gives about 980 ns. IC34 is timed by R28 (47.5 kΩ) and C23. With C23 = 100 pF (assumed like C25) its pulse is about 1.9 µs, longer than the cycle, and the clear ends the window. The data sheet formula tw = 0.32 · R · C · (1 + 0.7/R) (R in kΩ, C in pF, tw in ns) alone would give 1.5 µs, but it is given for capacitors above 1000 pF; the curve for smaller ones (TI TTL Data Book, p. 6-81) shows about 2 µs.
 
 ## Inputs and outputs of the timing
 
@@ -142,7 +142,7 @@ Delay per stage: about 10 ns (SN7404: 12 ns L→H, 8 ns H→L typical, TI SDLS02
 | original, tap at stage 10 | from stage 12 to T + 2 | 19 stages, about 190 ns |
 | with the wire, tap at stage 4 | from stage 6 to T + 2 | 25 stages, about 250 ns |
 
-The wire therefore starts the write strobe six stages, about 60 ns, earlier and makes it as much longer. The [simulation](netlist_simulation.md#what-the-factory-changes-did) gives the same 60 ns with typical delays; with maximum delays the original wiring leaves the write switches on for only 94 ns, against 205 ns with the wire. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (the read strobe, delay line 1) time to die down, or keep the write strobe away from the trigger edge of IC36.
+The wire therefore starts the write strobe six stages, about 60 ns, earlier and makes it as much longer. The [simulation](netlist_simulation.md#what-the-factory-changes-did) gives the same 60 ns with typical delays; with maximum delays the original wiring leaves the write switches on for only 98 ns, against 210 ns with the wire. *Assumed:* the manufacturer wanted a longer write current, or one that starts closer to the IC36 edge. Why the tap is not on IC36 Q directly is open; the delay of a few stages may give the read current (the read strobe, delay line 1) time to die down, or keep the write strobe away from the trigger edge of IC36.
 
 To check once the board can be powered: IC28 pin 11 on the scope during a cycle, against IC36 pin 6.
 

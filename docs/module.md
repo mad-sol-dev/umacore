@@ -50,7 +50,7 @@ The control puts a 10-bit address and a few control levels on the card edge and 
 2. The X and Y currents push all ten cores to 0. A core that held a 1 gives a small pulse on its sense wire.
 3. The sense amplifiers put the word into the data register, and from there it goes to the card edge. `DATA_VALID_N` gives a short low pulse.
 4. Reading has erased the word, so it is written back: the currents run the other way and push the cores to 1. Where a 0 belongs, the inhibit wire holds the core back.
-5. `CYCLE_BUSY_N` goes high after about 970 ns (*calculated*), and the register is cleared. The control has to take the word before that.
+5. `CYCLE_BUSY_N` goes high after about 980 ns (*calculated*), and the register is cleared. The control has to take the word before that.
 
 For this cycle `READ_EN_N` and `WRITE_EN_N` are low, `SEQ_A`, `SEQ_B` and `MODULE_SEL` high and `DATA_FROM_EDGE` low.
 

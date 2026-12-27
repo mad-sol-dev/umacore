@@ -45,11 +45,11 @@ expect('ICs simulated', Object.values(r.C.parts).filter(p => p.kind === 'IC').le
 expect('parts left out without a reason', (r.C.audit.get('left out, no reason on file') || []).join(' '), '');
 expect('nets with two drivers', [...r.C.nets.values()].filter(n => n.drv.length > 1).length, 0);
 expect('inputs', r.C.stims.map(s => s.ref).join(' '), 'A4 A5 A6 A9 A10 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A24 A70');
-expect('IC33 pin 2, volts', r.C.nets.get('SUPPLY_SENSE').volt, 5 * 390 / (330 + 390));
+expect('IC33 pin 2, volts', r.C.nets.get('SUPPLY_SENSE').volt, 5 * 396 / (330 + 396));   // R25 nominal, R26 measured
 
 /* ---- one full cycle, typical delays. Start edge on A24 at 100 ns. */
-const tw31 = Math.LN2 * (3000 + 1240) * 100e-12 * 1e9;        // ln 2 * (R22 + R24) * C21, values as in KiCad
-const tw36 = Math.LN2 * (2900 + 1210) * 100e-12 * 1e9;        // ln 2 * (R29 + R30) * C24
+const tw31 = Math.LN2 * (2995 + 1241) * 100e-12 * 1e9;        // ln 2 * (R22 + R24) * C21; R22, R24 measured, C21 nominal
+const tw36 = Math.LN2 * (2966 + 1210) * 100e-12 * 1e9;        // ln 2 * (R29 + R30) * C24; R29 measured, R30 and C24 nominal
 const two = 8 + 12;                                           // two 7404 stages: tPHL 8 + tPLH 12
 const w = 100 + 19;                                           // IC34, 74122 B->Q 19
 expect('IC34 Q rises', r.t(Q34, 1), w);
@@ -81,9 +81,9 @@ expect('IC29 pin 8 rises', r.t('CYCLE_END', 1), y);
 expect('clear falls', r.t(CLR, 0), y + 6.5);                  // IC35C, 74H04 tPHL 6.5
 expect('IC34 Q falls', r.t(Q34, 0), y + 6.5 + 18);            // 74122 clear->Q 18
 expect('address free again', r.t('LATCH_EN', 1), y + 6.5 + 18 + 13);
-/* clear pulse: output of IC29 as 3.4 V behind 3.4 V / 70 mA, in parallel with R23 (330 to +5V), into C22 and R27 (130) */
-const Ro = 3.4 / 0.070, Rs = Ro * 330 / (Ro + 330), Vs = (3.4 * 330 + 5 * Ro) / (Ro + 330), V0 = (Vs - 0.2) * 130 / (130 + Rs);
-const tw22 = (130 + Rs) * 470e-12 * Math.log(V0 / 1.5) * 1e9;
+/* clear pulse: output of IC29 as 3.4 V behind 3.4 V / 70 mA, in parallel with R23 (338 to +5V, measured), into C22 (452.6 pF, measured) and R27 (130) */
+const Ro = 3.4 / 0.070, Rs = Ro * 338 / (Ro + 338), Vs = (3.4 * 338 + 5 * Ro) / (Ro + 338), V0 = (Vs - 0.2) * 130 / (130 + Rs);
+const tw22 = (130 + Rs) * 452.6e-12 * Math.log(V0 / 1.5) * 1e9;
 expect('clear pulse', r.t(CLR, 1) - r.t(CLR, 0), tw22 + 6 - 6.5);                   // 74H04 tPLH 6, tPHL 6.5
 expect('data sheet limits broken', r.broken.length, 0);
 
