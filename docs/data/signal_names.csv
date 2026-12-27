@@ -1,0 +1,95 @@
+name,card_edge,board_contact,driver_board_net_now,core_board_net_now,group,direction,function,source
+DIN0,P1.77,,,Net-(IC13B-D),data,in,data bit 0 into the register,traced
+DIN1,P1.81,,,Net-(IC13A-D),data,in,data bit 1 into the register,traced
+DIN2,P1.65,,,Net-(IC14B-D),data,in,data bit 2 into the register,traced
+DIN3,P1.63,,,Net-(IC14A-D),data,in,data bit 3 into the register,traced
+DIN4,P1.43,,,Net-(IC15B-D),data,in,data bit 4 into the register,traced
+DIN5,P1.45,,,Net-(IC15A-D),data,in,data bit 5 into the register,traced
+DIN6,P1.25,,,Net-(IC16A-D),data,in,data bit 6 into the register,traced
+DIN7,P1.27,,,Net-(IC16B-D),data,in,data bit 7 into the register,traced
+DIN8,P1.8,,,Net-(IC17B-D),data,in,data bit 8 into the register,traced
+DIN9,P1.7,,,Net-(IC17A-D),data,in,data bit 9 into the register,traced
+DOUT0,P1.79,,,Net-(P1CA-P1.79),data,out,"data bit 0 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT1,P1.78,,,Net-(P1BZ-P1.78),data,out,"data bit 1 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT2,P1.56,,,Net-(P1BD-P1.56),data,out,"data bit 2 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT3,P1.55,,,Net-(P1BC-P1.55),data,out,"data bit 3 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT4,P1.54,,,Net-(P1BB-P1.54),data,out,"data bit 4 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT5,P1.53,,,Net-(P1BA-P1.53),data,out,"data bit 5 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT6,P1.15,,,Net-(P1O-P1.15),data,out,"data bit 6 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT7,P1.17,,,Net-(P1Q-P1.17),data,out,"data bit 7 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT8,P1.10,,,Net-(P1J-P1.10),data,out,"data bit 8 from the register, open collector, on while MODULE_SEL is high",traced
+DOUT9,P1.9,,,Net-(P1I-P1.9),data,out,"data bit 9 from the register, open collector, on while MODULE_SEL is high",traced
+ADDR_X_L0,P1.33,A13,A13_ADR1_L0_IN,Net-(A13-~),address,in,"X address, line bit 0, held during the cycle",traced
+ADDR_Y_L2,P1.35,A14,A14_ADR2_L2_IN,Net-(A14-~),address,in,"Y address, line bit 2, held during the cycle",traced
+ADDR_X_L1,P1.39,A15,A15_ADR1_L1_IN,Net-(A15-~),address,in,"X address, line bit 1, held during the cycle",traced
+ADDR_X_L2,P1.41,A16,A16_ADR1_L2_IN,Net-(A16-~),address,in,"X address, line bit 2, held during the cycle",traced
+ADDR_X_G1,P1.47,A17,A17_ADR1_G1_IN,Net-(A17-~),address,in,"X address, group bit 1, held during the cycle",traced
+ADDR_X_G0,P1.49,A18,A18_ADR1_G0_IN,Net-(A18-~),address,in,"X address, group bit 0, held during the cycle",traced
+ADDR_Y_L0,P1.51,A19,A19_ADR2_L0_IN,Net-(A19-~),address,in,"Y address, line bit 0, held during the cycle",traced
+ADDR_Y_L1,P1.57,A20,A20_ADR2_L1_IN,Net-(A20-~),address,in,"Y address, line bit 1, held during the cycle",traced
+ADDR_Y_G1,P1.59,A21,A21_ADR2_G1_IN,Net-(A21-~),address,in,"Y address, group bit 1, held during the cycle",traced
+ADDR_Y_G0,P1.61,A22,A22_ADR2_G0_IN,Net-(A22-~),address,in,"Y address, group bit 0, held during the cycle",traced
+CYCLE_START,P1.69,A24,A24_CYC_START,Net-(A24-~),control,in,rising edge starts a cycle,"traced, job assumed"
+MODULE_SEL,P1.3,A4,A4_TRIG_IN,Net-(A4-~),control,in,high: cycles allowed and data outputs on,"traced, job assumed"
+READ_EN_N,P1.11,A6,A6_IC31_START_IN,Net-(A6-~),control,in,low: the cycle has a read half,"traced, job assumed"
+WRITE_EN_N,P1.5,A5,A5_IC36_START_IN,Net-(A5-~),control,in,low: the cycle has a write half,"traced, job assumed"
+SEQ_A,P1.21,A9,A9_SEL,Net-(A9-~),control,in,high together with SEQ_B: write half after the read half,"traced, job assumed"
+SEQ_B,P1.23,A10,A10_SEL,Net-(A10-~),control,in,see SEQ_A,"traced, job assumed"
+DATA_FROM_EDGE,P1.64,,,Net-(P1BL-P1.64),control,in,high: register takes DIN; low: register takes what is read from the cores,"traced, job assumed"
+CYCLE_BUSY_N,P1.67,A23,A23_CYC_Q_N,Net-(A23-~),status,out,low while a cycle runs,"traced, job assumed"
+INHIBIT_EN_N,P1.31,A12,A12_DL3_TAP,Net-(A12-~),status,out,low: inhibit drivers may switch on; also goes to all ten inhibit drivers,"traced, job assumed"
+DATA_VALID_N,P1.66,,,Net-(P1BN-P1.66),status,out,"short low pulse when reading, perhaps data valid","traced, job assumed"
+GND,P1.1 P1.2 P1.4 P1.94 P1.95 P1.96,A2 A3 A33 A34,GND,GND,supply,,ground (A33 not connected on the driver board),traced
++5V,P1.85 P1.86 P1.87 P1.88,A29,+5V,+5V,supply,,logic supply,traced
+VIN_HIGH,P1.89 P1.90 P1.91 P1.92,A31,A31_A68_VTIM_FEED,A31_VTIM_FEED,supply,,"feeds the drive voltage regulator, VCC_TIM and the inhibit lines; voltage unknown",traced
+SPARE_A8,P1.19,A8,,Net-(A8-~),spare,,contact without connection on the driver board,traced
+SPARE_A11,P1.29,A11,,Net-(A11-~),spare,,contact without connection on the driver board,traced
+SPARE_A28,P1.83 P1.84,A28,,Net-(A28-~),spare,,contact without connection on the driver board,traced
+MODULE_SEL_BUF,,A1,A1_TRIG_B1,A1_TRIG_B1,between boards,,MODULE_SEL behind two inverters,"traced, job assumed"
+READ_PULSE_DLY,,A7,A7_DL1_END,Net-(A7-~),between boards,,"read pulse IC31 at the end of delay line 1, starts the sense strobe","traced, job assumed"
+WRITE_EN_N_OR_CYCLE,,A25,A25_IC34_A1,Net-(A25-~),between boards,,WRITE_EN_N OR cycle running,"traced, job assumed"
+READ_EN_N_OR_CYCLE,,A26,A26_IC34_A2,Net-(A26-~),between boards,,READ_EN_N OR cycle running,"traced, job assumed"
+SEQ_A_BUF,,A27,A27_A9_BUF,Net-(A27-~),between boards,,SEQ_A behind two inverters,"traced, job assumed"
+DATA_FROM_EDGE_BUF,,A70,A70_IC18_EN,Net-(A70-~),between boards,,DATA_FROM_EDGE behind two inverters,"traced, job assumed"
+VALID_PULSE_DLY,,A71,A71_DL2_OUT,Net-(A71-~),between boards,,pulse of IC18 behind delay line 2,"traced, job assumed"
+VALID_PULSE_N,,A72,A72_IC18_Q_N,Net-(A72-~),between boards,,"pulse of IC18, inverted","traced, job assumed"
+VCC2,,A73,VCC2,Net-(A73-~),supply,,"regulated drive voltage, from the core board",traced
+VIN_HIGH_A68,,A68,A31_A68_VTIM_FEED,Net-(A68-~),supply,,"VIN_HIGH, comes back through the driver board; a net of its own on the core board",traced
+VCC_TIM,,A35,VCC_TIM,Net-(A35-~),supply,,"timing supply, made on the driver board",traced
+VCC_TIM_A69,,A69,VCC_TIM,Net-(A69-~),supply,,VCC_TIM; a net of its own on the core board,traced
+VEE,,A32,A32_TR1,Net-(A32-~),supply,,"negative supply of the sense amplifiers, from TR1",traced
+X_GRP3_SNK,,A36,A36_GRP1_3_SNK,Net-(A36-~),drive,,"X group 3, sink side",traced
+X_GRP3_SRC,,A37,A37_GRP1_3_SRC,Net-(A37-~),drive,,"X group 3, source side",traced
+X_GRP1_SNK,,A38,A38_GRP1_1_SNK,Net-(A38-~),drive,,"X group 1, sink side",traced
+X_GRP1_SRC,,A39,A39_GRP1_1_SRC,Net-(A39-~),drive,,"X group 1, source side",traced
+X_GRP0_SRC,,A40,A40_GRP1_0_SRC,Net-(A40-~),drive,,"X group 0, source side",traced
+X_GRP0_SNK,,A41,A41_GRP1_0_SNK,Net-(A41-~),drive,,"X group 0, sink side",traced
+X_GRP2_SRC,,A42,A42_GRP1_2_SRC,Net-(A42-~),drive,,"X group 2, source side",traced
+X_GRP2_SNK,,A43,A43_GRP1_2_SNK,Net-(A43-~),drive,,"X group 2, sink side",traced
+Y_GRP3_SNK,,A60,A60_GRP2_3_SNK,Net-(A60-~),drive,,"Y group 3, sink side",traced
+Y_GRP3_SRC,,A61,A61_GRP2_3_SRC,Net-(A61-~),drive,,"Y group 3, source side",traced
+Y_GRP2_SNK,,A62,A62_GRP2_2_SNK,Net-(A62-~),drive,,"Y group 2, sink side",traced
+Y_GRP2_SRC,,A63,A63_GRP2_2_SRC,Net-(A63-~),drive,,"Y group 2, source side",traced
+Y_GRP1_SNK,,A64,A64_GRP2_1_SNK,Net-(A64-~),drive,,"Y group 1, sink side",traced
+Y_GRP1_SRC,,A65,A65_GRP2_1_SRC,Net-(A65-~),drive,,"Y group 1, source side",traced
+Y_GRP0_SNK,,A66,A66_GRP2_0_SNK,Net-(A66-~),drive,,"Y group 0, sink side",traced
+Y_GRP0_SRC,,A67,A67_GRP2_0_SRC,Net-(A67-~),drive,,"Y group 0, source side",traced
+X_LINE7,,A44,A44_LINE1_7,Net-(A44-~),drive,,X line switch 7,traced
+X_LINE6,,A45,A45_LINE1_6,Net-(A45-~),drive,,X line switch 6,traced
+X_LINE5,,A46,A46_LINE1_5,Net-(A46-~),drive,,X line switch 5,traced
+X_LINE4,,A47,A47_LINE1_4,Net-(A47-~),drive,,X line switch 4,traced
+X_LINE3,,A48,A48_LINE1_3,Net-(A48-~),drive,,X line switch 3,traced
+X_LINE2,,A49,A49_LINE1_2,Net-(A49-~),drive,,X line switch 2,traced
+X_LINE1,,A50,A50_LINE1_1,Net-(A50-~),drive,,X line switch 1,traced
+X_LINE0,,A51,A51_LINE1_0,Net-(A51-~),drive,,X line switch 0,traced
+Y_LINE7,,A52,A52_LINE2_7,Net-(A52-~),drive,,Y line switch 7,traced
+Y_LINE6,,A53,A53_LINE2_6,Net-(A53-~),drive,,Y line switch 6,traced
+Y_LINE5,,A54,A54_LINE2_5,Net-(A54-~),drive,,Y line switch 5,traced
+Y_LINE4,,A55,A55_LINE2_4,Net-(A55-~),drive,,Y line switch 4,traced
+Y_LINE3,,A56,A56_LINE2_3,Net-(A56-~),drive,,Y line switch 3,traced
+Y_LINE2,,A57,A57_LINE2_2,Net-(A57-~),drive,,Y line switch 2,traced
+Y_LINE1,,A58,A58_LINE2_1,Net-(A58-~),drive,,Y line switch 1,traced
+Y_LINE0,,A59,A59_LINE2_0,Net-(A59-~),drive,,Y line switch 0,traced
+READ_STROBE_N,,,STROBE_B,,inside driver board,,read strobe of the drive switches,"traced, job assumed"
+WRITE_STROBE_N,,,STROBE_A,,inside driver board,,write strobe of the drive switches,"traced, job assumed"
+READ_STROBE_X_SRC_N,,,S1_IC1_IC7,,inside driver board,,"read strobe of the X group sources, later than READ_STROBE_N","traced, job assumed"
