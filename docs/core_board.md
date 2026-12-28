@@ -64,7 +64,6 @@ Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 ## Open
 
 - The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([table](module.md#the-card-edge)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured. For A31/A68 there are two hints that disagree: the currents on the board suggest [9 to 10 V](#temperature-compensation), while the Fabri-Tek Model 8, a different product of the same years, runs its drive lines from +15 V and −15 V ([manual](../README.md#references), p. 1-3 and section 3) (*assumed*). C4 sits on this feed (*traced*) and is rated 20 V by its [marking](#parts) (*assumed*, read from the scan by Claude). That excludes anything above 20 V, but not 15 V; the maker also put 20 V parts on the drive supply of the driver board, which carries only about [6 to 7 V](#temperature-compensation) (*calculated*).
-- Why there are 20 inhibit driver channels for ten I lines. In each of IC21 to IC30 both channels are in parallel, inputs and outputs (*traced*). Possibly because of the current: each channel then carries only about half of the [inhibit current](#temperature-compensation) (*assumed*).
 - The values of the large tantalum capacitors C2, C6, C17, C18 and C38; C4 and C20 can be read on the scan, C20 only in part ([parts](#parts)). The maintainer has not taken them out, so none is measured. All of them sit between a supply rail and GND (*traced*), none of them sets a time. KiCad has "C?" for them; the numbers in brackets there, for example "(0.08)", mean nothing.
 - The nominal value of R9 ([table](#nominal-and-measured-values)). The last line of its marking would settle it without a probe, if it can be seen, and also give the resistance of RT1 at room temperature.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
@@ -100,7 +99,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
 | IC6, IC8, IC9, IC11, IC12 | SN7524N | 5 × dual sense amplifier | reading the cores |
-| IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | the inhibit drivers, one per bit, see [wire ends](core_plane.md#wire-ends-and-pad-names) |
+| IC21–IC30 | SN75453BP on the one legible part, the rest hard to read | 10 × 8-pin, dual peripheral driver | the inhibit drivers, one per bit, see [wire ends](core_plane.md#wire-ends-and-pad-names). In each one both channels are in parallel, inputs and outputs (*traced*), probably so that they share the [inhibit current](#temperature-compensation) (*assumed*): a [Byte article of 1976](core_plane.md#sources-on-making-core-planes) does the same with the SN75452 and gives this reason |
 | IC13, IC14, IC16, IC17 | SN74H74N | dual D flip-flop | data register, see [control logic](#control-logic) |
 | IC18, IC19, IC20 | SN74H01N (IC18 not certain) | quad NAND, open collector | output gates to the card edge, one per bit, enabled by A1 |
 | IC2, IC7, IC10 | ITT 74H04N (IC2, IC10), TI SN74H04N (IC7) | hex inverter | IC2: control logic; IC7, IC10: between sense amplifiers and data register |

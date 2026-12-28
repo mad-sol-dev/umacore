@@ -25,6 +25,7 @@ In this order, if you are new here:
 | [Driver board, timing in detail](driver_board_timing.md) | the reasoning and measurements behind the findings: strobes, inputs and outputs, delay lines, factory changes, TR1, VCC_TIM, decoupling |
 | [Simulation](../simulation/README.md) | its own folder: one full cycle of both boards with data sheet delays, the cores as a simple model; how to drive the module; what the factory changes did |
 | [Core plane](core_plane.md) | wiring in detail: model of the plane, wire paths, measurements, diode matrices |
+| [First run](first_run.md) | draft: what has to be settled before the module is powered, and in which order to test it |
 | [Parts availability](parts_availability.md) | which parts are still made, replacements |
 | [Parts sourcing](parts_sourcing.md) | old stock bought, search for SN75325 alternatives |
 | [Signal names and measurement data](data/README.md) | one list of names for both boards, raw readings of the core plane |

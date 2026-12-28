@@ -154,6 +154,7 @@ it can.
   copper, both boards; `driver_board_nets.html` only forwards to it),
   `core_board.md` (entry page: how it works, parts), `core_plane.md` (core
   plane wiring, measurements, diode matrices, model of the plane),
+  `first_run.md` (draft for the first power-up, under hardware rule 7),
   `parts_availability.md`, `parts_sourcing.md`,
   `how_this_came_about.md` (who did what). The pages of the simulation are in
   `simulation/`; four small HTML files in `docs/` forward from their old addresses.

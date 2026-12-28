@@ -88,6 +88,7 @@ Later: the interactive model is to grow into a simulator of the whole memory. Wr
 - [Driver board, timing in detail](docs/driver_board_timing.md): strobes, delay lines, factory changes, TR1 measurements, VCC_TIM
 - [Simulation](simulation/README.md): one full cycle of both boards with data sheet delays, and [how to drive the module](simulation/netlist_simulation.md#how-to-drive-it)
 - [Core plane](docs/core_plane.md): wiring in detail, measurements, diode matrices
+- [First run](docs/first_run.md): draft of how to power the module for the first time, nothing tried yet
 - [Parts availability](docs/parts_availability.md) and [parts sourcing](docs/parts_sourcing.md): what is still made, what was bought
 - [Signal names](docs/data/README.md#signal-names) and measurement data
 - [How this came about](docs/how_this_came_about.md): who did what, the maintainer and Claude
