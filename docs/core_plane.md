@@ -7,6 +7,7 @@ Written by Claude with the maintainer, see [How this came about](how_this_came_a
 The details of the core plane: which wire runs where, how that is known, and what was measured. A short explanation of how the plane works is on the [core board](core_board.md#how-the-core-plane-works) page.
 
 - [Model of the plane](#model-of-the-plane): the layout as a drawing, with the reasoning
+- [Size of the cores](#size-of-the-cores): 14 or 18 mil, and what speaks for each
 - [The four kinds of wire](#the-four-kinds-of-wire): paths and measurements
 - [Diode matrices](#diode-matrices): bars, diodes and contacts
 - [Wire ends and pad names](#wire-ends-and-pad-names): silkscreen labels, KiCad names, which lines are sense and inhibit
@@ -50,6 +51,30 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 | Drive current direction | along the rows the drive current changes direction every two rows (two rows from fingers, two to a round pad), in either reading. For the I winding to oppose it in every row, its loops must skip a row at one field edge; not checked on the photos | *assumed* (Claude) |
 | Core spacing along a row | about 0.27 mm, core to core | *assumed* (Claude, from the maintainer's photo of 27 December 2026, scale from the caliper jaws set to 0.50 mm) |
 | Row spacing | about 0.57 mm, row to row | *assumed* (Claude, from the 4800 dpi scan; the photo gives the same within about 1 %) |
+
+## Size of the cores
+
+Not settled: 14 or 18 mil outer diameter (0.36 or 0.46 mm). A Fabri-Tek [sample card of 1972](https://www.computerhistory.org/revolution/memory-storage/8/253/976) (Computer History Museum, found by the maintainer) carries one core of each generation, with a year, a size and a time. The module was built in 1973, so the last two come into question:
+
+| Year | Size | Time on the card |
+|---|---|---|
+| 1967 | 18 mil, 0.46 mm | 0.175 µs |
+| 1972 | 14 mil, 0.36 mm | 0.125 µs |
+
+*Assumed* (Claude): the size is the outer diameter, the time the switching time. The card names no current.
+
+For the 18 mil size there is a data sheet of another maker to compare with, the [core summary of Electronic Memories](https://archive.computerhistory.org/resources/access/text/2023/03/102646625-05-01-acc.pdf) (no date): 18 mil outside, 11.5 mil inside, 4 to 4.5 mil high. Its three types switch in 150 to 190 ns (typical), the signal of a 1 peaks after 85 to 105 ns, at a full current of 750 to 900 mA. Its smallest size is 18 mil.
+
+| Hint | Points to | Source |
+|---|---|---|
+| Built in 1973, one year after the 14 mil core on the card; the design may be older | 14 mil | *assumed* (Claude and the maintainer) |
+| Visible length of the cores in two photos, about 0.36 to 0.42 mm, edges blurred | rather 14 mil | *assumed* (Claude, photos) |
+| Both read currents flow together for about 165 ns ([one cycle](../simulation/netlist_simulation.md#one-cycle)): enough for 125 ns, tight for 150 to 190 ns | rather 14 mil | *calculated*, with typical delays |
+| The sense strobe is open from about 71 to 126 ns after both read currents are on; the 18 mil cores of the data sheet peak at 85 to 105 ns | fits 18 mil; no peak time known for 14 mil | *calculated*, with C3 = 47 pF *assumed* |
+
+The times therefore do not decide it. A caliper set to 0.40 mm beside a single core at the edge of the plane would: an 18 mil core is longer than the gap, a 14 mil core shorter.
+
+**The current does not fit yet.** One drive line is estimated at 130 to 190 mA ([values](core_board.md#temperature-compensation), *calculated*), so a selected core would get 260 to 380 mA. All cores in the data sheet need more, the 18 mil types two to three times as much. For 375 to 450 mA per line the drive voltage would have to be about 10 to 15 V instead of the 5.2 to 6.7 V worked out for the regulator (*calculated*, same resistors and drops). Either the cores of this plane need far less current than those, or something in the estimate is wrong (*assumed*).
 
 ## The four kinds of wire
 
@@ -216,6 +241,7 @@ In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`
 
 ## Open points
 
+- The size of the cores, 14 or 18 mil, and why the estimated drive current is so far below that of comparable cores ([size of the cores](#size-of-the-cores)).
 - The contacts of the even wire ends `WL2` … `WL32`; the first sheet has one-way values for some of them but no contact.
 - The copper path inside the plane: the logic and the photos from the left both give the turn into the other half. Still open: the order within a finger pair (nested or crossed in the bundle). An electrical cross-check, not needed: `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path; the mirrored path expects about 0.6 Ω less.
 - Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.
