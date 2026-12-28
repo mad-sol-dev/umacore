@@ -151,3 +151,13 @@ Claude searched e44.com for every type in [parts availability](parts_availabilit
 | 74LS51 | not for the 74H50: different pinout | 0.45 | 862 |
 
 Not found at e44: SN75325 (only the SN55325), SN7524, SN75326/75327, 7437 and 7404 in standard TTL, any 74H type other than 74H11 and 74H61, 2N1132 (only 2N1131 and 2N1136), 1N4150.
+
+## Search: loose cores (2026-12-27)
+
+Only looked at, nothing bought; the core board is not to be rebuilt.
+
+| Source | Offer |
+|---|---|
+| [eBay 256080421469](https://www.ebay.de/itm/256080421469), seller in the USA | bag of 2000 ferrite memory cores, US $23.80, more than 10 bags available; shipping to Germany not certain. A buyer's review gives 0.46 mm outside, 0.3 mm inside, 0.11 mm thick and about 10 % broken on arrival. Type and magnetic data not given |
+
+0.46 / 0.3 / 0.11 mm is the size of the 18 mil cores in the [table of small cores](core_plane.md#size-of-the-cores). If they are of that kind, the driver board gives too little current to switch them (*assumed*).

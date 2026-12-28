@@ -62,6 +62,8 @@ every probe on the core plane risks its thin enamelled wires and the oxidised
 pads. First check whether a reading already taken, a photo or a scan answers
 it. Readings in the maintainer's sheets are raw (not corrected for the test
 leads); comparisons work best wire end to wire end, with no contact in the path.
+On the core board nothing is desoldered (the maintainer's decision), so do not ask
+for it; the driver board is open to such work.
 
 Commit messages end with one line on who did what, then the co-author line:
 

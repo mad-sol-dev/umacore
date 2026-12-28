@@ -7,11 +7,11 @@ Written by Claude with the maintainer, see [How this came about](how_this_came_a
 The details of the core plane: which wire runs where, how that is known, and what was measured. A short explanation of how the plane works is on the [core board](core_board.md#how-the-core-plane-works) page.
 
 - [Model of the plane](#model-of-the-plane): the layout as a drawing, with the reasoning
-- [Size of the cores](#size-of-the-cores): probably 14 mil, and what speaks for it
+- [Size of the cores](#size-of-the-cores): cores of the time and what is known about these
 - [The four kinds of wire](#the-four-kinds-of-wire): paths and measurements
 - [Diode matrices](#diode-matrices): bars, diodes and contacts
 - [Wire ends and pad names](#wire-ends-and-pad-names): silkscreen labels, KiCad names, which lines are sense and inhibit
-- [Notes on measuring](#notes-on-measuring-the-plane) and [open points](#open-points)
+- [Notes on measuring](#notes-on-measuring-the-plane), [sources on making core planes](#sources-on-making-core-planes) and [open points](#open-points)
 
 ## Reading this page
 
@@ -54,31 +54,39 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 
 ## Size of the cores
 
-Probably 14 mil outer diameter (0.36 mm), not confirmed; the other candidate is 18 mil (0.46 mm). A Fabri-Tek [sample card of 1972](https://www.computerhistory.org/revolution/memory-storage/8/253/976) (Computer History Museum, found by the maintainer) carries one core of each generation, with a year, a size and a time. The module was built in 1973, so the last two come into question:
+The cores of this plane have not been measured. What was found:
+
+**Fabri-Tek's own cores.** A [sample card of 1972](https://www.computerhistory.org/revolution/memory-storage/8/253/976) (Computer History Museum, found by the maintainer) carries one core of each generation, with a year, a size and a time. The module was built in 1973.
 
 | Year | Size | Time on the card |
 |---|---|---|
+| 1954 | 80 mil, 2.03 mm | 1.5 µs |
+| 1958 | 50 mil, 1.27 mm | 1.0 µs |
+| 1961 | 30 mil, 0.76 mm | 0.5 µs |
+| 1965 | 23 mil, 0.58 mm | 0.25 µs |
 | 1967 | 18 mil, 0.46 mm | 0.175 µs |
 | 1972 | 14 mil, 0.36 mm | 0.125 µs |
 
-*Assumed* (Claude): the size is the outer diameter, the time the switching time. The card names no current.
+**Data of small cores of the time.** Electronic Memories at 25 °C, the patent over several samples at 0 to 75 °C:
 
-For the 18 mil size there is a data sheet of another maker to compare with, the [core summary of Electronic Memories](https://archive.computerhistory.org/resources/access/text/2023/03/102646625-05-01-acc.pdf) (no date): 18 mil outside, 11.5 mil inside, 4 to 4.5 mil high. Its three types switch in 150 to 190 ns (typical), the signal of a 1 peaks after 85 to 105 ns, at a full current of 750 to 900 mA. Its smallest size is 18 mil.
+| Core | Outside / inside / height | Full current / half-selected | Signal of a 1 | Peak after | Switching time | Source |
+|---|---|---|---|---|---|---|
+| Electronic Memories 12-100 | 18 / 11.5 / 4 mil | 870 / 535 mA | 48 mV | 95 ns | 150 ns | [data sheet](https://archive.computerhistory.org/resources/access/text/2023/03/102646625-05-01-acc.pdf), typical values, no date |
+| Electronic Memories 18-100 | 18 / 11.5 / 4 mil | 750 / 465 mA | 40 mV | 105 ns | 190 ns | same |
+| Electronic Memories 14-100 | 18 / 11.5 / 4.5 mil | 900 / 540 mA | 42 mV | 85 ns | 185 ns | same |
+| Fabri-Tek, lithium ferrite | 23 / 15 / 5.5 mil | 800 / 490 mA | 32 to 48 mV | 119 to 145 ns | 250 to 310 ns | [US 3,575,862](https://patents.google.com/patent/US3575862A/en), filed 1969, Table III |
 
-| Hint | Points to | Source |
+**This plane:**
+
+| Item | Value | Source |
 |---|---|---|
-| Built in 1973, one year after the 14 mil core on the card; the design may be older | 14 mil | *assumed* (Claude and the maintainer) |
-| Visible length of the cores in two photos, about 0.36 to 0.42 mm, edges blurred | rather 14 mil | *assumed* (Claude, photos) |
-| A selected core gets about 340 to 370 mA ([values](core_board.md#temperature-compensation)). What counts is the field, current over diameter. The ferrite of a [Fabri-Tek patent filed in 1969](https://patents.google.com/patent/US3575862A/en), tested as 23 mil cores at 800 mA, some at 710 mA, would need about 430 to 480 mA as a 14 mil core and 550 to 620 mA as an 18 mil core. Neither is reached, 14 mil comes closer | rather 14 mil | *calculated*, *assumed* that a similar ferrite was used and 9 mil inside for the 14 mil core |
-| The 18 mil cores of the data sheet must not switch at 465 to 540 mA, the current of a half-selected core. That is more than a selected core gets here | not a core of that type | *calculated* |
-| The sense strobe is open from about 71 to 126 ns after both read currents are on; the 18 mil cores of the data sheet peak at 85 to 105 ns, but at more than twice the current | nothing certain | *calculated*, with C3 = 47 pF *assumed* |
+| Current of a selected core | about 340 to 370 mA ([values](core_board.md#temperature-compensation)) | *calculated* |
+| Both read currents together | about 165 ns ([one cycle](../simulation/netlist_simulation.md#one-cycle)) | *calculated* |
+| Sense strobe | from about 71 to 126 ns after both read currents are on | *calculated*, with C3 = 47 pF *assumed* |
+| Threshold of the sense amplifiers | about 41 mV | *calculated* |
+| Visible length of the cores in two photos | about 0.36 to 0.42 mm, edges blurred | *assumed* (Claude, photos) |
 
-A caliper set to 0.40 mm beside a single core at the edge of the plane would settle it: an 18 mil core is longer than the gap, a 14 mil core shorter.
-
-**What does not fit yet:**
-
-- **Time.** At 340 to 370 mA the field in a 14 mil core is about 370 to 400 A/m. Cores of the data sheet with a field like that take 240 to 450 ns to switch, but both read currents flow together for only about 165 ns (*calculated*). The times on the card probably belong to a stronger test current (*assumed*): it gives 0.25 µs for 23 mil, and the 23 mil cores of the patent took about 0.25 to 0.31 µs at 800 mA. Either this ferrite is faster, or the cores do not switch all the way.
-- **Signal.** The sense amplifiers are set to about 41 mV ([values](core_board.md#temperature-compensation)), while the cores of the data sheet give 35 to 52 mV for a 1 at their full current. Weakly driven cores should give less.
+*Assumed:* 14 mil fits better than 18 mil. The current is less than half of what the 18 mil cores above need, and even less than their half-selected current, which must not switch them.
 
 ## The four kinds of wire
 
@@ -243,9 +251,28 @@ In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`
 - Graphic lines in KiCad are sketches for discussion, not tracks; `board_nets.py` sees only tracks (the maintainer).
 - Every probe on the plane risks the thin enamelled wires and the tinning of the pads; measure what decides something, not what only confirms (the maintainer).
 
+## Sources on making core planes
+
+Collected by Claude and the maintainer. The patents are Fabri-Tek's; none of them names the UMACORE.
+
+| Source | About |
+|---|---|
+| [US 3,374,525](https://patents.google.com/patent/US3374525A/en), 1965 | placing single cores in the grid |
+| [US 3,387,705](https://patents.google.com/patent/US3387705A/en), 1965, and [US 3,395,794](https://patents.google.com/patent/US3395794A/en), 1966 | sorting cores by size |
+| [US 3,375,564](https://patents.google.com/patent/US3375564A/en), 1966 | guide plate that leads the needles through the rows, then turned by 90° for the columns |
+| [US 3,401,723](https://patents.google.com/patent/US3401723A/en), 1966 | making the threading needles |
+| [US 3,427,711](https://patents.google.com/patent/US3427711A/en), 1965 | threading the sense winding |
+| [US 3,621,552](https://patents.google.com/patent/US3621552A/en), 1970 | threading with compressed air |
+| [US 3,411,077](https://patents.google.com/patent/US3411077A/en), 1964 | testing cores |
+| [IBM's ferrite array manufacturing](https://ibm1401.computerhistory.org/IBMCoreArraysIEEEMagnetics1969.pdf), IEEE Transactions on Magnetics, 1969 | winding core planes and stacking arrays, from hand work to machines |
+| [Manufacturing Competence](https://archive.org/details/frmiO08zz9YlPOaEyVX5A62yrbOUri), film by General Electric, 1960s | cores shaken into place, a woman threading the wires, test of the planes; from about 13:35, by the description of the archive |
+| [Memory Devices](https://www.youtube.com/watch?v=Px9ZfLyeAWU), film by the Bell System, 1959 | memory techniques of the time in general |
+
+Years are those of the filing.
+
 ## Open points
 
-- The size of the cores, probably 14 mil, and how the short read time and the high sense threshold go with the small drive current ([size of the cores](#size-of-the-cores)).
+- The size of the cores ([what is known](#size-of-the-cores)). A caliper set to 0.40 mm beside a single core at the edge of the plane would tell 14 mil from 18 mil without touching it. Also open: how the cores switch in the short read time with this current.
 - The contacts of the even wire ends `WL2` … `WL32`; the first sheet has one-way values for some of them but no contact.
 - The copper path inside the plane: the logic and the photos from the left both give the turn into the other half. Still open: the order within a finger pair (nested or crossed in the bundle). An electrical cross-check, not needed: `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path; the mirrored path expects about 0.6 Ω less.
 - Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.
