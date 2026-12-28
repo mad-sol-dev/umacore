@@ -47,6 +47,9 @@ Checks, all in `tools/`; each script says at its top how it is run:
 - `board_nets.py`: copper against the stored nets, both boards
 - `check_core_board.py`, `check_core_schematic.py`: copper of the core board against the structure of its ten bits and against the schematic
 - `check_signal_names.py`: both schematics against the list of signal names
+- `check_silkscreen.py`: lettering of the driver board, size, distances and which part each label belongs to
+
+`drive_current.py`, also in `tools/`, is a calculation, not a check: nominal values behind the readings on the core board, drive voltage, drive currents and sense threshold.
 
 The simulation has its own scripts, see [checking it](../simulation/netlist_simulation.md#checking-it).
 

@@ -84,6 +84,10 @@ Co-Authored-By: Claude <noreply@anthropic.com>
   needs copper on the board; assumed links are dashed orange graphics.
 - Scripts read the file on disk, not the open editor. Save in KiCad first.
   Close the schematic editor before a script writes a schematic.
+- The value field holds the nominal value of a part, the one to buy for a new board.
+  A reading that differs stands in the docs (`docs/core_board.md`, "Nominal and measured
+  values"; `docs/driver_board.md`, parts tables) and, where the simulation uses it, in
+  `PROBE.res` in `simulation/sim_probe.html`. A "?" after a value: not certain.
 - `*.lck` files mean KiCad has the project open.
 - Lines the maintainer draws in KiCad to show Claude something are graphics,
   not tracks: no nets, invisible to `board_nets.py`, no basis for *traced*.
@@ -117,7 +121,7 @@ Run what the change touches:
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then `check_model_nets.py` as in `simulation/CLAUDE.md` |
 | either schematic, anything visible | `python3 tools/schematic_svg.py` (writes the pictures `docs/schematics/*.svg`; finds a block by its heading, list `BLOCKS` in the script; moving or resizing anything on the sheet can make KiCad write the elements in another order, so a huge diff is normal: leave pictures without a visible change out of the commit) |
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
-| values of the drive voltage regulator (R6–R9, RT1) or of the source resistor pairs | `python3 tools/drive_current.py` (drive voltage, line currents, field in the cores; the figures stand in `docs/core_board.md` and `docs/core_plane.md`) |
+| values of the drive voltage regulator (R6–R9, RT1), of the threshold dividers (R14–R19 of the core board) or of the source resistor pairs | `python3 tools/drive_current.py` (nominal values behind the readings, drive voltage, line currents, field in the cores, sense threshold; the figures stand in `docs/core_board.md` and `docs/core_plane.md`) |
 | common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
 
 The simulation has its own folder, `simulation/`, with its own rules in

@@ -2,7 +2,8 @@
 """
 drive_current.py - drive voltage and drive current of the core plane, from the
 regulator on the core board to the source resistor pairs on the driver board,
-and the field this current makes in a 14 mil and an 18 mil core.
+and the field this current makes in a 14 mil and an 18 mil core. Also the nominal
+values behind the readings in circuit, and the threshold of the sense amplifiers.
 
 Usage:
     python3 tools/drive_current.py
@@ -18,6 +19,8 @@ from math import pi
 
 # --- divider of the regulator, readings of the maintainer in circuit (kOhm) ---
 R6_READ, R7_READ, R8, R9_READ = 4.177, 9.174, 110.0, 1.95
+# --- R14, R16, R18 as entered by the maintainer, assumed to be a reading in circuit (kOhm) ---
+R14_READ, R15 = 1.118, 0.010            # three equal dividers from A69 to GND
 # LM300 feedback voltage, data sheet: min, typical, max
 VFB = (1.63, 1.70, 1.81)
 
@@ -70,6 +73,14 @@ r6 = unpar(R6_READ, R7_READ + R8)
 r7 = unpar(R7_READ, R6_READ + R8)
 print(f"R6, R7 with the parallel paths taken out: {r6:.2f} k, {r7:.2f} k (E96: 4.32 k, 10.0 k)")
 print(f"check: 4.32 k and 10.0 k would read {par(4.32, 10 + R8):.3f} k and {par(10, 4.32 + R8):.3f} k in circuit")
+# across each of the three lie the other two, through GND and L3: the reading is x in parallel with
+# R15 + (x + R15) / 2, solved for x
+_b = 3 * (R14_READ - R15)
+r14 = (_b + (_b ** 2 + 12 * R14_READ * R15) ** 0.5) / 2
+print(f"R14, R16, R18 with the other two dividers taken out: {r14:.2f} k (E96: 3.32 k, would read "
+      f"{par(3.32, R15 + (3.32 + R15) / 2):.3f} k in circuit)")
+print("threshold of the sense amplifiers, 3.32 k and 10 Ohm: "
+      + ", ".join(f"{1000 * v * R15 / (3.32 + R15):.1f} mV at {v} V" for v in (4.6, 4.7, 5.0)))
 volts = [vcc2(v, 4.32, 10.0, R9_READ) for v in VFB]
 print("VCC2 with R9 and RT1 together 1.95 k: " + ", ".join(f"{v:.2f} V" for v in volts))
 print(f"VCC2 with RT1 = 0 (hot), typical: {vcc2(VFB[1], 4.32, 10.0, 0):.2f} V")

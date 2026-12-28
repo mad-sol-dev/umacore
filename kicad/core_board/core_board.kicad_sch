@@ -12742,7 +12742,7 @@
 		)
 		(uuid "cd92bf2f-71d8-463d-8d01-26559d4c8692")
 	)
-	(text "divider 1k118 / 10 R: about 1/113 of the supply"
+	(text "divider 3k32 / 10 R: about 1/333 of the supply"
 		(exclude_from_sim no)
 		(at 600 226.6 0)
 		(effects
@@ -35727,7 +35727,7 @@
 				)
 			)
 		)
-		(property "Value" "1k118 1%"
+		(property "Value" "3k32 1% ?"
 			(at 485.96 242.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42045,7 +42045,7 @@
 				)
 			)
 		)
-		(property "Value" "1k118 1%"
+		(property "Value" "3k32 1% ?"
 			(at 557.08 242.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43237,7 +43237,7 @@
 				)
 			)
 		)
-		(property "Value" "1k95 1%"
+		(property "Value" "1k95 1% ?"
 			(at 712.47 381.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53871,7 +53871,7 @@
 				)
 			)
 		)
-		(property "Value" "9k174 1%"
+		(property "Value" "10k 1%"
 			(at 679.45 381.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -87961,7 +87961,7 @@
 				)
 			)
 		)
-		(property "Value" "4k177 1%"
+		(property "Value" "4k32 1%"
 			(at 670.11 387.38 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -98031,7 +98031,7 @@
 				)
 			)
 		)
-		(property "Value" "1k118 1%"
+		(property "Value" "3k32 1% ?"
 			(at 689.16 242.6 90)
 			(show_name no)
 			(do_not_autoplace no)

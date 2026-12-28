@@ -186,7 +186,7 @@ expect('both boards: nets with two drivers', [...j.C.nets.values()].filter(n => 
 expect('both boards: inputs at the card edge', j.C.stims.map(s => s.net).sort().join(' '),
   'ADDR_X_G0 ADDR_X_G1 ADDR_X_L0 ADDR_X_L1 ADDR_X_L2 ADDR_Y_G0 ADDR_Y_G1 ADDR_Y_L0 ADDR_Y_L1 ADDR_Y_L2 CYCLE_START DATA_FROM_EDGE DIN0 DIN1 DIN2 DIN3 DIN4 DIN5 DIN6 DIN7 DIN8 DIN9 MODULE_SEL READ_EN_N SEQ_A SEQ_B WRITE_EN_N');
 expect('stages of the delay line of the strobe', api.walkChain(j.C, BOTH, 'DL4').length, 6);
-expect('threshold of all sense amplifiers', j.C.W.filter(w => /^Threshold/.test(w.text)).map(w => w.text.match(/(C:IC\d+)/g).length + ' ICs, ' + w.text.match(/([\d.]+) mV/)[0]).join('; '), `5 ICs, ${(1000 * 4.7 * 10 / 1128).toFixed(1)} mV`);   // R14/R15, R16/R17, R18/R19 at VCC_TIM 4.7 V
+expect('threshold of all sense amplifiers', j.C.W.filter(w => /^Threshold/.test(w.text)).map(w => w.text.match(/(C:IC\d+)/g).length + ' ICs, ' + w.text.match(/([\d.]+) mV/)[0]).join('; '), `5 ICs, ${(1000 * 4.7 * 10 / 3330).toFixed(1)} mV`);   // R14/R15, R16/R17, R18/R19 at VCC_TIM 4.7 V
 { /* the diode matrices are not part of the simulation, only their connections are looked at: the source switch of a group leads through a common
      anode array, its sink switch through a common cathode array to the same eight wires, and each of the 32 wires belongs to one group */
   const wrong = [], arrays = Object.entries(CORE.parts).filter(([r]) => /^CL-[XY]\d/.test(r)).map(([, p]) => p);

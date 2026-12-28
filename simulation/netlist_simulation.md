@@ -152,7 +152,7 @@ TI TTL Data Book: *The TTL Data Book for Design Engineers*, second edition, page
 - **IC33:** the 7411 has only maximum delays on file, used for both columns. A 74H11 would start `WRITE_STROBE_N` 19 ns earlier and make it 9 ns longer.
 - **Maximum delays:** all parts at their limit at once is the worst case, not a likely one.
 - **Cores:** when their signal comes and how long they need to switch is *assumed*, see [how it works](#how-it-works). No source found so far gives switching times for this plane.
-- **Threshold of the sense amplifiers:** their dividers give 41.7 mV with 4.7 V on VCC_TIM (*calculated*), a little above the 15 to 40 mV the data sheet recommends (p. 42). It has no effect in the simulation, as the size of the sense signal is not simulated.
+- **Threshold of the sense amplifiers:** their dividers give 14.1 mV with 4.7 V on VCC_TIM (*calculated*, with the [3.32 kΩ](../docs/core_board.md#nominal-and-measured-values) of R14, R16 and R18), a little below the 15 to 40 mV the data sheet recommends (p. 42); 5.0 V would give 15 mV. It has no effect in the simulation, as the size of the sense signal is not simulated.
 - **IC5 on the core board:** C3 is read as 47 pF from its marking (*assumed*), not measured. The formula for its pulse has the same limits as at 100 pF.
 - **Card edge:** the levels are set by hand. The data outputs have no pull-up on the module; a released output is shown as high (*assumed*).
 

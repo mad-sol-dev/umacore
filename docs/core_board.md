@@ -66,6 +66,7 @@ Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 - The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([table](module.md#the-card-edge)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured. For A31/A68 there are two hints that disagree: the currents on the board suggest [9 to 10 V](#temperature-compensation), while the Fabri-Tek Model 8, a different product of the same years, runs its drive lines from +15 V and −15 V ([manual](../README.md#references), p. 1-3 and section 3) (*assumed*). C4 sits on this feed (*traced*) and is rated 20 V by its [marking](#parts) (*assumed*, read from the scan by Claude). That excludes anything above 20 V, but not 15 V; the maker also put 20 V parts on the drive supply of the driver board, which carries only about [6 to 7 V](#temperature-compensation) (*calculated*).
 - Why there are 20 inhibit driver channels for ten I lines. In each of IC21 to IC30 both channels are in parallel, inputs and outputs (*traced*). Possibly because of the current: each channel then carries only about half of the [inhibit current](#temperature-compensation) (*assumed*).
 - The values of the large tantalum capacitors C2, C6, C17, C18 and C38; C4 and C20 can be read on the scan, C20 only in part ([parts](#parts)). The maintainer has not taken them out, so none is measured. All of them sit between a supply rail and GND (*traced*), none of them sets a time. KiCad has "C?" for them; the numbers in brackets there, for example "(0.08)", mean nothing.
+- The nominal values of R9, R14, R16 and R18 ([table](#nominal-and-measured-values)). The last line of the marking would settle them without a probe, if it can be seen: 3321F on R14, R16 and R18 would confirm the 3.32 kΩ. The value of R9 also gives that of RT1 at room temperature.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
 
 ## Condition
@@ -94,7 +95,7 @@ The inner rows are mostly hidden in the photos, and fibres cover diodes 4 to 6 o
 
 ## Parts
 
-The markings were read off the parts by the maintainer, the functions are Claude's interpretation (*assumed*). The values of the resistors and capacitors are in the KiCad board, except for the large tantalum capacitors ([open](#open)); most were read off the parts, some measured, and which ones is recorded only for [R6, R7, R9](#resistors-and-small-capacitors), [R12 and R13](#control-logic). Values that set times or currents get checked separately. Availability: [parts availability](parts_availability.md).
+The markings were read off the parts by the maintainer, the functions are Claude's interpretation (*assumed*). The values of the resistors and capacitors are in the KiCad board, except for the large tantalum capacitors ([open](#open)); most were read off the parts, some measured, and which ones is recorded only for the [1 % resistors](#nominal-and-measured-values) and [R13](#control-logic). Values that set times or currents get checked separately. Availability: [parts availability](parts_availability.md).
 
 | Ref | Marking | Part | Assumed function |
 |---|---|---|---|
@@ -127,13 +128,13 @@ The markings were read off the parts by the maintainer, the functions are Claude
 
 ### Resistors and small capacitors
 
-Values as the maintainer entered them in KiCad: *read* where the marking could be read, otherwise *measured* in circuit. Parts in parallel make a reading in circuit lower than the part itself. They stay soldered in, as lifting the stiff leads could tear off tracks; on this board only the damaged [diodes](#condition) are to be replaced (the maintainer's decision, 28 December 2026). Connections *traced*, jobs *assumed*. The supply filters and the large tantalum capacitors are in the table above.
+Values as in KiCad, where the maintainer entered them: *read* where the marking could be read, otherwise *measured* in circuit. Parts in parallel make a reading in circuit lower than the part itself; what the 1 % resistors were made as stands [below](#nominal-and-measured-values). They stay soldered in, as lifting the stiff leads could tear off tracks; on this board only the damaged [diodes](#condition) are to be replaced (the maintainer's decision, 28 December 2026). Connections *traced*, jobs *assumed*. The supply filters and the large tantalum capacitors are in the table above.
 
 | Ref | Value | Where | Job (*assumed*) |
 |---|---|---|---|
 | R22, R23, R25, R26, R30, R31, R33, R34, R38, R39 | 47 Ω 1 %, 2.5 W | from `VIN_HIGH` to the I winding, one per bit (0, 1, 3, 2, 4, 5, 6, 7, 8, 9) | set the inhibit current |
 | R20, R21, R24, R27, R28, R29, R32, R35, R36, R37 | 75 Ω | across the I winding (for bits 4 and 8 through J22 and CL-I1), one per bit (0, 1, 3, 2, 4, 5, 6, 7, 8, 9) | damping when the current is switched off |
-| R14 with R15, R16 with R17, R18 with R19 | 1118 Ω 1 % with 10 Ω | dividers from A69 behind L3 to GND: the first for IC6 and IC8, the second for IC9 and IC11, the third for IC12 | threshold of the sense amplifiers |
+| R14 with R15, R16 with R17, R18 with R19 | 3.32 kΩ 1 % (*calculated*, see [below](#nominal-and-measured-values)) with 10 Ω | dividers from A69 behind L3 to GND: the first for IC6 and IC8, the second for IC9 and IC11, the third for IC12 | threshold of the sense amplifiers |
 | C25, C29, C31, C35, C36 | 100 nF, 10 V | from these thresholds to GND | keep the threshold steady |
 | C23, C27, C28, C34, C39 | 120 pF 10 %, 1 kV | at pin Cext of the five SN7524 | the data sheet gives its times for at least 100 pF there (TI Memory Interface Data Book 1977, p. 43) |
 | R12, R13 | 1 kΩ 1 %, 820 Ω | in series from `VCC_TIM` to IC5, with C3 | delay to the sense strobe, see [control logic](#control-logic) |
@@ -141,9 +142,25 @@ Values as the maintainer entered them in KiCad: *read* where the marking could b
 | R2, R4 | 1 kΩ, 100 Ω | emitter of Q2 to base of Q2; IC31 pin 2 to base of Q1 | base circuits of Q2 and Q1 |
 | R1 | 150 Ω 5 % | collector of Q1 to GND | collector load of Q1 |
 | R5 | 1 kΩ | IC31 pins 1 (current limit) and 8 (regulated output), joined, to GND | load of the LM300 itself; its current limit seems not to be used |
-| R9 with RT1, R7, R8, R6 | 1.95 kΩ, 9.174 kΩ, 110 kΩ, 4.177 kΩ; R6, R7 and R9 *measured* in circuit by the maintainer. R7 and R6 themselves come to 10.0 and 4.32 kΩ, 1 % (*calculated*, see [temperature compensation](#temperature-compensation)) | divider from the output to IC31 pin 6 | set the drive voltage |
+| R9 with RT1, R7, R8, R6 | 1.95 kΩ together (*measured* in circuit by the maintainer), 10.0 kΩ 1 %, 110 kΩ, 4.32 kΩ 1 % (R7 and R6 *calculated*, see [below](#nominal-and-measured-values)) | divider from the output to IC31 pin 6 | set the drive voltage |
 | J21, R11 | 0 Ω; J21 is a green 0 Ω link (*read* by the maintainer) | in the path from Q2 to the output and from there to R9 | links |
 | C21; C24, C30, C40 | 10 nF, 50 V | +5V; `VCC_SENSE` | decoupling |
+
+### Nominal and measured values
+
+How the circuit behaves depends on what a part really has; to build the board again one needs the value it was made as. Both are kept: KiCad holds the nominal value, this table the readings.
+
+The resistors marked 1 % in KiCad are, as a rule, metal film types of the RN55 kind (the maintainer's statement); the 47 Ω ones with 2.5 W are larger parts. An RN55 is marked with three digits and a multiplier, for example 1211F for 1.21 kΩ ±1 % ([data sheet](https://www.vishay.com/docs/31027/cmfmil.pdf), p. 4). So 4177, 9174 or 1118 Ω cannot be printed on one, and with ±1 % the values usually come from the E96 series.
+
+| Ref | Reading in circuit | In parallel with it (*traced*) | The part alone (*calculated*) | Nominal value |
+|---|---|---|---|---|
+| R6 | 4.177 kΩ, *measured* by the maintainer | R7 with R8 | 4.33 kΩ | 4.32 kΩ, E96 (*calculated*) |
+| R7 | 9.174 kΩ, *measured* by the maintainer | R6 with R8 | 9.98 kΩ | 10.0 kΩ, E96 (*calculated*) |
+| R9 | 1.95 kΩ, *measured* by the maintainer | RT1 | open, as RT1 is not known | open, 1.96 kΩ or more (*calculated*); KiCad keeps the reading, with a question mark |
+| R12 | 0.9975 and 1.0010 kΩ with the leads swapped, *measured* by the maintainer | nothing | the same | 1.00 kΩ, E96 (*calculated*) |
+| R14, R16, R18 | 1.118 kΩ each, as the maintainer entered them; that this is a reading in circuit is *assumed* | the other two dividers, through L3 and GND | 3.33 kΩ | 3.32 kΩ, E96 (*calculated*); with a question mark in KiCad |
+
+The figures come from `tools/drive_current.py`.
 
 ### Wire links and jumpers
 
@@ -220,12 +237,11 @@ What the values give:
 
 | Quantity | Result | Source |
 |---|---|---|
-| R7 and R6 | 9.98 and 4.33 kΩ, once the path in parallel (R8 with the other of the two) is taken out of the 9.174 and 4.177 kΩ *measured* in circuit. Both lie within 0.3 % of the standard values 10.0 and 4.32 kΩ | calculated |
-| Output of the regulator | 6.2 to 6.9 V, typically 6.5 V, with the 1.95 kΩ *measured* across R9 and RT1 in circuit; the range is the feedback voltage of the LM300 (1.63 to 1.81 V, data sheet). It falls towards 5.6 V when RT1 goes to 0 Ω | calculated |
+| Output of the regulator | 6.2 to 6.9 V, typically 6.5 V, with R7 = 10.0 kΩ and R6 = 4.32 kΩ ([nominal values](#nominal-and-measured-values)) and the 1.95 kΩ *measured* across R9 and RT1 in circuit; the range is the feedback voltage of the LM300 (1.63 to 1.81 V, data sheet). It falls towards 5.6 V when RT1 goes to 0 Ω | calculated |
 | Current of one drive line | about 160 to 190 mA, through the source resistor pairs R14–R21 of the driver board. With small or large drops *assumed* for switches and diodes: 120 to 215 mA | calculated |
 | Base drive of the drivers through R1–R12 (270 Ω) | good for about 120 to 175 mA, from the formula in the SN75325 data sheet, which counts on the lowest VCC2. The resistor of 575 Ω inside the IC would only do for 60 to 85 mA at this voltage | calculated |
 | Inhibit current through 47 Ω | 150 to 180 mA, as much as a drive line, needs about 8 to 10 V on A31 (5 Ω for the winding and 0.3 V for the switch *assumed*); 12 to 15 V would give 220 to 280 mA | calculated |
-| Threshold of the sense amplifiers | 41 mV from the 1118 Ω / 10 Ω dividers at 4.6 V on A69; the data sheet of the SN7524 allows 15 to 40 mV. The other reference input, pin 4, is on GND at all five (IC12 *traced*, the other four *measured* by the maintainer, continuity, 26 December 2026) | calculated |
+| Threshold of the sense amplifiers | about 14 mV from the 3.32 kΩ / 10 Ω dividers at 4.6 V on A69, 15 mV at 5.0 V; the data sheet of the SN7524 allows 15 to 40 mV. This depends on 3.32 kΩ being right for [R14, R16 and R18](#nominal-and-measured-values). The other reference input, pin 4, is on GND at all five (IC12 *traced*, the other four *measured* by the maintainer, continuity, 26 December 2026) | calculated |
 
 The figures come from `tools/drive_current.py`. The regulator and the two sets of resistors on the driver board agree with each other: this divider cannot give more than about 7 V, and all three are made for well under 250 mA per line. The inhibit current only fits with a lower supply: it should be about as large as the current of one drive line. So A31 may carry nearer 9 to 10 V than 12 to 15 V (*assumed*; the LM300 needs at least 8.5 V at its input, which is A68 and joined to A31 on the driver board). The voltage on A31 will tell.
 
