@@ -127,7 +127,7 @@ The markings were read off the parts by the maintainer, the functions are Claude
 
 ### Resistors and small capacitors
 
-Values as the maintainer entered them in KiCad: *read* where the marking could be read, otherwise *measured* in circuit. Parts in parallel make a reading in circuit lower than the part itself. Nothing is taken out on this board, as lifting the stiff leads could tear off tracks (the maintainer's decision, 28 December 2026). Connections *traced*, jobs *assumed*. The supply filters and the large tantalum capacitors are in the table above.
+Values as the maintainer entered them in KiCad: *read* where the marking could be read, otherwise *measured* in circuit. Parts in parallel make a reading in circuit lower than the part itself. They stay soldered in, as lifting the stiff leads could tear off tracks; on this board only the damaged [diodes](#condition) are to be replaced (the maintainer's decision, 28 December 2026). Connections *traced*, jobs *assumed*. The supply filters and the large tantalum capacitors are in the table above.
 
 | Ref | Value | Where | Job (*assumed*) |
 |---|---|---|---|
