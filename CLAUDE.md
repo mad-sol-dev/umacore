@@ -114,6 +114,7 @@ Run what the change touches:
 | own symbols | `python3 tools/make_symbols.py kicad/driver_board/umacore.kicad_sym`, then `check_model_nets.py` as in `simulation/CLAUDE.md` |
 | either schematic, anything visible | `python3 tools/schematic_svg.py` (writes the pictures `docs/schematics/*.svg`; finds a block by its heading, list `BLOCKS` in the script; moving or resizing anything on the sheet can make KiCad write the elements in another order, so a huge diff is normal: leave pictures without a visible change out of the commit) |
 | core plane model | `python3 tools/core_plane_figure.py docs` (figures `docs/core_plane_*.svg`) |
+| values of the drive voltage regulator (R6–R9, RT1) or of the source resistor pairs | `python3 tools/drive_current.py` (drive voltage, line currents, field in the cores; the figures stand in `docs/core_board.md` and `docs/core_plane.md`) |
 | common-cathode diode array models | `uv run --no-project --python 3.12 --with cadquery python tools/make_common_anode_models.py` (`--offline` works from the uv cache) |
 
 The simulation has its own folder, `simulation/`, with its own rules in

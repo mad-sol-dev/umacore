@@ -7,7 +7,7 @@ Written by Claude with the maintainer, see [How this came about](how_this_came_a
 The details of the core plane: which wire runs where, how that is known, and what was measured. A short explanation of how the plane works is on the [core board](core_board.md#how-the-core-plane-works) page.
 
 - [Model of the plane](#model-of-the-plane): the layout as a drawing, with the reasoning
-- [Size of the cores](#size-of-the-cores): 14 or 18 mil, and what speaks for each
+- [Size of the cores](#size-of-the-cores): probably 14 mil, and what speaks for it
 - [The four kinds of wire](#the-four-kinds-of-wire): paths and measurements
 - [Diode matrices](#diode-matrices): bars, diodes and contacts
 - [Wire ends and pad names](#wire-ends-and-pad-names): silkscreen labels, KiCad names, which lines are sense and inhibit
@@ -54,7 +54,7 @@ Claude's reading of the maintainer's close-up photos of 23 December 2026 and of 
 
 ## Size of the cores
 
-Not settled: 14 or 18 mil outer diameter (0.36 or 0.46 mm). A Fabri-Tek [sample card of 1972](https://www.computerhistory.org/revolution/memory-storage/8/253/976) (Computer History Museum, found by the maintainer) carries one core of each generation, with a year, a size and a time. The module was built in 1973, so the last two come into question:
+Probably 14 mil outer diameter (0.36 mm), not confirmed; the other candidate is 18 mil (0.46 mm). A Fabri-Tek [sample card of 1972](https://www.computerhistory.org/revolution/memory-storage/8/253/976) (Computer History Museum, found by the maintainer) carries one core of each generation, with a year, a size and a time. The module was built in 1973, so the last two come into question:
 
 | Year | Size | Time on the card |
 |---|---|---|
@@ -69,12 +69,16 @@ For the 18 mil size there is a data sheet of another maker to compare with, the 
 |---|---|---|
 | Built in 1973, one year after the 14 mil core on the card; the design may be older | 14 mil | *assumed* (Claude and the maintainer) |
 | Visible length of the cores in two photos, about 0.36 to 0.42 mm, edges blurred | rather 14 mil | *assumed* (Claude, photos) |
-| Both read currents flow together for about 165 ns ([one cycle](../simulation/netlist_simulation.md#one-cycle)): enough for 125 ns, tight for 150 to 190 ns | rather 14 mil | *calculated*, with typical delays |
-| The sense strobe is open from about 71 to 126 ns after both read currents are on; the 18 mil cores of the data sheet peak at 85 to 105 ns | fits 18 mil; no peak time known for 14 mil | *calculated*, with C3 = 47 pF *assumed* |
+| A selected core gets about 340 to 370 mA ([values](core_board.md#temperature-compensation)). What counts is the field, current over diameter. The ferrite of a [Fabri-Tek patent filed in 1969](https://patents.google.com/patent/US3575862A/en), tested as 23 mil cores at 800 mA, some at 710 mA, would need about 430 to 480 mA as a 14 mil core and 550 to 620 mA as an 18 mil core. Neither is reached, 14 mil comes closer | rather 14 mil | *calculated*, *assumed* that a similar ferrite was used and 9 mil inside for the 14 mil core |
+| The 18 mil cores of the data sheet must not switch at 465 to 540 mA, the current of a half-selected core. That is more than a selected core gets here | not a core of that type | *calculated* |
+| The sense strobe is open from about 71 to 126 ns after both read currents are on; the 18 mil cores of the data sheet peak at 85 to 105 ns, but at more than twice the current | nothing certain | *calculated*, with C3 = 47 pF *assumed* |
 
-The times therefore do not decide it. A caliper set to 0.40 mm beside a single core at the edge of the plane would: an 18 mil core is longer than the gap, a 14 mil core shorter.
+A caliper set to 0.40 mm beside a single core at the edge of the plane would settle it: an 18 mil core is longer than the gap, a 14 mil core shorter.
 
-**The current does not fit yet.** One drive line is estimated at 130 to 190 mA ([values](core_board.md#temperature-compensation), *calculated*), so a selected core would get 260 to 380 mA. All cores in the data sheet need more, the 18 mil types two to three times as much. For 375 to 450 mA per line the drive voltage would have to be about 10 to 15 V instead of the 5.2 to 6.7 V worked out for the regulator (*calculated*, same resistors and drops). Either the cores of this plane need far less current than those, or something in the estimate is wrong (*assumed*).
+**What does not fit yet:**
+
+- **Time.** At 340 to 370 mA the field in a 14 mil core is about 370 to 400 A/m. Cores of the data sheet with a field like that take 240 to 450 ns to switch, but both read currents flow together for only about 165 ns (*calculated*). The times on the card probably belong to a stronger test current (*assumed*): it gives 0.25 µs for 23 mil, and the 23 mil cores of the patent took about 0.25 to 0.31 µs at 800 mA. Either this ferrite is faster, or the cores do not switch all the way.
+- **Signal.** The sense amplifiers are set to about 41 mV ([values](core_board.md#temperature-compensation)), while the cores of the data sheet give 35 to 52 mV for a 1 at their full current. Weakly driven cores should give less.
 
 ## The four kinds of wire
 
@@ -241,7 +245,7 @@ In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`
 
 ## Open points
 
-- The size of the cores, 14 or 18 mil, and why the estimated drive current is so far below that of comparable cores ([size of the cores](#size-of-the-cores)).
+- The size of the cores, probably 14 mil, and how the short read time and the high sense threshold go with the small drive current ([size of the cores](#size-of-the-cores)).
 - The contacts of the even wire ends `WL2` … `WL32`; the first sheet has one-way values for some of them but no contact.
 - The copper path inside the plane: the logic and the photos from the left both give the turn into the other half. Still open: the order within a finger pair (nested or crossed in the bundle). An electrical cross-check, not needed: `WR15`–`WR16` finger to finger against `WR1`–`WR2` (3.605 Ω), with no contact in the path; the mirrored path expects about 0.6 Ω less.
 - Which column of the next pair a black wire continues in. Like the order within a finger pair, it decides only where a bit sits in the plane, not the electrics.

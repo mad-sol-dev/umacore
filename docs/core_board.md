@@ -141,7 +141,7 @@ Values as the maintainer entered them in KiCad, connections *traced*, jobs *assu
 | R2, R4 | 1 kΩ, 100 Ω | emitter of Q2 to base of Q2; IC31 pin 2 to base of Q1 | base circuits of Q2 and Q1 |
 | R1 | 150 Ω 5 % | collector of Q1 to GND | collector load of Q1 |
 | R5 | 1 kΩ | IC31 pins 1 (current limit) and 8 (regulated output), joined, to GND | load of the LM300 itself; its current limit seems not to be used |
-| R9 with RT1, R7, R8, R6 | 1.95 kΩ 1 %, 9.174 kΩ 1 %, 110 kΩ, 4.177 kΩ 1 % | divider from the output to IC31 pin 6 | set the drive voltage, see [temperature compensation](#temperature-compensation) |
+| R9 with RT1, R7, R8, R6 | 1.95 kΩ 1 %, 9.174 kΩ 1 %, 110 kΩ, 4.177 kΩ 1 % as entered in KiCad; R7 and R6 probably 10.0 kΩ and 4.32 kΩ (*assumed*, see [temperature compensation](#temperature-compensation)) | divider from the output to IC31 pin 6 | set the drive voltage |
 | J21, R11 | 0 Ω; J21 is a green 0 Ω link (*read* by the maintainer) | in the path from Q2 to the output and from there to R9 | links |
 | C21; C24, C30, C40 | 10 nF, 50 V | +5V; `VCC_SENSE` | decoupling |
 
@@ -220,15 +220,16 @@ What the values give:
 
 | Quantity | Result | Source |
 |---|---|---|
-| Output of the regulator | 5.2 to 6.7 V, depending on RT1 (0 Ω to open) and on the feedback voltage of the LM300 (1.63 to 1.81 V, data sheet) | calculated |
-| Current of one drive line | about 130 to 190 mA at 6 V through the source resistor pairs R14–R21 of the driver board, with 1.5 to 2.2 V *assumed* for the switches and one diode | calculated |
-| The same from the base resistors R1–R12 (270 Ω) of the drivers | about 140 to 180 mA at 6 V, from the formula in the SN75325 data sheet with 0.8 to 1.5 V *assumed* at the source output | calculated |
-| Inhibit current through 47 Ω | 240 to 310 mA if A31 carries the 12 to 15 V *assumed* so far, about 180 mA at 9 V | calculated |
+| R7 and R6 | 9.98 and 4.33 kΩ once the paths in parallel (R8 with the other one) are taken out of 9.174 and 4.177 kΩ. Both lie within 0.3 % of the E96 values 10.0 and 4.32 kΩ, so the entries look like readings in circuit | calculated, *assumed* that they were read in circuit |
+| Output of the regulator | 6.2 to 6.9 V, typically 6.5 V, if the 1.95 kΩ is R9 and RT1 together at room temperature; the range is the feedback voltage of the LM300 (1.63 to 1.81 V, data sheet). It falls towards 5.6 V when RT1 goes to 0 Ω | calculated |
+| Current of one drive line | about 160 to 190 mA, through the source resistor pairs R14–R21 of the driver board. With small or large drops *assumed* for switches and diodes: 120 to 215 mA | calculated |
+| Base drive of the drivers through R1–R12 (270 Ω) | good for about 120 to 175 mA, from the formula in the SN75325 data sheet, which counts on the lowest VCC2. The resistor of 575 Ω inside the IC would only do for 60 to 85 mA at this voltage | calculated |
+| Inhibit current through 47 Ω | 150 to 180 mA, as much as a drive line, needs about 8 to 10 V on A31 (5 Ω for the winding and 0.3 V for the switch *assumed*); 12 to 15 V would give 220 to 280 mA | calculated |
 | Threshold of the sense amplifiers | 41 mV from the 1118 Ω / 10 Ω dividers at 4.6 V on A69; the data sheet of the SN7524 allows 15 to 40 mV. The other reference input, pin 4, is on GND at all five (IC12 *traced*, the other four *measured* by the maintainer, continuity, 26 December 2026) | calculated |
 
-The regulator and the two sets of resistors on the driver board agree with each other. The inhibit current does not: it should be about as large as the current of one drive line. So A31 may carry nearer 9 to 10 V than 12 to 15 V (*assumed*; the LM300 needs at least 8.5 V at its input, which is A68 and joined to A31 on the driver board). The voltage on A31 will tell.
+The figures come from `tools/drive_current.py`. The regulator and the two sets of resistors on the driver board agree with each other: this divider cannot give more than about 7 V, and all three are made for well under 250 mA per line. The inhibit current only fits with a lower supply: it should be about as large as the current of one drive line. So A31 may carry nearer 9 to 10 V than 12 to 15 V (*assumed*; the LM300 needs at least 8.5 V at its input, which is A68 and joined to A31 on the driver board). The voltage on A31 will tell.
 
-Checks that need no desoldering: measure RT1 at room temperature and while gently warming it; later, in operation, watch the drive voltage while warming RT1.
+Checks that need no desoldering: read across R9 at room temperature and while gently warming RT1; if the reading falls, the 1.95 kΩ is R9 and RT1 together; later, in operation, watch the drive voltage while warming RT1.
 
 ## KiCad project and scans
 
