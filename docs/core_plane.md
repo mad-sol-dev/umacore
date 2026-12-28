@@ -92,7 +92,7 @@ The first two digits match sizes on the sample card: 50, 30 and 14 mil. So E1418
 | Current of a selected core | about 340 to 370 mA ([values](core_board.md#temperature-compensation)) | *calculated* |
 | Both read currents together | about 165 ns ([one cycle](../simulation/netlist_simulation.md#one-cycle)) | *calculated* |
 | Sense strobe | from about 71 to 126 ns after both read currents are on | *calculated*, with C3 = 47 pF *assumed* |
-| Threshold of the sense amplifiers | about 14 mV ([values](core_board.md#temperature-compensation)) | *calculated*, with 3.32 kΩ for R14, R16 and R18, which follows from an *assumed* reading in circuit |
+| Threshold of the sense amplifiers | about 14 mV ([values](core_board.md#temperature-compensation)) | *calculated* from readings in circuit |
 | Visible length of the cores in two photos | about 0.36 to 0.42 mm, edges blurred | *assumed* (Claude, photos) |
 
 *Assumed:* 14 mil fits better than 18 mil. The current is less than half of what the 18 mil cores above need, and even less than their half-selected current, which must not switch them.

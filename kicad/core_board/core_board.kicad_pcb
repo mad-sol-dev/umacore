@@ -1200,7 +1200,7 @@
 				)
 			)
 		)
-		(property "Value" "3k32 1% ?"
+		(property "Value" "3k32 1%"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "9399f5ec-18cc-4a4f-bb34-35ff9359311e")
@@ -46874,7 +46874,7 @@
 				)
 			)
 		)
-		(property "Value" "3k32 1% ?"
+		(property "Value" "3k32 1%"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "5f70dd48-e487-4c1c-b2cf-ecf51771bf21")
@@ -60622,7 +60622,7 @@
 				)
 			)
 		)
-		(property "Value" "3k32 1% ?"
+		(property "Value" "3k32 1%"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "be67924e-1f4f-46f9-a656-edc0a97c1c77")

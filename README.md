@@ -59,7 +59,7 @@ Open:
 - **Carrier:** what its parts do between the module and the control.
 - **Repair, core board:** two diodes in the diode matrices have splintered glass and have to be replaced, five more are suspect or to be watched ([condition](docs/core_board.md#condition)).
 - **Part values, driver board:** C21, C23 and C24 (not measured, *assumed* 100 pF), R25 (faded bands, only measured in circuit), C5 (marked 33 µF, *measured* 22.59 µF), and whether IC33 is a 7411, 74H11 or 74LS11 ([parts](docs/driver_board.md#parts), [open points](docs/driver_board_circuit.md#open-points-in-the-tracing)).
-- **Part values, core board:** five large tantalum capacitors and part of the marking of a sixth, all between a supply and ground, RT1, presumably the temperature sensor, and the nominal values of R9, R14, R16 and R18 ([open points](docs/core_board.md#open)).
+- **Part values, core board:** five large tantalum capacitors and part of the marking of a sixth, all between a supply and ground, RT1, presumably the temperature sensor, and the nominal value of R9 ([open points](docs/core_board.md#open)).
 - **Core plane:** the contacts of every second X wire are not measured yet, and the exact order of some wires is open; it only decides where a bit sits in the plane ([open points](docs/core_plane.md#open-points)).
 - **Contacts for the replica:** whether the TE 87003-2 grips the pins of the core board ([candidate](docs/driver_board.md#candidate-replacement-te-87003-2)); samples and a test plate are next.
 

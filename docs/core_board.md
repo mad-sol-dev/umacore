@@ -66,7 +66,7 @@ Paths, measurements and reasoning in detail: [core plane](core_plane.md).
 - The supply voltages. Which contact of the card edge goes where is *traced* for all 96 ([table](module.md#the-card-edge)): 58 are connected, among them GND, +5V (P1.85 to P1.88) and the feed A31/A68 (P1.89 to P1.92); 38 have no copper. What the backplane puts on them is not measured. For A31/A68 there are two hints that disagree: the currents on the board suggest [9 to 10 V](#temperature-compensation), while the Fabri-Tek Model 8, a different product of the same years, runs its drive lines from +15 V and −15 V ([manual](../README.md#references), p. 1-3 and section 3) (*assumed*). C4 sits on this feed (*traced*) and is rated 20 V by its [marking](#parts) (*assumed*, read from the scan by Claude). That excludes anything above 20 V, but not 15 V; the maker also put 20 V parts on the drive supply of the driver board, which carries only about [6 to 7 V](#temperature-compensation) (*calculated*).
 - Why there are 20 inhibit driver channels for ten I lines. In each of IC21 to IC30 both channels are in parallel, inputs and outputs (*traced*). Possibly because of the current: each channel then carries only about half of the [inhibit current](#temperature-compensation) (*assumed*).
 - The values of the large tantalum capacitors C2, C6, C17, C18 and C38; C4 and C20 can be read on the scan, C20 only in part ([parts](#parts)). The maintainer has not taken them out, so none is measured. All of them sit between a supply rail and GND (*traced*), none of them sets a time. KiCad has "C?" for them; the numbers in brackets there, for example "(0.08)", mean nothing.
-- The nominal values of R9, R14, R16 and R18 ([table](#nominal-and-measured-values)). The last line of the marking would settle them without a probe, if it can be seen: 3321F on R14, R16 and R18 would confirm the 3.32 kΩ. The value of R9 also gives that of RT1 at room temperature.
+- The nominal value of R9 ([table](#nominal-and-measured-values)). The last line of its marking would settle it without a probe, if it can be seen, and also give the resistance of RT1 at room temperature.
 - More on the wiring of the plane: [open points](core_plane.md#open-points).
 
 ## Condition
@@ -158,9 +158,13 @@ The resistors marked 1 % in KiCad are, as a rule, metal film types of the RN55 k
 | R7 | 9.174 kΩ, *measured* by the maintainer | R6 with R8 | 9.98 kΩ | 10.0 kΩ, E96 (*calculated*) |
 | R9 | 1.95 kΩ, *measured* by the maintainer | RT1 | open, as RT1 is not known | open, 1.96 kΩ or more (*calculated*); KiCad keeps the reading, with a question mark |
 | R12 | 0.9975 and 1.0010 kΩ with the leads swapped, *measured* by the maintainer | nothing | the same | 1.00 kΩ, E96 (*calculated*) |
-| R14, R16, R18 | 1.118 kΩ each, as the maintainer entered them; that this is a reading in circuit is *assumed* | the other two dividers, through L3 and GND | 3.33 kΩ | 3.32 kΩ, E96 (*calculated*); with a question mark in KiCad |
+| R14, R16, R18 | 1.118 kΩ each, also with the leads swapped, *measured* by the maintainer | the other two dividers, through the common node at L3 and GND | 3.33 kΩ | 3.32 kΩ, E96 (*calculated*) |
 
 The figures come from `tools/drive_current.py`.
+
+**R14 to R19:** six resistors of the same style in a row. R15, R17 and R19 are white, and on one of them "10R0" can be read (*read* by the maintainer): 10.0 Ω in the code of the data sheet (p. 2); the other two are *assumed* to be the same. On R14, R16 and R18 no value can be read, at most "CGW" (*read* by the maintainer).
+
+Why the reading is only a third of the part: from one end of R14 to the other there is a second way, through R15 to GND, up through the other two dividers side by side and back at the common node. That is about 1.7 kΩ across 3.3 kΩ. A check needs only two contacts, with the core board apart from the driver board: A69 leads through L3 to the three dividers and nowhere else (*traced*), so A69 to GND should read about 1.11 kΩ. If the three parts were 1.118 kΩ themselves, it would be about 0.38 kΩ (*calculated*).
 
 ### Wire links and jumpers
 
@@ -241,7 +245,7 @@ What the values give:
 | Current of one drive line | about 160 to 190 mA, through the source resistor pairs R14–R21 of the driver board. With small or large drops *assumed* for switches and diodes: 120 to 215 mA | calculated |
 | Base drive of the drivers through R1–R12 (270 Ω) | good for about 120 to 175 mA, from the formula in the SN75325 data sheet, which counts on the lowest VCC2. The resistor of 575 Ω inside the IC would only do for 60 to 85 mA at this voltage | calculated |
 | Inhibit current through 47 Ω | 150 to 180 mA, as much as a drive line, needs about 8 to 10 V on A31 (5 Ω for the winding and 0.3 V for the switch *assumed*); 12 to 15 V would give 220 to 280 mA | calculated |
-| Threshold of the sense amplifiers | about 14 mV from the 3.32 kΩ / 10 Ω dividers at 4.6 V on A69, 15 mV at 5.0 V; the data sheet of the SN7524 allows 15 to 40 mV. This depends on 3.32 kΩ being right for [R14, R16 and R18](#nominal-and-measured-values). The other reference input, pin 4, is on GND at all five (IC12 *traced*, the other four *measured* by the maintainer, continuity, 26 December 2026) | calculated |
+| Threshold of the sense amplifiers | about 14 mV from the 3.32 kΩ / 10 Ω dividers at 4.6 V on A69, 15 mV at 5.0 V; the data sheet of the SN7524 allows 15 to 40 mV. The 3.32 kΩ follow from [readings in circuit](#nominal-and-measured-values). The other reference input, pin 4, is on GND at all five (IC12 *traced*, the other four *measured* by the maintainer, continuity, 26 December 2026) | calculated |
 
 The figures come from `tools/drive_current.py`. The regulator and the two sets of resistors on the driver board agree with each other: this divider cannot give more than about 7 V, and all three are made for well under 250 mA per line. The inhibit current only fits with a lower supply: it should be about as large as the current of one drive line. So A31 may carry nearer 9 to 10 V than 12 to 15 V (*assumed*; the LM300 needs at least 8.5 V at its input, which is A68 and joined to A31 on the driver board). The voltage on A31 will tell.
 

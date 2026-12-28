@@ -35727,7 +35727,7 @@
 				)
 			)
 		)
-		(property "Value" "3k32 1% ?"
+		(property "Value" "3k32 1%"
 			(at 485.96 242.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42045,7 +42045,7 @@
 				)
 			)
 		)
-		(property "Value" "3k32 1% ?"
+		(property "Value" "3k32 1%"
 			(at 557.08 242.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -98031,7 +98031,7 @@
 				)
 			)
 		)
-		(property "Value" "3k32 1% ?"
+		(property "Value" "3k32 1%"
 			(at 689.16 242.6 90)
 			(show_name no)
 			(do_not_autoplace no)

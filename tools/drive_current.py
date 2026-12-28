@@ -19,7 +19,7 @@ from math import pi
 
 # --- divider of the regulator, readings of the maintainer in circuit (kOhm) ---
 R6_READ, R7_READ, R8, R9_READ = 4.177, 9.174, 110.0, 1.95
-# --- R14, R16, R18 as entered by the maintainer, assumed to be a reading in circuit (kOhm) ---
+# --- R14, R16, R18, readings of the maintainer in circuit (kOhm); R15, R17, R19 marked 10R0 ---
 R14_READ, R15 = 1.118, 0.010            # three equal dividers from A69 to GND
 # LM300 feedback voltage, data sheet: min, typical, max
 VFB = (1.63, 1.70, 1.81)
@@ -79,6 +79,8 @@ _b = 3 * (R14_READ - R15)
 r14 = (_b + (_b ** 2 + 12 * R14_READ * R15) ** 0.5) / 2
 print(f"R14, R16, R18 with the other two dividers taken out: {r14:.2f} k (E96: 3.32 k, would read "
       f"{par(3.32, R15 + (3.32 + R15) / 2):.3f} k in circuit)")
+print(f"check from A69 to GND, all three dividers side by side: {(3.32 + R15) / 3:.2f} k, "
+      f"with parts of 1.118 k it would be {(R14_READ + R15) / 3:.2f} k")
 print("threshold of the sense amplifiers, 3.32 k and 10 Ohm: "
       + ", ".join(f"{1000 * v * R15 / (3.32 + R15):.1f} mV at {v} V" for v in (4.6, 4.7, 5.0)))
 volts = [vcc2(v, 4.32, 10.0, R9_READ) for v in VFB]
