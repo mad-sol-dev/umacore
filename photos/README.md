@@ -55,7 +55,7 @@ Part numbers on the solder side, damaged diodes and the marking of a capacitor, 
 
 ## Driver board, details
 
-Damaged places, see [condition](../docs/driver_board.md#condition), and the two tracks cut at the factory, see [timing](../docs/driver_board_timing.md#ic33-and-the-factory-wire). In `driver_board/`.
+Damaged places, see [condition](../docs/driver_board.md#condition), the two tracks cut at the factory, see [timing](../docs/driver_board_timing.md#ic33-and-the-factory-wire), and the pads J3 to J10 at the address latches, see [circuit](../docs/driver_board_circuit.md#j1j10-wires-instead-of-the-latches). In `driver_board/`.
 
 <table>
 <tr>
@@ -63,6 +63,9 @@ Damaged places, see [condition](../docs/driver_board.md#condition), and the two 
 <td align="center"><a href="driver_board/cr19_r28.jpg"><img src="thumbs/driver_board/cr19_r28.jpg" alt="CR19, broken in two, and R28 with one lead out" width="200"></a><br><sub>CR19, broken in two, and R28 with one lead out</sub></td>
 <td align="center"><a href="driver_board/cut_track_ic26.jpg"><img src="thumbs/driver_board/cut_track_ic26.jpg" alt="Solder side: cut track next to IC26 and a blue wire" width="200"></a><br><sub>Solder side: cut track next to IC26 and a blue wire</sub></td>
 <td align="center"><a href="driver_board/cut_track_ic34.jpg"><img src="thumbs/driver_board/cut_track_ic34.jpg" alt="Component side: cut track between IC34 and R28" width="200"></a><br><sub>Component side: cut track between IC34 and R28</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="driver_board/j3_j10_latches.jpg"><img src="thumbs/driver_board/j3_j10_latches.jpg" alt="IC20 and IC21 lit from behind, J3 to J10 above them" width="200"></a><br><sub>IC20 and IC21 lit from behind, J3 to J10 above them</sub></td>
 </tr>
 </table>
 
