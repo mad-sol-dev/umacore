@@ -67,6 +67,15 @@ The cores of this plane have not been measured. What was found:
 | 1967 | 18 mil, 0.46 mm | 0.175 µs |
 | 1972 | 14 mil, 0.36 mm | 0.125 µs |
 
+**Two former employees.** Their notes stand on [Ed Thelen's page on core memory](https://ed-thelen.org/comp-hist/vs-magnetic-core.html) (found by the maintainer). Neither names the UMACORE.
+
+| Who | What the note says |
+|---|---|
+| Quality control manager at the plant in Fort Washington, Pennsylvania, from 1968 on (note of 2012) | The plant pressed its own cores from its own ferrite powder. Types in order: A5060, C3040, E1418; the digits give size and speed, without a unit. E1418 was made in the largest number. The cores were sent to Hong Kong for stringing |
+| Employee from 1963 to 1977 (note of 2018) | The plant in Edina, Minnesota, made more than 100 million 20 mil cores a week at one time. Fabri-Tek also strung planes and built stacks and whole memory systems |
+
+The first two digits match sizes on the sample card: 50, 30 and 14 mil. So E1418 would be a 14 mil core (*assumed*). The number HK 1418 on the [core board](core_board.md#part-numbers) does not name the core type by itself: the [driver board](driver_board.md#part-numbers) has HK1267 and carries no cores. Whether HK stands for Hong Kong is not known.
+
 **Data of small cores of the time.** Electronic Memories at 25 °C, the patent over several samples at 0 to 75 °C:
 
 | Core | Outside / inside / height | Full current / half-selected | Signal of a 1 | Peak after | Switching time | Source |

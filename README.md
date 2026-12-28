@@ -116,6 +116,7 @@ None of these documents are in the repository; they are linked instead.
 - Computers and Automation, January 1971 (annual index, entry "UMACORE Memory"): <https://bitsavers.org/magazines/Computers_And_Automation/197101.pdf>
 - Fabri-Tek Model 8 Add-On Core Memory, Technical Manual 400-0226-00 (1973/74). A different Fabri-Tek product, but useful for driver, sense and timing principles: <https://bitsavers.org/pdf/fabritek/model_8/400-0226-00_Model_8_PDP-8_24kCore_197401.pdf>
 - Fabri-Tek, *Ferrite Cores*, sample card (1972) with cores from 80 to 14 mil, their years and times; Computer History Museum, object 102643016: <https://www.computerhistory.org/revolution/memory-storage/8/253/976>
+- Ed Thelen, *magnetic core*, page with notes by two former Fabri-Tek employees (2012 and 2018) on the company's cores and plants: <https://ed-thelen.org/comp-hist/vs-magnetic-core.html>
 - Electronic Memories, *Core Summary* (no date), data of ferrite cores from 18 to 32 mil: <https://archive.computerhistory.org/resources/access/text/2023/03/102646625-05-01-acc.pdf>
 - Texas Instruments, *Memory Drivers and Sense Amplifiers* (System 74, 1973): <https://corememoryshield.com/ti-core-mem-1973.pdf>
 - Texas Instruments, *Memory Interface Data Book* (1977), includes the SN75325 datasheet: <https://bitsavers.org/components/ti/_dataBooks/1977_TI_Memory_Interface_Data_Book.pdf>
