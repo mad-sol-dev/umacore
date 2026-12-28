@@ -31,14 +31,15 @@ Hints, questions and corrections are welcome as [issues on GitHub](https://githu
 
 | Item | Value |
 |---|---|
-| Label | Fabri-Tek Inc., FTI PN 999-3925-00, Rev 00D, "UMACORE" |
+| Label | Fabri-Tek Inc., FTI PN 999-3925-00, Rev 00D |
+| Name | "UMACORE MEMORY" is the lettering on the carrier of the control, in which the module sat; these pages use UMACORE for the module as well |
 | Lettering in the handle | Vickers UMAC Division |
 | Logic ICs | TTL, 74 and 74H series, date codes around 1973 |
 | Other electronics | core drivers SN75325, sense amplifiers SN7524, inhibit drivers SN75453, diode matrices, a voltage regulator |
 
 The module is a sandwich of two boards, screwed together back to back. The core board carries the core plane, the electronics for the data and the card edge that leads to the control. The driver board plugs onto 73 pins of the core board; it holds the address, makes the timing and switches the drive currents. Details per board are on separate pages, see [Documentation](#documentation).
 
-In the first photo this sandwich sits in a carrier with the handle. The green connector on the card edge leads through wires to a second card edge on the carrier, and there are parts on the carrier, too, at least one IC among them (*assumed*, from the photos). The carrier and other boards of the control still exist, in rather poor condition; they are not described in these pages yet.
+In the first photo this sandwich sits in a carrier with the handle. The green connector on the card edge leads through wires to a second card edge on the carrier, and there are parts on the carrier, too: a trimmer, several transistors and a few ICs (the maintainer). The carrier and other boards of the control still exist, in rather poor condition; they are not described in these pages yet.
 
 ## Status
 

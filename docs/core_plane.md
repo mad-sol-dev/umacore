@@ -69,7 +69,7 @@ The cores of this plane have not been measured. What was found:
 | 1967 | 18 mil, 0.46 mm | 0.175 µs |
 | 1972 | 14 mil, 0.36 mm | 0.125 µs |
 
-**Two former employees.** Their notes stand on [Ed Thelen's page on core memory](https://ed-thelen.org/comp-hist/vs-magnetic-core.html) (found by the maintainer). Neither names the UMACORE.
+**Two former employees.** Their notes stand on [Ed Thelen's page on core memory](https://ed-thelen.org/comp-hist/vs-magnetic-core.html) (found by the maintainer). Neither mentions a memory for Vickers.
 
 | Who | What the note says |
 |---|---|
@@ -264,7 +264,7 @@ In KiCad the solder pads of these wire ends are named after the labels: `WIN0`/`
 
 ## Sources on making core planes
 
-Collected by Claude and the maintainer. The patents are Fabri-Tek's; none of them names the UMACORE.
+Collected by Claude and the maintainer. The patents are Fabri-Tek's; whether they were used for this module is not known.
 
 | Source | About |
 |---|---|
